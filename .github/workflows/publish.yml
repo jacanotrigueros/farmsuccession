@@ -64,6 +64,8 @@ jobs:
         run: npm run validate
 
       - name: Build the site, its search bundles and its sitemap
+        env:
+          PUBLIC_GOATCOUNTER_ENDPOINT: ${{ vars.GOATCOUNTER_ENDPOINT }}
         run: npm run build --prefix frontend
 
       # Every edition listed in frontend/archives.json, frozen under /<edition>/ as it was published.

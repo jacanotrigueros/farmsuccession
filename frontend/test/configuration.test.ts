@@ -2,6 +2,35 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import config from "../astro.config.mjs";
+import { goatCounterEndpoint, parseGoatCounterEndpoint } from "../goatcounter.config.mjs";
+
+test("GoatCounter configuration accepts only an HTTPS account /count endpoint", () => {
+  assert.equal(parseGoatCounterEndpoint(undefined), undefined);
+  assert.equal(parseGoatCounterEndpoint(""), undefined);
+  assert.equal(parseGoatCounterEndpoint("https://farmsuccession.goatcounter.com/count"), "https://farmsuccession.goatcounter.com/count");
+  for (const invalid of [
+    "http://farmsuccession.goatcounter.com/count",
+    "https://evil.example/count",
+    "https://gc.zgo.at/count",
+    "https://farmsuccession.goatcounter.com/other",
+    "https://farmsuccession.goatcounter.com/count?x=1",
+  ]) {
+    assert.throws(() => parseGoatCounterEndpoint(invalid), /HTTPS GoatCounter \/count URL/u);
+  }
+});
+
+test("the configured tracker and CSP destinations agree", () => {
+  assert.equal(goatCounterEndpoint, process.env.PUBLIC_GOATCOUNTER_ENDPOINT || undefined);
+  const csp = config.security?.csp && typeof config.security.csp === "object" ? config.security.csp : undefined;
+  const directives = csp?.directives ?? [];
+  assert.ok(directives.includes(`connect-src 'self'${goatCounterEndpoint ? ` ${goatCounterEndpoint}` : ""}`));
+  assert.ok(directives.includes(`img-src 'self'${goatCounterEndpoint ? ` ${goatCounterEndpoint}` : ""}`));
+  assert.deepEqual(csp?.scriptDirective?.resources, [
+    "'self'",
+    "'wasm-unsafe-eval'",
+    ...(goatCounterEndpoint ? ["https://gc.zgo.at"] : []),
+  ]);
+});
 
 test("no image may be fetched from anywhere, which is what makes the one open advisory unreachable", () => {
   // Astro reaches http-cache-semantics — CVE-2026-93748, high, no patched version in any release — from

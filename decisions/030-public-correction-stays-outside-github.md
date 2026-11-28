@@ -14,6 +14,14 @@ when the visitor explicitly submits it. Reading, search and field editing remain
 free of third-party requests. GitHub stays behind the site and reports never publish
 anything automatically.
 
+## Follow-up — 28 November 2026
+
+Decision 051 adds optional GoatCounter page counting. When its repository variable is
+configured, opening a page contacts GoatCounter; this supersedes the reading-only
+network claim above. Editing a report still does not contact Formspree; only submitting
+the report does. The reporting boundary and the rule that reports never publish
+automatically are unchanged.
+
 The conditional Formspree integration is implemented; activation is pending. Until configured and verified, the
 existing email-draft flow remains the honest fallback; this note does not claim
 that a working submission endpoint has been deployed. The original reasoning below
