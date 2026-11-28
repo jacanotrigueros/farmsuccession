@@ -6,6 +6,7 @@ import { test } from "node:test";
 import { decodeHTML } from "entities";
 
 import { reportEndpoint } from "../reporting.config.mjs";
+import { goatCounterEndpoint } from "../goatcounter.config.mjs";
 import { recordSlug, regionSlug, searchPath, SEARCH_SLUGS } from "../public/search-scope.js";
 import { publicJurisdictions } from "./public-corpus.ts";
 import { words } from "../src/lib/words.ts";
@@ -57,6 +58,7 @@ test("a page ships JavaScript only for what it actually carries", () => {
     if (html.includes('class="record-fold')) allowed.add("/fold.js");
 
     for (const [, src] of html.matchAll(/<script[^>]*\ssrc="([^"]+)"/giu)) {
+      if (src === "https://gc.zgo.at/count.js" && goatCounterEndpoint) continue;
       assert.ok(
         allowed.has(src ?? ""),
         `${file} loads ${src}, and nothing on it needs that: a page that is only read is read without JavaScript`,
@@ -77,12 +79,20 @@ test("a page ships JavaScript only for what it actually carries", () => {
 /** The `rel` values that make the browser fetch something. `canonical` and `alternate` only name a URL. */
 const FETCHING = new Set(["stylesheet", "preload", "prefetch", "preconnect", "dns-prefetch", "modulepreload", "icon", "manifest"]);
 
-test("no page asks the reader's browser for anything from another host", () => {
+test("pages ask the browser only for the explicitly configured GoatCounter resource", () => {
   // A link to an official page is the point of the site; a *request* to another host is not, because it
   // costs the reader bytes they did not ask for and tells that host they were here.
-  const subresource = /<(?:img|iframe|source|video|audio|embed|object|script)\b[^>]*\bsrc\s*=\s*["'](?:https?:)?\/\//giu;
+  const subresource = /<(?:img|iframe|source|video|audio|embed|object|script)\b(?=[^>]*\bsrc\s*=\s*["'](?:https?:)?\/\/)[^>]*>/giu;
   for (const { file, html } of pages) {
-    assert.equal(html.match(subresource), null, `${file} loads a subresource from another host`);
+    const external = [...html.matchAll(subresource)].map(([tag]) => tag);
+    if (goatCounterEndpoint) {
+      assert.equal(external.length, 1, `${file} must load exactly one external GoatCounter script`);
+      assert.match(external[0] ?? "", /^<script\b[^>]*\bsrc="https:\/\/gc\.zgo\.at\/count\.js"/iu);
+      assert.ok((external[0] ?? "").includes(`data-goatcounter="${goatCounterEndpoint}"`));
+      assert.match(external[0] ?? "", /\basync(?:="")?(?:\s|>)/iu);
+    } else {
+      assert.deepEqual(external, [], `${file} loads an unapproved third-party resource`);
+    }
     for (const [tag] of html.matchAll(/<link\b[^>]*>/giu)) {
       const rel = /\brel\s*=\s*["']([^"']+)/iu.exec(tag)?.[1]?.toLowerCase() ?? "";
       const href = /\bhref\s*=\s*["']([^"']+)/iu.exec(tag)?.[1] ?? "";
@@ -912,7 +922,7 @@ test("a figure the filter rewrites says what it becomes at one record and at sev
  * Inline styles are allowed by their hash, which Astro computes at build time. The moment anything here
  * needs `'unsafe-inline'`, the policy stops being worth having, which is why that is the assertion.
  */
-test("a page tells the browser to refuse anything that did not come from this site", () => {
+test("a page tells the browser to refuse anything outside this site and the configured GoatCounter endpoint", () => {
   for (const { file, html } of pages) {
     const policy = /<meta http-equiv="content-security-policy" content="([^"]*)"/iu.exec(html)?.[1];
     assert.ok(policy, `${file} ships no Content-Security-Policy: a page that is only read has nothing to allow`);
@@ -941,8 +951,21 @@ test("a page tells the browser to refuse anything that did not come from this si
         .split(";")
         .map((part) => part.trim())
         .find((part) => part.startsWith("connect-src ")),
-      "connect-src 'self'",
-      `${file}: form delivery must not permit third-party background connections`,
+      `connect-src 'self'${goatCounterEndpoint ? ` ${goatCounterEndpoint}` : ""}`,
+      `${file}: only the configured GoatCounter endpoint may receive analytics`,
+    );
+    assert.equal(
+      policy
+        .split(";")
+        .map((part) => part.trim())
+        .find((part) => part.startsWith("img-src ")),
+      `img-src 'self'${goatCounterEndpoint ? ` ${goatCounterEndpoint}` : ""}`,
+      `${file}: only GoatCounter's exact fallback endpoint may receive an image request`,
+    );
+    assert.equal(
+      policy.includes("https://gc.zgo.at"),
+      Boolean(goatCounterEndpoint),
+      `${file}: the GoatCounter script host is allowed only when analytics are configured`,
     );
 
     assert.ok(
