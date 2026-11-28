@@ -10,6 +10,13 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.7.6 — 2026-11-28
+
+Readers can now count the pages people visit and the sources they arrive from, without cookies or visitor profiles.
+
+- The site can send aggregate page and referrer counts to GoatCounter when the public analytics endpoint is configured. Analytics remain off when it is not configured.
+- The privacy notice explains the data collected and its retention in every language.
+
 ## 2.7.5 — 2026-11-28
 
 Corrections from the review of 2.7.4 in production, so the last digit moves.
