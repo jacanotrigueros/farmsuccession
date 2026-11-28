@@ -73,8 +73,12 @@ npm run build          # writes frontend/dist, which is output and is not commit
 
 The rules, which are requirements rather than preferences:
 
-- **Reading the published pages makes no third-party request and stores nothing in the
-  reader's browser, and a page ships JavaScript only for something it actually carries.** The
+- **Reading the published pages stores nothing in the reader's browser.** GoatCounter may be
+  enabled for aggregate page and referrer counts with the explicit `GOATCOUNTER_ENDPOINT`
+  repository variable; its asynchronous script is the only analytics exception to the
+  third-party request rule. Sessions, individual pageviews and browser, device, location and
+  language dimensions are disabled in the GoatCounter account. A page ships JavaScript only
+  for something it actually carries. The
   audience is often on a phone on a rural connection. Tests over `dist/` enforce all
   three: a page may load `/search.js` only if it has a search form, `/apply.js` only
   if it has an application-period block, `/filter.js` only if it has an in-page filter,
@@ -278,15 +282,16 @@ the other way round.
 - No AI agent runtime in the pipeline. Discovery and drafting may use any
   practical means (scripts, open-data APIs, sitemaps, search, manual additions,
   ChatGPT, Claude), but what gets published is decided by deterministic checks.
-- Reading the published site is cookie-free, has no analytics and makes no third-party
-  requests. Explicit form delivery is governed by `decisions/037`; an external
+- Reading the published site is cookie-free and uses no browser storage. Optional GoatCounter
+  analytics records aggregate page and referrer counts only, with sessions and individual
+  pageviews disabled; see `decisions/051`. Explicit form delivery is governed by `decisions/037`; an external
   confirmation page has the provider's own privacy behaviour. What the project knows
   about its readers comes instead from Google
   Search Console and Bing Webmaster Tools, which measure the search engines' own
   side: which pages they have indexed, what people searched for, which results
   they clicked. Both are verified through the DNS zone, so they add nothing to a
-  page and see nobody who arrives another way. Anything that needs a tag in the
-  HTML is out, whatever it promises about privacy.
+  page and see nobody who arrives another way. GoatCounter is the explicit, privacy-limited
+  exception to adding a tag in the HTML.
 - Search Console and Bing readings, traffic and audience figures, KPI targets,
   and the reasoning about promotion, outreach or ranking are not committed here:
   not in research files, decisions, changelog entries, commit messages or pull

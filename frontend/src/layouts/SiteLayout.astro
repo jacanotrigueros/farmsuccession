@@ -1,9 +1,8 @@
 ---
 /**
- * Every page of the site. It makes no third-party request and sets no cookie, and the only page that
- * ships a script is the one for searching — which still reads without it. Those are requirements rather
- * than preferences: the reader may be on a phone on a rural connection, and nothing here is worth a byte
- * they did not ask for.
+ * Every page of the site. It sets no cookie or browser storage. An optional GoatCounter script is loaded
+ * asynchronously only when the publishing build explicitly configures it; other scripts enhance content
+ * already present in the page.
  *
  * The page's language is the language its territory's text is written in, which is data rather than a
  * site-wide setting — the European layer is written in English, Spain's in Spanish.
@@ -13,6 +12,7 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import { words } from "../lib/words.ts";
 import { countryTerritories, euTerritory, href, languageOf } from "../lib/corpus.ts";
+import { goatCounterEndpoint } from "../../goatcounter.config.mjs";
 
 type Props = {
   title: string;
@@ -138,6 +138,7 @@ const webPage =
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#f3f5f1" />
+    {goatCounterEndpoint && <script is:inline async data-goatcounter={goatCounterEndpoint} src="https://gc.zgo.at/count.js"></script>}
   </head>
   <body class="min-h-screen flex flex-col">
     <a

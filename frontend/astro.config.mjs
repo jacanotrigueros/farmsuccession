@@ -6,6 +6,7 @@ import { defineConfig } from "astro/config";
 import icon from "astro-icon";
 
 import { reportEndpoint } from "./reporting.config.mjs";
+import { goatCounterEndpoint } from "./goatcounter.config.mjs";
 
 /**
  * Where the repository is, injected as a constant because this file is the only one that can know.
@@ -20,8 +21,8 @@ const repositoryRoot = path.resolve(import.meta.dirname, "..");
 /**
  * A static site, built once and served as files.
  *
- * Nothing here adds a client runtime: there is no framework integration, no prefetching and no
- * third-party request, because the audience is on a rural connection and often on a phone. The icon set is
+ * Nothing here adds a framework runtime or prefetching. The optional GoatCounter script is asynchronous
+ * and appears only when the publishing workflow explicitly supplies its endpoint. The icon set is
  * the same kind of promise: astro-icon writes each icon into the page as inline SVG while the site is
  * built, so there is no icon font, no sprite to fetch and nothing left at runtime. The site also
  * reads the repository's own `src/` for the types and the territorial model the validators use, which is
@@ -34,14 +35,11 @@ export default defineConfig({
   build: { format: "directory" },
   devToolbar: { enabled: false },
   /**
-   * “No third-party request”, said to the reader's browser instead of only to the build.
+   * Only the optional GoatCounter script and its endpoint may be contacted outside this site.
    *
-   * Nothing on this site comes from anywhere else, and a test reads the built pages to prove it. That
-   * proves what the build produced; it says nothing about what a page may do once it is open in front of
-   * somebody. This policy says it again as a rule the browser enforces — a script, a stylesheet, a font,
-   * an image or a connection from another host is refused, and so is a form that would post somewhere
-   * else. Explicit report submission may post to the configured Formspree origin (decision 037).
-   * Reading still contacts only this site; connect-src remains self-only.
+   * The exact GoatCounter destinations are added only when the endpoint is configured. All other
+   * external subresources and connections remain refused. Explicit report submission may post to the
+   * configured Formspree origin (decision 037).
    *
    * It is a `<meta>` rather than a header because GitHub Pages sends no headers of its own on a custom
    * domain. That is the whole cost of the choice: `frame-ancestors` exists only as a header, so this
@@ -55,14 +53,16 @@ export default defineConfig({
     csp: {
       directives: [
         "default-src 'self'",
-        "img-src 'self'",
+        `img-src 'self'${goatCounterEndpoint ? ` ${goatCounterEndpoint}` : ""}`,
         "font-src 'self'",
-        "connect-src 'self'",
+        `connect-src 'self'${goatCounterEndpoint ? ` ${goatCounterEndpoint}` : ""}`,
         `form-action 'self' mailto:${reportEndpoint ? " https://formspree.io" : ""}`,
         "base-uri 'none'",
         "object-src 'none'",
       ],
-      scriptDirective: { resources: ["'self'", "'wasm-unsafe-eval'"] },
+      scriptDirective: {
+        resources: ["'self'", "'wasm-unsafe-eval'", ...(goatCounterEndpoint ? ["https://gc.zgo.at"] : [])],
+      },
       styleDirective: { resources: ["'self'"] },
     },
   },

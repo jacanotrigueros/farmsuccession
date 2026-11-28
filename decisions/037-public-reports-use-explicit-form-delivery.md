@@ -130,9 +130,10 @@ Implementation requirements:
    secret in Git, the HTML or browser JavaScript. The query string must not select
    the destination. Keep the current context prefill and selected report section.
 2. Permit the chosen origin in CSP `form-action` only when configured; retain
-   `connect-src 'self'` and first-party-only scripts/assets. A page load, typing,
-   search or field edit must make no request to the provider. Do not add a widget,
-   embed, remote CAPTCHA script, preconnect, analytics, cookie or browser storage.
+   first-party-only scripts/assets. A page load, typing, search or field edit must
+   make no request to Formspree. Do not add a widget, embed, remote CAPTCHA script,
+   preconnect or browser storage. Optional GoatCounter page counting is governed by
+   decision 051 and is independent of report delivery.
 3. Explain beside the send action, in the page's language, that submitting sends
    the answers and technical request data, including IP address, to Formspree for
    delivery to FarmSuccession. Identify its US processing and link its privacy
