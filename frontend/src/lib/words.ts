@@ -275,7 +275,7 @@ const EN = {
   privacyLead:
     "This site uses no advertising cookies or account system. Search runs in your browser. The hosting provider may process technical access logs. Emailing us shares the information you choose to send.",
   privacyAnalytics:
-    "When enabled, GoatCounter receives the page path and referrer and stores aggregate visit counts. Sessions, individual pageviews and browser, device, location and language details are disabled. It sets no cookies or browser storage. Counts are retained for 400 days.",
+    "When enabled, a first-party script sends GoatCounter only the page path (without query parameters) and, if present, the external referring website's origin (without its path). It does not read screen size or browser storage and sets no analytics cookies. Sessions and individual pageviews are disabled; browser, device, location and language statistics are also disabled. GoatCounter nevertheless receives the IP address and ordinary HTTP headers needed to handle the request; it does not store the IP address in the visit statistics. Do Not Track and Global Privacy Control are respected. Aggregated counts are kept for 400 days.",
   privacyAnalyticsLink: "GoatCounter privacy policy",
   historySlug: "history",
   historyNav: "History of the 2014-2016 project",
@@ -708,7 +708,7 @@ const ES = {
     "Este sitio no utiliza cookies publicitarias ni cuentas de usuario. La búsqueda se ejecuta en tu navegador. El proveedor de alojamiento puede tratar registros técnicos de acceso. Al escribirnos compartes la información que decidas enviar.",
 
   privacyAnalytics:
-    "Cuando está activado, GoatCounter recibe la ruta de la página y la referencia de origen y guarda recuentos agregados de visitas. Están desactivados las sesiones, las visitas individuales y los datos del navegador, dispositivo, ubicación e idioma. No utiliza cookies ni almacenamiento del navegador. Los datos se conservan 400 días.",
+    "Cuando está activada, la analítica envía a GoatCounter, mediante un script alojado en este sitio, solo la ruta de la página (sin parámetros de consulta) y, si existe, el origen del sitio web externo de referencia (sin su ruta). No lee el tamaño de pantalla ni el almacenamiento del navegador y no establece cookies de analítica. Las sesiones y las visitas individuales están desactivadas, al igual que las estadísticas de navegador, dispositivo, ubicación e idioma. GoatCounter recibe, no obstante, la dirección IP y las cabeceras HTTP ordinarias necesarias para atender la petición; no guarda la IP en las estadísticas de visitas. Se respetan las señales Do Not Track y Global Privacy Control. Los recuentos agregados se conservan 400 días.",
   privacyAnalyticsLink: "Política de privacidad de GoatCounter",
   historySlug: "historia",
   historyNav: "Historia del proyecto 2014-2016",
@@ -1146,7 +1146,7 @@ const DE = {
     "Diese Website verwendet keine Werbe-Cookies und keine Benutzerkonten. Die Suche läuft im Browser. Der Hostinganbieter kann technische Zugriffsprotokolle verarbeiten. Per E-Mail übermitteln Sie die Informationen, die Sie selbst auswählen.",
 
   privacyAnalytics:
-    "Wenn aktiviert, erhält GoatCounter den Seitenpfad und die Herkunftsseite und speichert aggregierte Besuchszahlen. Sitzungen, einzelne Seitenaufrufe sowie Angaben zu Browser, Gerät, Standort und Sprache sind deaktiviert. Es werden keine Cookies oder Browser-Speicher verwendet. Die Daten bleiben 400 Tage gespeichert.",
+    "Wenn die Analyse aktiviert ist, sendet ein auf dieser Website bereitgestelltes Skript an GoatCounter nur den Seitenpfad (ohne Abfrageparameter) und gegebenenfalls die Herkunft der extern verweisenden Website (ohne deren Pfad). Es liest weder die Bildschirmgröße noch den Browserspeicher aus und setzt keine Analyse-Cookies. Sitzungen und einzelne Seitenaufrufe werden nicht erfasst; auch Statistiken zu Browser, Gerät, Standort und Sprache sind deaktiviert. GoatCounter erhält dennoch die IP-Adresse und die üblichen HTTP-Header, die zur Bearbeitung der Anfrage erforderlich sind; die IP-Adresse wird nicht in den Besuchsstatistiken gespeichert. Do Not Track und Global Privacy Control werden beachtet. Aggregierte Zahlen werden 400 Tage aufbewahrt.",
   privacyAnalyticsLink: "Datenschutzerklärung von GoatCounter",
   historySlug: "geschichte",
   historyNav: "Geschichte des Projekts 2014-2016",
@@ -1592,7 +1592,7 @@ const FR = {
     "Ce site n’utilise pas de cookies publicitaires ni de comptes utilisateurs. La recherche s’exécute dans votre navigateur. L’hébergeur peut traiter des journaux techniques d’accès. Un courriel partage les informations que vous choisissez d’envoyer.",
 
   privacyAnalytics:
-    "Lorsqu’il est activé, GoatCounter reçoit le chemin de la page et la provenance, puis conserve des nombres de visites agrégés. Les sessions, les vues individuelles et les données du navigateur, de l’appareil, de la localisation et de la langue sont désactivées. Aucun cookie ni stockage du navigateur n’est utilisé. Les données sont conservées 400 jours.",
+    "Lorsque la mesure d’audience est activée, un script hébergé sur ce site transmet à GoatCounter uniquement le chemin de la page (sans paramètres de requête) et, le cas échéant, l’origine du site externe référent (sans son chemin). Il ne lit ni la taille de l’écran ni le stockage du navigateur et ne dépose aucun cookie analytique. Les sessions, les vues individuelles et les statistiques de navigateur, d’appareil, de localisation et de langue sont désactivées. GoatCounter reçoit néanmoins l’adresse IP et les en-têtes HTTP ordinaires nécessaires au traitement de la requête ; l’adresse IP n’est pas conservée dans les statistiques de visites. Les signaux Do Not Track et Global Privacy Control sont respectés. Les comptes agrégés sont conservés 400 jours.",
   privacyAnalyticsLink: "Politique de confidentialité de GoatCounter",
   historySlug: "histoire",
   historyNav: "Histoire du projet 2014-2016",
@@ -2035,7 +2035,7 @@ const IT = {
     "Questo sito non utilizza cookie pubblicitari o account utente. La ricerca avviene nel browser. Il fornitore di hosting può trattare registri tecnici di accesso. Scrivendoci condividi le informazioni che scegli di inviare.",
 
   privacyAnalytics:
-    "Quando è attivo, GoatCounter riceve il percorso della pagina e la provenienza e conserva conteggi aggregati delle visite. Sessioni, visualizzazioni individuali e dati di browser, dispositivo, posizione e lingua sono disattivati. Non usa cookie né archiviazione del browser. I dati sono conservati per 400 giorni.",
+    "Quando le statistiche sono attive, uno script ospitato su questo sito invia a GoatCounter solo il percorso della pagina (senza parametri di ricerca) e, se presente, l’origine del sito esterno di provenienza (senza il suo percorso). Non legge le dimensioni dello schermo né l’archiviazione del browser e non imposta cookie analitici. Sessioni, singole visualizzazioni e statistiche su browser, dispositivo, posizione e lingua sono disattivate. GoatCounter riceve comunque l’indirizzo IP e le normali intestazioni HTTP necessarie per gestire la richiesta; l’IP non viene memorizzato nelle statistiche delle visite. Sono rispettati i segnali Do Not Track e Global Privacy Control. I conteggi aggregati vengono conservati per 400 giorni.",
   privacyAnalyticsLink: "Informativa sulla privacy di GoatCounter",
   historySlug: "storia",
   historyNav: "Storia del progetto 2014-2016",
@@ -2475,7 +2475,7 @@ const PT = {
     "Este sítio não utiliza cookies publicitários nem contas de utilizador. A pesquisa decorre no navegador. O fornecedor de alojamento pode tratar registos técnicos de acesso. Ao escrever-nos partilha a informação que escolher enviar.",
 
   privacyAnalytics:
-    "Quando está ativo, o GoatCounter recebe o caminho da página e a origem e guarda contagens agregadas de visitas. As sessões, as visualizações individuais e os dados do navegador, dispositivo, localização e idioma estão desativados. Não utiliza cookies nem armazenamento do navegador. Os dados são conservados durante 400 dias.",
+    "Quando a análise está ativa, um script alojado neste sítio envia ao GoatCounter apenas o caminho da página (sem parâmetros de consulta) e, quando existe, a origem do sítio externo de referência (sem o respetivo caminho). Não lê o tamanho do ecrã nem o armazenamento do navegador e não define cookies de análise. As sessões, as visualizações individuais e as estatísticas de navegador, dispositivo, localização e idioma estão desativadas. Ainda assim, o GoatCounter recebe o endereço IP e os cabeçalhos HTTP habituais necessários para processar o pedido; o IP não é guardado nas estatísticas de visitas. Os sinais Do Not Track e Global Privacy Control são respeitados. As contagens agregadas são conservadas durante 400 dias.",
   privacyAnalyticsLink: "Política de privacidade do GoatCounter",
   historySlug: "historia",
   historyNav: "História do projeto 2014-2016",
@@ -2917,7 +2917,7 @@ const NL = {
     "Deze site gebruikt geen advertentiecookies en heeft geen accounts. Zoeken gebeurt in uw browser. De aanbieder die de site beheert, kan technische gegevens over bezoeken verwerken. Als u ons mailt, deelt u alleen de informatie die u zelf meestuurt.",
 
   privacyAnalytics:
-    "Als GoatCounter is ingeschakeld, ontvangt het de paginapaden en verwijzende herkomst en bewaart het geaggregeerde bezoekaantallen. Sessies, individuele paginaweergaven en gegevens over browser, apparaat, locatie en taal zijn uitgeschakeld. Er worden geen cookies of browseropslag gebruikt. Gegevens worden 400 dagen bewaard.",
+    "Wanneer de analyse is ingeschakeld, stuurt een script dat op deze website wordt gehost alleen het paginapad (zonder queryparameters) en, indien aanwezig, de herkomst van de externe verwijzende website (zonder pad) naar GoatCounter. Het leest geen schermgrootte of browseropslag en plaatst geen analysecookies. Sessies, afzonderlijke paginaweergaven en statistieken over browser, apparaat, locatie en taal zijn uitgeschakeld. GoatCounter ontvangt wel het IP-adres en de gebruikelijke HTTP-headers die nodig zijn om het verzoek te verwerken; het IP-adres wordt niet in de bezoekstatistieken opgeslagen. Do Not Track en Global Privacy Control worden gerespecteerd. Geaggregeerde aantallen worden 400 dagen bewaard.",
   privacyAnalyticsLink: "Privacybeleid van GoatCounter",
   historySlug: "geschiedenis",
   historyNav: "Geschiedenis van het project 2014-2016",
@@ -3349,7 +3349,7 @@ const RO = {
     "Site-ul nu folosește cookie-uri publicitare sau conturi. Căutarea funcționează în browser. Gazda poate prelucra jurnale tehnice de acces. Dacă ne scrii, ne comunici informațiile pe care alegi să le trimiți.",
 
   privacyAnalytics:
-    "Când este activat, GoatCounter primește calea paginii și sursa de proveniență și stochează numărul agregat de vizite. Sesiunile, vizualizările individuale și datele despre browser, dispozitiv, locație și limbă sunt dezactivate. Nu folosește cookie-uri sau spațiul de stocare al browserului. Datele sunt păstrate 400 de zile.",
+    "Când analiza este activată, un script găzduit pe acest site trimite către GoatCounter doar calea paginii (fără parametri de interogare) și, dacă există, originea site-ului extern de trimitere (fără calea acestuia). Nu citește dimensiunea ecranului sau stocarea browserului și nu setează cookie-uri de analiză. Sesiunile, vizualizările individuale și statisticile despre browser, dispozitiv, locație și limbă sunt dezactivate. Totuși, GoatCounter primește adresa IP și antetele HTTP obișnuite necesare pentru procesarea cererii; IP-ul nu este păstrat în statisticile de vizitare. Sunt respectate semnalele Do Not Track și Global Privacy Control. Numerele agregate sunt păstrate timp de 400 de zile.",
   privacyAnalyticsLink: "Politica de confidențialitate GoatCounter",
   historySlug: "istoric",
   historyNav: "Istoricul proiectului 2014–2016",
@@ -3787,7 +3787,7 @@ const EL = {
     "Ο ιστότοπος δεν χρησιμοποιεί διαφημιστικά cookies ή λογαριασμούς. Η αναζήτηση εκτελείται στο πρόγραμμα περιήγησης. Ο πάροχος φιλοξενίας ενδέχεται να επεξεργάζεται τεχνικά αρχεία καταγραφής πρόσβασης. Αν μας γράψεις, μας κοινοποιείς τις πληροφορίες που επιλέγεις να στείλεις.",
 
   privacyAnalytics:
-    "Όταν είναι ενεργό, το GoatCounter λαμβάνει τη διαδρομή της σελίδας και την παραπομπή και αποθηκεύει συγκεντρωτικό αριθμό επισκέψεων. Οι συνεδρίες, οι μεμονωμένες προβολές και τα δεδομένα προγράμματος περιήγησης, συσκευής, τοποθεσίας και γλώσσας είναι απενεργοποιημένα. Δεν χρησιμοποιεί cookies ή αποθήκευση στο πρόγραμμα περιήγησης. Τα δεδομένα διατηρούνται για 400 ημέρες.",
+    "Όταν είναι ενεργή η ανάλυση επισκεψιμότητας, ένα σενάριο που φιλοξενείται στον ιστότοπο στέλνει στο GoatCounter μόνο τη διαδρομή της σελίδας (χωρίς παραμέτρους ερωτήματος) και, εφόσον υπάρχει, την προέλευση του εξωτερικού ιστότοπου παραπομπής (χωρίς τη διαδρομή του). Δεν διαβάζει το μέγεθος της οθόνης ή τον χώρο αποθήκευσης του προγράμματος περιήγησης και δεν ορίζει cookies ανάλυσης. Οι συνεδρίες, οι μεμονωμένες προβολές και τα στατιστικά προγράμματος περιήγησης, συσκευής, τοποθεσίας και γλώσσας είναι απενεργοποιημένα. Το GoatCounter λαμβάνει ωστόσο τη διεύθυνση IP και τις συνήθεις κεφαλίδες HTTP που απαιτούνται για την εξυπηρέτηση του αιτήματος· η IP δεν αποθηκεύεται στα στατιστικά επισκέψεων. Γίνονται σεβαστά τα σήματα Do Not Track και Global Privacy Control. Τα συγκεντρωτικά δεδομένα διατηρούνται για 400 ημέρες.",
   privacyAnalyticsLink: "Πολιτική απορρήτου του GoatCounter",
   historySlug: "istoriko",
   historyNav: "Ιστορικό του έργου 2014–2016",
@@ -4235,7 +4235,7 @@ const PL = {
     "Serwis nie używa reklamowych plików cookie ani kont użytkowników. Wyszukiwarka działa w przeglądarce. Dostawca hostingu może przetwarzać techniczne dzienniki dostępu. Gdy do nas piszesz, otrzymujemy informacje, które zdecydujesz się przesłać.",
 
   privacyAnalytics:
-    "Po włączeniu GoatCounter otrzymuje ścieżkę strony i stronę odsyłającą oraz zapisuje zagregowane liczby odwiedzin. Sesje, pojedyncze odsłony oraz dane o przeglądarce, urządzeniu, lokalizacji i języku są wyłączone. Nie używa plików cookie ani pamięci przeglądarki. Dane są przechowywane przez 400 dni.",
+    "Po włączeniu analityki skrypt udostępniany z tej witryny przesyła do GoatCounter wyłącznie ścieżkę strony (bez parametrów zapytania) oraz, jeśli jest dostępne, pochodzenie zewnętrznej witryny odsyłającej (bez jej ścieżki). Nie odczytuje rozmiaru ekranu ani pamięci przeglądarki i nie zapisuje analitycznych plików cookie. Sesje, pojedyncze odsłony oraz statystyki przeglądarki, urządzenia, lokalizacji i języka są wyłączone. GoatCounter otrzymuje jednak adres IP i zwykłe nagłówki HTTP niezbędne do obsługi żądania; adres IP nie jest zapisywany w statystykach odwiedzin. Sygnały Do Not Track i Global Privacy Control są respektowane. Zagregowane liczniki są przechowywane przez 400 dni.",
   privacyAnalyticsLink: "Polityka prywatności GoatCounter",
   historySlug: "historia",
   historyNav: "Historia projektu z lat 2014–2016",
@@ -4660,7 +4660,7 @@ const HU = {
     "Az oldal nem használ hirdetési sütiket és felhasználói fiókokat. A keresés a böngészőben működik. A tárhelyszolgáltató kezelheti a hozzáférés technikai naplóit. Ha írsz nekünk, azokat az információkat adod át, amelyeket elküldesz.",
 
   privacyAnalytics:
-    "Bekapcsolásakor a GoatCounter megkapja az oldal útvonalát és a hivatkozó oldalt, majd összesített látogatásszámokat tárol. A munkamenetek, az egyedi oldalmegtekintések, valamint a böngészőre, eszközre, helyre és nyelvre vonatkozó adatok ki vannak kapcsolva. Nem használ sütiket vagy böngészőtárhelyet. Az adatokat 400 napig őrizzük meg.",
+    "Ha az analitika engedélyezett, a webhelyről betöltött szkript csak az oldal útvonalát (lekérdezési paraméterek nélkül) és – ha van ilyen – a külső hivatkozó webhely eredetét (az útvonala nélkül) küldi el a GoatCounternek. Nem olvassa ki a képernyőméretet vagy a böngésző tárhelyét, és nem állít be analitikai sütiket. A munkamenetek, az egyedi oldalmegtekintések, valamint a böngészőre, eszközre, helyre és nyelvre vonatkozó statisztikák ki vannak kapcsolva. A GoatCounter ugyanakkor megkapja a kérés kezeléséhez szükséges IP-címet és szokásos HTTP-fejléceket; az IP-címet nem tárolja a látogatási statisztikákban. A Do Not Track és a Global Privacy Control jelzéseit tiszteletben tartjuk. Az összesített adatokat 400 napig őrizzük meg.",
   privacyAnalyticsLink: "A GoatCounter adatvédelmi tájékoztatója",
   historySlug: "tortenet",
   historyNav: "A 2014–2016-os projekt története",
@@ -5108,7 +5108,7 @@ const HR = {
     "Web-mjesto ne koristi oglasne kolačiće ni korisničke račune. Pretraživanje radi u pregledniku. Pružatelj usluge hostinga može obrađivati tehničke zapise o pristupu. Ako nam pišeš, primit ćemo podatke koje odlučiš poslati.",
 
   privacyAnalytics:
-    "Kada je uključen, GoatCounter prima putanju stranice i izvor upućivanja te pohranjuje zbirne brojeve posjeta. Sesije, pojedinačni pregledi stranica i podaci o pregledniku, uređaju, lokaciji i jeziku isključeni su. Ne koristi kolačiće ni pohranu preglednika. Podaci se čuvaju 400 dana.",
+    "Kada je analitika uključena, skripta koja se poslužuje s ove stranice GoatCounteru šalje samo putanju stranice (bez parametara upita) i, ako postoji, izvor vanjske stranice koja je uputila posjetitelja (bez njezine putanje). Ne čita veličinu zaslona ni pohranu preglednika i ne postavlja analitičke kolačiće. Sesije, pojedinačni pregledi i statistika o pregledniku, uređaju, lokaciji i jeziku isključeni su. GoatCounter ipak prima IP adresu i uobičajena HTTP zaglavlja potrebna za obradu zahtjeva; IP adresa ne pohranjuje se u statistici posjeta. Poštuju se signali Do Not Track i Global Privacy Control. Zbirni podaci čuvaju se 400 dana.",
   privacyAnalyticsLink: "Pravila privatnosti GoatCountera",
   historySlug: "istoric",
   historyNav: "Povijest projekta 2014. – 2016.",
