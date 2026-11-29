@@ -10,6 +10,25 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.7.7 — 2026-11-29
+
+A privacy correction to the analytics introduced in 2.7.6. The directory keeps
+aggregate page and external-referrer counts while sending less information from
+visitors' browsers.
+
+- A small script served by FarmSuccession replaces the external GoatCounter
+  script. It sends only page paths, external referring origins and request-only
+  cache-busting values; sessions are explicitly disabled.
+- Query strings, referring page paths, screen-size readings, individual
+  pageviews and persistent visitor identifiers are not collected by the
+  site's analytics client. Browser Do Not Track and Global Privacy Control
+  signals are respected.
+- The privacy explanation is clarified in all twelve languages. The repository
+  now documents what the browser sends, what ordinary network metadata reaches
+  the service and the limits of the consent-free audience-measurement
+  assessment.
+- No new audience dimensions, provider, cookies or accounts are introduced.
+
 ## 2.7.6 — 2026-11-28
 
 Readers can now count the pages people visit and the sources they arrive from, without cookies or visitor profiles.
