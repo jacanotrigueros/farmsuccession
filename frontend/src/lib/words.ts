@@ -655,7 +655,7 @@ const ES = {
   reportUrlMessage: "Introduce una URL válida.",
   reportDeliveryPrivacy:
     "Al enviar, Formspree trata tus respuestas y datos técnicos, incluida tu dirección IP, en Estados Unidos para entregar el aviso a FarmSuccession por correo. Formspree filtra el spam y confirma el envío. No necesitas cuenta ni indicar tu correo. No incluyas documentos privados.",
-  reportProviderPrivacy: "Privacidad de Formspree",
+  reportProviderPrivacy: "Política de privacidad de Formspree",
   reportRemovalTitle: "Solicitar la retirada del directorio",
   reportRemovalLead: "Si tu entidad prefiere no aparecer en el inventario, indica qué página pública debemos revisar.",
   reportRemovalAction: "Solicitar retirada",
@@ -1537,7 +1537,7 @@ const FR = {
   reportUrlMessage: "Saisissez une URL valide.",
   reportDeliveryPrivacy:
     "Lors de l’envoi, Formspree traite vos réponses et des données techniques, dont votre adresse IP, aux États-Unis pour transmettre le signalement à FarmSuccession par courriel. Formspree filtre le spam et confirme l’envoi. Aucun compte ni adresse courriel ne vous est demandé. Ne joignez pas de documents privés.",
-  reportProviderPrivacy: "Confidentialité de Formspree",
+  reportProviderPrivacy: "Politique de confidentialité de Formspree",
   reportRemovalTitle: "Demander un retrait du répertoire",
   reportRemovalLead: "Si votre organisme préfère ne pas figurer dans l’annuaire, indiquez la page publique à examiner.",
   reportRemovalAction: "Demander un retrait",
@@ -2422,7 +2422,7 @@ const PT = {
   reportUrlMessage: "Introduza um URL válido.",
   reportDeliveryPrivacy:
     "Ao enviar, o Formspree trata as respostas e os dados técnicos, incluindo o endereço IP, nos Estados Unidos para entregar o aviso ao FarmSuccession por email. O Formspree filtra o spam e confirma o envio. Não precisa de conta nem de indicar o seu email. Não inclua documentos privados.",
-  reportProviderPrivacy: "Privacidade do Formspree",
+  reportProviderPrivacy: "Política de privacidade do Formspree",
   reportRemovalTitle: "Pedir a remoção do diretório",
   reportRemovalLead: "Se a sua entidade preferir não constar do diretório, indique a página pública a rever.",
   reportRemovalAction: "Pedir remoção",
