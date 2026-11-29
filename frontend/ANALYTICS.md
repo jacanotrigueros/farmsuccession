@@ -27,6 +27,107 @@ Do not enable the GoatCounter Language metric merely because `Accept-Language` i
 
 The privacy text is published in twelve languages through `frontend/src/lib/words.ts`. Match that text to the actual deployed collection settings, including the aggregated retention period (currently stated as 400 days).
 
+## Compliance audit — 29 November 2026
+
+**Decision for the hosted GoatCounter configuration in this PR: NO-GO for
+claiming a proven no-consent exemption across the EU.** The minimal client is
+technically verified and the desired dimensions are available, but the
+contractual and cross-border legal requirements are not fully evidenced. This
+is not a finding that the current site is necessarily unlawful.
+
+### Verified from primary sources
+
+- **Spain / AEPD:** the January 2024 audience-measurement guidance, pages 3–5,
+  explicitly includes pageviews, daily aggregated referrers, browser/device
+  type, and daily aggregated origin geography among statistics potentially
+  exempt from consent. Language from `Accept-Language`, raw session tracking,
+  and individual user profiles are not included in that list. The provider
+  must act solely for the site's purposes, keep data separate between
+  publishers, and be bound by the GDPR Article 28 terms set out on page 4–5.
+  The site operator must document its assessment. Retention of data obtained
+  through exempt tools is limited to 25 months.
+- **EDPB:** final Guidelines 2/2023 (7 October 2024), paragraphs 33, 43,
+  47–51 and 54–56, state that asynchronous JavaScript requests, pixel
+  tracking, and some collection via IP/HTTP headers can fall within Article
+  5(3) ePrivacy. The guidance does **not** conclude that consent is always
+  required: national exemptions still have to be assessed. Avoid claiming
+  that a first-party script or no cookies automatically removes ePrivacy.
+- **GoatCounter hosted service:** official privacy statement (8 June 2025)
+  says per-day/per-hour tables are aggregated, the original full User-Agent
+  and IP are not stored in statistical records, the operator is Martin
+  Tournoij in Ireland, and the service's infrastructure is hosted at
+  Hetzner in Finland and Germany. Its terms (16 January 2020) state that
+  each site owner is responsible for complying with applicable laws.
+  Its source (`settings.go`, `handlers/count.go`) shows that one
+  `User-Agent` toggle governs **both** browser and OS family/version, while
+  `Country` separately uses an IP-to-geolocation lookup.
+- **France / CNIL:** April 2026 official FAQ Q9–10 confirms a conditional
+  audience-measurement exemption but requires an **easily accessible
+  objection mechanism** when processing is based on legitimate interests.
+  DNT/GPC support alone does not amount to a directly accessible opt-out
+  on the website. This PR has no site-visible objection control.
+- **Germany / Niedersachsen supervisory authority:** the §25 TDDDG
+  exemption for terminal access is interpreted narrowly, including
+  embedded third-party services. The Spanish exemption list cannot be
+  extrapolated to all EU member states.
+- **Italy / Garante:** third-party audience analytics can be treated as
+  technically necessary only under special conditions, including aggregated
+  single-site statistics, IP minimisation, and no joining with other datasets.
+
+### What cannot be verified from public records
+
+1. **No public GoatCounter-hosted Article 28 DPA found** in the operator's
+   published Terms of Use, Privacy Policy or GDPR consent documentation,
+   or independent targeted searches. This is NOT proof no private
+   agreement exists, but a public privacy policy is not a substitute for
+   binding Article 28 processor terms. Therefore this check **fails as
+   an evidentiary gate**, not as a conclusion that the provider is unlawful.
+2. **Private dashboard settings are not accessible** through the GitHub
+   repository. The `GOATCOUNTER_ENDPOINT` build variable does not reveal
+   which dashboard metrics are enabled, nor whether the site's configured
+   `data_retention` is **400 days**. Do not assert these settings have been
+   inspected. A failed attempt to read connected browser tabs confirmed
+   that the originating local browser context is not accessible here.
+3. **No final cross-EU exemption certification.** EDPB explicitly leaves
+   the application of national exceptions to the competent authorities,
+   including different implementations in France, Germany and Italy.
+
+### Configuration decision
+
+| GoatCounter setting | Decision now | Technical/legal grounds |
+| --- | --- | --- |
+| Pageviews | Keep intended | Core audience measurement, aggregated |
+| Referrer | Keep intended | Origins only, never referring paths/queries |
+| User-Agent (browser + OS) | **Do not enable in hosted account on this audit alone** | Technically eligible under the AEPD guide; processor and national compliance not evidenced |
+| Country | **Do not enable in hosted account on this audit alone** | IP-based geography potentially permitted; same remaining blockers |
+| Language | Keep off | Not expressly on AEPD exemption list |
+| Screen size, Regions | Keep off | More granular data not required for this directory |
+| Sessions, Individual pageviews | Keep off | Correlation/personal-journey data unnecessary |
+| Campaigns | Keep off | Purpose limitation; URL parameter risks |
+
+The decision here is to **preserve a draft PR**, not to activate additional
+account settings or publish a claim of EU-wide consent exemption. The precise
+blockers have now been investigated, not merely deferred: a missing
+demonstrable Article 28 agreement for hosted GoatCounter and no accessible
+objection mechanism for French users. A legitimate-interest assessment
+also needs documenting. Without these, the editor cannot honestly certify
+the configured service as meeting the listed requirements.
+
+### Audited sources
+
+- https://www.aepd.es/guias/guia-cookies-analiticas-externas.pdf
+- https://www.aepd.es/preguntas-frecuentes/2-rgpd/12-encargados-de-tratamiento
+- https://www.edpb.europa.eu/system/files/documents/2024-10/edpb_guidelines_202302_technical_scope_art_53_eprivacydirective_v2_en_0.pdf
+- https://www.goatcounter.com/help/privacy
+- https://www.goatcounter.com/help/terms
+- https://www.goatcounter.com/help/gdpr
+- https://github.com/arp242/goatcounter/blob/main/settings.go
+- https://github.com/arp242/goatcounter/blob/main/handlers/count.go
+- https://cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies/FAQ
+- https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience
+- https://www.lfd.niedersachsen.de/faq/faq-telekommunikation-digitale-dienste-datenschutzgesetz-tdddg-206449.html
+- https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677876
+
 ## Legal release gate
 
 The AEPD's January 2024 guidance allows specified consent-exempt audience measurements subject to purpose limitation, aggregation and safeguards. Eliminating JavaScript reads and visitor identifiers does **not** guarantee an EU-wide exemption. The EDPB Guidelines 2/2023 examine asynchronous JavaScript requests and tracking pixels under ePrivacy Article 5(3).
