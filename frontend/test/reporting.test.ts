@@ -68,12 +68,30 @@ test("the shared native transport discloses processing and preserves the working
       );
       assert.ok(html.includes(text.reportSend));
       assert.equal([...html.matchAll(/data-report-privacy/gu)].length, 1);
+      assert.match(html, /<p data-report-privacy class="meta">[^<]*<a\b[^>]*href="https:\/\/formspree\.io\/legal\/privacy-policy\/"[^>]*>/u);
       assert.ok(html.includes(text.reportDeliveryPrivacy));
       assert.doesNotMatch(html, /data-mail-draft|name="_next"/u);
     } else {
       assert.ok(html.includes(text.reportPrepare));
       assert.match(html, /data-mail-draft/u);
       assert.doesNotMatch(html, /name="_gotcha"|name="_subject"|data-report-privacy/u);
+    }
+  }
+});
+
+test("the about page gives Formspree body text and a separate privacy link in every published language", () => {
+  for (const [iso, { lang }] of publicJurisdictions) {
+    const text = words(lang);
+    const file = path.join(DIST, iso === "EU" ? "" : iso.toLowerCase(), text.aboutSlug, "index.html");
+    const html = readFileSync(file, "utf8");
+    const privacy = html.match(/<section\b[^>]*aria-labelledby="privacy"[^>]*>[\s\S]*?<\/section>/u)?.[0];
+    assert.ok(privacy, `${file}: missing privacy section`);
+    if (reportEndpoint) {
+      assert.match(privacy, /<p data-report-privacy class="mt-3">[^<]*<\/p>\s*<p class="mt-2">\s*<a\b[^>]*href="https:\/\/formspree\.io\/legal\/privacy-policy\/"[^>]*>/u);
+      assert.ok(privacy.includes(text.reportDeliveryPrivacy));
+      assert.ok(privacy.includes(text.reportProviderPrivacy));
+    } else {
+      assert.doesNotMatch(privacy, /data-report-privacy|formspree\.io/u);
     }
   }
 });

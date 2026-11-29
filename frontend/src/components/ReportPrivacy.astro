@@ -4,19 +4,35 @@ import { words } from "../lib/words.ts";
 
 interface Props {
   language: string;
+  variant?: "compact" | "policy";
 }
-const text = words(Astro.props.language);
+const { language, variant = "compact" } = Astro.props;
+const text = words(language);
 ---
 
-{reportEndpoint && (
-  <p data-report-privacy class="meta">
-    {text.reportDeliveryPrivacy}{" "}
-    <a
-      class="inline-flex min-h-(--spacing-target) items-center underline"
-      href="https://formspree.io/legal/privacy-policy/"
-      rel="noreferrer"
-    >
-      {text.reportProviderPrivacy}
-    </a>
-  </p>
-)}
+{reportEndpoint &&
+  (variant === "policy" ? (
+    <>
+      <p data-report-privacy class="mt-3">{text.reportDeliveryPrivacy}</p>
+      <p class="mt-2">
+        <a
+          class="inline-flex min-h-(--spacing-target) items-center underline"
+          href="https://formspree.io/legal/privacy-policy/"
+          rel="noreferrer"
+        >
+          {text.reportProviderPrivacy}
+        </a>
+      </p>
+    </>
+  ) : (
+    <p data-report-privacy class="meta">
+      {text.reportDeliveryPrivacy}{" "}
+      <a
+        class="inline-flex min-h-(--spacing-target) items-center underline"
+        href="https://formspree.io/legal/privacy-policy/"
+        rel="noreferrer"
+      >
+        {text.reportProviderPrivacy}
+      </a>
+    </p>
+  ))}
