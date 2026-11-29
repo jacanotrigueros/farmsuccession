@@ -94,16 +94,16 @@ is not a finding that the current site is necessarily unlawful.
 
 ### Configuration decision
 
-| GoatCounter setting | Decision now | Technical/legal grounds |
-| --- | --- | --- |
-| Pageviews | Keep intended | Core audience measurement, aggregated |
-| Referrer | Keep intended | Origins only, never referring paths/queries |
-| User-Agent (browser + OS) | **Do not enable in hosted account on this audit alone** | Technically eligible under the AEPD guide; processor and national compliance not evidenced |
-| Country | **Do not enable in hosted account on this audit alone** | IP-based geography potentially permitted; same remaining blockers |
-| Language | Keep off | Not expressly on AEPD exemption list |
-| Screen size, Regions | Keep off | More granular data not required for this directory |
-| Sessions, Individual pageviews | Keep off | Correlation/personal-journey data unnecessary |
-| Campaigns | Keep off | Purpose limitation; URL parameter risks |
+| GoatCounter setting            | Decision now                                            | Technical/legal grounds                                                                    |
+| ------------------------------ | ------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Pageviews                      | Keep intended                                           | Core audience measurement, aggregated                                                      |
+| Referrer                       | Keep intended                                           | Origins only, never referring paths/queries                                                |
+| User-Agent (browser + OS)      | **Do not enable in hosted account on this audit alone** | Technically eligible under the AEPD guide; processor and national compliance not evidenced |
+| Country                        | **Do not enable in hosted account on this audit alone** | IP-based geography potentially permitted; same remaining blockers                          |
+| Language                       | Keep off                                                | Not expressly on AEPD exemption list                                                       |
+| Screen size, Regions           | Keep off                                                | More granular data not required for this directory                                         |
+| Sessions, Individual pageviews | Keep off                                                | Correlation/personal-journey data unnecessary                                              |
+| Campaigns                      | Keep off                                                | Purpose limitation; URL parameter risks                                                    |
 
 The decision here is to **preserve a draft PR**, not to activate additional
 account settings or publish a claim of EU-wide consent exemption. The precise
