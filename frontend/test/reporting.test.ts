@@ -92,7 +92,7 @@ test("the about page gives Formspree body text and a separate privacy link in ev
     if (reportEndpoint) {
       assert.match(
         privacy,
-        /<p data-report-privacy class="mt-3">[^<]*<\/p>\s*<p class="mt-2">\s*<a\b[^>]*href="https:\/\/formspree\.io\/legal\/privacy-policy\/"[^>]*>/u,
+        /<p class="mt-3">[^<]*<\/p>\s*<p class="mt-2">\s*<a\b[^>]*href="https:\/\/formspree\.io\/legal\/privacy-policy\/"[^>]*>/u,
       );
       assert.ok(privacy.includes(text.reportDeliveryPrivacy));
       assert.ok(privacy.includes(text.reportProviderPrivacy));
