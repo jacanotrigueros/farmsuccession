@@ -21,7 +21,7 @@ const repositoryRoot = path.resolve(import.meta.dirname, "..");
 /**
  * A static site, built once and served as files.
  *
- * Nothing here adds a framework runtime or prefetching. The optional GoatCounter script is asynchronous
+ * Nothing here adds a framework runtime or prefetching. The optional minimized GoatCounter script is first-party and deferred
  * and appears only when the publishing workflow explicitly supplies its endpoint. The icon set is
  * the same kind of promise: astro-icon writes each icon into the page as inline SVG while the site is
  * built, so there is no icon font, no sprite to fetch and nothing left at runtime. The site also
@@ -35,9 +35,9 @@ export default defineConfig({
   build: { format: "directory" },
   devToolbar: { enabled: false },
   /**
-   * Only the optional GoatCounter script and its endpoint may be contacted outside this site.
+   * Only the optional GoatCounter endpoint may be contacted outside this site.
    *
-   * The exact GoatCounter destinations are added only when the endpoint is configured. All other
+   * The GoatCounter endpoint is added only when the endpoint is configured. All other
    * external subresources and connections remain refused. Explicit report submission may post to the
    * configured Formspree origin (decision 037).
    *
@@ -61,7 +61,7 @@ export default defineConfig({
         "object-src 'none'",
       ],
       scriptDirective: {
-        resources: ["'self'", "'wasm-unsafe-eval'", ...(goatCounterEndpoint ? ["https://gc.zgo.at"] : [])],
+        resources: ["'self'", "'wasm-unsafe-eval'"],
       },
       styleDirective: { resources: ["'self'"] },
     },

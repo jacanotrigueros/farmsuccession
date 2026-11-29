@@ -150,8 +150,13 @@ settings:
   IndexNow (`scripts/indexnow.ts`, with its public key file at the site root), so
   Bing and the other engines that take it learn of a new edition without waiting
   for a crawl. Google does not take IndexNow. They
-  report what the search engines see and nothing about a reader, which is the only
-  measurement this site accepts; there is no analytics and there will be none.
+  report what search engines see, without adding visitor-tracking scripts.
+  In addition, the site can use an optional, first-party minimized GoatCounter
+  client to measure **aggregate pageviews and external referrers**. We want
+  aggregate audience measurement, not individual reader tracking or session
+  recognition. The code and published notices explain the browser request
+  and the separate IP/header processing by the provider; see [PRIVACY.md](PRIVACY.md)
+  and [frontend/ANALYTICS.md](frontend/ANALYTICS.md).
 - **Pages**: source "GitHub Actions", on the free plan, which serves a public
   repository.
 
