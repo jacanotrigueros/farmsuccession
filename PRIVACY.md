@@ -12,17 +12,17 @@ FarmSuccession is maintained by José Antonio Cano Trigueros. Privacy requests a
 
 When `GOATCOUNTER_ENDPOINT` is supplied by the manual publishing workflow, a minimal script served by FarmSuccession sends a request to the hosted GoatCounter service:
 
-| Information | What is sent or received | Purpose and retention |
-| --- | --- | --- |
-| Page | Path only, e.g. `/es/`; **no query string or fragment** | Aggregate pageview counts |
-| External referrer | Referring website's origin, where available, **not** its page or query | Aggregate referring-site counts |
-| Request time | Recorded by the receiving server | Aggregate counts over time |
-| IP address | Received by the provider as part of the network request | Server-side request processing; the provider says it does not retain IPs in aggregate visit statistics |
-| `User-Agent` | An ordinary HTTP header, when sent by the browser | Received by the provider. Browser/OS statistics are currently **disabled** in GoatCounter |
-| `Accept-Language` | An ordinary HTTP header, when sent by the browser | Received by the provider. Language statistics are currently **disabled** |
-| Approximate country | Can be derived server-side from IP metadata | Currently **disabled** in GoatCounter; may be considered later after proper review |
-| Cache buster | A random request-scoped `rnd` query field | Avoid caching an individual pageview, not visitor recognition |
-| Session flag | `ns=1` | Instructs GoatCounter not to correlate requests into sessions |
+| Information         | What is sent or received                                               | Purpose and retention                                                                                  |
+| ------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Page                | Path only, e.g. `/es/`; **no query string or fragment**                | Aggregate pageview counts                                                                              |
+| External referrer   | Referring website's origin, where available, **not** its page or query | Aggregate referring-site counts                                                                        |
+| Request time        | Recorded by the receiving server                                       | Aggregate counts over time                                                                             |
+| IP address          | Received by the provider as part of the network request                | Server-side request processing; the provider says it does not retain IPs in aggregate visit statistics |
+| `User-Agent`        | An ordinary HTTP header, when sent by the browser                      | Received by the provider. Browser/OS statistics are currently **disabled** in GoatCounter              |
+| `Accept-Language`   | An ordinary HTTP header, when sent by the browser                      | Received by the provider. Language statistics are currently **disabled**                               |
+| Approximate country | Can be derived server-side from IP metadata                            | Currently **disabled** in GoatCounter; may be considered later after proper review                     |
+| Cache buster        | A random request-scoped `rnd` query field                              | Avoid caching an individual pageview, not visitor recognition                                          |
+| Session flag        | `ns=1`                                                                 | Instructs GoatCounter not to correlate requests into sessions                                          |
 
 **No analytics cookie, localStorage, sessionStorage, persistent visitor ID, individual pageview record, screen-size read, campaign query, or session-tracking ID is created by our analytics script.** The script also honours Do Not Track and Global Privacy Control signals. The provider may still handle standard HTTP connection metadata and technical logs; absence from aggregate statistics must not be confused with absence of processing.
 
