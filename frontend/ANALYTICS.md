@@ -1,78 +1,50 @@
-# Minimal GoatCounter integration
+# Minimal GoatCounter analytics
 
-FarmSuccession aims to measure **pageviews and external referring sites** without
-building visitor profiles or prompting for analytics consent. This is a technical
-minimisation measure, **not a legal certification of consent exemption**.
+FarmSuccession measures pageviews and external referring sites without visitor profiles or analytics consent prompts. This change reduces the data read and sent by the browser; it does **not** by itself establish a legal consent exemption.
 
-## Implementation
+## Browser request
 
-`SiteLayout.astro` loads `/goatcounter-minimal.js` from the same origin, and only
-if `PUBLIC_GOATCOUNTER_ENDPOINT` is set at build time. The existing build
-variable `GOATCOUNTER_ENDPOINT` is passed through by the manual publication
-workflow. No other infrastructure or publishing step changes.
+`SiteLayout.astro` loads `/goatcounter-minimal.js` from the same origin only when the manual publication workflow sets `PUBLIC_GOATCOUNTER_ENDPOINT` through `GOATCOUNTER_ENDPOINT`. Without an endpoint, no analytics script is included.
 
-The first-party script sends to the validated HTTPS GoatCounter `/count` URL:
+The first-party client sends only these four parameters to the validated HTTPS GoatCounter `/count` endpoint:
 
-| Field | Sent | Source |
-| --- | --- | --- |
-| `p` | Yes, **path only** | `location.pathname`, without query/fragment |
-| `r` | External **origin only**, if known | `document.referrer`, stripped to scheme/host |
-| `ns` | Always `1` | Suppress session processing for this hit |
-| `rnd` | Random, request-scoped cache buster | Not a stable visitor identifier |
-| `q`, `s`, `t`, `e`, `b` | **Never** | Campaigns, size, title, events, client bot signals |
+- `p`: current page **pathname only**, without search parameters or fragment.
+- `r`: external referring **origin only**, if available, without path, parameters or fragment.
+- `ns=1`: suppresses session grouping for this request.
+- `rnd`: request-scoped random cache buster, not an identifier for a visitor.
 
-It does not query `screen`, `localStorage`, `sessionStorage`, cookies,
-`navigator.webdriver`, or history. It honours DNT/GPC signals without saving
-an opt-out cookie. It uses `sendBeacon`, with a 1×1 image fallback. The
-analytics endpoint is a separate browser request, so the provider still receives
-the source IP and ordinarily transmitted HTTP headers such as User-Agent and
-Accept-Language. Disabling their statistical storage in GoatCounter does not
-prevent their arrival at the server.
+The client does **not** send `q`, `s`, `t`, `e` or `b`: campaigns, screen size, title, events or client bot signals. It does not access `screen`, cookies, localStorage, sessionStorage or WebDriver indicators. It honours DNT and GPC signals without writing an opt-out identifier. It sends a beacon with a 1×1 image fallback.
 
-The page uses `strict-origin-when-cross-origin` referrer policy so the browser
-will not include the full current URL when contacting an external service.
+A separate network request still reaches GoatCounter. The service receives the source IP and ordinary HTTP headers, including `User-Agent` and `Accept-Language` when the browser transmits them. Disabling their statistical storage does not prevent receipt. The site applies `strict-origin-when-cross-origin` to prevent transmission of the current page's full URL as the HTTP `Referer` to external origins.
 
-## GoatCounter dashboard requirements
+## Data collection settings
 
-Keep **Sessions** and **Individual pageviews** disabled in
-Settings → Data collection even though `ns=1` additionally suppresses sessions
-for requests from this script. Initially keep **Screen size**, **Locations**,
-**Languages**, and **Browser/System** statistics disabled; the current privacy
-text describes those dimensions as disabled. The script itself does not send
-screen size or campaigns. If any server-derived dimension is enabled later,
-update the published privacy text **in every language** and re-assess the
-processor arrangements and legal basis. Pageviews and Referrers are the only
-statistics intended by this change.
+The current implementation is intended to store pageviews and external referrals. Keep Sessions and Individual pageviews disabled in Settings → Data collection, with `ns=1` as an additional safeguard. Keep Screen size, Location regions, and campaigns disabled.
 
-Without `GOATCOUNTER_ENDPOINT`, no analytics script is included in built pages.
-No new secrets or subscriptions are required.
+**Potential additions based on normal HTTP request metadata:** browser and operating system family from `User-Agent`, and country inferred from the IP address. These categories appear in the AEPD guidance on consent-exempt, aggregate audience measurement (browser, device type and geographic area). Their collection still requires the legal and contractual checks below. The proposed privacy disclosure must not describe these statistics as enabled until the GoatCounter dashboard settings have actually been updated.
+
+Do not enable the GoatCounter Language metric merely because `Accept-Language` is ordinarily present: language is not expressly listed in the Spanish AEPD guide's catalogue of permitted exemption metrics. The requested content language is already visible from paths such as `/es/` and `/de/`.
+
+The privacy text is published in twelve languages through `frontend/src/lib/words.ts`. Match that text to the actual deployed collection settings, including the aggregated retention period (currently stated as 400 days).
 
 ## Legal release gate
 
-The AEPD guidance on audience measurement permits some consent-exempt analytics
-when its conditions are met. Removing terminal reads and reducing fields does
-**not** establish a pan-EU exception on its own: the collection request is still
-initiated in the visitor's browser, and the EDPB examines tracking pixels and
-similar mechanisms under ePrivacy Article 5(3).
+The AEPD's January 2024 guidance allows specified consent-exempt audience measurements subject to purpose limitation, aggregation and safeguards. Eliminating JavaScript reads and visitor identifiers does **not** guarantee an EU-wide exemption. The EDPB Guidelines 2/2023 examine asynchronous JavaScript requests and tracking pixels under ePrivacy Article 5(3).
 
-Before publishing this change as **no-consent analytics**, verify and document:
-1. The applicable ePrivacy exemption and an Article 6 GDPR lawful basis.
-2. A GDPR Article 28 processor agreement with the hosted GoatCounter operator,
-   including permitted purposes, subprocessors and transfers. The public privacy
-   statement does not itself prove that an appropriate agreement is in place.
-3. Accuracy of the multilingual privacy disclosures and of the actual
-   dashboard collection settings.
-4. A network capture confirming the intended `/count` request, absence of
-   unnecessary query parameters, cookies and storage writes, and no duplicate
-   tracking in production.
+Before publishing as consent-exempt analytics, document:
 
-If these conditions cannot be established, do not represent this integration as
-guaranteed banner-free. Leave the PR unmerged, or publish with the endpoint
-unset until they are satisfied.
+1. Applicable ePrivacy exemption and Article 6 GDPR lawful basis.
+2. An Article 28 GDPR processor agreement with GoatCounter hosted service, permitted purposes, subprocessors, retention and international transfers. Its public privacy policy alone does not establish this.
+3. The actual dashboard settings, privacy disclosures in all supported languages and retention.
+4. A production-equivalent network capture verifying the complete `/count` request, no unnecessary parameters, no analytics cookies/storage writes and no duplicate pageviews.
 
-References:
-- https://www.goatcounter.com/help/pixel
-- https://www.goatcounter.com/help/sessions
+If these cannot be established, leave this PR unmerged or build with the endpoint unset. Do not describe it as legally certified banner-free solely on the basis of technical minimisation.
+
+## Primary sources
+
+- https://github.com/arp242/goatcounter/blob/main/handlers/count.go
+- https://github.com/arp242/goatcounter/blob/main/settings.go
 - https://www.goatcounter.com/help/privacy
+- https://www.goatcounter.com/help/sessions
 - https://www.aepd.es/guias/guia-cookies-analiticas-externas.pdf
-- https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-22023-technical-scope-art-53-eprivacy_en
+- https://www.edpb.europa.eu/documents/guideline/guidelines-22023-on-technical-scope-of-art-53-of-eprivacy-directive_en
