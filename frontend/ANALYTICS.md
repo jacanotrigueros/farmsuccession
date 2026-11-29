@@ -29,7 +29,7 @@ The privacy text is published in twelve languages through `frontend/src/lib/word
 
 ## Compliance audit — 29 November 2026
 
-**Decision for the hosted GoatCounter configuration in this PR: NO-GO for
+**Release decision for hosted GoatCounter: NO-GO for
 claiming a proven no-consent exemption across the EU.** The minimal client is
 technically verified and the desired dimensions are available, but the
 contractual and cross-border legal requirements are not fully evidenced. This
@@ -105,7 +105,7 @@ is not a finding that the current site is necessarily unlawful.
 | Sessions, Individual pageviews | Keep off                                                | Correlation/personal-journey data unnecessary                                              |
 | Campaigns                      | Keep off                                                | Purpose limitation; URL parameter risks                                                    |
 
-The decision here is to **preserve a draft PR**, not to activate additional
+The decision here is to **limit integration to the develop branch**, not to activate additional
 account settings or publish a claim of EU-wide consent exemption. The precise
 blockers have now been investigated, not merely deferred: a missing
 demonstrable Article 28 agreement for hosted GoatCounter and no accessible
@@ -185,7 +185,7 @@ aggregate approach. Do not enable browser/OS/country on the hosted GoatCounter
 account based merely on other websites' disclosures. Do not substitute a
 Cloudflare/Umami snippet until a definite service and account have been chosen
 and legal obligations have been checked. Preserve existing production
-analytics; the current PR remains draft and must not be published automatically.
+analytics; this change must remain unpublished until the release checks pass.
 
 Sources:
 
@@ -220,7 +220,7 @@ Before publishing as consent-exempt analytics, document:
 3. The actual dashboard settings, privacy disclosures in all supported languages and retention.
 4. A production-equivalent network capture verifying the complete `/count` request, no unnecessary parameters, no analytics cookies/storage writes and no duplicate pageviews.
 
-If these cannot be established, leave this PR unmerged or build with the endpoint unset. Do not describe it as legally certified banner-free solely on the basis of technical minimisation.
+If these cannot be established, do not publish a release containing this change to master, or build with the endpoint unset. Do not describe it as legally certified banner-free solely on the basis of technical minimisation.
 
 ## Primary sources
 
