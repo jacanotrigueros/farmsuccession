@@ -128,6 +128,87 @@ the configured service as meeting the listed requirements.
 - https://www.lfd.niedersachsen.de/faq/faq-telekommunikation-digitale-dienste-datenschutzgesetz-tdddg-206449.html
 - https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677876
 
+## European public-site benchmark and free options — 29 November 2026
+
+The project specifically evaluated whether important public-sector sites provide
+a free, low-maintenance pattern that can be copied without adding a consent
+banner. **Result: retain the current GoatCounter implementation for now; do
+not add another analytics service or change GitHub Pages, DNS, or billing.**
+The EEA/CNIL model supports our commitment to aggregate, minimized
+statistics, but does not document hosted GoatCounter's Article 28 contract.
+
+Observed official site policies:
+
+- **EEA** (eea.europa.eu/en/privacy): Matomo operated by EEA inside EU/EEA,
+  aggregate statistics by default, masks two IP bytes, honors DNT.
+- **CNIL** (cnil.fr/fr/gestion-des-cookies): Matomo audience measurement
+  without a home-page consent banner, with a directly accessible objection
+  control; the provider must demonstrate that the configured product meets
+  the French audience-measurement exemption.
+- **EFSA** (efsa.europa.eu/es/personal-data-protection): Piwik PRO's
+  short-lived, country-level basic audience measurement without consent;
+  consent enables more detailed recurring-visitor measurement.
+- **European Commission**, **EDPB**, **European Parliament**, **Council of
+  the EU**, **ECB**, and **ENISA**: explicit consent models for richer
+  analytics/cookies, often with visitor IDs, sessions, more detailed
+  geolocation or marketing metrics. These are not technically equivalent
+  to FarmSuccession's minimized client.
+
+Verified no-cost candidates for our existing static GitHub Pages deployment:
+
+- **Cloudflare Web Analytics:** Free. Cloudflare explicitly documents use on
+  an unproxied site by adding a JS snippet, without moving DNS or hosting.
+  Dashboard dimensions include page paths, referrers, browser, OS, device
+  type, and country; six months of reports, sampling after the first seven
+  days. Cloudflare publishes a DPA. But the beacon also performs real-user
+  performance measurement, introduces a new service/provider (including
+  relevant international transfer analysis), and vendor privacy claims alone
+  do **not** establish an exemption under all applicable national ePrivacy
+  rules. Requires a new Cloudflare account and unique site token, neither
+  accessible from this repository. No change is justified under the owner's
+  no-new-service preference.
+- **Umami Cloud Hobby:** Free for one site, 100,000 events/month and six
+  months of history, with an expressly incorporated DPA. But its official
+  documentation says it creates anonymous **session IDs from website ID,
+  visitor IP, User-Agent and rotating salt**. This is more correlation than
+  our `ns=1` model; not chosen.
+- **Matomo self-hosted:** Free source software with official CNIL-compatible
+  configuration guidance. It requires a long-running application server,
+  database, upgrades and operational monitoring outside GitHub Pages. Not
+  zero-maintenance or necessarily zero-cost; not chosen.
+- **Piwik PRO Core:** Official Piwik community confirmation says its formerly
+  free Core tier **ended in February 2026**. Not a free option.
+
+**Implementation decision:** Reuse the already implemented DNT/GPC handling,
+path-only URLs, origin-only referrals and disabled sessions from the EEA-style
+aggregate approach. Do not enable browser/OS/country on the hosted GoatCounter
+account based merely on other websites' disclosures. Do not substitute a
+Cloudflare/Umami snippet until a definite service and account have been chosen
+and legal obligations have been checked. Preserve existing production
+analytics; the current PR remains draft and must not be published automatically.
+
+Sources:
+
+- https://www.eea.europa.eu/en/privacy
+- https://www.cnil.fr/fr/gestion-des-cookies
+- https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience
+- https://www.efsa.europa.eu/es/personal-data-protection
+- https://commission.europa.eu/cookies-policy_en
+- https://www.edpb.europa.eu/edpb-cookie-policy_en
+- https://www.europarl.europa.eu/privacy-policy/en/cookies-policy
+- https://www.consilium.europa.eu/es/about-site/cookies/
+- https://www.ecb.europa.eu/services/data-protection/privacy-statements/html/ecb.privacy_statement_cookiepolicy.en.html
+- https://www.enisa.europa.eu/about-enisa/cookies
+- https://developers.cloudflare.com/web-analytics/about/
+- https://developers.cloudflare.com/web-analytics/get-started/
+- https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/
+- https://developers.cloudflare.com/web-analytics/faq/
+- https://www.cloudflare.com/cloudflare-customer-dpa/
+- https://umami.is/pricing
+- https://docs.umami.is/docs/metric-definitions
+- https://umami.is/terms
+- https://community.piwik.pro/t/will-the-free-piwik-pro-remain-active-after-february-2026/5300
+
 ## Legal release gate
 
 The AEPD's January 2024 guidance allows specified consent-exempt audience measurements subject to purpose limitation, aggregation and safeguards. Eliminating JavaScript reads and visitor identifiers does **not** guarantee an EU-wide exemption. The EDPB Guidelines 2/2023 examine asynchronous JavaScript requests and tracking pixels under ePrivacy Article 5(3).
