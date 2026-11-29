@@ -68,7 +68,10 @@ test("the shared native transport discloses processing and preserves the working
       );
       assert.ok(html.includes(text.reportSend));
       assert.equal([...html.matchAll(/data-report-privacy/gu)].length, 1);
-      assert.match(html, /<p data-report-privacy class="meta">[^<]*<a\b[^>]*href="https:\/\/formspree\.io\/legal\/privacy-policy\/"[^>]*>/u);
+      assert.match(
+        html,
+        /<p data-report-privacy class="meta">[^<]*<a\b[^>]*href="https:\/\/formspree\.io\/legal\/privacy-policy\/"[^>]*>/u,
+      );
       assert.ok(html.includes(text.reportDeliveryPrivacy));
       assert.doesNotMatch(html, /data-mail-draft|name="_next"/u);
     } else {
@@ -87,7 +90,10 @@ test("the about page gives Formspree body text and a separate privacy link in ev
     const privacy = html.match(/<section\b[^>]*aria-labelledby="privacy"[^>]*>[\s\S]*?<\/section>/u)?.[0];
     assert.ok(privacy, `${file}: missing privacy section`);
     if (reportEndpoint) {
-      assert.match(privacy, /<p data-report-privacy class="mt-3">[^<]*<\/p>\s*<p class="mt-2">\s*<a\b[^>]*href="https:\/\/formspree\.io\/legal\/privacy-policy\/"[^>]*>/u);
+      assert.match(
+        privacy,
+        /<p data-report-privacy class="mt-3">[^<]*<\/p>\s*<p class="mt-2">\s*<a\b[^>]*href="https:\/\/formspree\.io\/legal\/privacy-policy\/"[^>]*>/u,
+      );
       assert.ok(privacy.includes(text.reportDeliveryPrivacy));
       assert.ok(privacy.includes(text.reportProviderPrivacy));
     } else {
