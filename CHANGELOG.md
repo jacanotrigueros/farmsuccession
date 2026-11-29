@@ -10,6 +10,17 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.7.9 — 2026-11-30
+
+The privacy section presents the two providers consistently.
+
+- Formspree's disclosure uses the same body text and paragraph spacing as
+  GoatCounter, with a separate privacy-policy link.
+- The notice beside the report form stays compact; both provider links in the
+  privacy section have accessible touch targets.
+- No change to the processing described, collection scope, service settings or
+  data editions.
+
 ## 2.7.8 — 2026-11-29
 
 A clearer privacy notice for readers in all twelve languages.
