@@ -10,6 +10,17 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.7.8 — 2026-11-29
+
+A clearer privacy notice for readers in all twelve languages.
+
+- The notice explains why the directory uses GoatCounter, which aggregate
+  statistics it measures, what technical data the provider receives and which
+  forms of tracking the directory excludes.
+- The intended retention period is distinguished from a verified provider setting.
+- No change to the analytics client, provider settings, collection scope or data
+  editions.
+
 ## 2.7.7 — 2026-11-29
 
 A privacy correction to the analytics introduced in 2.7.6. The directory keeps
