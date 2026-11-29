@@ -40,6 +40,8 @@
   pixel.style.height = "1px";
   pixel.style.opacity = "0";
   pixel.setAttribute("aria-hidden", "true");
-  pixel.onload = pixel.onerror = function () { pixel.remove(); };
+  pixel.onload = pixel.onerror = function () {
+    pixel.remove();
+  };
   document.body.appendChild(pixel);
 })();
