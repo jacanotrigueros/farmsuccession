@@ -26,7 +26,7 @@ When `GOATCOUNTER_ENDPOINT` is supplied by the manual publishing workflow, a min
 
 **No analytics cookie, localStorage, sessionStorage, persistent visitor ID, individual pageview record, screen-size read, campaign query, or session-tracking ID is created by our analytics script.** The script also honours Do Not Track and Global Privacy Control signals. The provider may still handle standard HTTP connection metadata and technical logs; absence from aggregate statistics must not be confused with absence of processing.
 
-The published privacy notices state aggregate retention of **400 days**. Before release, verify this against the actual GoatCounter account settings and provider retention terms; do not claim an independently verified retention period without checking.
+The public privacy notices describe **400 days** as the intended aggregate retention period, not a verified account setting. Confirm the actual GoatCounter setting and provider retention terms before presenting that period as verified.
 
 ## Purpose and legal conditions
 

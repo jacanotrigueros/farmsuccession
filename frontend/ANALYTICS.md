@@ -25,7 +25,7 @@ The current implementation is intended to store pageviews and external referrals
 
 Do not enable the GoatCounter Language metric merely because `Accept-Language` is ordinarily present: language is not expressly listed in the Spanish AEPD guide's catalogue of permitted exemption metrics. The requested content language is already visible from paths such as `/es/` and `/de/`.
 
-The privacy text is published in twelve languages through `frontend/src/lib/words.ts`. Match that text to the actual deployed collection settings, including the aggregated retention period (currently stated as 400 days).
+The privacy text is published in twelve languages through `frontend/src/lib/words.ts`. Match that text to the actual deployed collection settings. The public notice describes 400 days as the intended aggregate retention period and explicitly distinguishes that target from a verified account setting.
 
 ## Compliance audit — 29 November 2026
 
