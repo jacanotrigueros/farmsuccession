@@ -73,22 +73,31 @@ npm run build          # writes frontend/dist, which is output and is not commit
 
 The rules, which are requirements rather than preferences:
 
-- **Reading the published pages stores nothing in the reader's browser.** GoatCounter may be
-  enabled for aggregate page and referrer counts with the explicit `GOATCOUNTER_ENDPOINT`
-  repository variable; its asynchronous script is the only analytics exception to the
-  third-party request rule. Sessions, individual pageviews and browser, device, location and
-  language dimensions are disabled in the GoatCounter account. A page ships JavaScript only
-  for something it actually carries. The
-  audience is often on a phone on a rural connection. Tests over `dist/` enforce all
-  three: a page may load `/search.js` only if it has a search form, `/apply.js` only
+- **Aggregate audience measurement is intended; individual visitor tracking is not.**
+  Reading published pages sets no analytics cookies or persistent browser identifiers.
+  When `GOATCOUNTER_ENDPOINT` is configured, a first-party,
+  privacy-minimized GoatCounter client requests aggregate pageview counts and external
+  referring origins without URL queries or fragments. It explicitly disables sessions
+  (`ns=1`), and the GoatCounter account must not store individual pageviews.
+  The analytics request still exposes the IP address and ordinary HTTP headers to
+  the provider. Browser/OS and country-level aggregate statistics can be considered
+  from `User-Agent` and IP metadata, respectively, only with corresponding privacy
+  disclosures, provider settings and documented GDPR/ePrivacy safeguards; they are
+  not enabled merely by changing this repository. Language, screen size, regions
+  and individual-level tracking remain out of scope. See `frontend/ANALYTICS.md`
+  and `PRIVACY.md`. A page ships JavaScript only for something it actually
+  carries. The audience is often on a phone on a rural connection. Tests over `dist/`
+  enforce the conditional feature scripts: a page may load `/search.js` only if it has a search form, `/apply.js` only
   if it has an application-period block, `/filter.js` only if it has an in-page filter,
   and `/report.js` only if it has the public correction form; never inline, and nothing
   shipped to a browser — this project's code or the search engine's — may touch a cookie
   or any storage. Explicit report delivery is the narrow exception: after configuration
   under `decisions/037`, a visitor may submit a native form to the named Formspree
   endpoint. Loading a page, typing, searching or editing never contacts that service.
-  No remote widget, script, CAPTCHA asset or background connection is permitted on
-  FarmSuccession pages. The provider-hosted CAPTCHA runs only after explicit submission.
+  No other remote widget, script, CAPTCHA asset or background connection is permitted
+  on FarmSuccession pages. The only background analytics request is the optional,
+  minimized GoatCounter count request. The provider-hosted CAPTCHA runs only
+  after explicit form submission.
 - **Every enhancement sits on a page that is already complete.** Every record in scope
   is in the HTML before anything runs; the search field stays hidden until the index
   answers; a reader whose browser never gets there loses the typing, not the answer. A
@@ -282,16 +291,20 @@ the other way round.
 - No AI agent runtime in the pipeline. Discovery and drafting may use any
   practical means (scripts, open-data APIs, sitemaps, search, manual additions,
   ChatGPT, Claude), but what gets published is decided by deterministic checks.
-- Reading the published site is cookie-free and uses no browser storage. Optional GoatCounter
-  analytics records aggregate page and referrer counts only, with sessions and individual
-  pageviews disabled; see `decisions/051`. Explicit form delivery is governed by `decisions/037`; an external
-  confirmation page has the provider's own privacy behaviour. What the project knows
-  about its readers comes instead from Google
-  Search Console and Bing Webmaster Tools, which measure the search engines' own
-  side: which pages they have indexed, what people searched for, which results
-  they clicked. Both are verified through the DNS zone, so they add nothing to a
-  page and see nobody who arrives another way. GoatCounter is the explicit, privacy-limited
-  exception to adding a tag in the HTML.
+- **We want aggregate monitoring of website use**, to understand which resources
+  are consulted, where external readers arrive from and how the public directory
+  can improve. We do not want individual visitor profiles, persistent identifiers,
+  identifiable journeys or session correlation. Optional minimized GoatCounter
+  measures aggregate pageviews and external referring origins without analytics
+  cookies or browser storage; country and browser/OS dimensions derived from
+  normal request metadata are potential additions only after the provider settings,
+  transparency and legal safeguards are verified. The precise implementation and
+  release gate are in `frontend/ANALYTICS.md` and `PRIVACY.md`, with original
+  design context in `decisions/051`. Explicit form delivery is governed by
+  `decisions/037`; an external confirmation page has the provider's own privacy
+  behaviour. Google Search Console and Bing Webmaster Tools separately provide
+  search-engine statistics (queries, indexing and result clicks); both use DNS
+  verification and add no browser script.
 - Search Console and Bing readings, traffic and audience figures, KPI targets,
   and the reasoning about promotion, outreach or ranking are not committed here:
   not in research files, decisions, changelog entries, commit messages or pull
