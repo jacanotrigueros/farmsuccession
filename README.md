@@ -13,6 +13,21 @@ try to read them again; they do not replace human review or confirm current avai
 [Cite and verify the frozen 2026 edition](CITATION.md), identified by its full
 Git commit and a published SHA-256 manifest covering all 101 JSON files.
 
+## Website analytics and privacy
+
+FarmSuccession uses optional, privacy-minimized **aggregate audience analytics**
+to understand which public resources are used, without following individual
+readers across pages. The hosted GoatCounter integration is restricted to page
+paths and external referring sites; sessions, persistent identifiers and
+individual pageviews are disabled. Server-derived browser/OS and country
+statistics are potential additions subject to privacy and contractual review.
+
+See the [repository privacy policy](PRIVACY.md), the
+[implementation and release requirements](frontend/ANALYTICS.md), and the
+[public website's privacy notice](https://farmsuccession.eu/about/#privacy).
+An analytics integration is not a substitute for documented ePrivacy and GDPR
+compliance.
+
 ## The rule everything else serves
 
 **No source, no entry.** A record exists only with at least one public HTTPS

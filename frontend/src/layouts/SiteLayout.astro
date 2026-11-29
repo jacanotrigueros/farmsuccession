@@ -1,7 +1,7 @@
 ---
 /**
- * Every page of the site. It sets no cookie or browser storage. An optional GoatCounter script is loaded
- * asynchronously only when the publishing build explicitly configures it; other scripts enhance content
+ * Every page of the site. It sets no cookie or browser storage. An optional first-party, minimal GoatCounter script is loaded
+ * only when the publishing build explicitly configures it; other scripts enhance content
  * already present in the page.
  *
  * The page's language is the language its territory's text is written in, which is data rather than a
@@ -101,6 +101,7 @@ const webPage =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
@@ -138,7 +139,7 @@ const webPage =
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#f3f5f1" />
-    {goatCounterEndpoint && <script is:inline async data-goatcounter={goatCounterEndpoint} src="https://gc.zgo.at/count.js"></script>}
+    {goatCounterEndpoint && <script is:inline defer data-goatcounter={goatCounterEndpoint} src="/goatcounter-minimal.js"></script>}
   </head>
   <body class="min-h-screen flex flex-col">
     <a
