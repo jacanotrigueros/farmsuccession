@@ -10,6 +10,22 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.7.10 — 2026-11-30
+
+The directory's aggregate analytics use public page titles and more informative
+page and referring addresses without recording search text.
+
+- Page titles and URL parameters present at page load can label counts;
+  the search-text fields `q` and `looking` and URL fragments are excluded.
+- External referring URLs can retain paths and other parameters; credentials
+  and internal referrals are excluded. Search and filter changes do not
+  generate separate analytics events.
+- The privacy notice in all twelve languages explains the revised scope and
+  the conditional country and browser/operating-system statistics. No
+  provider settings are changed.
+- The checks now also build the site with an analytics endpoint configured.
+  The documented privacy and provider verification requirements remain in force.
+
 ## 2.7.9 — 2026-11-30
 
 The privacy section presents the two providers consistently.
