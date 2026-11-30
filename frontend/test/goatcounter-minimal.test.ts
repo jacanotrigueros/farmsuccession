@@ -17,6 +17,17 @@ type Options = {
 };
 
 function run(options: Options = {}) {
+  const catalogue = JSON.stringify({
+    options: {
+      country: { ES: "Spain" },
+      territory: { "ES/CM": "Castilla-La Mancha" },
+      kind: { GRANT: "Grant" },
+      openCalls: { OPEN: "Open" },
+      status: { ACTIVE: "Active" },
+      scope: { NATIONAL: "National" },
+      profile: { YOUNG: "Young farmer" },
+    },
+  });
   const beacons: string[] = [];
   const images: Array<{ src: string }> = [];
   let listener: ((event: { detail: unknown }) => void) | undefined;
@@ -27,22 +38,7 @@ function run(options: Options = {}) {
       if (selector === 'meta[property="og:title"]') {
         return options.title === null ? null : { content: options.title ?? "Public page title" };
       }
-      if (selector === "[data-search]") {
-        return options.search
-          ? {
-              dataset: {
-                labels: JSON.stringify({
-                  options: {
-                    country: { ES: "Spain" },
-                    territory: { "ES/CM": "Castilla-La Mancha" },
-                    kind: { GRANT: "Grant" },
-                    openCalls: { OPEN: "Open" },
-                  },
-                }),
-              },
-            }
-          : null;
-      }
+      if (selector === "[data-search]") return options.search ? { dataset: { labels: catalogue } } : null;
       return options.disabled ? null : { getAttribute: () => "https://farmsuccession.goatcounter.com/count" };
     },
     addEventListener(_name: string, handler: (event: { detail: unknown }) => void) {
@@ -189,4 +185,24 @@ test("event fallback retains session suppression and the bounded payload", () =>
   assert.equal(event.searchParams.get("p"), "/search-statistics/used");
   assert.equal(event.searchParams.get("ns"), "1");
   assert.equal(event.searchParams.get("e"), "1");
+});
+
+test("each allowed facet is counted independently and invalid event shapes are ignored", () => {
+  const { beacons, emit } = run({ search: true });
+  emit(null);
+  emit({ empty: "true", selected: {} });
+  assert.equal(beacons.length, 1);
+  emit({ empty: false, selected: { status: ["ACTIVE"], scope: ["NATIONAL"], profile: ["YOUNG"], q: ["private"] } });
+  assert.deepEqual(
+    beacons
+      .slice(1)
+      .map((value) => new URL(value).searchParams.get("p"))
+      .sort(),
+    [
+      "/search-statistics/filter/profile/YOUNG",
+      "/search-statistics/filter/scope/NATIONAL",
+      "/search-statistics/filter/status/ACTIVE",
+      "/search-statistics/used",
+    ],
+  );
 });

@@ -15,7 +15,7 @@ When `GOATCOUNTER_ENDPOINT` is supplied by the manual publishing workflow, a min
 | Information         | What is sent or received                                               | Purpose and retention                                                                                  |
 | ------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Page                | Path only, e.g. `/es/`; **no query string or fragment**                | Aggregate pageview counts                                                                              |
-| External referrer   | Referring origin or reviewed public path; no query or fragment          | Aggregate referring-site counts                                                                        |
+| External referrer   | Referring origin or reviewed public path; no query or fragment         | Aggregate referring-site counts                                                                        |
 | Request time        | Recorded by the receiving server                                       | Aggregate counts over time                                                                             |
 | IP address          | Received by the provider as part of the network request                | Server-side request processing; the provider says it does not retain IPs in aggregate visit statistics |
 | `User-Agent`        | An ordinary HTTP header, when sent by the browser                      | Received by the provider. Browser/OS statistics are currently **disabled** in GoatCounter              |
