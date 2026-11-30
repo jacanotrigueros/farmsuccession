@@ -231,3 +231,15 @@ If these cannot be established, do not publish a release containing this change 
 - https://www.goatcounter.com/help/sessions
 - https://www.aepd.es/guias/guia-cookies-analiticas-externas.pdf
 - https://www.edpb.europa.eu/documents/guideline/guidelines-22023-on-technical-scope-of-art-53-of-eprivacy-directive_en
+
+## Selected statistical scope — 30 November 2026
+
+The editor selected the existing hosted GoatCounter integration with aggregate pageviews, public titles, external referring origins, country and browser/OS statistics as the intended scope, with no banner or infrastructure change. The latter two dimensions use IP and User-Agent metadata already received by the provider. This supersedes the earlier narrower *target*, not the evidentiary release gate or the currently unverified dashboard configuration. The public notice describes the dimensions conditionally, explains technical connection data for external providers, and attributes the non-retention of full IP and User-Agent in visit statistics to GoatCounter's privacy statement. No new browser reads or request parameters are needed for these dimensions. Keep sessions, individual pageviews, screen size, regional location, language and campaigns off.
+
+Comparable public disclosures and source code provide implementation precedents, not regulatory approval or evidence of a private DPA:
+
+- NetSec: https://netsec-cost.eu/privacy.html and https://github.com/EISSeuropa/netsec.github.io/blob/main/privacy.html — research-network site on GitHub Pages with the official GoatCounter client, country and browser/OS statistics and declared interest in measuring research communication.
+- openESM: https://openesmdata.org/privacy/ and https://github.com/openesm-project/openesm/blob/main/website/layouts/partials/extend_head.html — static GitHub Pages project acknowledging external providers' receipt of technical metadata.
+- SimulaCiencia: https://simulaciencia.es/aviso-legal/ and https://github.com/jrgrijota/simulaciencia/blob/main/src/analytics.js — Spanish educational project declaring country and browser statistics.
+
+No new evidence of the hosted service's Article 28 agreement or a cross-EU exemption was established by these examples. The earlier legal release gate remains in force.

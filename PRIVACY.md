@@ -36,9 +36,11 @@ The only analytics purpose is to measure resource usage and improve the publicly
 
 A consent-free deployment requires a documented assessment of the applicable audience-measurement exemption and, for hosted GoatCounter, the data-processing arrangements required by Article 28 GDPR, including subcontractors and international transfers. These checks are **not yet evidenced by the repository documentation**; integrating work in `develop` is not approval to publish it. This repository does not assert that the implementation is automatically exempt throughout the EU.
 
-The planned aggregate browser/operating-system and country dimensions would use HTTP request metadata already reaching the provider. They are **not enabled by changes to GitHub**. Before enabling either option in GoatCounter, complete the compliance checks and update the published notice in all supported languages to reflect the actual stored statistics. Session correlation, individual pageviews, screen sizes, regional geolocation and marketing profiles remain outside the chosen scope.
+The editor has selected aggregate browser/operating-system and country dimensions as the intended scope (30 November 2026). They use HTTP request metadata already reaching the provider. They are **not enabled by changes to GitHub**. The notice in all twelve languages now explains these conditional dimensions and the technical receipt of IP and HTTP headers. Confirm the dashboard settings and complete the compliance checks before activation; the intended scope is not a claim that the options are already enabled. Session correlation, individual pageviews, screen sizes, regional geolocation and marketing profiles remain outside the chosen scope.
 
 ## Other services
+
+External providers may receive IP addresses and ordinary HTTP headers, including browser information, when a connection is made. They may process technical logs for delivery and security. This applies to hosting, analytics and explicitly requested form delivery; it does not mean that every provider is contacted on each page load.
 
 - **GitHub Pages** serves the website and may process ordinary technical connection information for delivery and security.
 - **Formspree** receives information and request metadata only when someone explicitly submits the public correction/removal form. The site explains the destination and related privacy details beside that form.
