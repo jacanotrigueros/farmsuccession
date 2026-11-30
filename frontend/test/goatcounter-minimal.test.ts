@@ -150,17 +150,14 @@ test("search events accept catalogue codes only, deduplicate and never join dime
   emit(detail);
   emit(detail);
   const events = beacons.slice(1).map((value) => new URL(value));
-  assert.deepEqual(
-    events.map((url) => url.searchParams.get("p")).sort(),
-    [
-      "/search-statistics/filter/country/ES",
-      "/search-statistics/filter/kind/GRANT",
-      "/search-statistics/filter/openCalls/OPEN",
-      "/search-statistics/filter/territory/ES/CM",
-      "/search-statistics/no-results",
-      "/search-statistics/used",
-    ],
-  );
+  assert.deepEqual(events.map((url) => url.searchParams.get("p")).sort(), [
+    "/search-statistics/filter/country/ES",
+    "/search-statistics/filter/kind/GRANT",
+    "/search-statistics/filter/openCalls/OPEN",
+    "/search-statistics/filter/territory/ES/CM",
+    "/search-statistics/no-results",
+    "/search-statistics/used",
+  ]);
   for (const url of events) {
     assert.equal(url.searchParams.get("e"), "1");
     assert.equal(url.searchParams.get("ns"), "1");
@@ -194,13 +191,10 @@ test("each allowed facet is counted independently and invalid event shapes are i
   assert.equal(beacons.length, 1);
   emit({ empty: false, selected: { status: ["ACTIVE"], scope: ["NATIONAL"], profile: ["YOUNG"], q: ["private"] } });
   const events = beacons.slice(1).map((value) => new URL(value));
-  assert.deepEqual(
-    events.map((url) => url.searchParams.get("p")).sort(),
-    [
-      "/search-statistics/filter/profile/YOUNG",
-      "/search-statistics/filter/scope/NATIONAL",
-      "/search-statistics/filter/status/ACTIVE",
-      "/search-statistics/used",
-    ],
-  );
+  assert.deepEqual(events.map((url) => url.searchParams.get("p")).sort(), [
+    "/search-statistics/filter/profile/YOUNG",
+    "/search-statistics/filter/scope/NATIONAL",
+    "/search-statistics/filter/status/ACTIVE",
+    "/search-statistics/used",
+  ]);
 });
