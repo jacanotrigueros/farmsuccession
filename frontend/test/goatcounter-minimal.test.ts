@@ -12,37 +12,21 @@ type Options = {
   gpc?: boolean;
   beaconWorks?: boolean;
   title?: string | null;
-  search?: boolean;
+  query?: string;
   disabled?: boolean;
 };
 
 function run(options: Options = {}) {
-  const catalogue = JSON.stringify({
-    options: {
-      country: { ES: "Spain" },
-      territory: { "ES/CM": "Castilla-La Mancha" },
-      kind: { GRANT: "Grant" },
-      openCalls: { OPEN: "Open" },
-      status: { ACTIVE: "Active" },
-      scope: { NATIONAL: "National" },
-      profile: { YOUNG: "Young farmer" },
-    },
-  });
   const beacons: string[] = [];
   const images: Array<{ src: string }> = [];
-  let listener: ((event: { detail: unknown }) => void) | undefined;
   const document = {
-    referrer: options.referrer ?? "https://www.example.org/some/path?email=private",
+    referrer: options.referrer ?? "https://www.example.org/some/path?ref=newsletter&q=private#secret",
     title: "Reader-controlled title (must not be sent)",
     querySelector: (selector: string) => {
       if (selector === 'meta[property="og:title"]') {
         return options.title === null ? null : { content: options.title ?? "Public page title" };
       }
-      if (selector === "[data-search]") return options.search ? { dataset: { labels: catalogue } } : null;
       return options.disabled ? null : { getAttribute: () => "https://farmsuccession.goatcounter.com/count" };
-    },
-    addEventListener(_name: string, handler: (event: { detail: unknown }) => void) {
-      listener = handler;
     },
     createElement: () => ({
       src: "",
@@ -71,30 +55,27 @@ function run(options: Options = {}) {
     document,
     navigator,
     location: {
-      pathname: options.path ?? "/es/recursos/test/",
-      hostname: "farmsuccession.eu",
-      search: "?email=private&campaign=tracking",
-      hash: "#private",
+      href: `https://farmsuccession.eu${options.path ?? "/es/recursos/test/"}${options.query ?? "?q=private&kind=GRANT&looking=secret"}#private`,
     },
     Math,
   });
 
-  return { beacons, images, emit: (detail: unknown) => listener?.({ detail }) };
+  return { beacons, images };
 }
 
-test("sends path, external origin and no session, but no query, size or visitor identifier", () => {
+test("sends page parameters and external referrer without search text or session", () => {
   const { beacons, images } = run();
   assert.equal(beacons.length, 1);
   assert.equal(images.length, 0);
   const url = new URL(beacons[0]!);
   assert.equal(url.origin, "https://farmsuccession.goatcounter.com");
   assert.equal(url.pathname, "/count");
-  assert.equal(url.searchParams.get("p"), "/es/recursos/test/");
-  assert.equal(url.searchParams.get("r"), "https://www.example.org/");
+  assert.equal(url.searchParams.get("p"), "/es/recursos/test/?kind=GRANT");
+  assert.equal(url.searchParams.get("r"), "https://www.example.org/some/path?ref=newsletter");
   assert.equal(url.searchParams.get("ns"), "1");
   assert.equal(url.searchParams.get("t"), "Public page title");
   assert.deepEqual([...url.searchParams.keys()].sort(), ["ns", "p", "r", "rnd", "t"]);
-  assert.doesNotMatch(url.href, /private|tracking/);
+  assert.doesNotMatch(url.href, /private|secret/);
 });
 
 test("does not transmit an internal or malformed referrer", () => {
@@ -132,69 +113,19 @@ test("sends only static multilingual page titles and tolerates a missing title",
   }
 });
 
-test("only reviewed public referrer paths survive; queries and fragments never do", () => {
-  const publicPath = "https://www.dvs-gap-netzwerk.de/service/unsere-publikationen/newsletter-landaktuell/";
-  const url = new URL(run({ referrer: publicPath + "?email=private#secret" }).beacons[0]!);
-  assert.equal(url.searchParams.get("r"), publicPath);
-  const unknown = new URL(run({ referrer: "https://example.org/account/private-name?token=secret" }).beacons[0]!);
-  assert.equal(unknown.searchParams.get("r"), "https://example.org/");
+test("removes repeated and encoded search fields but keeps other parameters and external paths", () => {
+  const { beacons } = run({
+    path: "/es/buscar/",
+    query: "?%71=private&q=secret&looking=private&kind=GRANT&kind=LAND&territory=ES%2FCM",
+    referrer: "https://example.org/news/article?source=report&q=secret&looking=private#secret",
+  });
+  const url = new URL(beacons[0]!);
+  assert.equal(url.searchParams.get("p"), "/es/buscar/?kind=GRANT&kind=LAND&territory=ES%2FCM");
+  assert.equal(url.searchParams.get("r"), "https://example.org/news/article?source=report");
+  assert.doesNotMatch(url.href, /private|secret/u);
 });
 
-test("search events accept catalogue codes only, deduplicate and never join dimensions", () => {
-  const { beacons, emit } = run({ search: true });
-  const detail = {
-    empty: true,
-    selected: { country: ["ES", "private@example.org", "constructor"], territory: ["ES/CM"], kind: ["GRANT"], openCalls: ["OPEN"] },
-    q: "private@example.org",
-  };
-  emit(detail);
-  emit(detail);
-  const events = beacons.slice(1).map((value) => new URL(value));
-  assert.deepEqual(events.map((url) => url.searchParams.get("p")).sort(), [
-    "/search-statistics/filter/country/ES",
-    "/search-statistics/filter/kind/GRANT",
-    "/search-statistics/filter/openCalls/OPEN",
-    "/search-statistics/filter/territory/ES/CM",
-    "/search-statistics/no-results",
-    "/search-statistics/used",
-  ]);
-  for (const url of events) {
-    assert.equal(url.searchParams.get("e"), "1");
-    assert.equal(url.searchParams.get("ns"), "1");
-    assert.deepEqual([...url.searchParams.keys()].sort(), ["e", "ns", "p", "rnd", "t"]);
-    assert.doesNotMatch(url.href, /private|constructor|tracking/u);
-  }
-});
-
-test("search events are inert with analytics disabled, DNT or GPC", () => {
-  for (const options of [{ disabled: true }, { dnt: "1" }, { gpc: true }]) {
-    const { beacons, images, emit } = run({ search: true, ...options });
-    emit({ empty: true, selected: { country: ["ES"] } });
-    assert.equal(beacons.length + images.length, 0);
-  }
-});
-
-test("event fallback retains session suppression and the bounded payload", () => {
-  const { images, emit } = run({ search: true, beaconWorks: false });
-  emit({ empty: false, selected: {} });
-  assert.equal(images.length, 2);
-  const event = new URL(images[1]!.src);
-  assert.equal(event.searchParams.get("p"), "/search-statistics/used");
-  assert.equal(event.searchParams.get("ns"), "1");
-  assert.equal(event.searchParams.get("e"), "1");
-});
-
-test("each allowed facet is counted independently and invalid event shapes are ignored", () => {
-  const { beacons, emit } = run({ search: true });
-  emit(null);
-  emit({ empty: "true", selected: {} });
-  assert.equal(beacons.length, 1);
-  emit({ empty: false, selected: { status: ["ACTIVE"], scope: ["NATIONAL"], profile: ["YOUNG"], q: ["private"] } });
-  const events = beacons.slice(1).map((value) => new URL(value));
-  assert.deepEqual(events.map((url) => url.searchParams.get("p")).sort(), [
-    "/search-statistics/filter/profile/YOUNG",
-    "/search-statistics/filter/scope/NATIONAL",
-    "/search-statistics/filter/status/ACTIVE",
-    "/search-statistics/used",
-  ]);
+test("disabled analytics makes no request", () => {
+  const { beacons, images } = run({ disabled: true });
+  assert.equal(beacons.length + images.length, 0);
 });

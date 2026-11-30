@@ -8,13 +8,13 @@ FarmSuccession measures pageviews and external referring sites without visitor p
 
 The first-party client sends only these parameters to the validated HTTPS GoatCounter `/count` endpoint:
 
-- `p`: current page **pathname only**, without search parameters or fragment.
+- `p`: current page pathname and query parameters, excluding `q` and `looking` (search text) and fragments.
 - `t`: static public page title from the build-time `og:title` metadata, if present; never a search query or reader input.
-- `r`: external referring origin, if available; a path is included only for an explicitly reviewed public URL. Parameters and fragments are always omitted.
+- `r`: external referring URL as available from the browser, excluding credentials, `q`, `looking` and fragments.
 - `ns=1`: suppresses session grouping for this request.
 - `rnd`: request-scoped random cache buster, not an identifier for a visitor.
 
-The client does **not** send `q`, `s` or `b`: campaigns, screen size or client bot signals. Only bounded search statistics send `e=1`. GoatCounter retains its server-side bot detection. It does not access `screen`, cookies, localStorage, sessionStorage or WebDriver indicators. It honours DNT and GPC signals without writing an opt-out identifier. It sends a beacon with a 1×1 image fallback.
+The client does **not** send separate campaign, screen size, event or client bot fields (`q`, `s`, `e`, `b`). GoatCounter retains its server-side bot detection. It does not access `screen`, cookies, localStorage, sessionStorage or WebDriver indicators. It honours DNT and GPC signals without writing an opt-out identifier. It sends a beacon with a 1×1 image fallback.
 
 A separate network request still reaches GoatCounter. The service receives the source IP and ordinary HTTP headers, including `User-Agent` and `Accept-Language` when the browser transmits them. Disabling their statistical storage does not prevent receipt. The site applies `strict-origin-when-cross-origin` to prevent transmission of the current page's full URL as the HTTP `Referer` to external origins.
 
@@ -244,10 +244,8 @@ Comparable public disclosures and source code provide implementation precedents,
 
 No new evidence of the hosted service's Article 28 agreement or a cross-EU exemption was established by these examples. The earlier legal release gate remains in force.
 
-## Search and external referrer statistics
+## Simplified URL measurement — 30 November 2026
 
-The search client emits a measurement only for a completed narrowed search after explicit submission, a checkbox change or the mobile show-results action, not each keystroke, the initial render, errors, pagination or date refresh. The analytics client accepts only the seven catalogue facets and values present in the static form's rendered option dictionary. It sends a separate event for search use, no results and each selected code; each code is counted at most once per page lifetime (in memory only). These are counts of page-level interactions, not distinct people or total searches. Text, query strings, result counts, filter combinations, referrer and visitor identifiers are never included in these events. All events use `ns=1` and obey DNT/GPC.
+The editor selected ordinary pageview measurement instead of custom search events or a manually maintained referring-URL allowlist. The search interface is unchanged. The client removes every `q` and `looking` parameter: the latter carries the same search text into the report form. Other URL parameters and external referring paths are sent when available. Fragments and referring URL credentials are excluded. Internal referrals are omitted. No search events are generated; filters are visible only when present at page load, not while the search changes in the browser. GoatCounter may normalize paths and remove campaign parameters; the client does not send its separate campaign field.
 
-Unknown external referring paths are reduced to origin; removing query parameters alone cannot establish that a path is public. The initial exact public URL allowlist contains the DVS landaktuell newsletter archive (https://www.dvs-gap-netzwerk.de/service/unsere-publikationen/newsletter-landaktuell/), verified publicly accessible on 30 November 2026. Other paths require explicit public review. Browser referrer policies may still suppress paths or the whole referrer. No change to the site referrer policy is needed.
-
-AEPD's January 2024 guide includes aggregate selection and click metrics; the specific search event purpose and applicable national exemptions still require assessment. This implementation does not waive the existing Article 28 and other legal release checks.
+Other arbitrary parameters or referring paths can contain personal data. This narrower exclusion is not a guarantee of anonymous data or a legal exemption. Review actual URL contents, purpose limitation, provider settings and the existing legal release gate before activation.

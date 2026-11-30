@@ -77,9 +77,8 @@ The rules, which are requirements rather than preferences:
   Reading published pages sets no analytics cookies or persistent browser identifiers.
   When `GOATCOUNTER_ENDPOINT` is configured, a first-party,
   privacy-minimized GoatCounter client requests aggregate pageview counts and external
-  referring origins or explicitly reviewed public paths without URL queries or fragments.
-  Bounded search events may count deliberate actions, catalogue filter codes and zero-result outcomes,
-  never free text or filter combinations. It explicitly disables sessions
+  referring URLs, excluding search-text parameters (`q`, `looking`) and fragments.
+  No custom search events are collected. It explicitly disables sessions
   (`ns=1`), and the GoatCounter account must not store individual pageviews.
   The analytics request still exposes the IP address and ordinary HTTP headers to
   the provider. Browser/OS and country-level aggregate statistics can be considered

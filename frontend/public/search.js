@@ -299,7 +299,7 @@ if (form && state && resultsList && everything && template && askBlock && filter
           : headingAsBuilt;
   }
 
-  async function run({ push = true, measure = false } = {}) {
+  async function run({ push = true } = {}) {
     const term = field.value.trim();
     const selected = chosen();
     const today = localToday();
@@ -329,10 +329,6 @@ if (form && state && resultsList && everything && template && askBlock && filter
 
     const howMany = Object.values(selected).reduce((total, values) => total + values.length, 0);
     const narrowed = term !== "" || howMany > 0;
-    // Only completed, deliberate actions are measured. Text remains local.
-    if (measure && narrowed) {
-      document.dispatchEvent(new CustomEvent("farm-search-statistics", { detail: { selected, empty: hits.length === 0 } }));
-    }
     // Once the index has answered, the list of everything is what the results are: it stays in the page
     // for a reader who never got this far.
     show(everything, false);
@@ -391,7 +387,7 @@ if (form && state && resultsList && everything && template && askBlock && filter
     resultsList.setAttribute("aria-busy", "false");
   }
 
-  const safely = (measure = false) => run({ measure: measure === true }).catch(failed);
+  const safely = () => run().catch(failed);
 
   let pending;
   const soon = () => {
@@ -449,20 +445,13 @@ if (form && state && resultsList && everything && template && askBlock && filter
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       clearTimeout(pending);
-      void safely(true);
+      void safely();
     });
     field.addEventListener("input", () => {
       show(clearQuery, field.value !== "");
       soon();
     });
-    form.addEventListener("change", (event) => {
-      if (event.target instanceof HTMLInputElement && event.target.type === "checkbox") {
-        clearTimeout(pending);
-        void safely(true);
-      } else {
-        void safely();
-      }
-    });
+    form.addEventListener("change", () => void safely());
     form.addEventListener("reset", () => {
       clearTimeout(pending);
       setTimeout(safely, 0);
@@ -486,8 +475,6 @@ if (form && state && resultsList && everything && template && askBlock && filter
     onLocalDayChange(safely);
     // On a phone the filters sit above the results: this closes them and takes the reader down to them.
     showResults?.addEventListener("click", () => {
-      clearTimeout(pending);
-      void safely(true);
       if (panel) panel.open = false;
       heading?.focus();
     });

@@ -12,21 +12,21 @@ FarmSuccession is maintained by José Antonio Cano Trigueros. Privacy requests a
 
 When `GOATCOUNTER_ENDPOINT` is supplied by the manual publishing workflow, a minimal script served by FarmSuccession sends a request to the hosted GoatCounter service:
 
-| Information         | What is sent or received                                       | Purpose and retention                                                                                  |
-| ------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Page                | Path only, e.g. `/es/`; **no query string or fragment**        | Aggregate pageview counts                                                                              |
-| External referrer   | Referring origin or reviewed public path; no query or fragment | Aggregate referring-site counts                                                                        |
-| Request time        | Recorded by the receiving server                               | Aggregate counts over time                                                                             |
-| IP address          | Received by the provider as part of the network request        | Server-side request processing; the provider says it does not retain IPs in aggregate visit statistics |
-| `User-Agent`        | An ordinary HTTP header, when sent by the browser              | Received by the provider. Browser/OS statistics are currently **disabled** in GoatCounter              |
-| `Accept-Language`   | An ordinary HTTP header, when sent by the browser              | Received by the provider. Language statistics are currently **disabled**                               |
-| Approximate country | Can be derived server-side from IP metadata                    | Currently **disabled** in GoatCounter; may be considered later after proper review                     |
-| Cache buster        | A random request-scoped `rnd` query field                      | Avoid caching an individual pageview, not visitor recognition                                          |
-| Session flag        | `ns=1`                                                         | Instructs GoatCounter not to correlate requests into sessions                                          |
+| Information         | What is sent or received                                                   | Purpose and retention                                                                                  |
+| ------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Page                | Path and query, excluding `q`, `looking` and fragment                      | Aggregate pageview counts                                                                              |
+| External referrer   | External referring URL, excluding credentials, `q`, `looking` and fragment | Aggregate referring-site counts                                                                        |
+| Request time        | Recorded by the receiving server                                           | Aggregate counts over time                                                                             |
+| IP address          | Received by the provider as part of the network request                    | Server-side request processing; the provider says it does not retain IPs in aggregate visit statistics |
+| `User-Agent`        | An ordinary HTTP header, when sent by the browser                          | Received by the provider. Browser/OS statistics are currently **disabled** in GoatCounter              |
+| `Accept-Language`   | An ordinary HTTP header, when sent by the browser                          | Received by the provider. Language statistics are currently **disabled**                               |
+| Approximate country | Can be derived server-side from IP metadata                                | Currently **disabled** in GoatCounter; may be considered later after proper review                     |
+| Cache buster        | A random request-scoped `rnd` query field                                  | Avoid caching an individual pageview, not visitor recognition                                          |
+| Session flag        | `ns=1`                                                                     | Instructs GoatCounter not to correlate requests into sessions                                          |
 
-The client also sends the static public page title to label the aggregate page counts. It does not send search queries or client-side bot signals. Deliberate narrowed search actions, predefined filter selections and zero-result outcomes are counted as separate bounded events, at most once per code per page lifetime; no entered text or filter combinations are sent. GoatCounter retains its server-side bot detection.
+The client also sends the static public page title to label the aggregate page counts. It does not send search queries or client-side bot signals. No custom search events are sent. Other URL parameters and external referring paths may contain personal data; excluding known search-text fields does not guarantee anonymisation. GoatCounter retains its server-side bot detection.
 
-**No analytics cookie, localStorage, sessionStorage, persistent visitor ID, individual pageview record, screen-size read, campaign query, or session-tracking ID is created by our analytics script.** The script also honours Do Not Track and Global Privacy Control signals. The provider may still handle standard HTTP connection metadata and technical logs; absence from aggregate statistics must not be confused with absence of processing.
+**No analytics cookie, localStorage, sessionStorage, persistent visitor ID, individual pageview record, screen-size read, separate campaign field, or session-tracking ID is created by our analytics script.** The script also honours Do Not Track and Global Privacy Control signals. The provider may still handle standard HTTP connection metadata and technical logs; absence from aggregate statistics must not be confused with absence of processing.
 
 The public privacy notices describe **400 days** as the intended aggregate retention period, not a verified account setting. Confirm the actual GoatCounter setting and provider retention terms before presenting that period as verified.
 
