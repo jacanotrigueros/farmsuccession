@@ -90,7 +90,8 @@ test("does not transmit an internal or malformed referrer", () => {
 test("respects DNT and GPC without persisting an opt-out", () => {
   assert.equal(run({ dnt: "1" }).beacons.length, 0);
   assert.equal(run({ gpc: true }).beacons.length, 0);
-  assert.doesNotMatch(client, /localStorage|sessionStorage|document\.cookie|screen\.|navigator\.webdriver|navigator\.userAgent|document\.title/u);
+  assert.doesNotMatch(client, /localStorage|sessionStorage|document\.cookie|screen\./u);
+  assert.doesNotMatch(client, /navigator\.webdriver|navigator\.userAgent|document\.title/u);
 });
 
 test("falls back to a tracking pixel when sendBeacon declines the request", () => {
