@@ -10,11 +10,11 @@ The first-party client sends only these parameters to the validated HTTPS GoatCo
 
 - `p`: current page **pathname only**, without search parameters or fragment.
 - `t`: static public page title from the build-time `og:title` metadata, if present; never a search query or reader input.
-- `r`: external referring **origin only**, if available, without path, parameters or fragment.
+- `r`: external referring origin, if available; a path is included only for an explicitly reviewed public URL. Parameters and fragments are always omitted.
 - `ns=1`: suppresses session grouping for this request.
 - `rnd`: request-scoped random cache buster, not an identifier for a visitor.
 
-The client does **not** send `q`, `s`, `e` or `b`: campaigns, screen size, events or client bot signals. GoatCounter retains its server-side bot detection. It does not access `screen`, cookies, localStorage, sessionStorage or WebDriver indicators. It honours DNT and GPC signals without writing an opt-out identifier. It sends a beacon with a 1×1 image fallback.
+The client does **not** send `q`, `s` or `b`: campaigns, screen size or client bot signals. Only bounded search statistics send `e=1`. GoatCounter retains its server-side bot detection. It does not access `screen`, cookies, localStorage, sessionStorage or WebDriver indicators. It honours DNT and GPC signals without writing an opt-out identifier. It sends a beacon with a 1×1 image fallback.
 
 A separate network request still reaches GoatCounter. The service receives the source IP and ordinary HTTP headers, including `User-Agent` and `Accept-Language` when the browser transmits them. Disabling their statistical storage does not prevent receipt. The site applies `strict-origin-when-cross-origin` to prevent transmission of the current page's full URL as the HTTP `Referer` to external origins.
 
@@ -234,7 +234,7 @@ If these cannot be established, do not publish a release containing this change 
 
 ## Selected statistical scope — 30 November 2026
 
-The editor selected the existing hosted GoatCounter integration with aggregate pageviews, public titles, external referring origins, country and browser/OS statistics as the intended scope, with no banner or infrastructure change. The latter two dimensions use IP and User-Agent metadata already received by the provider. This supersedes the earlier narrower *target*, not the evidentiary release gate or the currently unverified dashboard configuration. The public notice describes the dimensions conditionally, explains technical connection data for external providers, and attributes the non-retention of full IP and User-Agent in visit statistics to GoatCounter's privacy statement. No new browser reads or request parameters are needed for these dimensions. Keep sessions, individual pageviews, screen size, regional location, language and campaigns off.
+The editor selected the existing hosted GoatCounter integration with aggregate pageviews, public titles, external referring origins, country and browser/OS statistics as the intended scope, with no banner or infrastructure change. The latter two dimensions use IP and User-Agent metadata already received by the provider. This supersedes the earlier narrower _target_, not the evidentiary release gate or the currently unverified dashboard configuration. The public notice describes the dimensions conditionally, explains technical connection data for external providers, and attributes the non-retention of full IP and User-Agent in visit statistics to GoatCounter's privacy statement. No new browser reads or request parameters are needed for these dimensions. Keep sessions, individual pageviews, screen size, regional location, language and campaigns off.
 
 Comparable public disclosures and source code provide implementation precedents, not regulatory approval or evidence of a private DPA:
 
@@ -243,3 +243,11 @@ Comparable public disclosures and source code provide implementation precedents,
 - SimulaCiencia: https://simulaciencia.es/aviso-legal/ and https://github.com/jrgrijota/simulaciencia/blob/main/src/analytics.js — Spanish educational project declaring country and browser statistics.
 
 No new evidence of the hosted service's Article 28 agreement or a cross-EU exemption was established by these examples. The earlier legal release gate remains in force.
+
+## Search and external referrer statistics
+
+The search client emits a measurement only for a completed narrowed search after explicit submission, a checkbox change or the mobile show-results action, not each keystroke, the initial render, errors, pagination or date refresh. The analytics client accepts only the seven catalogue facets and values present in the static form's rendered option dictionary. It sends a separate event for search use, no results and each selected code; each code is counted at most once per page lifetime (in memory only). These are counts of page-level interactions, not distinct people or total searches. Text, query strings, result counts, filter combinations, referrer and visitor identifiers are never included in these events. All events use `ns=1` and obey DNT/GPC.
+
+Unknown external referring paths are reduced to origin; removing query parameters alone cannot establish that a path is public. The initial exact public URL allowlist contains the DVS landaktuell newsletter archive (https://www.dvs-gap-netzwerk.de/service/unsere-publikationen/newsletter-landaktuell/), verified publicly accessible on 30 November 2026. Other paths require explicit public review. Browser referrer policies may still suppress paths or the whole referrer. No change to the site referrer policy is needed.
+
+AEPD's January 2024 guide includes aggregate selection and click metrics; the specific search event purpose and applicable national exemptions still require assessment. This implementation does not waive the existing Article 28 and other legal release checks.
