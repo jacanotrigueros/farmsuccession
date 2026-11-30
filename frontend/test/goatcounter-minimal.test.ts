@@ -193,11 +193,9 @@ test("each allowed facet is counted independently and invalid event shapes are i
   emit({ empty: "true", selected: {} });
   assert.equal(beacons.length, 1);
   emit({ empty: false, selected: { status: ["ACTIVE"], scope: ["NATIONAL"], profile: ["YOUNG"], q: ["private"] } });
+  const events = beacons.slice(1).map((value) => new URL(value));
   assert.deepEqual(
-    beacons
-      .slice(1)
-      .map((value) => new URL(value).searchParams.get("p"))
-      .sort(),
+    events.map((url) => url.searchParams.get("p")).sort(),
     [
       "/search-statistics/filter/profile/YOUNG",
       "/search-statistics/filter/scope/NATIONAL",
