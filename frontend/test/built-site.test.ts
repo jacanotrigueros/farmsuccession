@@ -93,10 +93,10 @@ test("pages ask the browser only for the explicitly configured GoatCounter resou
       assert.ok(tag.includes(`data-goatcounter="${goatCounterEndpoint}"`));
       assert.match(tag, /\bdefer(?:="")?(?:\s|>)/iu);
       const title = decodeHTML(/<title>([^<]*)<\/title>/u.exec(html)?.[1] ?? "");
-      const sentTitle = decodeHTML(/data-goatcounter-title="([^"]*)"/u.exec(tag)?.[1] ?? "");
+      const publicTitle = decodeHTML(/<meta property="og:title" content="([^"]*)"[^>]*>/u.exec(html)?.[1] ?? "");
       assert.ok(title);
-      assert.equal(sentTitle, title, `${file}: analytics must use the static public title`);
-      assert.ok(Buffer.byteLength(sentTitle, "utf8") <= 1024, `${file}: title exceeds GoatCounter's limit`);
+      assert.equal(publicTitle, title, `${file}: analytics must use the static public title`);
+      assert.ok(Buffer.byteLength(publicTitle, "utf8") <= 1024, `${file}: title exceeds GoatCounter's limit`);
     }
     for (const [tag] of html.matchAll(/<link\b[^>]*>/giu)) {
       const rel = /\brel\s*=\s*["']([^"']+)/iu.exec(tag)?.[1]?.toLowerCase() ?? "";
@@ -967,11 +967,7 @@ test("a page tells the browser to refuse anything outside this site and the conf
       `img-src 'self'${goatCounterEndpoint ? ` ${goatCounterEndpoint}` : ""}`,
       `${file}: only GoatCounter's exact fallback endpoint may receive an image request`,
     );
-    assert.equal(
-      policy.includes("https://gc.zgo.at"),
-      Boolean(goatCounterEndpoint),
-      `${file}: the GoatCounter script host is allowed only when analytics are configured`,
-    );
+    assert.ok(!policy.includes("https://gc.zgo.at"), `${file}: the first-party client needs no external script host`);
 
     assert.ok(
       policy.includes("'wasm-unsafe-eval'"),

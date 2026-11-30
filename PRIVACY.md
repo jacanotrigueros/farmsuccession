@@ -24,7 +24,7 @@ When `GOATCOUNTER_ENDPOINT` is supplied by the manual publishing workflow, a min
 | Cache buster        | A random request-scoped `rnd` query field                              | Avoid caching an individual pageview, not visitor recognition                                          |
 | Session flag        | `ns=1`                                                                 | Instructs GoatCounter not to correlate requests into sessions                                          |
 
-The client also sends the static public title to label the page and, when detected, a small automation classification code to help GoatCounter distinguish automated traffic. The provider may exclude such requests from ordinary audience counts. No visitor identifier or raw automation properties are sent. The legal assessment below also applies to reading these signals.
+The client also sends the static public page title to label the aggregate page counts. It does not send search queries or client-side bot signals. GoatCounter retains its server-side bot detection.
 
 **No analytics cookie, localStorage, sessionStorage, persistent visitor ID, individual pageview record, screen-size read, campaign query, or session-tracking ID is created by our analytics script.** The script also honours Do Not Track and Global Privacy Control signals. The provider may still handle standard HTTP connection metadata and technical logs; absence from aggregate statistics must not be confused with absence of processing.
 

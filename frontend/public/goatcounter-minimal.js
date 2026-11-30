@@ -13,17 +13,9 @@
   url.searchParams.set("p", location.pathname); // Deliberately omit search and hash.
   url.searchParams.set("ns", "1"); // Do not create or correlate sessions.
 
-  // The title comes from the static build, never reader input.
-  var title = script.getAttribute("data-goatcounter-title");
-  if (title) url.searchParams.set("t", title);
-
-  // Official GoatCounter automation codes; send the visit and let the server classify it.
-  var bot = 0;
-  if (window.callPhantom || window._phantom || window.phantom) bot = 150;
-  else if (window.__nightmare) bot = 151;
-  else if (document.__selenium_unwrapped || document.__webdriver_evaluate || document.__driver_evaluate) bot = 152;
-  else if (navigator.webdriver) bot = 153;
-  if (bot) url.searchParams.set("b", String(bot));
+  // Use the public title emitted by the static build, not a mutable search-page title.
+  var title = document.querySelector('meta[property="og:title"]');
+  if (title && title.content) url.searchParams.set("t", title.content);
 
   // Only the external origin, never a referring path, query string or fragment.
   try {

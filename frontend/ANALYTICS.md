@@ -9,15 +9,12 @@ FarmSuccession measures pageviews and external referring sites without visitor p
 The first-party client sends only these parameters to the validated HTTPS GoatCounter `/count` endpoint:
 
 - `p`: current page **pathname only**, without search parameters or fragment.
-- `t`: the static public page title supplied by the build, never reader input.
-- `b`: only when an automation signal is present, one of GoatCounter's official codes 150–153.
+- `t`: static public page title from the build-time `og:title` metadata, if present; never a search query or reader input.
 - `r`: external referring **origin only**, if available, without path, parameters or fragment.
 - `ns=1`: suppresses session grouping for this request.
 - `rnd`: request-scoped random cache buster, not an identifier for a visitor.
 
-The client does **not** send `q`, `s` or `e`: campaigns, screen size or events. It reads only the known automation signals needed to classify a request (PhantomJS, Nightmare, Selenium and WebDriver), not the User-Agent string, screen, cookies or browser storage. It sends automated visits rather than dropping them locally; GoatCounter may exclude them from ordinary audience statistics. DNT and GPC still prevent all analytics requests. It sends a beacon with a 1×1 image fallback.
-
-The codes are checked against [GoatCounter's client](https://github.com/arp242/goatcounter/blob/main/public/count.js) and [server handler](https://github.com/arp242/goatcounter/blob/main/handlers/count.go): the latter rejects positive codes below 150, can override the hint and filters prefetches. This is not a complete bot detector or a count of all HTTP requests. The outstanding legal and contractual release gate applies to the additional browser signals too.
+The client does **not** send `q`, `s`, `e` or `b`: campaigns, screen size, events or client bot signals. GoatCounter retains its server-side bot detection. It does not access `screen`, cookies, localStorage, sessionStorage or WebDriver indicators. It honours DNT and GPC signals without writing an opt-out identifier. It sends a beacon with a 1×1 image fallback.
 
 A separate network request still reaches GoatCounter. The service receives the source IP and ordinary HTTP headers, including `User-Agent` and `Accept-Language` when the browser transmits them. Disabling their statistical storage does not prevent receipt. The site applies `strict-origin-when-cross-origin` to prevent transmission of the current page's full URL as the HTTP `Referer` to external origins.
 
