@@ -1,37 +1,46 @@
-// Pageview-only GoatCounter client, intentionally separate from the vendor's count.js.
-// See frontend/ANALYTICS.md before enabling it without a consent banner.
+// First-party GoatCounter pageview client; see frontend/ANALYTICS.md.
 (function () {
   "use strict";
 
   var script = document.querySelector('script[data-goatcounter][src="/goatcounter-minimal.js"]');
-  if (!script) return;
+  if (!script || navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return;
 
-  // Respect browser privacy signals without persisting an opt-out identifier.
-  if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return;
+  // The report form can carry the same search text under "looking".
+  function removeSearchText(url) {
+    url.searchParams.delete("q");
+    url.searchParams.delete("looking");
+    url.hash = "";
+    return url;
+  }
 
   var url = new URL(script.getAttribute("data-goatcounter"));
-  url.searchParams.set("p", location.pathname); // Deliberately omit search and hash.
-  url.searchParams.set("ns", "1"); // Do not create or correlate sessions.
+  var page = removeSearchText(new URL(location.href));
+  url.searchParams.set("p", page.pathname + page.search);
+  url.searchParams.set("ns", "1");
 
-  // Only the external origin, never a referring path, query string or fragment.
+  var title = document.querySelector('meta[property="og:title"]');
+  if (title && title.content) url.searchParams.set("t", title.content);
+
   try {
     var source = new URL(document.referrer);
     var sourceHost = source.hostname.replace(/^www\./, "").toLowerCase();
-    var localHost = location.hostname.replace(/^www\./, "").toLowerCase();
+    var localHost = page.hostname.replace(/^www\./, "").toLowerCase();
     if ((source.protocol === "https:" || source.protocol === "http:") && sourceHost !== localHost) {
-      url.searchParams.set("r", source.origin + "/");
+      source.username = "";
+      source.password = "";
+      url.searchParams.set("r", removeSearchText(source).href);
     }
   } catch (_) {
-    // A missing/invalid referrer is an ordinary direct visit.
+    // Direct visits and invalid referrers have no source.
   }
 
-  // Request-scoped cache buster; not a visitor ID or a persistent value.
   url.searchParams.set("rnd", Math.random().toString(36).slice(2, 7));
   var address = url.href;
-
-  if (typeof navigator.sendBeacon === "function" && navigator.sendBeacon(address)) return;
-
-  // The official /count endpoint also accepts a GET request for a 1×1 GIF.
+  try {
+    if (typeof navigator.sendBeacon === "function" && navigator.sendBeacon(address)) return;
+  } catch (_) {
+    // Fall back to the count pixel.
+  }
   var pixel = document.createElement("img");
   pixel.src = address;
   pixel.alt = "";

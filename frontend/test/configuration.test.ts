@@ -25,11 +25,7 @@ test("the configured tracker and CSP destinations agree", () => {
   const directives = csp?.directives ?? [];
   assert.ok(directives.includes(`connect-src 'self'${goatCounterEndpoint ? ` ${goatCounterEndpoint}` : ""}`));
   assert.ok(directives.includes(`img-src 'self'${goatCounterEndpoint ? ` ${goatCounterEndpoint}` : ""}`));
-  assert.deepEqual(csp?.scriptDirective?.resources, [
-    "'self'",
-    "'wasm-unsafe-eval'",
-    ...(goatCounterEndpoint ? ["https://gc.zgo.at"] : []),
-  ]);
+  assert.deepEqual(csp?.scriptDirective?.resources, ["'self'", "'wasm-unsafe-eval'"]);
 });
 
 test("no image may be fetched from anywhere, which is what makes the one open advisory unreachable", () => {

@@ -6,14 +6,15 @@ FarmSuccession measures pageviews and external referring sites without visitor p
 
 `SiteLayout.astro` loads `/goatcounter-minimal.js` from the same origin only when the manual publication workflow sets `PUBLIC_GOATCOUNTER_ENDPOINT` through `GOATCOUNTER_ENDPOINT`. Without an endpoint, no analytics script is included.
 
-The first-party client sends only these four parameters to the validated HTTPS GoatCounter `/count` endpoint:
+The first-party client sends only these parameters to the validated HTTPS GoatCounter `/count` endpoint:
 
-- `p`: current page **pathname only**, without search parameters or fragment.
-- `r`: external referring **origin only**, if available, without path, parameters or fragment.
+- `p`: current page pathname and query parameters, excluding `q` and `looking` (search text) and fragments.
+- `t`: static public page title from the build-time `og:title` metadata, if present; never a search query or reader input.
+- `r`: external referring URL as available from the browser, excluding credentials, `q`, `looking` and fragments.
 - `ns=1`: suppresses session grouping for this request.
 - `rnd`: request-scoped random cache buster, not an identifier for a visitor.
 
-The client does **not** send `q`, `s`, `t`, `e` or `b`: campaigns, screen size, title, events or client bot signals. It does not access `screen`, cookies, localStorage, sessionStorage or WebDriver indicators. It honours DNT and GPC signals without writing an opt-out identifier. It sends a beacon with a 1×1 image fallback.
+The client does **not** send separate campaign, screen size, event or client bot fields (`q`, `s`, `e`, `b`). GoatCounter retains its server-side bot detection. It does not access `screen`, cookies, localStorage, sessionStorage or WebDriver indicators. It honours DNT and GPC signals without writing an opt-out identifier. It sends a beacon with a 1×1 image fallback.
 
 A separate network request still reaches GoatCounter. The service receives the source IP and ordinary HTTP headers, including `User-Agent` and `Accept-Language` when the browser transmits them. Disabling their statistical storage does not prevent receipt. The site applies `strict-origin-when-cross-origin` to prevent transmission of the current page's full URL as the HTTP `Referer` to external origins.
 
@@ -230,3 +231,21 @@ If these cannot be established, do not publish a release containing this change 
 - https://www.goatcounter.com/help/sessions
 - https://www.aepd.es/guias/guia-cookies-analiticas-externas.pdf
 - https://www.edpb.europa.eu/documents/guideline/guidelines-22023-on-technical-scope-of-art-53-of-eprivacy-directive_en
+
+## Selected statistical scope — 30 November 2026
+
+The editor selected the existing hosted GoatCounter integration with aggregate pageviews, public titles, external referring origins, country and browser/OS statistics as the intended scope, with no banner or infrastructure change. The latter two dimensions use IP and User-Agent metadata already received by the provider. This supersedes the earlier narrower _target_, not the evidentiary release gate or the currently unverified dashboard configuration. The public notice describes the dimensions conditionally, explains technical connection data for external providers, and attributes the non-retention of full IP and User-Agent in visit statistics to GoatCounter's privacy statement. No new browser reads or request parameters are needed for these dimensions. Keep sessions, individual pageviews, screen size, regional location, language and campaigns off.
+
+Comparable public disclosures and source code provide implementation precedents, not regulatory approval or evidence of a private DPA:
+
+- NetSec: https://netsec-cost.eu/privacy.html and https://github.com/EISSeuropa/netsec.github.io/blob/main/privacy.html — research-network site on GitHub Pages with the official GoatCounter client, country and browser/OS statistics and declared interest in measuring research communication.
+- openESM: https://openesmdata.org/privacy/ and https://github.com/openesm-project/openesm/blob/main/website/layouts/partials/extend_head.html — static GitHub Pages project acknowledging external providers' receipt of technical metadata.
+- SimulaCiencia: https://simulaciencia.es/aviso-legal/ and https://github.com/jrgrijota/simulaciencia/blob/main/src/analytics.js — Spanish educational project declaring country and browser statistics.
+
+No new evidence of the hosted service's Article 28 agreement or a cross-EU exemption was established by these examples. The earlier legal release gate remains in force.
+
+## Simplified URL measurement — 30 November 2026
+
+The editor selected ordinary pageview measurement instead of custom search events or a manually maintained referring-URL allowlist. The search interface is unchanged. The client removes every `q` and `looking` parameter: the latter carries the same search text into the report form. Other URL parameters and external referring paths are sent when available. Fragments and referring URL credentials are excluded. Internal referrals are omitted. No search events are generated; filters are visible only when present at page load, not while the search changes in the browser. GoatCounter may normalize paths and remove campaign parameters; the client does not send its separate campaign field.
+
+Other arbitrary parameters or referring paths can contain personal data. This narrower exclusion is not a guarantee of anonymous data or a legal exemption. Review actual URL contents, purpose limitation, provider settings and the existing legal release gate before activation.

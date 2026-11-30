@@ -77,7 +77,8 @@ The rules, which are requirements rather than preferences:
   Reading published pages sets no analytics cookies or persistent browser identifiers.
   When `GOATCOUNTER_ENDPOINT` is configured, a first-party,
   privacy-minimized GoatCounter client requests aggregate pageview counts and external
-  referring origins without URL queries or fragments. It explicitly disables sessions
+  referring URLs, excluding search-text parameters (`q`, `looking`) and fragments.
+  No custom search events are collected. It explicitly disables sessions
   (`ns=1`), and the GoatCounter account must not store individual pageviews.
   The analytics request still exposes the IP address and ordinary HTTP headers to
   the provider. Browser/OS and country-level aggregate statistics can be considered
@@ -96,7 +97,7 @@ The rules, which are requirements rather than preferences:
   endpoint. Loading a page, typing, searching or editing never contacts that service.
   No other remote widget, script, CAPTCHA asset or background connection is permitted
   on FarmSuccession pages. The only background analytics request is the optional,
-  minimized GoatCounter count request. The provider-hosted CAPTCHA runs only
+  minimized GoatCounter count requests. The provider-hosted CAPTCHA runs only
   after explicit form submission.
 - **Every enhancement sits on a page that is already complete.** Every record in scope
   is in the HTML before anything runs; the search field stays hidden until the index

@@ -58,7 +58,7 @@ test("a page ships JavaScript only for what it actually carries", () => {
     if (html.includes('class="record-fold')) allowed.add("/fold.js");
 
     for (const [, src] of html.matchAll(/<script[^>]*\ssrc="([^"]+)"/giu)) {
-      if (src === "https://gc.zgo.at/count.js" && goatCounterEndpoint) continue;
+      if (src === "/goatcounter-minimal.js" && goatCounterEndpoint) continue;
       assert.ok(
         allowed.has(src ?? ""),
         `${file} loads ${src}, and nothing on it needs that: a page that is only read is read without JavaScript`,
@@ -85,13 +85,18 @@ test("pages ask the browser only for the explicitly configured GoatCounter resou
   const subresource = /<(?:img|iframe|source|video|audio|embed|object|script)\b(?=[^>]*\bsrc\s*=\s*["'](?:https?:)?\/\/)[^>]*>/giu;
   for (const { file, html } of pages) {
     const external = [...html.matchAll(subresource)].map(([tag]) => tag);
+    assert.deepEqual(external, [], `${file} loads an unapproved third-party resource`);
+    const analytics = [...html.matchAll(/<script\b[^>]*\bsrc="\/goatcounter-minimal\.js"[^>]*>/giu)].map(([tag]) => tag);
+    assert.equal(analytics.length, goatCounterEndpoint ? 1 : 0, `${file}: unexpected analytics script count`);
     if (goatCounterEndpoint) {
-      assert.equal(external.length, 1, `${file} must load exactly one external GoatCounter script`);
-      assert.match(external[0] ?? "", /^<script\b[^>]*\bsrc="https:\/\/gc\.zgo\.at\/count\.js"/iu);
-      assert.ok((external[0] ?? "").includes(`data-goatcounter="${goatCounterEndpoint}"`));
-      assert.match(external[0] ?? "", /\basync(?:="")?(?:\s|>)/iu);
-    } else {
-      assert.deepEqual(external, [], `${file} loads an unapproved third-party resource`);
+      const tag = analytics[0] ?? "";
+      assert.ok(tag.includes(`data-goatcounter="${goatCounterEndpoint}"`));
+      assert.match(tag, /\bdefer(?:="")?(?:\s|>)/iu);
+      const title = decodeHTML(/<title>([^<]*)<\/title>/u.exec(html)?.[1] ?? "");
+      const publicTitle = decodeHTML(/<meta property="og:title" content="([^"]*)"[^>]*>/u.exec(html)?.[1] ?? "");
+      assert.ok(title);
+      assert.equal(publicTitle, title, `${file}: analytics must use the static public title`);
+      assert.ok(Buffer.byteLength(publicTitle, "utf8") <= 1024, `${file}: title exceeds GoatCounter's limit`);
     }
     for (const [tag] of html.matchAll(/<link\b[^>]*>/giu)) {
       const rel = /\brel\s*=\s*["']([^"']+)/iu.exec(tag)?.[1]?.toLowerCase() ?? "";
@@ -962,11 +967,7 @@ test("a page tells the browser to refuse anything outside this site and the conf
       `img-src 'self'${goatCounterEndpoint ? ` ${goatCounterEndpoint}` : ""}`,
       `${file}: only GoatCounter's exact fallback endpoint may receive an image request`,
     );
-    assert.equal(
-      policy.includes("https://gc.zgo.at"),
-      Boolean(goatCounterEndpoint),
-      `${file}: the GoatCounter script host is allowed only when analytics are configured`,
-    );
+    assert.ok(!policy.includes("https://gc.zgo.at"), `${file}: the first-party client needs no external script host`);
 
     assert.ok(
       policy.includes("'wasm-unsafe-eval'"),

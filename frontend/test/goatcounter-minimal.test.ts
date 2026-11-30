@@ -11,16 +11,23 @@ type Options = {
   dnt?: string;
   gpc?: boolean;
   beaconWorks?: boolean;
+  title?: string | null;
+  query?: string;
+  disabled?: boolean;
 };
 
 function run(options: Options = {}) {
   const beacons: string[] = [];
   const images: Array<{ src: string }> = [];
   const document = {
-    referrer: options.referrer ?? "https://www.example.org/some/path?email=private",
-    querySelector: () => ({
-      getAttribute: () => "https://farmsuccession.goatcounter.com/count",
-    }),
+    referrer: options.referrer ?? "https://www.example.org/some/path?ref=newsletter&q=private#secret",
+    title: "Reader-controlled title (must not be sent)",
+    querySelector: (selector: string) => {
+      if (selector === 'meta[property="og:title"]') {
+        return options.title === null ? null : { content: options.title ?? "Public page title" };
+      }
+      return options.disabled ? null : { getAttribute: () => "https://farmsuccession.goatcounter.com/count" };
+    },
     createElement: () => ({
       src: "",
       alt: "",
@@ -48,10 +55,7 @@ function run(options: Options = {}) {
     document,
     navigator,
     location: {
-      pathname: options.path ?? "/es/recursos/test/",
-      hostname: "farmsuccession.eu",
-      search: "?email=private&campaign=tracking",
-      hash: "#private",
+      href: `https://farmsuccession.eu${options.path ?? "/es/recursos/test/"}${options.query ?? "?q=private&kind=GRANT&looking=secret"}#private`,
     },
     Math,
   });
@@ -59,18 +63,19 @@ function run(options: Options = {}) {
   return { beacons, images };
 }
 
-test("sends path, external origin and no session, but no query, size or visitor identifier", () => {
+test("sends page parameters and external referrer without search text or session", () => {
   const { beacons, images } = run();
   assert.equal(beacons.length, 1);
   assert.equal(images.length, 0);
   const url = new URL(beacons[0]!);
   assert.equal(url.origin, "https://farmsuccession.goatcounter.com");
   assert.equal(url.pathname, "/count");
-  assert.equal(url.searchParams.get("p"), "/es/recursos/test/");
-  assert.equal(url.searchParams.get("r"), "https://www.example.org/");
+  assert.equal(url.searchParams.get("p"), "/es/recursos/test/?kind=GRANT");
+  assert.equal(url.searchParams.get("r"), "https://www.example.org/some/path?ref=newsletter");
   assert.equal(url.searchParams.get("ns"), "1");
-  assert.deepEqual([...url.searchParams.keys()].sort(), ["ns", "p", "r", "rnd"]);
-  assert.doesNotMatch(url.href, /private|tracking/);
+  assert.equal(url.searchParams.get("t"), "Public page title");
+  assert.deepEqual([...url.searchParams.keys()].sort(), ["ns", "p", "r", "rnd", "t"]);
+  assert.doesNotMatch(url.href, /private|secret/);
 });
 
 test("does not transmit an internal or malformed referrer", () => {
@@ -84,12 +89,43 @@ test("does not transmit an internal or malformed referrer", () => {
 test("respects DNT and GPC without persisting an opt-out", () => {
   assert.equal(run({ dnt: "1" }).beacons.length, 0);
   assert.equal(run({ gpc: true }).beacons.length, 0);
-  assert.doesNotMatch(client, /localStorage|sessionStorage|document\\.cookie|screen\\.|navigator\\.webdriver/);
+  assert.doesNotMatch(client, /localStorage|sessionStorage|document\.cookie|screen\./u);
+  assert.doesNotMatch(client, /navigator\.webdriver|navigator\.userAgent|document\.title/u);
 });
 
 test("falls back to a tracking pixel when sendBeacon declines the request", () => {
   const { beacons, images } = run({ beaconWorks: false });
   assert.equal(beacons.length, 1);
   assert.equal(images.length, 1);
-  assert.equal(new URL(images[0]!.src).searchParams.get("p"), "/es/recursos/test/");
+  const url = new URL(images[0]!.src);
+  assert.equal(url.searchParams.get("p"), "/es/recursos/test/?kind=GRANT");
+  assert.equal(url.searchParams.get("t"), "Public page title");
+  assert.equal(url.searchParams.get("ns"), "1");
+});
+
+test("sends only static multilingual page titles and tolerates a missing title", () => {
+  for (const title of ["Νέα γεωργών · FarmSuccession", "Młodzi rolnicy · FarmSuccession", "", null]) {
+    const { beacons } = run({ title });
+    const url = new URL(beacons[0]!);
+    assert.equal(url.searchParams.get("t"), title || null);
+    assert.doesNotMatch(url.href, /Reader-controlled/u);
+    assert.equal(url.searchParams.has("b"), false);
+  }
+});
+
+test("removes repeated and encoded search fields but keeps other parameters and external paths", () => {
+  const { beacons } = run({
+    path: "/es/buscar/",
+    query: "?%71=private&q=secret&looking=private&kind=GRANT&kind=LAND&territory=ES%2FCM",
+    referrer: "https://example.org/news/article?source=report&q=secret&looking=private#secret",
+  });
+  const url = new URL(beacons[0]!);
+  assert.equal(url.searchParams.get("p"), "/es/buscar/?kind=GRANT&kind=LAND&territory=ES%2FCM");
+  assert.equal(url.searchParams.get("r"), "https://example.org/news/article?source=report");
+  assert.doesNotMatch(url.href, /private|secret/u);
+});
+
+test("disabled analytics makes no request", () => {
+  const { beacons, images } = run({ disabled: true });
+  assert.equal(beacons.length + images.length, 0);
 });
