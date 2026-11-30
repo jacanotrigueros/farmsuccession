@@ -98,7 +98,7 @@ test("falls back to a tracking pixel when sendBeacon declines the request", () =
   assert.equal(beacons.length, 1);
   assert.equal(images.length, 1);
   const url = new URL(images[0]!.src);
-  assert.equal(url.searchParams.get("p"), "/es/recursos/test/");
+  assert.equal(url.searchParams.get("p"), "/es/recursos/test/?kind=GRANT");
   assert.equal(url.searchParams.get("t"), "Public page title");
   assert.equal(url.searchParams.get("ns"), "1");
 });
