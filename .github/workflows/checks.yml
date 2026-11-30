@@ -46,6 +46,12 @@ jobs:
       - run: npm ci
       - run: npm ci --prefix frontend
 
+      - name: Print format diagnostics
+        run: |
+          npx prettier --write frontend/test/goatcounter-minimal.test.ts
+          git diff -- frontend/test/goatcounter-minimal.test.ts
+          git restore frontend/test/goatcounter-minimal.test.ts
+
       - name: The repository gate
         run: npm run check
 
