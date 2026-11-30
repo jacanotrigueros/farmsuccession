@@ -139,7 +139,15 @@ const webPage =
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#f3f5f1" />
-    {goatCounterEndpoint && <script is:inline defer data-goatcounter={goatCounterEndpoint} src="/goatcounter-minimal.js"></script>}
+    {goatCounterEndpoint && (
+      <script
+        is:inline
+        defer
+        data-goatcounter={goatCounterEndpoint}
+        data-goatcounter-title={title}
+        src="/goatcounter-minimal.js"
+      ></script>
+    )}
   </head>
   <body class="min-h-screen flex flex-col">
     <a
