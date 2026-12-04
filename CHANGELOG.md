@@ -10,6 +10,14 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.7.13 — 2026-12-04
+
+The verification and publishing workflows now use actions that run on Node.js 24.
+
+- The security policy describes the report form and optional GoatCounter count.
+- Repository documentation matches which live-check runs are committed.
+- Site data and reader-facing pages do not change.
+
 ## 2.7.12 — 2026-12-04
 
 - GoatCounter counts filter selections made in the search after three seconds without a filter change,
