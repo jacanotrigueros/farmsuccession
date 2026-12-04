@@ -8,9 +8,9 @@ FarmSuccession measures pageviews and external referring sites without visitor p
 
 The first-party client sends only these parameters to the validated HTTPS GoatCounter `/count` endpoint:
 
-- `p`: current page pathname and query parameters, excluding `q` and `looking` (search text) and fragments.
+- `p`: current page pathname, plus the site's own search filters (`kind`, `status`, `openCalls`, `scope`, `profile`, `territory`, `country`) when their values are codes. Nothing else in the address is sent.
 - `t`: static public page title from the build-time `og:title` metadata, if present; never a search query or reader input.
-- `r`: external referring URL as available from the browser, excluding credentials, `q`, `looking` and fragments.
+- `r`: the origin of the external referring site, never its path or parameters.
 - `ns=1`: suppresses session grouping for this request.
 - `rnd`: request-scoped random cache buster, not an identifier for a visitor.
 
@@ -22,11 +22,11 @@ A separate network request still reaches GoatCounter. The service receives the s
 
 The current implementation is intended to store pageviews and external referrals. Keep Sessions and Individual pageviews disabled in Settings → Data collection, with `ns=1` as an additional safeguard. Keep Screen size, Location regions, and campaigns disabled.
 
-**Potential additions based on normal HTTP request metadata:** browser and operating system family from `User-Agent`, and country inferred from the IP address. These categories appear in the AEPD guidance on consent-exempt, aggregate audience measurement (browser, device type and geographic area). Their collection still requires the legal and contractual checks below. The proposed privacy disclosure must not describe these statistics as enabled until the GoatCounter dashboard settings have actually been updated.
+**Potential additions based on normal HTTP request metadata:** browser and operating system family from `User-Agent`, and country inferred from the IP address. These categories appear in the AEPD guidance on consent-exempt, aggregate audience measurement (browser, device type and geographic area). Their collection still requires the legal and contractual checks below. Both are enabled in the account (checked on 4 December 2026).
 
 Do not enable the GoatCounter Language metric merely because `Accept-Language` is ordinarily present: language is not expressly listed in the Spanish AEPD guide's catalogue of permitted exemption metrics. The requested content language is already visible from paths such as `/es/` and `/de/`.
 
-The privacy text is published in twelve languages through `frontend/src/lib/words.ts`. Match that text to the actual deployed collection settings. The public notice describes 400 days as the intended aggregate retention period and explicitly distinguishes that target from a verified account setting.
+The privacy text is published in twelve languages through `frontend/src/lib/words.ts`. Match that text to the actual deployed collection settings. The account keeps aggregate statistics for 400 days (checked on 4 December 2026).
 
 ## Compliance audit — 29 November 2026
 
@@ -249,3 +249,16 @@ No new evidence of the hosted service's Article 28 agreement or a cross-EU exemp
 The editor selected ordinary pageview measurement instead of custom search events or a manually maintained referring-URL allowlist. The search interface is unchanged. The client removes every `q` and `looking` parameter: the latter carries the same search text into the report form. Other URL parameters and external referring paths are sent when available. Fragments and referring URL credentials are excluded. Internal referrals are omitted. No search events are generated; filters are visible only when present at page load, not while the search changes in the browser. GoatCounter may normalize paths and remove campaign parameters; the client does not send its separate campaign field.
 
 Other arbitrary parameters or referring paths can contain personal data. This narrower exclusion is not a guarantee of anonymous data or a legal exemption. Review actual URL contents, purpose limitation, provider settings and the existing legal release gate before activation.
+
+This section describes releases up to 2.7.10. See the next one for what the client sends now.
+
+## Only known filters and referring sites — 4 December 2026
+
+Excluding two known fields still let any other parameter through: an email address in a newsletter link, an
+advertising click identifier, the search text nested in a report link, or the query of another search engine in a
+referring address. The client now works the other way round and sends only what it knows: the page path, the site's
+own search filters with code-like values, and the origin of the referring site. A test keeps its list of filters equal
+to the search's.
+
+The account settings read that day: retention 400 days; Referrer, User-Agent and Country enabled; Individual
+pageviews, Sessions, Size, Region and Language disabled. The legal release gate above is unchanged.

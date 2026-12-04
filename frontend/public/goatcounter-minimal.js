@@ -5,16 +5,18 @@
   var script = document.querySelector('script[data-goatcounter][src="/goatcounter-minimal.js"]');
   if (!script || navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return;
 
-  // The report form can carry the same search text under "looking".
-  function removeSearchText(url) {
-    url.searchParams.delete("q");
-    url.searchParams.delete("looking");
-    url.hash = "";
-    return url;
-  }
+  // Only the site's own search filters, and only values written as codes: an address can carry anything else,
+  // such as an email address or an advertising click identifier, and none of it leaves the browser.
+  var FILTERS = ["kind", "status", "openCalls", "scope", "profile", "territory", "country"];
 
   var url = new URL(script.getAttribute("data-goatcounter"));
-  var page = removeSearchText(new URL(location.href));
+  var here = new URL(location.href);
+  var page = new URL(here.pathname, here.origin);
+  FILTERS.forEach(function (name) {
+    here.searchParams.getAll(name).forEach(function (value) {
+      if (/^[A-Za-z0-9_/-]{1,60}$/.test(value)) page.searchParams.append(name, value);
+    });
+  });
   url.searchParams.set("p", page.pathname + page.search);
   url.searchParams.set("ns", "1");
 
@@ -26,9 +28,7 @@
     var sourceHost = source.hostname.replace(/^www\./, "").toLowerCase();
     var localHost = page.hostname.replace(/^www\./, "").toLowerCase();
     if ((source.protocol === "https:" || source.protocol === "http:") && sourceHost !== localHost) {
-      source.username = "";
-      source.password = "";
-      url.searchParams.set("r", removeSearchText(source).href);
+      url.searchParams.set("r", source.origin);
     }
   } catch (_) {
     // Direct visits and invalid referrers have no source.

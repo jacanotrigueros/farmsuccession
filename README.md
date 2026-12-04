@@ -19,8 +19,8 @@ FarmSuccession uses optional, privacy-minimized **aggregate audience analytics**
 to understand which public resources are used, without following individual
 readers across pages. The hosted GoatCounter integration is restricted to page
 paths and external referring sites; sessions, persistent identifiers and
-individual pageviews are disabled. Server-derived browser/OS and country
-statistics are potential additions subject to privacy and contractual review.
+individual pageviews are disabled. GoatCounter derives aggregate browser/OS and
+country statistics from ordinary request metadata.
 
 See the [repository privacy policy](PRIVACY.md), the
 [implementation and release requirements](frontend/ANALYTICS.md), and the

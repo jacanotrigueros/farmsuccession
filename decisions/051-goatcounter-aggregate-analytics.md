@@ -28,3 +28,9 @@ GoatCounter's privacy policy. GoatCounter does not write cookies or browser stor
   separate maintainer action; creating this change alone does not activate tracking on the live site.
 - Historical archived editions remain frozen and do not load the tracker.
 - Analytics may be unavailable to visitors who block GoatCounter; this does not affect the site.
+
+## Update, 4 December 2026
+
+Since release 2.7.7 a first-party script replaces `count.js`, and no external script host is allowed. The account now
+collects referrer, User-Agent (browser and system) and country; sessions, individual pageviews, screen size, region and
+language stay disabled. `frontend/ANALYTICS.md` and `PRIVACY.md` describe the current request.
