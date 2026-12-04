@@ -155,7 +155,7 @@ test("Polish and Croatian counts take the right of three forms, in built pages a
   assert.deepEqual(
     [1, 2, 5, 15, 22].map((count) => counted(count, words("pl").record, "pl")),
     ["1 zasób", "2 zasoby", "5 zasobów", "15 zasobów", "22 zasoby"],
-    "Polish 5-21 take the genitive plural (Sol, review of 2.7.0: «15 zasoby»)",
+    "Polish 5-21 take the genitive plural («15 zasoby»)",
   );
   assert.deepEqual(
     [1, 2, 5, 21].map((count) => formIndex(count, "hr", 3)),
@@ -172,11 +172,7 @@ test("Polish and Croatian put a territory's nominative name after a colon, never
     ["hr", /područje \{where\}/u],
   ] as const) {
     const said = JSON.stringify(words(language));
-    assert.doesNotMatch(
-      said,
-      wrong,
-      `${language}: «dla obszaru Polska» and «za područje Hrvatska» read as broken grammar (Sol, reviews of 2.6.1 and 2.7.0)`,
-    );
+    assert.doesNotMatch(said, wrong, `${language}: «dla obszaru Polska» and «za područje Hrvatska» read as broken grammar`);
   }
 });
 
@@ -187,11 +183,7 @@ test("the result range never puts a counted noun after a preposition that change
       .replace("{to}", "20")
       .replace("{total}", "26")
       .replace("{count}", counted(26, words(language).result, language));
-  assert.equal(
-    range("de"),
-    "Treffer 1–20 von 26",
-    "German «von 26 Treffer» needs the dative; name the noun before the range instead (Sol, review of 2.7.1)",
-  );
+  assert.equal(range("de"), "Treffer 1–20 von 26", "German «von 26 Treffer» needs the dative; name the noun before the range instead");
   assert.equal(range("pl"), "1–20 z 26 wyników", "Polish «z» takes the genitive plural for every total above one page");
   assert.equal(range("hr"), "Rezultati 1–20 od 26", "Croatian «od» takes the genitive: «od 21 rezultat» would be wrong");
 });

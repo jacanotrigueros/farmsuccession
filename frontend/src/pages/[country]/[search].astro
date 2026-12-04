@@ -46,7 +46,7 @@ const languages = bundleLanguages(inside, languageOf);
 
 /**
  * The groupings of this country and the regions each holds, so a search started from Canarias says it is
- * searching Canarias rather than the whole country while it filters by the seven islands (Sol, 28 Nov 2026).
+ * searching Canarias rather than the whole country while it filters by the seven islands.
  */
 const hubs = hubTerritories()
   .filter(({ layer }) => layer.level === "HUB" && layer.country === iso)

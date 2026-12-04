@@ -70,7 +70,7 @@ test("an empty national search opens on the country's own records, in its langua
     checked += 1;
     const records = listedRecords(html);
     const european = records.findIndex((url) => url.startsWith("/resources/"));
-    assert.ok(european !== 0, `${route}: a reader in ${iso} must not open on European records in English (Sol, review of 2.7.0)`);
+    assert.ok(european !== 0, `${route}: a reader in ${iso} must not open on European records in English`);
     if (european > 0) {
       assert.ok(
         records.slice(european).every((url) => url.startsWith("/resources/")),

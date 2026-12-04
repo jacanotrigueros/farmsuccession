@@ -11,7 +11,7 @@
  * how to get it, who it is for, the published figures, what happened to it this year — and the structured
  * facts beside it, as a panel rather than a section, because they are what the record is rather than
  * something to read in order. The evidence closes the page, full width, folding from its heading like every
- * other section (Sol, 28 Nov 2026); it is open until a reader closes it.
+ * other section; it is open until a reader closes it.
  *
  * A record has exactly one page, under the country that recorded it. Every territory that inherits the
  * record links here rather than carrying a copy of the evidence at an address of its own.
@@ -412,7 +412,7 @@ const isEuropean = territory.layer.level === "EU";
  * language would find it only by luck. Its kind, who it is for and "European Union" are the site's own
  * translated vocabulary, never the record's text, and they are given to the search index in all published
  * languages as an attribute: the search can match them, nothing on the page shows them, and no search
- * engine reads them as text of the page (founder, 17 Nov 2026).
+ * engine reads them as text of the page.
  */
 const publishedLanguages = new Set(["en", ...countryTerritories().map(languageOf)]);
 const searchLanguages = LANGUAGES.filter((language) => publishedLanguages.has(language));
@@ -523,7 +523,7 @@ const browseHere = searchUrl("/", {
           </span>
         </p>
         {/* A record one applies to, without a documented call, still needs to explain what the active badge
-            means: under the title, where the availability would otherwise be (Sol's review of 72 records). */}
+            means: under the title, where the availability would otherwise be. */}
         {resource.status === "ACTIVE" && periods.length === 0 && isAppliedFor(resource) && (
           <p class="meta mt-4 max-w-3xl" data-pagefind-ignore>
             {text.statusExplained}
@@ -813,7 +813,7 @@ const browseHere = searchUrl("/", {
     </div>
 
     {/*
-      A European measure is applied by each country in its own way (founder, 17 Nov 2026), so a European
+      A European measure is applied by each country in its own way, so a European
       record leads on to the countries, where what each one documents is listed — the same cards as Europe's
       page, so the two can never count differently.
     */}

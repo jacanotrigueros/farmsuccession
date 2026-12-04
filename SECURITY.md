@@ -3,8 +3,10 @@
 ## What there is to attack
 
 This project publishes a static site and a public dataset. It has no accounts, no
-forms that submit anywhere, no cookies, no analytics and no server of its own, so
-the usual surface is mostly absent. What it does do is **read public pages from
+cookies and no server of its own, so the usual surface is mostly absent. Two outside
+services can receive a request from it: Formspree, only when a reader sends the report
+form, and GoatCounter, when the publishing build configures it (see
+[`PRIVACY.md`](PRIVACY.md)). What it does do is **read public pages from
 the open internet and store what they said**, which is where the real risks are:
 
 - a cited page returning something hostile to whatever parses it;
@@ -57,9 +59,9 @@ Stated so a reviewer can see where the lines are:
   [`decisions/017`](decisions/017-an-advisory-with-no-patch.md) has the full reading and
   what would change it. If you find a path that makes it reachable, that is exactly the
   kind of report this policy wants.
-- **The published site is cookie-free**, carries no analytics, and makes no
-  third-party requests. A change that introduced one would be a bug of the same
-  seriousness as a security defect.
+- **The published site is cookie-free**, and reading it contacts no third party except
+  the optional, minimized GoatCounter count. A change that introduced another request
+  would be a bug of the same seriousness as a security defect.
 
 ## Out of scope
 

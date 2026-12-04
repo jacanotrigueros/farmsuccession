@@ -283,7 +283,7 @@ if (form && state && resultsList && everything && template && askBlock && filter
 
   /**
    * The heading says where the search is narrowed to: one territory chosen reads «Search resources in El
-   * Hierro», not the country's name over a list that holds one island (Sol's review of coherence).
+   * Hierro», not the country's name over a list that holds one island.
    */
   const pageTitle = document.getElementById("search-title");
   const headingAsBuilt = pageTitle?.textContent.trim() ?? "";

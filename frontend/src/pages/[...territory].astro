@@ -151,8 +151,8 @@ const inheritedGroups = [...layers]
 const inheritedCount = inheritedGroups.reduce((total, { items }) => total + items.length, 0);
 
 /**
- * Europe's page explains a framework rather than listing services (founder, 16 Nov 2026, from the
- * ChatGPT design he chose): its strongest action is choosing one's country, where the framework turns
+ * Europe's page explains a framework rather than listing services: its strongest action is choosing one's
+ * country, where the framework turns
  * into aid, training and advice. It drops what only makes sense for a place a farmer applies in — the
  * practical tasks, the search box (which at this level would search every country) and the figures —
  * and keeps the shared header, cards and footer.
@@ -191,7 +191,7 @@ const metaDescription = isEurope
     : (territory.data.metaDescription ?? snippet(territory.data.summary, codesText ? `${name}${codesText} · ` : ""));
 /** A country inherits only from the European layer, so its heading can name it instead of "other scopes". */
 const inheritedForms = isCountry ? text.euAppliesIn : text.alsoApplies;
-// One name for the selector in every country, whatever its aid looks like (Sol's review of coherence). A
+// One name for the selector in every country, whatever its aid looks like. A
 // grouping whose members are not the country's hubs names them as the catalogue does (Canarias: islands).
 const hubEntry = hubSlug === undefined ? undefined : territories.jurisdictions[country]?.hubs.find(({ slug }) => slug === hubSlug);
 const territoriesTitle = hubEntry?.membersTitle ?? text.installTerritoriesTitle;
@@ -251,7 +251,7 @@ const kinds = [...new Set([...own, ...inheritedGroups.flatMap(({ items }) => ite
  * instead of a local control that silently ignores most of the country’s resources.
  */
 // Europe's records are of several kinds (frameworks, a portal, advice, a network), so a reader can narrow
-// them to the one they need rather than reading every card (founder, 17 Nov 2026).
+// them to the one they need rather than reading every card.
 const narrows = kinds.length > 1 && !isCountry && showOwn;
 
 /** The heading of the records this territory recorded, and the sentence under a country's own. */
@@ -351,11 +351,10 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
   >
     {
       // The header's actions share one row that wraps, with a fixed gap: two buttons side by side read as one
-      // when they touch (founder, 28 Nov 2026, on /gr/ and /at/).
+      // when they touch.
       // Every country shows the same actions in the same order: choosing a territory, then its national
       // first-establishment aid where it has one. The search below is the page's one primary action; a green
-      // button here led to the territories in six countries and to national aid in six others (Sol's review of
-      // coherence, 28 Nov 2026).
+      // button here led to the territories in six countries and to national aid in six others.
       isCountry && (children.length > 0 || showsNationalInstall) && (
         <div class="header-actions mt-4 flex flex-wrap items-center gap-3">
           {children.length > 0 && (
@@ -444,11 +443,11 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
     )}
   </PageHeader>
 
-  {/* A strip pointing at the sections earns its place from three on (founder, 16 Nov 2026). */}
+  {/* A strip pointing at the sections earns its place from three on. */}
   {sections.length >= 3 && <PageIndex sections={sections} language={language} />}
 
   {/*
-    One sequence for every page, the same in every country (founder, 28 Nov 2026: the order is the key):
+    One sequence for every page, the same in every country (the order is the key):
     territories, what you need (a country), own resources, those of wider layers nearest first, what you need
     (a territory), then Europe's countries and age comparison. A section with nothing to show is left out and
     the others keep their place, so a country reads territories → needs → national → EU → figures, a
@@ -526,7 +525,7 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
 
   {showOwn && (
     <section class="band wrap border-t border-line py-12" aria-labelledby="own">
-      {/* Every list of resources folds from its own heading, the same way on every page (founder, 28 Nov 2026). */}
+      {/* Every list of resources folds from its own heading, the same way on every page. */}
       <details class="record-fold" open>
         <summary class="flex min-h-(--spacing-target) cursor-pointer list-none items-center gap-3">
           <h2 id="own" class="flex scroll-mt-6 flex-wrap items-baseline gap-x-3 text-2xl font-bold">

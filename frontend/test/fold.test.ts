@@ -17,7 +17,7 @@ function nested() {
   return { outer, inner, summary, heading };
 }
 
-test("following a link to a folded heading opens every fold around it and focuses its control (Sol, 28 Nov 2026)", () => {
+test("following a link to a folded heading opens every fold around it and focuses its control", () => {
   const { outer, inner, summary, heading } = nested();
   assert.equal(revealTarget(heading), summary);
   assert.equal(inner.open, true);

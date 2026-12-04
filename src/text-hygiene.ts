@@ -227,7 +227,7 @@ export function foreignWordCounts(text: string, language: string, options: { kee
  *
  * What this cannot do, and no threshold would fix: tell Galician or Catalan from Spanish. They share
  * most of their function words with it, so a paragraph left in the language of a Spanish region reads
- * as Spanish here. The check is for a text left in another of the catalogue's six languages, which is
+ * as Spanish here. The check is for a text left in another of the catalogue's languages, which is
  * the mistake that actually happens when one researcher works through several countries.
  */
 export function foreignLanguage(text: string, language: string): ForeignWords | undefined {
