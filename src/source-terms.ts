@@ -1,7 +1,7 @@
 /**
  * What each source's own terms permit, and which hosts no record may cite.
  *
- * The site promises in six languages that an organisation may ask not to appear, and until now
+ * The site promises that an organisation may ask not to appear, and until now
  * nothing stood behind that promise: a source that looked restrictive was deleted, and the lead,
  * its reason and the record of having searched there went with it. The next pass would have found
  * it again and decided the same thing from nothing.

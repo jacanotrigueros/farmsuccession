@@ -243,7 +243,7 @@ test("country entry pages expose the same unique record destinations as their co
       .toSorted();
   for (const iso of Object.keys(catalogueJurisdictions)) {
     // Europe's page lists only what applies at EU level; its search covers every country, so the two
-    // are not meant to match (founder, 16 Nov 2026).
+    // are not meant to match.
     if (iso === "EU") continue;
     const country = pages.find(({ file }) => file === path.join(iso.toLowerCase(), "index.html"));
     if (!country) continue;
@@ -278,7 +278,7 @@ test("the complete, localized footer is shared by every built page", () => {
 });
 
 test("the 2014-2016 history stays reachable from each project page", () => {
-  // The footer no longer links it (founder, 26 Nov 2026: nobody asked for it in months), so the project
+  // The footer no longer links it (nobody asked for it in months), so the project
   // page is the way in; without that link the history would be an orphan page.
   let checked = 0;
   for (const { file, html } of pages) {
@@ -296,7 +296,7 @@ test("the 2014-2016 history stays reachable from each project page", () => {
 
 /**
  * A record never tells a reader it awaits a person's review: that reads as an unfinished product and says
- * nothing about the evidence (founder, 24 Nov 2026). What it says instead, on each source, is the last day
+ * nothing about the evidence. What it says instead, on each source, is the last day
  * every quote was found again on the official page.
  */
 test("a record shows its plan code and the act it rests on, labelled in the page's language", () => {
@@ -708,7 +708,7 @@ test("a country page states its own language and is reached from the overview of
 /**
  * A European measure is applied by each country in its own way, so a European record leads on to every
  * country page; and a record's trail is the path a reader takes, which passes through Europe's page only
- * when the record is European (founder, 17 Nov 2026).
+ * when the record is European.
  */
 test("a European record leads to every country, and only a European record's trail passes through Europe", () => {
   const trailOf = (html: string): string[] => {
@@ -1110,7 +1110,7 @@ test("search fallback and primary controls are sized for the full content area",
 });
 
 test("on-page navigation wraps onto more lines instead of scrolling sideways, and is not pill buttons", () => {
-  // Country and territory pages dropped the strip (founder, 28 Nov 2026); records keep it.
+  // Country and territory pages dropped the strip; records keep it.
   const html =
     pages.find(({ file, html }) => file.startsWith(path.join("es", "recursos")) && html.includes(`aria-label="${words("es").onThisPage}"`))
       ?.html ?? "";
@@ -1140,8 +1140,8 @@ test("practical needs retain descriptive icons from the shared resource vocabula
 
 /**
  * A list of countries read in one language names them in that language: "Germany" on the English home
- * page, not "Deutschland" next to English words, which a reader has to translate before they can choose
- * (founder, 17 Nov 2026). The place picker adds each country's own name on a quieter line, marked with
+ * page, not "Deutschland" next to English words, which a reader has to translate before they can choose. The
+ * place picker adds each country's own name on a quieter line, marked with
  * its language, because somebody looking for their own country recognises it first.
  */
 test("country lists name each country in the page's language", () => {

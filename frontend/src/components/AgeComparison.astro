@@ -3,10 +3,10 @@
  * Generational renewal in every EU member state, side by side, on Europe's page.
  *
  * All 27 come from the European file's `memberStates` table (Eurostat), so the comparison does not depend on
- * which countries the directory documents yet; a country links to its page only when the site has one
- * (founder, 27 Nov 2026). A table, because 27 countries read best as rows a reader can scan at 320 px and a
+ * which countries the directory documents yet; a country links to its page only when the site has one. A
+ * table, because 27 countries read best as rows a reader can scan at 320 px and a
  * screen reader can walk. Beside the two age shares sit the number of farms and the agricultural land they come from, so a
- * share is never read without its size (founder, 20 Nov 2026). The rows start sorted by the share aged 65 or
+ * share is never read without its size. The rows start sorted by the share aged 65 or
  * over; `/sort.js` lets a reader sort by any column and, without it, the table stays in that order. The EU-27
  * is the reference, so it sits in the footer and never moves.
  *
@@ -26,7 +26,7 @@ const percent = new Intl.NumberFormat(locale, { style: "percent", minimumFractio
 const scaled = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const thousands = (n: number) => scaled.format(n / 1_000);
 // Land in millions of hectares with three decimals for every country, so Malta (8,880 ha, 0.009) reads on the
-// same scale as Spain (23.459) and no small country rounds to a misleading 0.0 (founder, 27 Nov 2026).
+// same scale as Spain (23.459) and no small country rounds to a misleading 0.0.
 const fine = new Intl.NumberFormat(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 const millions = (n: number) => fine.format(n / 1_000_000);
 const whole = new Intl.NumberFormat(locale);

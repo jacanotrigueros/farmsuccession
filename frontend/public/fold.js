@@ -3,7 +3,7 @@
  *
  * Every section folds from its own heading, and the links under a page's title lead to those headings. A
  * native <details> that a reader closed stays closed when a link scrolls to it, so the link arrived at a
- * heading with nothing under it (Sol, 28 Nov 2026). This opens every fold around the target and moves the
+ * heading with nothing under it. This opens every fold around the target and moves the
  * focus to the heading's control, so the keyboard continues from where the link led. Without JavaScript
  * every section is open from the start and the links work as they always did.
  */

@@ -131,7 +131,7 @@ export function view(territory: Territory): { layers: Territory[]; resources: Vi
 /**
  * The page of the European layer: what applies at EU level, on its own, built by the same template as a
  * country. The home page `/` is the overview of every country; choosing Europe leads here instead, so it
- * shows Europe's own instruments rather than the whole directory again (founder, 16 Nov 2026).
+ * shows Europe's own instruments rather than the whole directory again.
  */
 export const EUROPE_PAGE = "/eu/";
 
