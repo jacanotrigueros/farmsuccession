@@ -8,7 +8,7 @@ import { decodeHTML } from "entities";
 import { reportEndpoint } from "../reporting.config.mjs";
 import { goatCounterEndpoint } from "../goatcounter.config.mjs";
 import { recordSlug, regionSlug, searchPath, SEARCH_SLUGS } from "../public/search-scope.js";
-import { publicJurisdictions } from "./public-corpus.ts";
+import { publicCountryCodes, publicJurisdictions } from "./public-corpus.ts";
 import { words } from "../src/lib/words.ts";
 
 /**
@@ -35,6 +35,33 @@ const pages = builtPages().map((file) => ({ file: path.relative(DIST, file), htm
 
 test("the build produced pages at all, so an empty run cannot pass as a clean one", () => {
   assert.ok(pages.length > 0, "no HTML in dist/: run npm run build before the tests");
+});
+
+test("national and European search forms provide unique filter pairs for analytics", () => {
+  const searchPages = [searchPath("/", null), ...publicCountryCodes.map((country) => searchPath("/", country))];
+
+  for (const route of searchPages) {
+    const html = readFileSync(path.join(DIST, route, "index.html"), "utf8");
+    const [, form] = /<form\b[^>]*\sdata-search(?=\s|>)[^>]*>([\s\S]*?)<\/form>/u.exec(html) ?? [];
+    assert.ok(form, `${route} must include the search form`);
+    const pairs = [...form.matchAll(/<input\b[^>]*\stype="checkbox"[^>]*>/gu)].map(([tag]) => {
+      const name = /\sname="([^"]+)"/u.exec(tag)?.[1];
+      const value = /\svalue="([^"]+)"/u.exec(tag)?.[1];
+      assert.ok(name && value, `${route} must give every search checkbox a name and a value`);
+      return `${decodeHTML(name)}=${decodeHTML(value)}`;
+    });
+    assert.ok(pairs.includes("openCalls=OPEN"), `${route} must offer the open calls filter`);
+    assert.ok(
+      pairs.some((pair) => pair.startsWith("kind=")),
+      `${route} must offer resource kinds`,
+    );
+    assert.equal(
+      pairs.some((pair) => pair.startsWith("country=")),
+      route === searchPath("/", null),
+      route,
+    );
+    assert.equal(pairs.length, new Set(pairs).size, `${route} must not repeat a filter pair`);
+  }
 });
 
 /**
