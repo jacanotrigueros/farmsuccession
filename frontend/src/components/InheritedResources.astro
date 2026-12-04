@@ -22,8 +22,7 @@ const text = words(language);
 <section class="band wrap border-t border-line py-12" aria-labelledby="inherited">
   {groups.length === 1 ? (
     // One layer (Europe's, on a country page): the section heading already says what and how many, so it is
-    // the fold itself. A second heading «European Union · 8 resources» under it only repeated it (founder,
-    // 28 Nov 2026).
+    // the fold itself. A second heading «European Union · 8 resources» under it only repeated it.
     <details data-record-group class="record-fold" open>
       <summary class="flex min-h-(--spacing-target) cursor-pointer list-none items-center gap-3">
         <h2 id="inherited" data-layer class="scroll-mt-6 text-2xl font-bold" {...headingCount}>
@@ -37,7 +36,7 @@ const text = words(language);
     </details>
   ) : (
     // Several layers: the band folds from its own heading like every other section, and each layer still
-    // folds inside it (Sol, 28 Nov 2026).
+    // folds inside it.
     <details class="record-fold" open>
       <summary class="flex min-h-(--spacing-target) cursor-pointer list-none items-center gap-3">
         <h2 id="inherited" class="scroll-mt-6 text-2xl font-bold" {...headingCount}>

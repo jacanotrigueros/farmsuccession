@@ -9,7 +9,7 @@ import { addressesIn, hostOf, loadSourceTerms, refuses } from "../src/source-ter
 import type { SourceTerms } from "../src/types/source-terms.ts";
 
 /**
- * The site tells a reader, in six languages, that an organisation which does not want to appear can
+ * The site tells a reader that an organisation which does not want to appear can
  * ask to be taken out. These are what stands behind that sentence. A register nobody checks is a
  * promise nobody keeps, and the first time this came up the answer was to delete the record and the
  * trace of having looked along with it.

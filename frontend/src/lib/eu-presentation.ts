@@ -3,7 +3,7 @@
  *
  * A European record is written once, in English, on Europe's page, and every country page lists it among
  * what applies there. A Spanish reader on `/es/` met six cards in English in a page in Spanish, which reads
- * as a page that stopped half way (founder, 17 Nov 2026). These are translations of the card — a name a
+ * as a page that stopped half way. These are translations of the card — a name a
  * reader of that language would search for, and what the record offers — and nothing else: the record
  * page, its quotes and its official name stay as the source wrote them, and the card still names the
  * original under the translation.

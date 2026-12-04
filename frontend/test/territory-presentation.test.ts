@@ -383,7 +383,7 @@ test("the shared header follows its visible order at both breakpoints", () => {
 });
 
 test("each on-page index link keeps a full tap target even if its label is short", () => {
-  // Only records carry the strip now (founder, 28 Nov 2026); an Austrian record exercises its short links.
+  // Only records carry the strip now; an Austrian record exercises its short links.
   const austria = snapshots.find(({ data }) => "country" in data && data.country === "AT" && !("region" in data))!;
   const html = htmlAt(resourceUrl(austria.data.resources[0]!.id, "AT"));
   const index = /<nav\b[^>]*class="page-index border-y border-line bg-page"[^>]*>([\s\S]*?)<\/nav>/u.exec(html)?.[1] ?? "";
@@ -427,7 +427,7 @@ test("the active-status note remains only where an active resource one applies t
       assert.equal(
         html.includes(note),
         resource.status === "ACTIVE" && !resource.calls?.length && isAppliedFor(resource),
-        `${url}: keep the qualification when the active badge of something one applies to stands alone; dated calls speak for themselves, and tax or legal information has no call (Sol, review of 2.7.0)`,
+        `${url}: keep the qualification when the active badge of something one applies to stands alone; dated calls speak for themselves, and tax or legal information has no call`,
       );
     }
   }
@@ -498,7 +498,7 @@ test("every kind of page shows its sections in one order, the same in every coun
           : `/${layer.country.toLowerCase()}/${regionSlug(layer.country)}/${layer.level === "REGION" ? layer.region : layer.hub}/`;
     const seen = sectionOrder(htmlAt(route));
     const order = expected[layer.level]!.filter((id) => seen.includes(id));
-    assert.deepEqual(seen, order, `${route}: sections out of the shared order (founder, 28 Nov 2026: the order is the key)`);
+    assert.deepEqual(seen, order, `${route}: sections out of the shared order (the order is the key)`);
     checked++;
   }
   assert.ok(checked > 100, "the order is checked on every published page, not on a sample");
@@ -529,11 +529,7 @@ test("a sentence that counts records never repeats the noun the count brings", (
     for (const template of [...text.alsoApplies, ...text.euAppliesIn]) {
       for (const noun of text.record) {
         const said = template.replace("{count}", `2 ${noun}`);
-        assert.doesNotMatch(
-          said,
-          new RegExp(`${noun} ${noun}\\b`, "u"),
-          `${language}: «${said}» (Sol's review of coherence: «24 vermeldingen vermeldingen»)`,
-        );
+        assert.doesNotMatch(said, new RegExp(`${noun} ${noun}\\b`, "u"), `${language}: «${said}» («24 vermeldingen vermeldingen»)`);
       }
     }
   }
@@ -552,10 +548,7 @@ test("a record reads title, availability, what it offers, how to access, then th
       assert.ok(title >= 0 && offers > title && button > offers, `${url}: title, then what it offers, then the official button`);
       const steps = html.indexOf('id="access"');
       if (steps >= 0) {
-        assert.ok(
-          steps > offers && steps < button,
-          `${url}: the steps come before the way out to the official site (Sol's review of 72 records)`,
-        );
+        assert.ok(steps > offers && steps < button, `${url}: the steps come before the way out to the official site`);
         withSteps++;
       }
       const explained = html.indexOf(note);
@@ -573,7 +566,7 @@ test("several calls share one availability heading and each card leads with its 
       const html = htmlAt(resourceUrl(resource.id, "country" in data ? data.country : undefined));
       const headings = (html.match(/<h2 id="apply-title[^"]*"/gu) ?? []).length;
       if (!html.includes('id="apply-call-2"')) continue;
-      assert.equal(headings, 1, `${resource.id}: one heading for all its calls, not one per card (Sol: the Italian land bank asked twice)`);
+      assert.equal(headings, 1, `${resource.id}: one heading for all its calls, not one per card (the Italian land bank asked twice)`);
       checked++;
     }
   }
@@ -593,7 +586,7 @@ test("country, territory and EU pages fold every list of resources from its head
     assert.doesNotMatch(
       html,
       /<nav\b[^>]*class="page-index border-y border-line bg-page"[^>]*>\s*<div[^>]*>\s*<span/u,
-      `${route}: the strip shows links only, without a visible «On this page» label (founder, 28 Nov 2026)`,
+      `${route}: the strip shows links only, without a visible «On this page» label`,
     );
     for (const id of ["own", "inherited"]) {
       const at = html.indexOf(`aria-labelledby="${id}"`);
@@ -621,7 +614,7 @@ test("a country's EU list says what and how many once, not again in a second hea
     assert.equal(
       (section.match(/<h2\b/gu) ?? []).length + (section.match(/<h3\b[^>]*data-layer/gu) ?? []).length,
       1,
-      `${layer.country}: one heading over the EU list (founder: «Unión Europea · 8 recursos» repeated it)`,
+      `${layer.country}: one heading over the EU list («Unión Europea · 8 recursos» repeated it)`,
     );
   }
 });
@@ -631,14 +624,14 @@ test("the sections of a page alternate background in one regular rhythm", () => 
   assert.match(
     css,
     /main > section\.band:nth-last-of-type\(even\)\s*\{[^}]*background: var\(--color-card\)/u,
-    "counted from the last section, every other one is white, so a page ends on the tint above the white footer (founder, 28 Nov 2026)",
+    "counted from the last section, every other one is white, so a page ends on the tint above the white footer",
   );
   for (const route of ["es", "gr", "at", "eu"]) {
     const html = htmlAt(route);
     for (const [, classes] of html.matchAll(
       /<section\b[^>]*class="([^"]*)"[^>]*aria-labelledby="(?:territories|needs|own|inherited|countries|country-context|age-comparison|news|coverage)"/gu,
     )) {
-      assert.match(classes!, /\bband\b/u, `${route}: every section takes part in the alternation (founder, 28 Nov 2026)`);
+      assert.match(classes!, /\bband\b/u, `${route}: every section takes part in the alternation`);
       assert.doesNotMatch(classes!, /\bbg-/u, `${route}: a section's own background would break the alternation`);
     }
   }
@@ -646,17 +639,13 @@ test("the sections of a page alternate background in one regular rhythm", () => 
 
 test("a record alternates like every other page: white body, tinted sources above the white footer", () => {
   const html = htmlAt(resourceUrl("at-niederlassung-junglandwirte", "AT"));
-  assert.match(html, /<div class="band-card wrap grid/u, "the body with «who can use it» sits on white (founder, 28 Nov 2026)");
+  assert.match(html, /<div class="band-card wrap grid/u, "the body with «who can use it» sits on white");
   assert.match(html, /<section class="border-t border-line"[^>]*aria-labelledby="evidence"/u, "the sources sit on the page tint");
 });
 
 test("a grouping names its own members: Canarias lists islands, not autonomous communities", () => {
   const html = htmlAt("es/regiones/canarias");
-  assert.match(
-    html,
-    /id="territories"[^>]*>[\s\S]{0,400}Ayudas y recursos por isla/u,
-    "Canarias's selector says islands (Sol, 28 Nov 2026)",
-  );
+  assert.match(html, /id="territories"[^>]*>[\s\S]{0,400}Ayudas y recursos por isla/u, "Canarias's selector says islands");
   assert.doesNotMatch(html, /Ayudas y recursos por comunidad autónoma/u, "a grouping never borrows the country's level name");
   assert.match(htmlAt("es"), /Ayudas y recursos por comunidad autónoma/u, "Spain itself still lists autonomous communities");
 });
@@ -667,7 +656,7 @@ test("every band folds from its heading: other scopes as a whole, and the source
     assert.match(
       html,
       /<details class="record-fold"[^>]*open[^>]*>\s*<summary[^>]*>\s*<h2[^>]*id="coverage"/u,
-      `${route}: sources and dates fold (Sol, 28 Nov 2026)`,
+      `${route}: sources and dates fold`,
     );
   }
   assert.match(
@@ -684,7 +673,7 @@ test("every band folds from its heading: other scopes as a whole, and the source
 
 test("a page with folds ships the script that opens the one a link leads to", () => {
   for (const route of ["es/regiones/canarias", "es", "eu", resourceUrl("at-niederlassung-junglandwirte", "AT")]) {
-    assert.match(htmlAt(route), /<script[^>]*src="\/fold\.js"/u, `${route}: a jump to a folded section opens it (Sol, 28 Nov 2026)`);
+    assert.match(htmlAt(route), /<script[^>]*src="\/fold\.js"/u, `${route}: a jump to a folded section opens it`);
   }
 });
 
@@ -693,7 +682,7 @@ test("the strip and the first band never share a background, and the home page e
   assert.match(css, /main > nav\.page-index:has\(\+ section\.band:nth-last-of-type\(odd\)\)\s*\{[^}]*background: var\(--color-card\)/u);
   const home = htmlAt("");
   // The home page keeps its own bands, white hero then tinted countries, and its last band takes the same soft
-  // green so it ends on the tint above the white footer (Sol, 28 Nov 2026).
+  // green so it ends on the tint above the white footer.
   assert.match(home, /<section class="border-b border-line"[^>]*aria-labelledby="countries"/u);
   assert.doesNotMatch(
     home,

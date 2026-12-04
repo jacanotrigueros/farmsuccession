@@ -21,7 +21,7 @@ published as **yearly editions** of JSON files per EU / country / region.
 | `decisions/` | Why each rule is the way it is, and the evidence that decided it               |
 | `prompts/`   | The standard research process, used by any assistant or person                 |
 | `config/`    | Pinned public TLS intermediates for portals with incomplete certificate chains |
-| `reports/`   | Where the live checks write their full result; output, never committed         |
+| `reports/`   | Output of the live checks; only the runs in `reports/checks/` are committed    |
 | `src/`       | Production code only                                                           |
 | `src/types/` | Types generated from `schema/`, never edited by hand                           |
 | `scripts/`   | Development tooling                                                            |

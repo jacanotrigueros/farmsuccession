@@ -26,7 +26,8 @@ const europe = euTerritory();
 const countryOf = (place: string): string | undefined => (place === "/" || place === "/eu/" ? undefined : place.slice(1, -1).toUpperCase());
 
 /**
- * The European Union option leads to the EU layer's own page. Each country is named in the page's language, and, where its own name differs, that name
+ * The European Union option leads to the EU layer's own page. Each country is named in the page's language,
+ * and, where its own name differs, that name
  * follows on a quieter line: a reader looking for their own country recognises "Nederland" before they
  * translate it.
  */
@@ -52,12 +53,11 @@ const places: { href: string; label: string; own?: string; ownLanguage?: string;
 /**
  * The place a page belongs to is the longest one its path starts with: a region is inside its country.
  * A page that belongs to no place — the home page, which is the overview of every country, or a page
- * about the project — selects nothing and asks the reader to choose, rather than claiming Europe
- * (founder, 16 Nov 2026).
+ * about the project — selects nothing and asks the reader to choose, rather than claiming Europe.
  */
 const here = places.filter((place) => current.startsWith(place.href)).toSorted((a, b) => b.href.length - a.href.length)[0];
 // A territory's page passes its own scope, so «Search» keeps the territory the reader is in instead of
-// widening to the whole country (Sol's review of coherence, 28 Nov 2026).
+// widening to the whole country.
 const searchHref = search ?? searchPath("/", countryOf(here?.href ?? "/"));
 ---
 

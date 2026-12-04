@@ -183,7 +183,7 @@ export function europeanSearch({ q = "", selected = {} } = {}) {
 
 /**
  * The grouping a choice of territories amounts to, when it is exactly the regions of one (Canarias and its
- * seven islands): a search started from a grouping names it rather than the country (Sol, 28 Nov 2026).
+ * seven islands): a search started from a grouping names it rather than the country.
  * @param {string[]} places @param {{ name: string, regions: string[] }[]} [hubs] @returns {string | undefined}
  */
 export function scopeName(places, hubs = []) {
