@@ -10,6 +10,15 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.7.11 — 2026-12-04
+
+The aggregate analytics send less from the reader's browser.
+
+- Only the page path, the site's own search filters and the referring site are sent. Any other part of an address,
+  such as an email address or an advertising identifier in a link, and the path of the referring page, stay in the
+  browser.
+- The privacy notice in all twelve languages and the repository's privacy documents match what is collected.
+
 ## 2.7.10 — 2026-11-30
 
 The directory's aggregate analytics use public page titles and more informative

@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 
+import { FACETS } from "../public/search-scope.js";
+
 const client = readFileSync(new URL("../public/goatcounter-minimal.js", import.meta.url), "utf8");
 
 type Options = {
@@ -63,7 +65,7 @@ function run(options: Options = {}) {
   return { beacons, images };
 }
 
-test("sends page parameters and external referrer without search text or session", () => {
+test("sends the page with its filters and the referring site, without search text or session", () => {
   const { beacons, images } = run();
   assert.equal(beacons.length, 1);
   assert.equal(images.length, 0);
@@ -71,7 +73,7 @@ test("sends page parameters and external referrer without search text or session
   assert.equal(url.origin, "https://farmsuccession.goatcounter.com");
   assert.equal(url.pathname, "/count");
   assert.equal(url.searchParams.get("p"), "/es/recursos/test/?kind=GRANT");
-  assert.equal(url.searchParams.get("r"), "https://www.example.org/some/path?ref=newsletter");
+  assert.equal(url.searchParams.get("r"), "https://www.example.org");
   assert.equal(url.searchParams.get("ns"), "1");
   assert.equal(url.searchParams.get("t"), "Public page title");
   assert.deepEqual([...url.searchParams.keys()].sort(), ["ns", "p", "r", "rnd", "t"]);
@@ -113,16 +115,22 @@ test("sends only static multilingual page titles and tolerates a missing title",
   }
 });
 
-test("removes repeated and encoded search fields but keeps other parameters and external paths", () => {
+test("nothing in an address leaves the browser except the site's own filters", () => {
   const { beacons } = run({
     path: "/es/buscar/",
-    query: "?%71=private&q=secret&looking=private&kind=GRANT&kind=LAND&territory=ES%2FCM",
-    referrer: "https://example.org/news/article?source=report&q=secret&looking=private#secret",
+    query:
+      "?%71=private&q=secret&looking=private&kind=GRANT&kind=LAND&territory=ES%2Fla-palma&fbclid=private&email=private%40example.org&from=%2Fes%2Fbuscar%2F%3Fq%3Dsecret&status=private%40example.org",
+    referrer: "https://user:secret@search.example/private/article?p=secret&query=private#secret",
   });
   const url = new URL(beacons[0]!);
-  assert.equal(url.searchParams.get("p"), "/es/buscar/?kind=GRANT&kind=LAND&territory=ES%2FCM");
-  assert.equal(url.searchParams.get("r"), "https://example.org/news/article?source=report");
-  assert.doesNotMatch(url.href, /private|secret/u);
+  assert.equal(url.searchParams.get("p"), "/es/buscar/?kind=GRANT&kind=LAND&territory=ES%2Fla-palma");
+  assert.equal(url.searchParams.get("r"), "https://search.example", "a referring address can carry search text: only its site is sent");
+  assert.doesNotMatch(url.href, /private|secret|fbclid|email/u);
+});
+
+test("the filters the client keeps are the search's own", () => {
+  const listed = JSON.parse(/var FILTERS = (\[[^\]]*\])/u.exec(client)![1]!) as string[];
+  assert.deepEqual(listed, FACETS, "a new search filter must be added to the analytics client, or left out on purpose");
 });
 
 test("disabled analytics makes no request", () => {
