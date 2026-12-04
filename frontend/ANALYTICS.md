@@ -8,9 +8,9 @@ FarmSuccession measures pageviews and external referring sites without visitor p
 
 The first-party client sends only these parameters to the validated HTTPS GoatCounter `/count` endpoint:
 
-- `p`: current page pathname, plus the site's own search filters (`kind`, `status`, `openCalls`, `scope`, `profile`, `territory`, `country`) when their values are codes. Nothing else in the address is sent.
+- `p`: current page pathname, plus URL filter pairs that match checkboxes in that page's search form. See the 2.7.12 entry below.
 - `t`: static public page title from the build-time `og:title` metadata, if present; never a search query or reader input.
-- `r`: the origin of the external referring site, never its path or parameters.
+- `r`: on page load, the origin of the external referring site, never its path or parameters.
 - `ns=1`: suppresses session grouping for this request.
 - `rnd`: request-scoped random cache buster, not an identifier for a visitor.
 
@@ -262,3 +262,19 @@ to the search's.
 
 The account settings read that day: retention 400 days; Referrer, User-Agent and Country enabled; Individual
 pageviews, Sessions, Size, Region and Language disabled. The legal points above that remain open are not settled by this change.
+
+## Count search filter choices — 4 December 2026 (2.7.12)
+
+Only a search page contributes filters to `p`. The client matches each URL name and value against
+the checkboxes rendered in that page's search form and emits matching pairs once, in form order.
+Search text and every other URL parameter stay in the browser.
+
+After the search updates its address, it dispatches a local `searchchange` event. A changed filter
+selection counts as an ordinary pageview, under the same `p` format as a page load and without `r`.
+The client waits three seconds without a filter change and sends any pending count on `pagehide`.
+Typing does not schedule or delay a count. Clearing all filters cancels a pending count, and returning
+to the last counted selection before another one is counted avoids a repeat. The local event itself
+never goes to GoatCounter.
+
+The tests cover the outgoing request and check that national and European search pages render
+unique filter pairs. The account settings and legal assessment above still apply.

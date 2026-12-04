@@ -309,6 +309,7 @@ if (form && state && resultsList && everything && template && askBlock && filter
 
     if (push) {
       history.replaceState(null, "", `${location.pathname}${queryFromState({ q: term, selected }, scope.country)}`);
+      document.dispatchEvent(new Event("searchchange"));
     }
     show(recovery, false);
     show(notFound, false);

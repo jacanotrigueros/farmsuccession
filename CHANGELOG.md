@@ -10,6 +10,15 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.7.12 — 2026-12-04
+
+- GoatCounter counts filter selections made in the search after three seconds without a filter change,
+  or on leaving the page if a count is pending. The same filtered address labels a page load and a
+  change made inside the search. Only page loads carry the referring site.
+- Only filters offered by that search page can be counted. Free-text searches, invented filter values
+  and filter parameters on other pages stay in the browser.
+- The privacy notice in all twelve languages describes the updated measurement.
+
 ## 2.7.11 — 2026-12-04
 
 The aggregate analytics send less from the reader's browser.

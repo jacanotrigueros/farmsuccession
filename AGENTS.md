@@ -76,9 +76,12 @@ The rules, which are requirements rather than preferences:
 - **Aggregate audience measurement is intended; individual visitor tracking is not.**
   Reading published pages sets no analytics cookies or persistent browser identifiers.
   When `GOATCOUNTER_ENDPOINT` is configured, a first-party,
-  privacy-minimized GoatCounter client sends the page path, the site's own search filters
-  and the origin of the external referring site, and nothing else from either address.
-  No custom search events are collected. It explicitly disables sessions
+  privacy-minimized GoatCounter client sends the page path, the search filters
+  offered by that page's search form and the origin of the external referring site.
+  Search text and other URL parameters stay in the browser. Filter changes count as
+  pageviews after three seconds without a filter change, or on page hide if still pending.
+  Those counts omit the referrer and require a nonempty filter selection that differs
+  from the last count. It explicitly disables sessions
   (`ns=1`), and the GoatCounter account must not store individual pageviews.
   The analytics request still exposes the IP address and ordinary HTTP headers to
   the provider, which derives aggregate browser/OS and country statistics from them;
@@ -294,7 +297,7 @@ the other way round.
   are consulted, where external readers arrive from and how the public directory
   can improve. We do not want individual visitor profiles, persistent identifiers,
   identifiable journeys or session correlation. Optional minimized GoatCounter
-  measures aggregate pageviews and external referring origins without analytics
+  measures aggregate pageviews, search filter selections and external referring origins without analytics
   cookies or browser storage, with country and browser/OS totals derived from
   normal request metadata. The precise implementation and
   release gate are in `frontend/ANALYTICS.md` and `PRIVACY.md`, with original
