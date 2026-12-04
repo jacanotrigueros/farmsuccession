@@ -221,7 +221,7 @@ Before publishing as consent-exempt analytics, document:
 3. The actual dashboard settings, privacy disclosures in all supported languages and retention.
 4. A production-equivalent network capture verifying the complete `/count` request, no unnecessary parameters, no analytics cookies/storage writes and no duplicate pageviews.
 
-If these cannot be established, do not publish a release containing this change to master, or build with the endpoint unset. Do not describe it as legally certified banner-free solely on the basis of technical minimisation.
+Status on 4 December 2026: the third point is checked; the first two remain open. The maintainer has decided to publish with the endpoint set meanwhile. If they cannot be established, build with the endpoint unset. Do not describe it as legally certified banner-free solely on the basis of technical minimisation.
 
 ## Primary sources
 
@@ -261,4 +261,4 @@ own search filters with code-like values, and the origin of the referring site. 
 to the search's.
 
 The account settings read that day: retention 400 days; Referrer, User-Agent and Country enabled; Individual
-pageviews, Sessions, Size, Region and Language disabled. The legal release gate above is unchanged.
+pageviews, Sessions, Size, Region and Language disabled. The legal points above that remain open are not settled by this change.
