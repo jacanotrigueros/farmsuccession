@@ -18,7 +18,8 @@
     boxes.forEach(function (box) {
       if (query.getAll(box.name).includes(box.value)) filters.append(box.name, box.value);
     });
-    return filters.size ? pathname + "?" + filters.toString() : pathname;
+    var search = filters.toString();
+    return search ? pathname + "?" + search : pathname;
   }
 
   function externalReferrer() {
