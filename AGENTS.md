@@ -76,15 +76,13 @@ The rules, which are requirements rather than preferences:
 - **Aggregate audience measurement is intended; individual visitor tracking is not.**
   Reading published pages sets no analytics cookies or persistent browser identifiers.
   When `GOATCOUNTER_ENDPOINT` is configured, a first-party,
-  privacy-minimized GoatCounter client requests aggregate pageview counts and external
-  referring URLs, excluding search-text parameters (`q`, `looking`) and fragments.
+  privacy-minimized GoatCounter client sends the page path, the site's own search filters
+  and the origin of the external referring site, and nothing else from either address.
   No custom search events are collected. It explicitly disables sessions
   (`ns=1`), and the GoatCounter account must not store individual pageviews.
   The analytics request still exposes the IP address and ordinary HTTP headers to
-  the provider. Browser/OS and country-level aggregate statistics can be considered
-  from `User-Agent` and IP metadata, respectively, only with corresponding privacy
-  disclosures, provider settings and documented GDPR/ePrivacy safeguards; they are
-  not enabled merely by changing this repository. Language, screen size, regions
+  the provider, which derives aggregate browser/OS and country statistics from them;
+  those are account settings, and the privacy notice must match them. Language, screen size, regions
   and individual-level tracking remain out of scope. See `frontend/ANALYTICS.md`
   and `PRIVACY.md`. A page ships JavaScript only for something it actually
   carries. The audience is often on a phone on a rural connection. Tests over `dist/`
@@ -96,8 +94,8 @@ The rules, which are requirements rather than preferences:
   under `decisions/037`, a visitor may submit a native form to the named Formspree
   endpoint. Loading a page, typing, searching or editing never contacts that service.
   No other remote widget, script, CAPTCHA asset or background connection is permitted
-  on FarmSuccession pages. The only background analytics request is the optional,
-  minimized GoatCounter count requests. The provider-hosted CAPTCHA runs only
+  on FarmSuccession pages. The only background request is the optional, minimized
+  GoatCounter count. The provider-hosted CAPTCHA runs only
   after explicit form submission.
 - **Every enhancement sits on a page that is already complete.** Every record in scope
   is in the HTML before anything runs; the search field stays hidden until the index
@@ -297,9 +295,8 @@ the other way round.
   can improve. We do not want individual visitor profiles, persistent identifiers,
   identifiable journeys or session correlation. Optional minimized GoatCounter
   measures aggregate pageviews and external referring origins without analytics
-  cookies or browser storage; country and browser/OS dimensions derived from
-  normal request metadata are potential additions only after the provider settings,
-  transparency and legal safeguards are verified. The precise implementation and
+  cookies or browser storage, with country and browser/OS totals derived from
+  normal request metadata. The precise implementation and
   release gate are in `frontend/ANALYTICS.md` and `PRIVACY.md`, with original
   design context in `decisions/051`. Explicit form delivery is governed by
   `decisions/037`; an external confirmation page has the provider's own privacy
