@@ -189,7 +189,7 @@ export const founderStory = {
     originTitle: "Cum s-a schimbat ideea",
     freeTitle: "De ce accesul este gratuit",
     personal: [
-      "Sunt José Antonio Cano Trigueros și lucrez ca dezvoltator de software. Activitatea mea în tehnologie include un mediu care leagă produsele agricultorilor de consumatori. FarmSuccession este proiectul meu personal, independent de angajatorul meu.",
+      "Sunt José Antonio Cano Trigueros și lucrez ca dezvoltator de software. Activitatea mea în tehnologie include un mediu care leagă produsele agricultorilor de consumatori. FarmSuccession este proiectul meu personal.",
       "În timpul liber îngrijesc pomi fructiferi pe o parcelă mică și încerc să sprijin biodiversitatea, de exemplu cu adăposturi pentru insecte. Nu sunt fermier profesionist. Experiența aceasta mă apropie de anumite aspecte ale vieții la țară, dar este foarte diferită de administrarea unei ferme.",
     ],
     paragraphs: [
@@ -213,7 +213,7 @@ export const founderStory = {
     originTitle: "Jak zmieniał się pomysł",
     freeTitle: "Dlaczego dostęp jest bezpłatny",
     personal: [
-      "Nazywam się José Antonio Cano Trigueros i pracuję jako programista. W ramach pracy w branży technologicznej mam do czynienia z rozwiązaniami, dzięki którym produkty rolników trafiają do konsumentów. FarmSuccession to mój osobisty projekt, niezależny od mojego pracodawcy.",
+      "Nazywam się José Antonio Cano Trigueros i pracuję jako programista. W ramach pracy w branży technologicznej mam do czynienia z rozwiązaniami, dzięki którym produkty rolników trafiają do konsumentów. FarmSuccession to mój osobisty projekt.",
       "W wolnym czasie dbam o drzewa owocowe na niewielkiej działce i staram się wspierać różnorodność biologiczną, na przykład zapewniając owadom schronienie. Nie jestem zawodowym rolnikiem. Dzięki temu poznaję niektóre strony życia na wsi, choć to zupełnie inne doświadczenie niż prowadzenie gospodarstwa.",
     ],
     paragraphs: [
@@ -237,7 +237,7 @@ export const founderStory = {
     originTitle: "Πώς άλλαξε η αρχική ιδέα",
     freeTitle: "Γιατί η πρόσβαση είναι δωρεάν",
     personal: [
-      "Είμαι ο José Antonio Cano Trigueros και εργάζομαι ως προγραμματιστής λογισμικού. Στο πλαίσιο της δουλειάς μου στην τεχνολογία, εργάζομαι και σε ένα περιβάλλον που συνδέει τα προϊόντα των αγροτών με τους καταναλωτές. Το FarmSuccession είναι προσωπικό μου έργο, ανεξάρτητο από τον εργοδότη μου.",
+      "Είμαι ο José Antonio Cano Trigueros και εργάζομαι ως προγραμματιστής λογισμικού. Στο πλαίσιο της δουλειάς μου στην τεχνολογία, εργάζομαι και σε ένα περιβάλλον που συνδέει τα προϊόντα των αγροτών με τους καταναλωτές. Το FarmSuccession είναι προσωπικό μου έργο.",
       "Στον ελεύθερο χρόνο μου φροντίζω οπωροφόρα δέντρα σε ένα μικρό κτήμα και προσπαθώ να στηρίζω τη βιοποικιλότητα, για παράδειγμα με καταφύγια για έντομα. Δεν είμαι επαγγελματίας αγρότης. Η εμπειρία αυτή με φέρνει πιο κοντά σε ορισμένες πλευρές της ζωής στην ύπαιθρο, αλλά απέχει πολύ από τη διαχείριση μιας αγροτικής εκμετάλλευσης.",
     ],
     paragraphs: [
@@ -261,7 +261,7 @@ export const founderStory = {
     originTitle: "Hogyan változott az ötlet?",
     freeTitle: "Miért ingyenes a hozzáférés?",
     personal: [
-      "José Antonio Cano Trigueros vagyok, szoftverfejlesztőként dolgozom. A technológiai munkám része egy olyan felület, amelyen a gazdák termékei eljutnak a fogyasztókhoz. A FarmSuccession a saját projektem, a munkáltatómtól függetlenül működik.",
+      "José Antonio Cano Trigueros vagyok, szoftverfejlesztőként dolgozom. A technológiai munkám része egy olyan felület, amelyen a gazdák termékei eljutnak a fogyasztókhoz. A FarmSuccession a saját projektem.",
       "Szabadidőmben egy kis telken gyümölcsfákat gondozok, és igyekszem tenni a biológiai sokféleségért, például rovarbúvóhelyekkel. Nem vagyok hivatásos gazdálkodó. Így megismerem a vidéki élet néhány oldalát, de ez nagyon különbözik egy gazdaság működtetésétől.",
     ],
     paragraphs: [
@@ -285,7 +285,7 @@ export const founderStory = {
     originTitle: "Kako se ideja razvijala",
     freeTitle: "Zašto je pristup besplatan",
     personal: [
-      "Zovem se José Antonio Cano Trigueros i radim kao programer. Dio mojeg rada u tehnologiji odvija se u okruženju koje povezuje poljoprivrednike i njihove proizvode s potrošačima. FarmSuccession je moj osobni projekt, neovisan o mojem poslodavcu.",
+      "Zovem se José Antonio Cano Trigueros i radim kao programer. Dio mojeg rada u tehnologiji odvija se u okruženju koje povezuje poljoprivrednike i njihove proizvode s potrošačima. FarmSuccession je moj osobni projekt.",
       "U slobodno vrijeme brinem se o voćkama na maloj parceli i nastojim poduprijeti bioraznolikost, primjerice postavljanjem skloništa za kukce. Nisam profesionalni poljoprivrednik. To mi je iskustvo približilo neke strane života na selu, ali se uvelike razlikuje od vođenja poljoprivrednog gospodarstva.",
     ],
     paragraphs: [

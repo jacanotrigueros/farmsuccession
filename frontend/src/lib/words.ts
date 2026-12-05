@@ -3235,7 +3235,7 @@ const RO = {
   aboutTitle: "Despre proiect",
   stewardshipTitle: "Cine întreține directorul",
   stewardshipLead:
-    "José Antonio Cano Trigueros întreține FarmSuccession ca proiect personal, independent de angajatorul său. Proiectul nu reprezintă nicio administrație, niciun consorțiu și nicio organizație din director.",
+    "José Antonio Cano Trigueros întreține FarmSuccession ca proiect personal. Proiectul nu reprezintă nicio administrație, niciun consorțiu și nicio organizație din director.",
   aboutIntro:
     "Un director independent întreținut de José Antonio Cano Trigueros. Reunește resurse despre teren, finanțare, formare și consiliere pentru înființarea, preluarea sau transmiterea unei ferme. Organizațiile indicate în fișe gestionează cererile și serviciile.",
   overviewTitle: "Ce este acest proiect",
@@ -3666,7 +3666,7 @@ const EL = {
   aboutTitle: "Σχετικά με το έργο",
   stewardshipTitle: "Ποιος συντηρεί τον κατάλογο",
   stewardshipLead:
-    "Ο José Antonio Cano Trigueros συντηρεί το FarmSuccession ως προσωπικό έργο, ανεξάρτητο από τον εργοδότη του. Το έργο δεν εκπροσωπεί καμία δημόσια αρχή, κοινοπραξία ή οργάνωση που αναφέρεται στον κατάλογο.",
+    "Ο José Antonio Cano Trigueros συντηρεί το FarmSuccession ως προσωπικό έργο. Το έργο δεν εκπροσωπεί καμία δημόσια αρχή, κοινοπραξία ή οργάνωση που αναφέρεται στον κατάλογο.",
   aboutIntro:
     "Ένας ανεξάρτητος κατάλογος που συντηρεί ο José Antonio Cano Trigueros. Συγκεντρώνει πληροφορίες για αγροτική γη, χρηματοδότηση, κατάρτιση και συμβουλευτική για όσους θέλουν να ξεκινήσουν, να αναλάβουν ή να μεταβιβάσουν μια αγροτική εκμετάλλευση. Οι φορείς που αναφέρονται στις καταχωρίσεις διαχειρίζονται τις αιτήσεις και παρέχουν τις υπηρεσίες.",
   overviewTitle: "Τι είναι το FarmSuccession",
@@ -4120,7 +4120,7 @@ const PL = {
   aboutTitle: "O projekcie",
   stewardshipTitle: "Kto prowadzi katalog",
   stewardshipLead:
-    "José Antonio Cano Trigueros prowadzi FarmSuccession jako osobisty projekt, niezależny od swojego pracodawcy. Projekt nie reprezentuje żadnego urzędu, konsorcjum ani organizacji wymienionej w katalogu.",
+    "José Antonio Cano Trigueros prowadzi FarmSuccession jako osobisty projekt. Projekt nie reprezentuje żadnego urzędu, konsorcjum ani organizacji wymienionej w katalogu.",
   aboutIntro:
     "Niezależny katalog prowadzony przez José Antonio Cano Triguerosa. Zbiera informacje o ziemi rolnej, finansowaniu, szkoleniach i doradztwie przy zakładaniu, przejmowaniu lub przekazywaniu gospodarstwa. Wnioski rozpatrują i usługi świadczą organizacje wskazane w kartach.",
   overviewTitle: "Czym jest ten projekt",
@@ -4546,7 +4546,7 @@ const HU = {
   aboutTitle: "A projektről",
   stewardshipTitle: "Ki gondozza a gyűjteményt?",
   stewardshipLead:
-    "José Antonio Cano Trigueros saját projektjeként, a munkáltatójától függetlenül gondozza a FarmSuccessiont. A projekt nem képvisel semmilyen közigazgatási szervet, konzorciumot vagy a gyűjteményben szereplő szervezetet.",
+    "José Antonio Cano Trigueros saját projektjeként gondozza a FarmSuccessiont. A projekt nem képvisel semmilyen közigazgatási szervet, konzorciumot vagy a gyűjteményben szereplő szervezetet.",
   aboutIntro:
     "José Antonio Cano Trigueros független gyűjteménye. A gazdaságok indításához, átvételéhez vagy átadásához gyűjt össze termőfölddel, finanszírozással, képzéssel és szaktanácsadással kapcsolatos forrásokat. A kérelmeket és a szolgáltatásokat az adatlapokon megjelölt szervezetek kezelik.",
   overviewTitle: "Mi ez a projekt?",
@@ -4993,7 +4993,7 @@ const HR = {
   aboutTitle: "O projektu",
   stewardshipTitle: "Tko održava imenik",
   stewardshipLead:
-    "José Antonio Cano Trigueros održava FarmSuccession kao osobni projekt, neovisan o svojem poslodavcu. Projekt ne predstavlja nijedno javno tijelo, nijedan konzorcij niti ijednu organizaciju iz imenika.",
+    "José Antonio Cano Trigueros održava FarmSuccession kao osobni projekt. Projekt ne predstavlja nijedno javno tijelo, nijedan konzorcij niti ijednu organizaciju iz imenika.",
   aboutIntro:
     "Neovisni imenik koji održava José Antonio Cano Trigueros. Okuplja informacije o zemljištu, financiranju, osposobljavanju i savjetovanju za osnivanje, preuzimanje ili prijenos poljoprivrednog gospodarstva. Organizacije navedene u opisima obrađuju zahtjeve i pružaju usluge.",
   overviewTitle: "Što je ovaj projekt",
