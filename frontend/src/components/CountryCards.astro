@@ -40,7 +40,7 @@ const label = (own: number): string =>
   {countries.map((country) => (
     <li>
       <a href={country.href} class="card card-link flex h-full items-center gap-3 p-5 no-underline">
-        <img src={country.flag} alt="" width="36" height="27" class="h-7 w-9 shrink-0 rounded-xs border border-line object-cover" />
+        <img src={country.flag} alt="" width="36" height="27" class="h-7 w-9 shrink-0 rounded-md border border-line object-cover" />
         <span class="flex min-w-0 flex-1 flex-col">
           <span class="text-lg font-bold text-ink">{country.name}</span>
           <span class="meta">{label(country.own)}</span>

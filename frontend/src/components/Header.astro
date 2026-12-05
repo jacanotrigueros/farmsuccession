@@ -82,7 +82,7 @@ const searchHref = search ?? searchPath("/", countryOf(here?.href ?? "/"));
           <summary class="flex min-h-(--spacing-target) cursor-pointer list-none items-center justify-between gap-2 rounded-lg border border-line-strong bg-card px-3 font-bold text-brand-strong hover:border-brand">
             <span class="flex min-w-0 items-center gap-2">
               {here ? (
-                <img src={here.flag} alt="" width="24" height="18" class="h-4.5 w-6 shrink-0 rounded-xs border border-line object-cover" />
+                <img src={here.flag} alt="" width="24" height="18" class="h-4.5 w-6 shrink-0 rounded-sm border border-line object-cover" />
               ) : (
                 <Icon name={ICON.europe} aria-hidden="true" class="size-5 shrink-0 text-brand" />
               )}
@@ -104,7 +104,7 @@ const searchHref = search ?? searchPath("/", countryOf(here?.href ?? "/"));
                       alt=""
                       width="24"
                       height="18"
-                      class="h-4.5 w-6 shrink-0 rounded-xs border border-line object-cover"
+                      class="h-4.5 w-6 shrink-0 rounded-sm border border-line object-cover"
                     />
                     <span class="flex flex-col py-1 leading-tight">
                       {place.label}
