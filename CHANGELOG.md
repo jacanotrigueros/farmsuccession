@@ -10,6 +10,19 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.8.0 — 2026-12-06
+
+Beekeeping enters the edition through two ways in.
+
+- Austria: the national measure for starting beekeeping, converting to organic beekeeping and buying organic wax and
+  feed. The record says who can apply, the fixed amounts, the training required and where to apply.
+- Bavaria: "Imkern auf Probe", where a beekeeping association gives an interested person an experienced mentor so they
+  can try beekeeping before starting on their own.
+- Brandenburg's start-up grant for new beekeepers is not included: the ministry reserves the reuse of its texts, so it
+  waits for its consent.
+- Support for beekeepers who are already established (equipment, migratory beekeeping, laboratories) is not included;
+  the edition collects what helps someone enter, take over or transfer a holding.
+
 ## 2.7.14 — 2026-12-06
 
 The app icons use more of their square, and flags have rounder corners.
