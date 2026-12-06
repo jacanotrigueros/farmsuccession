@@ -5,7 +5,7 @@
     "country": "AT"
   },
   "language": "de",
-  "updatedOn": "2026-11-26",
+  "updatedOn": "2026-12-06",
   "context": [
     "Österreich hat einen nationalen GAP-Strategieplan 2023–2027. Die Agrarmarkt Austria wickelt Direktzahlungen und die Projektförderungen über die Digitale Förderplattform ab; bewilligende oder beratende Stellen der Niederlassungsprämie sind je Bundesland die Landesregierung (Kärnten, Oberösterreich, Salzburg, Steiermark, Tirol) oder die Landwirtschaftskammer (Burgenland, Niederösterreich, Vorarlberg, Wien).",
     "Die neun Bundesländer sind die regionalen Rechercheeinheiten. Jedes Land richtet eine eigene Landwirtschaftskammer ein; die Landwirtschaftskammer Österreich ist ein Dachverband. Bundesweite Maßnahmen gehören nicht in die Länderdateien, nur dort bewilligte Zuschläge, Landeszuschüsse und eigene Angebote.",
@@ -75,6 +75,11 @@
       "id": "at-national-training",
       "kinds": ["TRAINING"],
       "query": "Österreich landwirtschaftliche Ausbildung LFI Hofübergabe"
+    },
+    {
+      "id": "at-beekeeping-entry",
+      "kinds": ["FINANCIAL_SUPPORT"],
+      "query": "Österreich Imkerei Neueinstieg Förderung AMA 55-02 Neueinsteigende Bienenhaltung Merkblatt"
     }
   ],
   "leads": [
@@ -291,6 +296,17 @@
       "status": "ADMITTED",
       "resourceId": "at-niederlassung-junglandwirte",
       "checkedOn": "2026-11-24"
+    },
+    {
+      "id": "at-imkerei-neueinstieg",
+      "name": "55-02 Einstieg in die Bienenhaltung, Umstieg in die biologische Bienenhaltung, Biofuttermittel",
+      "url": "https://dfp.ama.at/foerderungen-fristen",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ADMITTED",
+      "resourceId": "at-imkerei-neueinstieg",
+      "reason": "Am 06.12.2026 gelesen: das Merkblatt der AMA (Neueinsteigende, Voraussetzungen, Pauschalbeträge, Antragsweg, Kontakt) und die Seite des BMLUK zur Sonderrichtlinie. Die Terminseite der AMA zeigt die Aufrufe erst im Browser und wird deshalb nicht als Quelle zitiert. Offen für den nächsten Durchgang: Am 06.12.2026 zeigte sie in einem Browser ohne Übersetzung für den Aufruf „Einstieg in die Bienenhaltung (55-02 FG 1 & 2)“ im Imkereijahr 2026/2027 die Einreichfrist vom 01.08.2026 bis 15.06.2027; als Aufruf mit Frist ist das noch nicht erfasst, weil der automatische Test die Seite nicht lesen kann. Nutzung: Hinweis auf CC BY 4.0 bei der AMA und Nachdruck mit Quellenangabe beim BMLUK, wie bei den übrigen Einträgen dieser Datei. Die Richtlinie und der Anhang III wurden nicht als Beleg zitiert.",
+      "foundBy": "at-beekeeping-entry",
+      "checkedOn": "2026-12-06"
     }
   ],
   "expectedInstruments": [
@@ -389,6 +405,11 @@
       "date": "2026-11-26",
       "by": "CLAUDE (claude-opus-5-5)",
       "summary": "Einträge zurückgezogen und Hinweise auf NOT_PUBLISHABLE gesetzt: Für ihre Quellen ist keine Nutzungserlaubnis erfasst (config/source-terms.json)."
+    },
+    {
+      "date": "2026-12-06",
+      "by": "CLAUDE (claude-sonnet-5-5)",
+      "summary": "Imkereiförderung ergänzt: Maßnahme 55-02 für den Neueinstieg in die Bienenhaltung aufgenommen. Die übrigen Maßnahmen der Sonderrichtlinie (Ausstattung, Wanderimkerei, Labore, Forschung) wurden nicht aufgenommen, weil sie bestehende Imkereien allgemein unterstützen und keinen Einstieg oder keine Übernahme betreffen."
     }
   ]
 }

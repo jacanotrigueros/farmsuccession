@@ -6,7 +6,7 @@
     "region": "bayern"
   },
   "language": "de",
-  "updatedOn": "2026-11-27",
+  "updatedOn": "2026-12-06",
   "context": [
     "Die Förderseiten des Staatsministeriums (stmelf.bayern.de) sind lesbar; Merkblätter liegen als PDF vor.",
     "Die Einkommensstützung für Junglandwirte wird bundesweit über den Mehrfachantrag gewährt und gehört auf die Länderebene Deutschland, nicht nach Bayern.",
@@ -79,6 +79,11 @@
       "id": "by-wuerzburg-familienberatung-2026",
       "kinds": ["ADVICE"],
       "query": "Ländliche Familienberatung Bistum Würzburg Hofübergabe aktuelle Beratung"
+    },
+    {
+      "id": "by-beekeeping-entry",
+      "kinds": ["ADVICE", "FINANCIAL_SUPPORT"],
+      "query": "Bayern Imkern auf Probe Patenschaft Imkerverein Neuimker Förderung Richtlinie Bienenhaltung Landesmaßnahmen"
     }
   ],
   "leads": [
@@ -278,6 +283,17 @@
       "status": "ADMITTED",
       "checkedOn": "2026-11-27",
       "resourceId": "bayern-erzdioezese-muenchen-baeuerliche-familienberatung"
+    },
+    {
+      "id": "bayern-imkern-auf-probe",
+      "name": "Imkern auf Probe: Patenschaften der Imkervereine in Bayern",
+      "url": "https://www.gesetze-bayern.de/Content/Document/BayVV_787_L_13956/true",
+      "kind": "ADVICE",
+      "status": "ADMITTED",
+      "resourceId": "bayern-imkern-auf-probe",
+      "reason": "Am 06.12.2026 gelesen: Nr. 3.3 der Richtlinie mit Gegenstand, Zuwendungsempfänger, Voraussetzungen, Festbetrag und Durchführungszeitraum. Die Richtlinie ist ein amtlicher Text der Staatskanzlei; das Impressum der Seite nennt keine Nutzungsbeschränkung. Offen: Wie eine Person einen Verein mit Patenschaftsangebot findet (Verzeichnis oder Merkblatt der zuständigen Stelle), und ob das Merkblatt der Landesanstalt weitere Angaben enthält; Seiten des Landesverbands und der Landesanstalt wurden nicht als Beleg zitiert, weil ihre Nutzungsbedingungen nicht gelesen sind.",
+      "foundBy": "by-beekeeping-entry",
+      "checkedOn": "2026-12-06"
     }
   ],
   "instrumentChecks": [
@@ -365,6 +381,11 @@
       "date": "2026-11-27",
       "by": "CLAUDE (claude-opus-5-5)",
       "summary": "Bäuerliche Familienberatung der Erzdiözese München und Freising nach deren Zustimmung aufgenommen."
+    },
+    {
+      "date": "2026-12-06",
+      "by": "CLAUDE (claude-sonnet-5-5)",
+      "summary": "Imkern auf Probe (Patenschaften der Imkervereine) als Beratungsangebot aufgenommen. Die übrigen Maßnahmen der Richtlinie (Belegstellen, Standbesuche, Schulen, Öko-Imkern, Hornissenbekämpfung) wurden nicht aufgenommen, weil sie bestehende Imkereien betreffen und keinen Einstieg."
     }
   ]
 }
