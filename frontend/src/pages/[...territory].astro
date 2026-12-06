@@ -122,6 +122,19 @@ const ungrouped = children.filter((child) => !isCountry || hubOf(child) === unde
 const groups = groupings
   .map((hub) => ({ hub, members: children.filter((child) => hubOf(child) === hub) }))
   .filter(({ members }) => members.length > 0);
+/**
+ * On a country page a territory with records of its own gets a card, and the ones that only inherit are
+ * folded into one list underneath. A grid of twenty regions each saying "no local resources" pushed the
+ * few that have some out of sight; folded, every territory stays one tap away from the same picker.
+ */
+const hasOwn = (place: Territory): boolean => place.data.resources.length > 0;
+const foldsEmpty = (place: Territory): boolean => isCountry && !hasOwn(place);
+const foldedTerritories = [
+  ...ungrouped.filter(foldsEmpty).map((child) => ({ child, grouping: undefined as string | undefined })),
+  ...groups.flatMap(({ hub, members }) =>
+    members.filter(foldsEmpty).map((child) => ({ child, grouping: hub.data.officialName as string | undefined })),
+  ),
+];
 
 /**
  * Aid to set up for the first time is what most readers of a country page came for, and in most countries it
@@ -462,11 +475,13 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
         </h2>
         <p class="mt-2 max-w-5xl text-muted">{showsInstall ? text.installTerritoriesLead : text.territoriesLead}</p>
         <div class="mt-6 grid gap-4">
-          {ungrouped.length > 0 && (
+          {ungrouped.filter((child) => !foldsEmpty(child)).length > 0 && (
             <ul class="territory-list grid grid-cols-1 gap-2 md:grid-cols-2">
-              {ungrouped.map((child) => (
-                <TerritoryCard child={child} language={language} withRecords={isCountry} />
-              ))}
+              {ungrouped
+                .filter((child) => !foldsEmpty(child))
+                .map((child) => (
+                  <TerritoryCard child={child} language={language} withRecords={isCountry} />
+                ))}
             </ul>
           )}
           {groups.map(({ hub, members }) => {
@@ -487,14 +502,31 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
                   </>
                 )}
                 {rest.length > 0 && <TerritoryDisclosure place={hub} language={language} resources={rest} />}
-                <ul class="territory-list mt-3 grid grid-cols-1 gap-2 md:grid-cols-2">
-                  {members.map((child) => (
-                    <TerritoryCard child={child} language={language} withRecords={isCountry} grouping={groupName} />
-                  ))}
-                </ul>
+                {members.filter((child) => !foldsEmpty(child)).length > 0 && (
+                  <ul class="territory-list mt-3 grid grid-cols-1 gap-2 md:grid-cols-2">
+                    {members
+                      .filter((child) => !foldsEmpty(child))
+                      .map((child) => (
+                        <TerritoryCard child={child} language={language} withRecords={isCountry} grouping={groupName} />
+                      ))}
+                  </ul>
+                )}
               </section>
             );
           })}
+          {foldedTerritories.length > 0 && (
+            <details class="empty-territories">
+              <summary class="inline-flex min-h-(--spacing-target) cursor-pointer list-none items-center gap-2 rounded-md px-1 font-bold text-brand-strong hover:bg-brand-tint">
+                <Icon name={ICON.chevronDown} aria-hidden="true" class="group-chevron size-5 shrink-0" />
+                {text.emptyTerritoriesSummary.replace("{count}", String(foldedTerritories.length))}
+              </summary>
+              <ul class="territory-list mt-3 grid grid-cols-1 gap-2 md:grid-cols-2">
+                {foldedTerritories.map(({ child, grouping }) => (
+                  <TerritoryCard child={child} language={language} withRecords={isCountry} grouping={grouping} />
+                ))}
+              </ul>
+            </details>
+          )}
         </div>
       </Fold>
     </section>
@@ -688,5 +720,14 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
     .territory-list > :global(li.territory:first-child) {
       border-top-width: 1px;
     }
+  }
+</style>
+
+<style>
+  details.empty-territories > summary::-webkit-details-marker {
+    display: none;
+  }
+  details.empty-territories[open] > summary :global(.group-chevron) {
+    transform: rotate(180deg);
   }
 </style>
