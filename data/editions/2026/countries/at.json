@@ -5,7 +5,7 @@
   "country": "AT",
   "metaDescription": "Wer in Österreich einen Hof übernimmt oder übergibt, findet die Niederlassungsprämie, die Zahlung für Junglandwirte und die Meldepflichten bei der SVS.",
   "officialName": "Österreich",
-  "published": "2026-11-27",
+  "published": "2026-12-06",
   "summary": "Informieren Sie sich über die Niederlassungsprämie und die ergänzende Zahlung für Junglandwirtinnen und Junglandwirte. Bei einer Hofübergabe finden Sie auch Hinweise der SVS zu den Meldepflichten.",
   "countryContext": {
     "consultedOn": "2026-11-19",
@@ -101,6 +101,20 @@
         "model": "gpt-6.2-sol",
         "promptVersion": "1.13.0",
         "processedAt": "2026-11-24"
+      },
+      {
+        "id": "claude-at-apiculture",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-5",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-06"
+      },
+      {
+        "id": "chatgpt-at-apiculture",
+        "tool": "CHATGPT",
+        "model": "gpt-6.2-sol",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-06"
       }
     ]
   },
@@ -622,6 +636,119 @@
       ],
       "generatorId": "chatgpt-3",
       "howToAccess": "Übernimmt der Anerbe unter mehreren Miterben den Erbhof, nimmt das Verlassenschaftsgericht die Erbteilung vor der Einantwortung von Amts wegen nach einer mündlichen Verhandlung vor."
+    },
+    {
+      "id": "at-imkerei-neueinstieg",
+      "name": "55-02 Einstieg in die Bienenhaltung, Umstieg in die biologische Bienenhaltung, Biofuttermittel",
+      "metaTitle": "Imkereiförderung in Österreich: AMA-Maßnahme 55-02",
+      "metaDescription": "Mit der Imkerei beginnen oder auf Bio umstellen? Hier finden Sie Voraussetzungen, Fördersätze und Antragsfristen der AMA-Maßnahme 55-02.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Agrarmarkt Austria",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Pauschale Förderung für das Neueinstiegspaket in die Bienenhaltung, konventionell oder biologisch. Das Paket gilt mit einem Pauschalbetrag von 1.250 Euro (konventionell) beziehungsweise 1.550 Euro (biologisch); davon werden 70 Prozent beziehungsweise 80 Prozent gefördert, also 875 Euro beziehungsweise 1.240 Euro. Dieselbe Maßnahme fördert auch den Umstieg auf die biologische Bienenhaltung und Biofuttermittel: Für rückstandsfreies oder biologisch zertifiziertes Wachs sind 30 Euro je Volk vorgesehen, für Biofuttermittel 15 Euro je Volk.",
+      "whoCanUseIt": "Für den Neueinstieg: natürliche Personen mit Niederlassung in Österreich, die höchstens 50 Jahre alt sind und nicht länger als 24 Monate Mitglied einer in der Imkerei tätigen Organisation. Sie müssen im Veterinärinformationssystem als Imker:in registriert sein, einen anerkannten Grundkurs mit mindestens 24 Bildungseinheiten besuchen (bei biologischer Bienenhaltung kommt ein Kurs mit 8 Bildungseinheiten hinzu) und beim Zahlungsantrag mindestens 5 Völker bewirtschaften. Der Neueinstieg kann nur einmal in Anspruch genommen werden. Auch eine Personenvereinigung kann die Neueinstiegsförderung beziehen, wenn eine ihrer Personen die Kriterien erfüllt und das Neueinstiegspaket angeschafft wurde. Für Wachs und Biofuttermittel gelten eigene Voraussetzungen, die das Merkblatt der AMA nennt.",
+      "howToAccess": "Der Förderantrag wird elektronisch über die Digitale Förderplattform der Agrarmarkt Austria gestellt; vorher ist eine Erstregistrierung bei der AMA nötig. Die Einreichfristen der Aufrufe für das Imkereijahr 2026/2027 zeigt der Kalender „Förderungen und Fristen“ der Plattform. Das Neueinstiegspaket wird erst nach der Förderantragstellung angeschafft.",
+      "accessUrl": "https://dfp.ama.at/home/",
+      "contactPoints": [
+        {
+          "channel": "EMAIL",
+          "label": "Imkereiförderung der Agrarmarkt Austria",
+          "value": "imkereifoerderung@ama.gv.at",
+          "sourceUrl": "https://dfp.ama.at/media/xnzfu5dt/merkblatt-55-02-biow-biof-neu_juli26_final.pdf"
+        }
+      ],
+      "instrumentType": "GRANT",
+      "purposes": ["FIRST_ESTABLISHMENT"],
+      "languages": ["de"],
+      "targetProfiles": ["NEW_ENTRANT"],
+      "interventionCodes": [
+        {
+          "code": "55-02",
+          "sourceUrl": "https://dfp.ama.at/aktuelle-informationen/2026/vorab-informationen-zur-imkereifoerderung-fuer-massnahmen-55-02-und-55-04-betreffend-imkereijahr-2027-01082026-31072027-vorbehaltlich-der-veroeffentlichung-der-sonderrichtlinie-2023-2027"
+        }
+      ],
+      "lastEvidenceDate": "2026-07-03",
+      "legalBasis": [
+        {
+          "title": "Sonderrichtlinie Imkereiförderung 2023-2027",
+          "sourceUrl": "https://www.bmluk.gv.at/themen/landwirtschaft/gemeinsame-agrarpolitik-foerderungen/nationaler-strategieplan/sektormassnahmen-einleitungstext-durch-recht-1/srl-imkereifoerderung-2023-2027.html"
+        }
+      ],
+      "notes": "Der Neueinstieg richtet sich an Personen, die erst in die Bienenhaltung einsteigen; die Förderung für Wachs und Biofuttermittel nennt das Merkblatt gesondert. Der Aufruf im Kalender zeigt dieselben Fristen für Neueinstieg sowie für Wachs und Biofuttermittel.",
+      "metrics": [
+        {
+          "measure": "AID_PER_BENEFICIARY_MAX",
+          "label": "Förderung des Neueinstiegspakets, konventionelle Bienenhaltung",
+          "value": 875,
+          "unit": "EUR",
+          "asOf": "2026-12-06",
+          "sourceUrl": "https://dfp.ama.at/media/xnzfu5dt/merkblatt-55-02-biow-biof-neu_juli26_final.pdf"
+        },
+        {
+          "measure": "AID_PER_BENEFICIARY_MAX",
+          "label": "Förderung des Neueinstiegspakets, biologische Bienenhaltung",
+          "value": 1240,
+          "unit": "EUR",
+          "asOf": "2026-12-06",
+          "sourceUrl": "https://dfp.ama.at/media/xnzfu5dt/merkblatt-55-02-biow-biof-neu_juli26_final.pdf"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bmluk.gv.at/themen/landwirtschaft/gemeinsame-agrarpolitik-foerderungen/nationaler-strategieplan/sektormassnahmen-einleitungstext-durch-recht-1/srl-imkereifoerderung-2023-2027.html",
+          "title": "Sonderrichtlinie Imkereiförderung 2023-2027 | BMLUK",
+          "consultedOn": "2026-12-06",
+          "quotes": [
+            "Sonderrichtlinie Imkereiförderung 2023-2027",
+            "Die Imkereiförderung wird über die Agrarmarkt Austria (AMA) abgewickelt.",
+            "Einstieg in die Bienenhaltung, Umstieg in die biologische Bienenhaltung, Biofuttermittel"
+          ]
+        },
+        {
+          "url": "https://dfp.ama.at/media/xnzfu5dt/merkblatt-55-02-biow-biof-neu_juli26_final.pdf",
+          "title": "Merkblatt: Einstieg in die Bienenhaltung, Umstieg in die biologische Bienenhaltung, Biofuttermittel",
+          "consultedOn": "2026-12-06",
+          "quotes": [
+            "muss in Österreich niedergelassen sein,",
+            "Eingangsdatum in der AMA) maximal 50 Jahre alt sein (bis 1 Tag vor dem 51.",
+            "nicht länger als 24 Monate Mitglied einer in der Imkerei tätigen Organisation und maximal",
+            "muss im Veterinärinformationssystem (= VIS) als Imker:in registriert sein und",
+            "(Online-) Kurs für biologische Bienenhaltung im Ausmaß von 8 BE zu",
+            "Es sind mindestens 5 Völker zum Zeitpunkt der Stellung des Zahlungsantrages zu",
+            "nur einmal in Anspruch nehmen,",
+            "Auch eine Personenvereinigung kann die Neueinstiegsförderung",
+            "Um elektronisch einen Förderantrag stellen zu können, muss zuvor eine Erstregistrierung",
+            "erst nach der Förderantragstellung angeschafft werden.",
+            "Pauschalbetrag € 1.250 € 1.550",
+            "Davon 70 % Förderung (konventionell) sowie 80 % Förderung (biologisch)",
+            "€ 875 € 1.240",
+            "Pauschalbetrag € 30 pro Volk € 15 pro Volk",
+            "Änderungen eines Projekts können per E-Mail (imkereifoerderung@ama.gv.at)"
+          ]
+        },
+        {
+          "url": "https://dfp.ama.at/aktuelle-informationen/2026/vorab-informationen-zur-imkereifoerderung-fuer-massnahmen-55-02-und-55-04-betreffend-imkereijahr-2027-01082026-31072027-vorbehaltlich-der-veroeffentlichung-der-sonderrichtlinie-2023-2027",
+          "title": "Vorab-Informationen zur Imkereiförderung für Maßnahmen 55-02 und 55-04 betreffend Imkereijahr 2027",
+          "consultedOn": "2026-12-06",
+          "quotes": [
+            "03.07.2026",
+            "Maßnahme 55-02",
+            "Mit Wirkung 01.08.2026 gibt es im Wesentlichen folgende Änderungen bei der Antragseinreichung:"
+          ]
+        },
+        {
+          "url": "https://dfp.ama.at/home/",
+          "title": "AMA Digitale Förderplattform",
+          "consultedOn": "2026-12-06",
+          "quotes": [
+            "Die Antragstellung auf der Digitalen Förderplattform (DFP) setzt eine Registrierung bei der Agrarmarkt Austria (AMA) voraus."
+          ]
+        }
+      ]
     }
   ],
   "news": [],
