@@ -22,6 +22,8 @@ Beekeeping enters the edition through two ways in.
   waits for its consent.
 - Support for beekeepers who are already established (equipment, migratory beekeeping, laboratories) is not included;
   the edition collects what helps someone enter, take over or transfer a holding.
+- Country pages: territories with no records of their own are folded into one list under the ones that have, so the few
+  territories with records are no longer buried in a grid of empty ones. Every territory is still one tap away.
 
 ## 2.7.14 — 2026-12-06
 
