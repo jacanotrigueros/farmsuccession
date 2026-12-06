@@ -160,7 +160,7 @@ const EN = {
   aboutTitle: "About this project",
   stewardshipTitle: "Who maintains it",
   stewardshipLead:
-    "José Antonio Cano Trigueros maintains FarmSuccession as a personal project, independent of his employer. It does not represent an administration, consortium or any organisation listed in the directory.",
+    "José Antonio Cano Trigueros maintains FarmSuccession as a personal project. It does not represent an administration, consortium or any organisation listed in the directory.",
   aboutIntro:
     "An independent directory maintained by José Antonio Cano Trigueros. It brings together land, funding, training and advice to start farming, take over a holding or hand one on. Applications and services are handled by the organisations linked in each record.",
   overviewTitle: "What this project is",
@@ -590,7 +590,7 @@ const ES = {
   aboutTitle: "Sobre el proyecto",
   stewardshipTitle: "Quién lo mantiene",
   stewardshipLead:
-    "José Antonio Cano Trigueros mantiene FarmSuccession como proyecto personal, independiente de su empleador. No representa a una administración, un consorcio ni a las organizaciones del directorio.",
+    "José Antonio Cano Trigueros mantiene FarmSuccession como proyecto personal. No representa a una administración, un consorcio ni a las organizaciones del directorio.",
   aboutIntro:
     "Directorio independiente mantenido por José Antonio Cano Trigueros. Reúne tierras, ayudas, formación y asesoramiento para incorporarse al campo, hacerse cargo de una explotación o traspasarla. Los trámites y servicios corresponden a las entidades enlazadas en cada ficha.",
   overviewTitle: "Qué es este proyecto",
@@ -1026,7 +1026,7 @@ const DE = {
   aboutTitle: "Über das Projekt",
   stewardshipTitle: "Wer es betreibt",
   stewardshipLead:
-    "José Antonio Cano Trigueros betreibt FarmSuccession als persönliches Projekt, unabhängig von seinem Arbeitgeber. Es vertritt weder eine Behörde noch ein Konsortium oder eine im Verzeichnis genannte Organisation.",
+    "José Antonio Cano Trigueros betreibt FarmSuccession als persönliches Projekt. Es vertritt weder eine Behörde noch ein Konsortium oder eine im Verzeichnis genannte Organisation.",
   aboutIntro:
     "Unabhängiges Verzeichnis, betreut von José Antonio Cano Trigueros. Es bündelt Flächen, Förderung, Ausbildung und Beratung für den Einstieg in die Landwirtschaft, die Übernahme eines Betriebs oder seine Übergabe. Zuständig für Anträge und Leistungen sind die in jedem Eintrag verlinkten Organisationen.",
   overviewTitle: "Was dieses Projekt ist",
@@ -1470,7 +1470,7 @@ const FR = {
   aboutTitle: "À propos du projet",
   stewardshipTitle: "Qui le maintient",
   stewardshipLead:
-    "José Antonio Cano Trigueros maintient FarmSuccession comme projet personnel, indépendant de son employeur. Le projet ne représente ni administration, ni consortium, ni organisme figurant dans l’annuaire.",
+    "José Antonio Cano Trigueros maintient FarmSuccession comme projet personnel. Le projet ne représente ni administration, ni consortium, ni organisme figurant dans l’annuaire.",
   aboutIntro:
     "Annuaire indépendant maintenu par José Antonio Cano Trigueros. Il rassemble des terres, des aides, des formations et des conseils pour s’installer, reprendre une exploitation ou transmettre la sienne. Les démarches relèvent des organismes indiqués dans chaque fiche.",
   overviewTitle: "Ce qu’est ce projet",
@@ -1916,7 +1916,7 @@ const IT = {
   aboutTitle: "Il progetto",
   stewardshipTitle: "Chi lo gestisce",
   stewardshipLead:
-    "José Antonio Cano Trigueros mantiene FarmSuccession come progetto personale, indipendente dal suo datore di lavoro. Non rappresenta amministrazioni, consorzi o organizzazioni presenti nel repertorio.",
+    "José Antonio Cano Trigueros mantiene FarmSuccession come progetto personale. Non rappresenta amministrazioni, consorzi o organizzazioni presenti nel repertorio.",
   aboutIntro:
     "Elenco indipendente curato da José Antonio Cano Trigueros. Raccoglie terreni, aiuti, formazione e consulenza per iniziare un’attività agricola, rilevare un’azienda o cedere la propria. Le domande e i servizi sono gestiti dagli enti indicati in ogni scheda.",
   overviewTitle: "Che cos’è questo progetto",
@@ -2357,7 +2357,7 @@ const PT = {
   aboutTitle: "Sobre o projeto",
   stewardshipTitle: "Quem o mantém",
   stewardshipLead:
-    "José Antonio Cano Trigueros mantém o FarmSuccession como projeto pessoal, independente da sua entidade empregadora. Não representa uma administração, um consórcio ou qualquer organização do diretório.",
+    "José Antonio Cano Trigueros mantém o FarmSuccession como projeto pessoal. Não representa uma administração, um consórcio ou qualquer organização do diretório.",
   aboutIntro:
     "Diretório independente mantido por José Antonio Cano Trigueros. Reúne terras, apoios, formação e aconselhamento para iniciar a atividade agrícola, assumir uma exploração ou transmitir a sua. As candidaturas e os serviços são tratados pelas entidades indicadas em cada ficha.",
   overviewTitle: "O que é este projeto",
@@ -2794,7 +2794,7 @@ const NL = {
   aboutTitle: "Over dit project",
   stewardshipTitle: "Wie het onderhoudt",
   stewardshipLead:
-    "José Antonio Cano Trigueros onderhoudt FarmSuccession als persoonlijk project, onafhankelijk van zijn werkgever. Het vertegenwoordigt geen overheid, consortium of organisatie uit de gids.",
+    "José Antonio Cano Trigueros onderhoudt FarmSuccession als persoonlijk project. Het vertegenwoordigt geen overheid, consortium of organisatie uit de gids.",
   aboutIntro:
     "Een onafhankelijke gids, onderhouden door José Antonio Cano Trigueros. Hier vindt u informatie over grond, financiering, opleiding en advies om te beginnen met boeren, een bedrijf over te nemen of over te dragen. Aanvragen en diensten lopen via de organisaties waarnaar elke vermelding verwijst.",
   overviewTitle: "Wat dit project is",
@@ -3235,7 +3235,7 @@ const RO = {
   aboutTitle: "Despre proiect",
   stewardshipTitle: "Cine întreține directorul",
   stewardshipLead:
-    "José Antonio Cano Trigueros întreține FarmSuccession ca proiect personal, independent de angajatorul său. Proiectul nu reprezintă nicio administrație, niciun consorțiu și nicio organizație din director.",
+    "José Antonio Cano Trigueros întreține FarmSuccession ca proiect personal. Proiectul nu reprezintă nicio administrație, niciun consorțiu și nicio organizație din director.",
   aboutIntro:
     "Un director independent întreținut de José Antonio Cano Trigueros. Reunește resurse despre teren, finanțare, formare și consiliere pentru înființarea, preluarea sau transmiterea unei ferme. Organizațiile indicate în fișe gestionează cererile și serviciile.",
   overviewTitle: "Ce este acest proiect",
@@ -3666,7 +3666,7 @@ const EL = {
   aboutTitle: "Σχετικά με το έργο",
   stewardshipTitle: "Ποιος συντηρεί τον κατάλογο",
   stewardshipLead:
-    "Ο José Antonio Cano Trigueros συντηρεί το FarmSuccession ως προσωπικό έργο, ανεξάρτητο από τον εργοδότη του. Το έργο δεν εκπροσωπεί καμία δημόσια αρχή, κοινοπραξία ή οργάνωση που αναφέρεται στον κατάλογο.",
+    "Ο José Antonio Cano Trigueros συντηρεί το FarmSuccession ως προσωπικό έργο. Το έργο δεν εκπροσωπεί καμία δημόσια αρχή, κοινοπραξία ή οργάνωση που αναφέρεται στον κατάλογο.",
   aboutIntro:
     "Ένας ανεξάρτητος κατάλογος που συντηρεί ο José Antonio Cano Trigueros. Συγκεντρώνει πληροφορίες για αγροτική γη, χρηματοδότηση, κατάρτιση και συμβουλευτική για όσους θέλουν να ξεκινήσουν, να αναλάβουν ή να μεταβιβάσουν μια αγροτική εκμετάλλευση. Οι φορείς που αναφέρονται στις καταχωρίσεις διαχειρίζονται τις αιτήσεις και παρέχουν τις υπηρεσίες.",
   overviewTitle: "Τι είναι το FarmSuccession",
@@ -4120,7 +4120,7 @@ const PL = {
   aboutTitle: "O projekcie",
   stewardshipTitle: "Kto prowadzi katalog",
   stewardshipLead:
-    "José Antonio Cano Trigueros prowadzi FarmSuccession jako osobisty projekt, niezależny od swojego pracodawcy. Projekt nie reprezentuje żadnego urzędu, konsorcjum ani organizacji wymienionej w katalogu.",
+    "José Antonio Cano Trigueros prowadzi FarmSuccession jako osobisty projekt. Projekt nie reprezentuje żadnego urzędu, konsorcjum ani organizacji wymienionej w katalogu.",
   aboutIntro:
     "Niezależny katalog prowadzony przez José Antonio Cano Triguerosa. Zbiera informacje o ziemi rolnej, finansowaniu, szkoleniach i doradztwie przy zakładaniu, przejmowaniu lub przekazywaniu gospodarstwa. Wnioski rozpatrują i usługi świadczą organizacje wskazane w kartach.",
   overviewTitle: "Czym jest ten projekt",
@@ -4546,7 +4546,7 @@ const HU = {
   aboutTitle: "A projektről",
   stewardshipTitle: "Ki gondozza a gyűjteményt?",
   stewardshipLead:
-    "José Antonio Cano Trigueros saját projektjeként, a munkáltatójától függetlenül gondozza a FarmSuccessiont. A projekt nem képvisel semmilyen közigazgatási szervet, konzorciumot vagy a gyűjteményben szereplő szervezetet.",
+    "José Antonio Cano Trigueros saját projektjeként gondozza a FarmSuccessiont. A projekt nem képvisel semmilyen közigazgatási szervet, konzorciumot vagy a gyűjteményben szereplő szervezetet.",
   aboutIntro:
     "José Antonio Cano Trigueros független gyűjteménye. A gazdaságok indításához, átvételéhez vagy átadásához gyűjt össze termőfölddel, finanszírozással, képzéssel és szaktanácsadással kapcsolatos forrásokat. A kérelmeket és a szolgáltatásokat az adatlapokon megjelölt szervezetek kezelik.",
   overviewTitle: "Mi ez a projekt?",
@@ -4993,7 +4993,7 @@ const HR = {
   aboutTitle: "O projektu",
   stewardshipTitle: "Tko održava imenik",
   stewardshipLead:
-    "José Antonio Cano Trigueros održava FarmSuccession kao osobni projekt, neovisan o svojem poslodavcu. Projekt ne predstavlja nijedno javno tijelo, nijedan konzorcij niti ijednu organizaciju iz imenika.",
+    "José Antonio Cano Trigueros održava FarmSuccession kao osobni projekt. Projekt ne predstavlja nijedno javno tijelo, nijedan konzorcij niti ijednu organizaciju iz imenika.",
   aboutIntro:
     "Neovisni imenik koji održava José Antonio Cano Trigueros. Okuplja informacije o zemljištu, financiranju, osposobljavanju i savjetovanju za osnivanje, preuzimanje ili prijenos poljoprivrednog gospodarstva. Organizacije navedene u opisima obrađuju zahtjeve i pružaju usluge.",
   overviewTitle: "Što je ovaj projekt",

@@ -10,6 +10,16 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.7.14 — 2026-12-06
+
+The app icons use more of their square, and flags have rounder corners.
+
+- On the home screen and wherever the app icons appear, the mark fills 95% of the width. The drawing, its
+  colours and the maskable icon are unchanged.
+- Flags in the country cards, the place selector, page titles and records have rounded corners.
+- The founder text in all twelve languages no longer carries the clause about an employer.
+- Site data does not change.
+
 ## 2.7.13 — 2026-12-04
 
 The verification and publishing workflows now use actions that run on Node.js 24.
