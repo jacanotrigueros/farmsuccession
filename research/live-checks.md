@@ -148,6 +148,6 @@ historical accounts and are not regenerated.
 
 <!-- source-series:start -->
 
-As of 2026-12-06, the committed source-check series holds 525 runs on 20 UTC days (2026-10-08 to 2026-12-06), observing 1150 distinct URLs: 840 HEALTHY, 269 FLAKY, 16 UNREACHABLE, 3 GONE and 22 NEW. Of those, 1088 are still cited by the current corpus: 819 HEALTHY, 236 FLAKY, 13 UNREACHABLE, 1 GONE and 19 NEW; 62 no longer cited URLs remain in the history. All cited pages have been checked at least once for 85 of 159 territories that cite evidence; 90 territories cite none. Checked includes UNCHECKED outcomes and does not mean a page was successfully read. These verdicts follow decision 025; they do not establish current availability.
+As of 2026-12-06, the committed source-check series holds 528 runs on 20 UTC days (2026-10-08 to 2026-12-06), observing 1150 distinct URLs: 839 HEALTHY, 270 FLAKY, 16 UNREACHABLE, 3 GONE and 22 NEW. Of those, 1085 are still cited by the current corpus: 818 HEALTHY, 234 FLAKY, 13 UNREACHABLE, 1 GONE and 19 NEW; 65 no longer cited URLs remain in the history. All cited pages have been checked at least once for 86 of 158 territories that cite evidence; 91 territories cite none. Checked includes UNCHECKED outcomes and does not mean a page was successfully read. These verdicts follow decision 025; they do not establish current availability.
 
 <!-- source-series:end -->
