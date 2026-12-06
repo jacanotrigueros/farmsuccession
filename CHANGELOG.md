@@ -10,6 +10,16 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.8.1 — 2026-12-06
+
+A correction: three records leave the edition until their owner agrees to their use.
+
+- Brandenburg's start-up grant for young farmers and its subsidised advice on handing over a holding, and the
+  matching Berlin record of the joint start-up grant, rested only on pages of the Brandenburg agriculture ministry.
+  Its legal notice reserves any other use of its contents to the ministry's prior consent, so the records are
+  withdrawn and the Brandenburg and Berlin pages say plainly that state-level aid is not listed in this edition.
+- The Flächenplattform, the project guidance and the public leasing records of Brandenburg are unchanged.
+
 ## 2.8.0 — 2026-12-06
 
 Beekeeping enters the edition through two ways in.
