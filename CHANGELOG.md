@@ -10,6 +10,11 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.8.2 — 2026-12-06
+
+A correction: the Flächenplattform record of Brandenburg no longer quotes the live counter of ads on its page.
+The counter changes with every visit and no text of the record relied on it.
+
 ## 2.8.1 — 2026-12-06
 
 A correction: three records leave the edition until their owner agrees to their use.
