@@ -4,26 +4,18 @@
   "edition": "2026",
   "country": "DE",
   "region": "brandenburg",
-  "metaTitle": "Hofnachfolge in Brandenburg: Förderung und Flächen",
-  "metaDescription": "Wer in Brandenburg einen Hof gründen oder übernehmen will, findet Infos zur Niederlassungsbeihilfe, zur Flächenvermittlung und zu Landpachtangeboten.",
+  "metaTitle": "Hofnachfolge in Brandenburg: Beratung und Flächen",
+  "metaDescription": "Wer in Brandenburg einen Hof gründen oder übernehmen will, findet Infos zur Gründungsberatung, zur Flächenvermittlung und zu Landpachtangeboten.",
   "officialName": "Brandenburg",
-  "published": "2026-11-25",
-  "summary": "Brandenburg bietet eine laufend beantragbare Niederlassungsbeihilfe für Junglandwirtinnen und Junglandwirte, Flächenvermittlung und öffentliche Pachtangebote. Für Gründung und Hofübernahme gibt es zudem Projektbegleitung sowie geförderte Beratung, die auch die Betriebsabgabe umfasst.",
+  "published": "2026-12-06",
+  "summary": "Für Gründung und Hofübernahme in Brandenburg gibt es Projektbegleitung, eine Flächenvermittlung und öffentliche Pachtangebote.",
   "coverage": {
     "status": "PARTIAL",
-    "note": "Landesförderung, Flächenzugang sowie Beratung für Übernahme und Abgabe wurden anhand aktueller Betreiberseiten geprüft. Eigenständige Angebote aller Landkreise und Gemeinden sind nicht abschließend erfasst.",
+    "note": "Flächenzugang und Gründungsberatung wurden anhand aktueller Betreiberseiten geprüft. Die Landesförderungen für Junglandwirtinnen und Junglandwirte sowie für Beratung sind hier derzeit nicht aufgeführt. Eigenständige Angebote aller Landkreise und Gemeinden sind nicht abschließend erfasst.",
     "methods": [
       {
         "method": "OFFICIAL_PORTAL",
         "detail": "https://eler.brandenburg.de/eler/de/foerderung/foerderperiode-20232027/"
-      },
-      {
-        "method": "OFFICIAL_PORTAL",
-        "detail": "https://mleuv.brandenburg.de/mleuv/de/"
-      },
-      {
-        "method": "WEB_SEARCH",
-        "detail": "site:mleuv.brandenburg.de Niederlassungsbeihilfe Junglandwirte"
       },
       {
         "method": "WEB_SEARCH",
@@ -32,10 +24,6 @@
       {
         "method": "WEB_SEARCH",
         "detail": "Brandenburg Hofübergabe Beratung Bauernverband Familienberatung 2026"
-      },
-      {
-        "method": "WEB_SEARCH",
-        "detail": "site:mleuv.brandenburg.de Begleitung bei Betriebsübernahme und Betriebsabgabe Beratungssteckbrief Brandenburg"
       },
       {
         "method": "KNOWN_SOURCE",
@@ -80,91 +68,17 @@
         "model": "gpt-6.1-sol",
         "promptVersion": "1.13.0",
         "processedAt": "2026-11-20"
+      },
+      {
+        "id": "claude-withhold-brandenburg",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-5",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-06"
       }
     ]
   },
   "resources": [
-    {
-      "id": "brandenburg-niederlassungsbeihilfe-junglandwirte",
-      "name": "Niederlassungsbeihilfe für Junglandwirtinnen und Junglandwirte",
-      "metaTitle": "Niederlassungsbeihilfe für Junglandwirte in Brandenburg",
-      "kind": "FINANCIAL_SUPPORT",
-      "status": "ACTIVE",
-      "scope": {
-        "level": "REGIONAL"
-      },
-      "operator": "Land Brandenburg, Ministerium für Land- und Ernährungswirtschaft, Umwelt und Verbraucherschutz",
-      "operatorType": "PUBLIC",
-      "whatItOffers": "Ein Zuschuss von 75.000 Euro unterstützt die erstmalige Niederlassung durch Gründung, Kauf oder inner- beziehungsweise außerfamiliäre Übernahme eines landwirtschaftlichen Betriebs.",
-      "whoCanUseIt": "Junglandwirtinnen und Junglandwirte bis einschließlich 40 Jahre bei der ersten Antragstellung. Die erste Niederlassung, berufliche Fähigkeiten und gegebenenfalls die wirksame Kontrolle über die antragstellende Gesellschaft sind nachzuweisen.",
-      "howToAccess": "Den vollständigen Antrag innerhalb von 36 Monaten nach der ersten Niederlassung über die Internetantragstellung Projektförderung des LELF einreichen. Anträge sind kontinuierlich möglich; die ILB entscheidet über die Bewilligung. Der angekündigte Auswahlstichtag ist keine Antragsfrist.",
-      "accessUrl": "https://mleuv.brandenburg.de/mleuv/de/service/foerderung/landwirtschaft/niederlassungsbeihilfe-junglandwirte/",
-      "instrumentType": "GRANT",
-      "purposes": ["FIRST_ESTABLISHMENT", "TRANSFER"],
-      "calls": [
-        {
-          "name": "Kontinuierliche Antragstellung 2026",
-          "state": "OPEN",
-          "sourceUrl": "https://mleuv.brandenburg.de/mleuv/de/service/foerderung/landwirtschaft/niederlassungsbeihilfe-junglandwirte/"
-        }
-      ],
-      "languages": ["de"],
-      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT", "SUCCESSOR"],
-      "implements": [
-        {
-          "resourceId": "eu-cap-strategic-plans",
-          "named": "EL-0501-02",
-          "sourceUrl": "https://mleuv.brandenburg.de/sixcms/media.php/9/RL-Niederlassungsbeihilfe-JLW.pdf"
-        }
-      ],
-      "notPublished": [
-        {
-          "question": "CONTACT_CHANNEL",
-          "sourceUrl": "https://mleuv.brandenburg.de/mleuv/de/service/foerderung/landwirtschaft/niederlassungsbeihilfe-junglandwirte/"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://mleuv.brandenburg.de/mleuv/de/service/foerderung/landwirtschaft/niederlassungsbeihilfe-junglandwirte/",
-          "title": "Niederlassungsbeihilfe-Junglandwirte | MLEUV",
-          "consultedOn": "2026-09-29",
-          "quotes": [
-            "Der Zuschuss beträgt 75.000 Euro",
-            "höchstens 40 Jahren",
-            "innerhalb von 36 Monaten",
-            "Eine kontinuierliche Antragstellung ist möglich.",
-            "über das digitale Antragssystem",
-            "Bewilligungsbehörde ist die Investitionsbank des Landes Brandenburg",
-            "Richtlinie über die Gewährung von Niederlassungsbeihilfen für Junglandwirtinnen und Junglandwirte im Land Brandenburg und Berlin (Junglandwirte-Richtlinie)"
-          ],
-          "verification": {
-            "checkedOn": "2026-11-24",
-            "method": "BROWSER"
-          }
-        },
-        {
-          "url": "https://mleuv.brandenburg.de/sixcms/media.php/9/RL-Niederlassungsbeihilfe-JLW.pdf",
-          "title": "Richtlinie Niederlassungsbeihilfe Junglandwirte (PDF, MLEUV Brandenburg)",
-          "consultedOn": "2026-11-25",
-          "quotes": [
-            "dem GAP-Strategieplan für die Bundesrepublik Deutschland (Interventionscode EL-0501-02)",
-            "Der Zuschuss beträgt 75.000 Euro pro Zuwendungsempfangenden und wird in drei gleichgroßen Tranchen (25.000 Euro) innerhalb von drei Jahren ab dem Zeitpunkt der Bewilligung ausgezahlt."
-          ]
-        }
-      ],
-      "notes": "Die Ministeriumsseite bezeichnet die Richtlinie ausdrücklich als gemeinsame Richtlinie für Brandenburg und Berlin. Informationsseite und Antragsweg sind daher dieselben wie in Berlin, wo dieselbe Beihilfe für Berliner Betriebsstätten verzeichnet ist.",
-      "generatorId": "claude-1",
-      "metrics": [
-        {
-          "measure": "AID_PER_BENEFICIARY_BASE",
-          "label": "Niederlassungsbeihilfe je Zuwendungsempfangenden",
-          "value": 75000,
-          "unit": "EUR",
-          "asOf": "2023-08-22",
-          "sourceUrl": "https://mleuv.brandenburg.de/sixcms/media.php/9/RL-Niederlassungsbeihilfe-JLW.pdf"
-        }
-      ]
-    },
     {
       "id": "brandenburg-flaechenplattform",
       "name": "Flächenplattform Nachhaltige Landwirtschaft Brandenburg",
@@ -310,77 +224,6 @@
       "generatorId": "chatgpt-2"
     },
     {
-      "id": "brandenburg-beratungsfoerderung-betriebsuebergabe",
-      "name": "Förderung von Beratungsdienstleistungen zur Betriebsübernahme und Betriebsabgabe",
-      "metaTitle": "Betriebsübernahme in Brandenburg: Beratungsförderung",
-      "kind": "FINANCIAL_SUPPORT",
-      "status": "ACTIVE",
-      "scope": {
-        "level": "REGIONAL"
-      },
-      "operator": "Land Brandenburg, Ministerium für Land- und Ernährungswirtschaft, Umwelt und Verbraucherschutz",
-      "operatorType": "PUBLIC",
-      "whatItOffers": "Bezuschusste Beratung umfasst ausdrücklich die inner- und außerfamiliäre Übernahme und Abgabe landwirtschaftlicher oder gartenbaulicher Betriebe. Die Richtlinie fördert 90 Prozent der förderfähigen Beratungskosten.",
-      "whoCanUseIt": "Landwirtschaftliche und gartenbauliche Betriebe in Brandenburg als Endbegünstigte; den Förderantrag stellen anerkannte Beratungskräfte.",
-      "howToAccess": "Eine anerkannte Beratungskraft für Betriebsübernahme oder -abgabe auswählen und die Fördervoraussetzungen vor Beratungsbeginn klären. Die Beratungskraft stellt den Antrag online beim LELF; die Beratung darf erst nach Bewilligung beginnen.",
-      "accessUrl": "https://mleuv.brandenburg.de/mleuv/de/service/foerderung/landwirtschaft/foerderung-von-beratungsdienstleistungen/",
-      "instrumentType": "GRANT",
-      "purposes": ["TRANSFER", "RETIREMENT_SUCCESSION"],
-      "calls": [
-        {
-          "name": "Fortlaufende Antragstellung ab Januar 2026",
-          "state": "OPEN",
-          "opens": "2026-01-01",
-          "sourceUrl": "https://mleuv.brandenburg.de/mleuv/de/service/foerderung/landwirtschaft/foerderung-von-beratungsdienstleistungen/"
-        }
-      ],
-      "languages": ["de"],
-      "targetProfiles": ["SUCCESSOR", "TRANSFEROR"],
-      "notPublished": [
-        {
-          "question": "AMOUNT_PER_BENEFICIARY",
-          "sourceUrl": "https://mleuv.brandenburg.de/mleuv/de/service/foerderung/landwirtschaft/foerderung-von-beratungsdienstleistungen/"
-        },
-        {
-          "question": "CONTACT_CHANNEL",
-          "sourceUrl": "https://mleuv.brandenburg.de/mleuv/de/service/foerderung/landwirtschaft/foerderung-von-beratungsdienstleistungen/"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://mleuv.brandenburg.de/mleuv/de/service/foerderung/landwirtschaft/foerderung-von-beratungsdienstleistungen/",
-          "title": "Förderung von Beratungsdienstleistungen | MLEUV",
-          "consultedOn": "2026-09-29",
-          "quotes": [
-            "Ab dem 1. Januar 2026 können fortlaufend Anträge",
-            "Die Antragstellung erfolgt durch die anerkannten Beratungsfachkräfte.",
-            "Zuwendungsfähig sind 90 Prozent",
-            "Die Beratungen dürfen erst nach der Bewilligung"
-          ],
-          "verification": {
-            "checkedOn": "2026-11-24",
-            "method": "BROWSER"
-          }
-        },
-        {
-          "url": "https://mleuv.brandenburg.de/sixcms/media.php/9/Anlage1-Beratungssteckbriefe.pdf",
-          "title": "Anlage 1: Beratungssteckbriefe",
-          "consultedOn": "2026-09-29",
-          "quotes": [
-            "Begleitung bei Betriebsübernahme und Betriebsabgabe",
-            "gartenbaulichen Betriebes in Brandenburg",
-            "Begleitung bei der Hofsuche / Nachfolgesuche"
-          ],
-          "verification": {
-            "checkedOn": "2026-11-24",
-            "method": "BROWSER"
-          }
-        }
-      ],
-      "notes": "Der Zuschuss wird an anerkannte Beratungskräfte ausgezahlt, während Betriebe eine bezuschusste Beratung erhalten. Der Beraterfinder ist ein Zugangsweg zu diesem Instrument, keine zusätzliche Förderung.",
-      "generatorId": "chatgpt-2"
-    },
-    {
       "id": "brandenburg-bbg-landpacht",
       "name": "Landpachtangebote der Brandenburgischen Boden Gesellschaft",
       "metaTitle": "Landpacht in Brandenburg: Angebote der BBG",
@@ -438,7 +281,6 @@
   "news": [],
   "limitations": [
     "Die Kreis- und Gemeindeebene wurde nicht vollständig auf eigene Vermittlungs- und Beratungsangebote geprüft.",
-    "Die gemeinsame Förderseite für Brandenburg und Berlin erfordert bei der Integration eine Prüfung, ob die Niederlassungsbeihilfe in beiden Geschwisterdateien als dasselbe Instrument doppelt erscheint.",
-    "Für die fortlaufenden Antragsverfahren wird kein erfundener Schlusstag angegeben; der nächste Auswahlstichtag der Niederlassungsbeihilfe ist keine Antragsfrist."
+    "Landesförderungen wie die Niederlassungsbeihilfe und die geförderte Beratung sind in dieser Ausgabe nicht aufgeführt; Angaben dazu stehen bei den zuständigen Stellen des Landes."
   ]
 }

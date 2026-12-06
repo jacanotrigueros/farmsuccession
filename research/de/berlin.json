@@ -1,8 +1,12 @@
 {
   "schemaVersion": "1.0.0",
-  "territory": { "level": "REGION", "country": "DE", "region": "berlin" },
+  "territory": {
+    "level": "REGION",
+    "country": "DE",
+    "region": "berlin"
+  },
   "language": "de",
-  "updatedOn": "2026-10-29",
+  "updatedOn": "2026-12-06",
   "context": [
     "Berlin ist ein Stadtstaat: die landwirtschaftlichen Flächen der landeseigenen Stadtgüter liegen überwiegend in Brandenburg.",
     "Die aktuelle Betreiberseite ist lesbar und verortet die rund 17.000 Hektar bewirtschaftete Fläche der Berliner Stadtgüter in Brandenburg.",
@@ -39,18 +43,17 @@
       "name": "Niederlassungsbeihilfe für Junglandwirtinnen und Junglandwirte in Berlin",
       "url": "https://mleuv.brandenburg.de/mleuv/de/service/foerderung/landwirtschaft/niederlassungsbeihilfe-junglandwirte/",
       "kind": "FINANCIAL_SUPPORT",
-      "status": "ADMITTED",
-      "resourceId": "berlin-niederlassungsbeihilfe-junglandwirte",
-      "reason": "Die gemeinsame Richtlinie von Brandenburg und Berlin schließt Berliner Betriebsstätten ausdrücklich ein. Dieselbe Richtlinie und Zugangsseite stehen auch bei brandenburg-niederlassungsbeihilfe-junglandwirte; es gibt keinen gemeinsamen Hub für beide Länder, deshalb ist sie in beiden Regionen erfasst. Ob das eine doppelte Erfassung ist, entscheidet eine Person bei der Prüfung.",
-      "checkedOn": "2026-09-29"
+      "status": "NOT_PUBLISHABLE",
+      "reason": "Am 06.12.2026 aus der Ausgabe genommen: Das Impressum des Ministeriums (https://mleuv.brandenburg.de/mleuv/de/service/impressum/, Urheberrecht) untersagt, die Inhalte ohne vorherige Zustimmung der Stabsstelle Öffentlichkeitsarbeit anderweitig zu nutzen oder zu veröffentlichen. Der Eintrag kehrt unverändert zurück, wenn die Zustimmung vorliegt.",
+      "checkedOn": "2026-12-06"
     }
   ],
   "instrumentChecks": [
     {
       "expectedId": "de-landesfoerderung-junglandwirte",
-      "status": "FOUND",
-      "leadId": "be-niederlassungsbeihilfe",
-      "checkedOn": "2026-09-29"
+      "status": "NOT_FOUND",
+      "checkedOn": "2026-12-06",
+      "reason": "Der Eintrag beruhte allein auf Seiten des Ministeriums, dessen Impressum jede andere Nutzung der Inhalte der vorherigen Zustimmung vorbehält; er wurde am 06.12.2026 aus der Ausgabe genommen."
     },
     {
       "expectedId": "de-hofboerse-flaechen",
@@ -80,6 +83,11 @@
       "date": "2026-10-29",
       "by": "CHATGPT (Codex)",
       "summary": "Den offenen Stadtgüter-Lead mit aktuellen Betreiberseiten geschlossen. Die rund 17.000 Hektar werden ausdrücklich in Brandenburg verortet; die Angebotsseite belegt keine aktuelle landwirtschaftliche Fläche in Berlin und die gefundene Stolper Ausschreibung von 2024 ist geschlossen. Deshalb keine Berliner Landbank-Ressource veröffentlicht."
+    },
+    {
+      "date": "2026-12-06",
+      "by": "CLAUDE (claude-sonnet-5-5)",
+      "summary": "Die Einträge, die allein auf mleuv.brandenburg.de beruhten, wurden aus der Ausgabe genommen, bis das Ministerium der Nutzung seiner Texte zustimmt."
     }
   ]
 }
