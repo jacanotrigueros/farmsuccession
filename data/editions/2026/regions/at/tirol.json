@@ -7,8 +7,8 @@
   "metaTitle": "Hofübergabe und Hofnachfolge in Tirol",
   "metaDescription": "Wer in Tirol einen Hof übernimmt, findet das Höfegesetz für die Erbteilung, die Regeln zum Grundverkehr und die bundesweiten Förderungen.",
   "officialName": "Tirol",
-  "published": "2026-11-25",
-  "summary": "Die Übersicht für Tirol enthält auch die bundesweiten Förderungen für Junglandwirtinnen und Junglandwirte sowie den Zinsenzuschuss bei der Übernahme eines verschuldeten Betriebs. Ein eigenes Angebot des Landes ist in dieser Fassung noch nicht dokumentiert.",
+  "published": "2026-12-12",
+  "summary": "Die Übersicht für Tirol enthält den Weg zum Facharbeiterabschluss in der Landwirtschaft, wie ihn die Lehrlings- und Fachausbildungsstelle erklärt, sowie die bundesweiten Förderungen für Junglandwirtinnen und Junglandwirte und den Zinsenzuschuss bei der Übernahme eines verschuldeten Betriebs.",
   "coverage": {
     "status": "PARTIAL",
     "note": "Gesucht wurden Informationen des Landes zum Einstieg in die Landwirtschaft, zu übernommenen Betriebsschulden und zur Hofübergabe in Tirol. Die Internetseiten der Landwirtschaftskammer und des Ländlichen Fortbildungsinstituts wurden nicht ausgewertet. Ob ihre Inhalte hier wiedergegeben werden dürfen, ist noch zu klären.",
@@ -43,6 +43,13 @@
         "model": "gpt-6.2-sol",
         "promptVersion": "1.13.0",
         "processedAt": "2026-11-24"
+      },
+      {
+        "id": "claude-tirol-lfa",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-5",
+        "promptVersion": "1.13.0",
+        "processedAt": "2026-12-12"
       }
     ]
   },
@@ -116,6 +123,50 @@
         }
       ],
       "generatorId": "chatgpt-3"
+    },
+    {
+      "id": "tirol-lfa-facharbeiter-landwirtschaft",
+      "name": "Facharbeiterausbildung Landwirtschaft in Tirol (Lehrlings- und Fachausbildungsstelle)",
+      "metaTitle": "Facharbeiter Landwirtschaft in Tirol",
+      "metaDescription": "Facharbeiter in der Landwirtschaft werden in Tirol: Lehre, Fachschule oder Facharbeiterkurs für Erwachsene, auch für Hofübernehmer und Quereinsteiger.",
+      "kind": "TRAINING",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Land- und forstwirtschaftliche Lehrlings- und Fachausbildungsstelle Tirol",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Die Stelle erklärt die Wege zum Abschluss als Facharbeiter in der Landwirtschaft: die Lehre auf einem Betrieb, die landwirtschaftliche Fachschule oder einen berufsbegleitenden Facharbeiterkurs für Erwachsene. Alle drei Wege enden mit dem Facharbeiterbrief.",
+      "whoCanUseIt": "Für Personen, die einen Hof übernehmen, einen landwirtschaftlichen Betrieb führen oder als Quereinsteiger in den Beruf wechseln möchten.",
+      "howToAccess": "Auf der Seite das Bundesland wählen und die jeweilige Lehrlings- und Fachausbildungsstelle des Bundeslandes kontaktieren.",
+      "accessUrl": "https://www.lehrlingsstelle.at/tirol/landwirtschaft-t/",
+      "targetProfiles": ["NEW_ENTRANT", "SUCCESSOR"],
+      "languages": ["de"],
+      "notes": "Für den Kauf von Bauernhöfen und landwirtschaftlichen Flächen werden je Bundesland unterschiedliche Ausbildungsnachweise verlangt, zum Beispiel ein Facharbeiterbrief; die Rechtsgrundlage ist das Grundverkehrsgesetz des Bundeslandes.",
+      "notPublished": [
+        {
+          "question": "ACCESS_COST",
+          "sourceUrl": "https://www.lehrlingsstelle.at/tirol/landwirtschaft-t/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.lehrlingsstelle.at/tirol/landwirtschaft-t/",
+          "title": "Landwirtschaft – Tirol - Land- und forstwirtschaftliche Lehrlings- und Fachausbildungsstellen",
+          "consultedOn": "2026-12-12",
+          "quotes": [
+            "Du möchtest einen Hof übernehmen?",
+            "können auch Erwachsene einen Facharbeiterkurs absolvieren",
+            "Die Berufsausbildung schließt bei allen drei Ausbildungswegen mit der Verleihung des Facharbeiterbriefes ab.",
+            "kontaktiere die jeweilige Lehrlings- und Fachausbildungsstelle (LFA) in deinem Bundesland"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-12",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "generatorId": "claude-tirol-lfa"
     }
   ],
   "news": [],
