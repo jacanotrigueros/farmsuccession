@@ -23,9 +23,9 @@ export type Reading = {
     extract: "PERMITTED" | "NOT_PERMITTED" | "UNKNOWN";
   };
   /**
-   * TERMS: a published notice was read, and the quote below is what it says. REQUEST_WITHDRAWAL: the operator asked not to appear, which the site's footer promises to honour. PERMISSION_GRANTED: the operator was asked and said yes, which is the opposite thing and must never be recorded as the same one. Only a reading of a notice carries a quote. NO_PERMISSION: the terms reserve these uses to a permission, or say nothing about them, and no permission is on record; this project does not publish on silence, so the host stays out until a permission or a clear notice says otherwise.
+   * TERMS: a published notice was read, and the quote below is what it says. REQUEST_WITHDRAWAL: the operator asked not to appear, which the site's footer promises to honour. PERMISSION_GRANTED: the operator was asked and said yes, which is the opposite thing and must never be recorded as the same one. Only a reading of a notice carries a quote. NO_PERMISSION: the terms reserve these uses to a permission, or the operator was asked and has not answered on terms that reserve them, and no permission is on record; the host stays out until a permission or a clear notice says otherwise. UNRESERVED: the notice was read and neither grants nor reserves these uses, or reserves them only in general words; a record may quote the page briefly, with attribution and a link, because the quotation exception permits that much, and the footer's promise to withdraw on request covers the rest (decision 052).
    */
-  ground: "TERMS" | "REQUEST_WITHDRAWAL" | "PERMISSION_GRANTED" | "NO_PERMISSION";
+  ground: "TERMS" | "REQUEST_WITHDRAWAL" | "PERMISSION_GRANTED" | "NO_PERMISSION" | "UNRESERVED";
   /**
    * What the reading concluded, in plain language, including the conditions a permission carries. Never the name of a person: an operator who asked is an operator, not somebody identified here.
    */
