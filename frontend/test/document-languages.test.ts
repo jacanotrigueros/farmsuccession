@@ -107,7 +107,7 @@ test("the founder and reuse explanations are reachable in each published documen
     const text = words(language);
     const route = `${home}${text.aboutSlug}/`;
     const html = read(route);
-    for (const anchor of ["why-succession", "free-access", "method", "licence"]) {
+    for (const anchor of ["why-succession", "costs", "free-access", "method", "licence"]) {
       assert.ok(html.includes(`id="${anchor}"`), `${route}: missing ${anchor} destination`);
       assert.ok(html.includes(`href="#${anchor}"`), `${route}: ${anchor} is absent from the section menu`);
     }
