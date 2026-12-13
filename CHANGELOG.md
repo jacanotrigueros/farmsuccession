@@ -10,6 +10,11 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.10.0 — 2026-12-13
+
+The project page says what keeping the directory costs: where the work is, how large the directory is and what it
+runs on.
+
 ## 2.9.0 — 2026-12-12
 
 Tirol gains the path to the farm skilled-worker qualification, as the Lehrlings- und Fachausbildungsstelle explains
