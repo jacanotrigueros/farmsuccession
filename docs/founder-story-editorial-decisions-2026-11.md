@@ -20,6 +20,12 @@ the public copy does and does not claim; the page itself is the reference.
 - The copy describes tools in general terms (free infrastructure, optional professional and AI tools, unpaid personal hours) and states no monetary total, no provider names, no perpetual gratuity and no maintenance guarantee.
 - AI is explained after the founder's software background: it assists research and maintenance and does not replace source verification, professional judgement or the original providers.
 
+## What it costs to keep (December 2026)
+
+- The page says where the cost is: finding each resource, checking it at its source and obtaining permission where its terms require it.
+- It names the infrastructure (a static site on GitHub Pages; the domain and its DNS at OVH). This replaces the earlier choice of naming no provider. It still states no monetary total.
+- Corpus sizes are written as floors ("more than 700 records"), without a date, so that growth does not make them false.
+
 ## Licence, rights and third-party material
 
 - FarmSuccession's CC BY 4.0 grant covers **only original material over which its maintainer can license rights**, including original descriptions and protectable selection/arrangement; it does **not** license third-party text, quotations, photos, logos, documents, databases or linked pages.
