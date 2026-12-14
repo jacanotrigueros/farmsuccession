@@ -39,12 +39,12 @@ export const founderStory = {
       "The expensive part of this directory is not the website but the data: discovering each resource, checking it against its source and, where its terms require it, obtaining permission before publishing it. Without that permission, it is not published.",
       "The directory has more than 700 records from at least 12 countries, supported by more than a thousand sources and thousands of verbatim quotes.",
       "Once that work is done, the infrastructure is simple: a static website generated from the data and hosted on GitHub Pages, at no cost while the repository is public. The farmsuccession.eu domain and its DNS are with OVH, and renewing the domain is a recurring expense.",
-      "Publishing is a manual decision. What still takes time is checking that sources have not changed or disappeared and adding new resources, always by the same criterion: they help someone start, continue or transfer a farm.",
+      "Publishing is a manual decision. What still takes time is checking that sources have not changed or disappeared and adding new resources, always by the same criterion: they help someone start, continue or transfer a farm. I paid for the OVH contact mailbox once. There’s no further charge for it as long as I keep the domain. I use Formspree’s free tier for the report form and GoatCounter’s free tier to count pageviews.",
     ],
     free: [
       "Building and maintaining the directory also has professional value for me. It is a real public portfolio where I can apply and demonstrate software skills, experiment, learn and show initiative. In my own career, I have found that a willingness to learn and take initiative is valued. This project gives that effort a practical purpose.",
       "Free access does not mean there are no costs: I put in unpaid personal time. I use some paid tools, including AI, to make better use of my spare time. Some subscriptions are optional or shared with other projects; I do not intend to keep all of them indefinitely. The published static site can keep working without those development subscriptions. I use software and AI tools to assist research and maintenance. Their output is not evidence by itself and does not replace original sources, human review or specialist judgement.",
-      "For now, the personal and professional value I get from the project allows me to offer the directory free of charge. That explains the present choice; it is not a promise of free access forever or a guarantee of future maintenance.",
+      "The personal and professional value I get from the project allows me to offer the directory free of charge, and it will stay free. Giving permission to publish never costs an organisation anything. Future maintenance is not guaranteed.",
     ],
   },
   es: {
@@ -70,12 +70,12 @@ export const founderStory = {
       "Lo caro de este directorio no es la web, sino el dato: descubrir cada recurso, comprobarlo en su fuente y, cuando sus condiciones lo exigen, obtener autorización antes de publicarlo. Si no la tengo, no se publica.",
       "El directorio supera las 700 fichas de al menos 12 países, apoyadas en más de mil fuentes y miles de citas textuales.",
       "Hecho ese trabajo, la infraestructura es sencilla: una web estática generada a partir de los datos y alojada en GitHub Pages, sin coste mientras el repositorio sea público. El dominio farmsuccession.eu y su DNS están en OVH, y la renovación del dominio es un gasto recurrente.",
-      "Publicar es una decisión manual. Lo que sigue exigiendo tiempo es revisar que las fuentes no hayan cambiado o desaparecido e incorporar recursos nuevos, siempre con el mismo criterio: que ayuden a empezar, continuar o traspasar una explotación.",
+      "Publicar es una decisión manual. Lo que sigue exigiendo tiempo es revisar que las fuentes no hayan cambiado o desaparecido e incorporar recursos nuevos, siempre con el mismo criterio: que ayuden a empezar, continuar o traspasar una explotación. Pagué una sola vez por el buzón de contacto en OVH. No hay más cargos por el buzón mientras mantenga el dominio. Uso el plan gratuito de Formspree para el formulario de avisos y el de GoatCounter para contar las páginas vistas.",
     ],
     free: [
       "Crear y mantener el directorio también tiene valor profesional para mí. Es un portfolio público y real donde puedo aplicar y demostrar conocimientos de software, experimentar, aprender y mostrar iniciativa. A lo largo de mi carrera he comprobado personalmente que las ganas de aprender y la iniciativa se valoran. Este proyecto da una utilidad concreta a ese esfuerzo.",
       "La gratuidad no significa ausencia de costes: dedico horas de trabajo personal no remunerado. Utilizo algunas herramientas de pago, incluida inteligencia artificial, para aprovechar mejor mi tiempo libre. Algunas suscripciones son opcionales o compartidas con otros proyectos; no pretendo mantenerlas todas indefinidamente. La web estática publicada puede seguir funcionando sin esas suscripciones de desarrollo. Utilizo software e inteligencia artificial para apoyar la investigación y el mantenimiento. Sus resultados no son evidencia por sí solos ni sustituyen a las fuentes originales, la revisión humana o el criterio especializado.",
-      "Por ahora, el valor personal y profesional que obtengo del proyecto me permite ofrecer gratuitamente el directorio. Es la explicación de una decisión actual, no una promesa de gratuidad perpetua ni una garantía de mantenimiento futuro.",
+      "El valor personal y profesional que obtengo del proyecto me permite ofrecer gratuitamente el directorio, y seguirá siendo gratuito. Dar permiso para publicar nunca cuesta nada a una organización. El mantenimiento futuro no está garantizado.",
     ],
   },
   fr: {
@@ -101,12 +101,12 @@ export const founderStory = {
       "La partie coûteuse de cet annuaire n’est pas le site, mais la donnée : découvrir chaque ressource, la vérifier à la source et, lorsque ses conditions l’exigent, obtenir une autorisation avant de la publier. Sans cette autorisation, elle n’est pas publiée.",
       "L’annuaire compte plus de 700 fiches d’au moins 12 pays, appuyées sur plus d’un millier de sources et des milliers de citations textuelles.",
       "Une fois ce travail fait, l’infrastructure est simple : un site statique généré à partir des données et hébergé sur GitHub Pages, sans frais tant que le dépôt est public. Le domaine farmsuccession.eu et son DNS sont chez OVH, et le renouvellement du domaine est une dépense récurrente.",
-      "La publication est une décision manuelle. Ce qui demande encore du temps, c’est de vérifier que les sources n’ont ni changé ni disparu et d’ajouter de nouvelles ressources, toujours selon le même critère : aider à commencer, poursuivre ou transmettre une exploitation.",
+      "La publication est une décision manuelle. Ce qui demande encore du temps, c’est de vérifier que les sources n’ont ni changé ni disparu et d’ajouter de nouvelles ressources, toujours selon le même critère : aider à commencer, poursuivre ou transmettre une exploitation. J’ai payé une seule fois la boîte mail de contact chez OVH. Il n’y a pas de frais supplémentaires pour cette boîte tant que je conserve le nom de domaine. J’utilise l’offre gratuite de Formspree pour le formulaire de signalement et celle de GoatCounter pour compter les pages vues.",
     ],
     free: [
       "Créer et maintenir cet annuaire a aussi une valeur professionnelle pour moi. C’est un portfolio public et concret où je peux appliquer et montrer mes compétences en développement, expérimenter, apprendre et faire preuve d’initiative. Dans mon parcours, j’ai personnellement constaté que l’envie d’apprendre et l’initiative étaient appréciées. Ce projet donne une utilité concrète à cet effort.",
       "La gratuité ne signifie pas l’absence de coûts : j’y consacre du temps personnel non rémunéré. J’utilise certains outils payants, dont l’IA, pour mieux employer mon temps libre. Certains abonnements sont facultatifs ou partagés avec d’autres projets et je ne compte pas tous les conserver indéfiniment. Le site statique publié peut continuer à fonctionner sans ces abonnements de développement. J’utilise des logiciels et l’IA pour soutenir la recherche et la maintenance. Leurs résultats ne constituent pas des preuves à eux seuls et ne remplacent ni les sources originales, ni la relecture humaine, ni le jugement spécialisé.",
-      "Pour le moment, la valeur personnelle et professionnelle que j’en retire me permet de proposer l’annuaire gratuitement. Cela explique un choix actuel, sans promettre une gratuité perpétuelle ni garantir une maintenance future.",
+      "Ce que le projet m’apporte sur les plans personnel et professionnel me permet de proposer l’annuaire gratuitement. Il restera gratuit. Autoriser la publication ne coûte jamais rien à un organisme. La maintenance future n’est pas garantie.",
     ],
   },
   de: {
@@ -132,12 +132,12 @@ export const founderStory = {
       "Teuer an diesem Verzeichnis ist nicht die Website, sondern die Daten: jedes Angebot finden, an der Quelle prüfen und, wo deren Bedingungen es verlangen, vor der Veröffentlichung eine Genehmigung einholen. Ohne diese Genehmigung wird nichts veröffentlicht.",
       "Das Verzeichnis umfasst mehr als 700 Einträge aus mindestens 12 Ländern, belegt durch mehr als tausend Quellen und Tausende wörtliche Zitate.",
       "Ist diese Arbeit getan, ist die Infrastruktur einfach: eine aus den Daten erzeugte statische Website auf GitHub Pages, kostenlos, solange das Repository öffentlich ist. Die Domain farmsuccession.eu und ihr DNS liegen bei OVH; die Verlängerung der Domain ist eine wiederkehrende Ausgabe.",
-      "Die Veröffentlichung erfolgt durch eine manuelle Entscheidung. Zeit kostet weiterhin, zu prüfen, ob sich Quellen geändert haben oder verschwunden sind, und neue Angebote aufzunehmen, immer nach demselben Kriterium: Sie helfen, einen Betrieb zu beginnen, fortzuführen oder zu übergeben.",
+      "Die Veröffentlichung erfolgt durch eine manuelle Entscheidung. Zeit kostet weiterhin, zu prüfen, ob sich Quellen geändert haben oder verschwunden sind, und neue Angebote aufzunehmen, immer nach demselben Kriterium: Sie helfen, einen Betrieb zu beginnen, fortzuführen oder zu übergeben. Das Kontaktpostfach bei OVH habe ich einmalig bezahlt. Solange ich die Domain behalte, fallen für das Postfach keine weiteren Gebühren an. Für das Meldeformular nutze ich den kostenlosen Tarif von Formspree und für die Zählung der Seitenaufrufe den von GoatCounter.",
     ],
     free: [
       "Das Verzeichnis aufzubauen und zu pflegen hat für mich auch beruflichen Wert. Es ist ein reales, öffentliches Portfolio, an dem ich Softwarekenntnisse anwenden und zeigen, Neues ausprobieren, lernen und Eigeninitiative beweisen kann. In meinem Berufsleben habe ich persönlich erlebt, dass Lernbereitschaft und Initiative geschätzt werden. Dieses Projekt gibt dem Aufwand einen praktischen Nutzen.",
       "Kostenloser Zugang bedeutet nicht, dass keine Kosten entstehen: Ich investiere unbezahlte persönliche Arbeitszeit. Ich nutze auch kostenpflichtige Werkzeuge, darunter KI, um meine Freizeit besser einzusetzen. Manche Abonnements sind optional oder werden für mehrere Projekte genutzt; ich möchte sie nicht alle dauerhaft behalten. Die veröffentlichte statische Website kann ohne diese Entwicklungsabonnements weiterlaufen. Ich nutze Software und KI zur Unterstützung von Recherche und Pflege. Ihre Ergebnisse sind für sich genommen keine Belege und ersetzen weder Originalquellen noch menschliche Durchsicht oder fachliches Urteil.",
-      "Der persönliche und berufliche Wert erlaubt es mir derzeit, das Verzeichnis kostenlos anzubieten. Das erklärt die heutige Entscheidung, ist aber weder ein Versprechen dauerhaft kostenlosen Zugangs noch eine Garantie künftiger Pflege.",
+      "Der persönliche und berufliche Nutzen, den ich aus dem Projekt ziehe, ermöglicht es mir, das Verzeichnis kostenlos anzubieten. Es bleibt kostenlos. Wenn eine Organisation die Veröffentlichung erlaubt, entstehen ihr dadurch keine Kosten. Die künftige Pflege ist nicht garantiert.",
     ],
   },
   it: {
@@ -163,12 +163,12 @@ export const founderStory = {
       "La parte costosa di questo repertorio non è il sito, ma il dato: scoprire ogni risorsa, verificarla alla fonte e, quando le sue condizioni lo richiedono, ottenere un’autorizzazione prima di pubblicarla. Senza autorizzazione, non viene pubblicata.",
       "Il repertorio supera le 700 schede di almeno 12 paesi, basate su oltre mille fonti e migliaia di citazioni testuali.",
       "Fatto questo lavoro, l’infrastruttura è semplice: un sito statico generato dai dati e ospitato su GitHub Pages, senza costi finché il repository è pubblico. Il dominio farmsuccession.eu e il suo DNS sono presso OVH, e il rinnovo del dominio è una spesa ricorrente.",
-      "La pubblicazione è una decisione manuale. Ciò che richiede ancora tempo è controllare che le fonti non siano cambiate o scomparse e aggiungere nuove risorse, sempre con lo stesso criterio: che aiutino ad avviare, continuare o trasferire un’azienda agricola.",
+      "La pubblicazione è una decisione manuale. Ciò che richiede ancora tempo è controllare che le fonti non siano cambiate o scomparse e aggiungere nuove risorse, sempre con lo stesso criterio: che aiutino ad avviare, continuare o trasferire un’azienda agricola. Ho pagato una sola volta la casella di posta di contatto presso OVH. Non ci sono altri costi per la casella finché mantengo il dominio. Uso il piano gratuito di Formspree per il modulo di segnalazione e quello di GoatCounter per contare le visualizzazioni delle pagine.",
     ],
     free: [
       "Creare e mantenere il repertorio ha anche un valore professionale per me. È un portfolio pubblico e concreto in cui posso applicare e dimostrare competenze software, sperimentare, imparare e mostrare iniziativa. Nella mia carriera ho constatato personalmente che la voglia di imparare e l’iniziativa sono apprezzate. Questo progetto dà uno scopo pratico a quell’impegno.",
       "La gratuità non significa assenza di costi: vi dedico ore di lavoro personale non retribuito. Uso anche strumenti a pagamento, compresa l’IA, per impiegare meglio il tempo libero. Alcuni abbonamenti sono facoltativi o condivisi con altri progetti; non intendo mantenerli tutti indefinitamente. Il sito statico pubblicato può continuare a funzionare senza quegli abbonamenti di sviluppo. Uso software e IA per supportare la ricerca e la manutenzione. I loro risultati non costituiscono prove da soli e non sostituiscono fonti originali, revisione umana o giudizio specialistico.",
-      "Per ora, il valore personale e professionale che ricavo dal progetto mi permette di offrire gratuitamente il repertorio. È la spiegazione di una scelta attuale, non una promessa di gratuità perpetua o una garanzia di manutenzione futura.",
+      "Il valore personale e professionale che ricavo dal progetto mi permette di offrire il repertorio gratuitamente. Il repertorio resterà gratuito. Autorizzare la pubblicazione non costa mai nulla a un’organizzazione. La manutenzione futura non è garantita.",
     ],
   },
   pt: {
@@ -194,12 +194,12 @@ export const founderStory = {
       "A parte cara deste diretório não é o site, mas os dados: descobrir cada recurso, verificá-lo na fonte e, quando as suas condições o exigem, obter autorização antes de o publicar. Sem essa autorização, não é publicado.",
       "O diretório ultrapassa as 700 fichas de pelo menos 12 países, apoiadas em mais de mil fontes e milhares de citações textuais.",
       "Feito esse trabalho, a infraestrutura é simples: um site estático gerado a partir dos dados e alojado no GitHub Pages, sem custos enquanto o repositório for público. O domínio farmsuccession.eu e o respetivo DNS estão na OVH, e a renovação do domínio é uma despesa recorrente.",
-      "Publicar é uma decisão manual. O que continua a exigir tempo é verificar que as fontes não mudaram nem desapareceram e acrescentar novos recursos, sempre com o mesmo critério: que ajudem a começar, continuar ou transmitir uma exploração agrícola.",
+      "Publicar é uma decisão manual. O que continua a exigir tempo é verificar que as fontes não mudaram nem desapareceram e acrescentar novos recursos, sempre com o mesmo critério: que ajudem a começar, continuar ou transmitir uma exploração agrícola. Paguei uma única vez pela caixa de correio de contacto na OVH. Não haverá mais encargos pela caixa de correio enquanto eu mantiver o domínio. Uso o plano gratuito da Formspree para o formulário de comunicação de problemas e o da GoatCounter para contar as visualizações de páginas.",
     ],
     free: [
       "Criar e manter o diretório também tem valor profissional para mim. É um portefólio público e real onde posso aplicar e demonstrar conhecimentos de software, experimentar, aprender e mostrar iniciativa. Ao longo da minha carreira constatei pessoalmente que a vontade de aprender e a iniciativa são valorizadas. Este projeto dá uma utilidade concreta a esse esforço.",
       "A gratuitidade não significa ausência de custos: dedico horas de trabalho pessoal não remunerado. Utilizo algumas ferramentas pagas, incluindo IA, para aproveitar melhor o tempo livre. Algumas subscrições são opcionais ou partilhadas com outros projetos; não pretendo mantê-las todas indefinidamente. O site estático publicado pode continuar a funcionar sem essas subscrições de desenvolvimento. Utilizo software e IA para apoiar a pesquisa e a manutenção. Os seus resultados não são provas por si só e não substituem fontes originais, revisão humana ou avaliação especializada.",
-      "Por agora, o valor pessoal e profissional que retiro do projeto permite-me oferecer gratuitamente o diretório. É a explicação de uma escolha atual, não uma promessa de gratuitidade perpétua nem uma garantia de manutenção futura.",
+      "O valor pessoal e profissional que retiro do projeto permite-me disponibilizar o diretório gratuitamente. O diretório continuará a ser gratuito. Dar autorização para publicar nunca custa nada a uma organização. A manutenção futura não está garantida.",
     ],
   },
   nl: {
@@ -225,12 +225,12 @@ export const founderStory = {
       "Het dure deel van deze gids is niet de website maar de data: elke bron vinden, controleren bij de oorsprong en, wanneer de voorwaarden dat vereisen, toestemming krijgen vóór publicatie. Zonder die toestemming wordt er niet gepubliceerd.",
       "De gids telt meer dan 700 vermeldingen uit ten minste 12 landen, onderbouwd met meer dan duizend bronnen en duizenden letterlijke citaten.",
       "Als dat werk gedaan is, is de infrastructuur eenvoudig: een statische website die uit de data wordt opgebouwd en op GitHub Pages staat, zonder kosten zolang de repository openbaar is. Het domein farmsuccession.eu en de DNS ervan staan bij OVH, en de verlenging van het domein is een terugkerende uitgave.",
-      "Publiceren is een handmatige beslissing. Wat tijd blijft kosten, is nagaan of bronnen niet veranderd of verdwenen zijn en nieuwe bronnen toevoegen, steeds volgens hetzelfde criterium: ze helpen om een landbouwbedrijf te starten, voort te zetten of over te dragen.",
+      "Publiceren is een handmatige beslissing. Wat tijd blijft kosten, is nagaan of bronnen niet veranderd of verdwenen zijn en nieuwe bronnen toevoegen, steeds volgens hetzelfde criterium: ze helpen om een landbouwbedrijf te starten, voort te zetten of over te dragen. Ik heb de contactmailbox bij OVH eenmalig betaald. Zolang ik het domein aanhoud, komen er voor de mailbox geen kosten bij. Ik gebruik het gratis abonnement van Formspree voor het meldformulier en dat van GoatCounter om paginaweergaven te tellen.",
     ],
     free: [
       "De gids bouwen en onderhouden heeft voor mij ook professionele waarde. Het is een echt, openbaar portfolio waarin ik softwarekennis kan toepassen en laten zien, kan experimenteren, leren en initiatief tonen. In mijn loopbaan heb ik zelf ervaren dat leergierigheid en initiatief worden gewaardeerd. Dit project geeft die inspanning een praktisch doel.",
       "Gratis toegang betekent niet dat er geen kosten zijn: ik steek er onbetaalde eigen tijd in. Ik gebruik ook betaalde hulpmiddelen, waaronder AI, om mijn vrije tijd beter te benutten. Sommige abonnementen zijn optioneel of worden voor meerdere projecten gebruikt; ik wil ze niet allemaal onbeperkt aanhouden. De gepubliceerde statische website kan zonder die ontwikkelabonnementen blijven werken. Ik gebruik software en AI om onderzoek en onderhoud te ondersteunen. De resultaten zijn op zichzelf geen bewijs en vervangen geen oorspronkelijke bronnen, menselijke beoordeling of deskundig oordeel.",
-      "Voorlopig stelt de persoonlijke en professionele waarde van het project mij in staat de gids gratis aan te bieden. Dat verklaart de huidige keuze; het is geen belofte van eeuwig gratis toegang of een garantie voor toekomstig onderhoud.",
+      "De persoonlijke en professionele waarde die het project voor mij heeft, stelt me in staat de gids gratis aan te bieden. De gids blijft gratis. Toestemming geven voor publicatie kost een organisatie nooit iets. Toekomstig onderhoud is niet gegarandeerd.",
     ],
   },
   ro: {
@@ -256,12 +256,12 @@ export const founderStory = {
       "Partea costisitoare a acestui director nu este site-ul, ci datele: descoperirea fiecărei resurse, verificarea ei la sursă și, când condițiile sursei o cer, obținerea unei autorizații înainte de publicare. Fără această autorizație, resursa nu se publică.",
       "Directorul are peste 700 de fișe din cel puțin 12 țări, susținute de peste o mie de surse și mii de citate textuale.",
       "Odată făcută această muncă, infrastructura este simplă: un site static generat din date și găzduit pe GitHub Pages, fără costuri cât timp depozitul este public. Domeniul farmsuccession.eu și DNS-ul său sunt la OVH, iar reînnoirea domeniului este o cheltuială recurentă.",
-      "Publicarea este o decizie manuală. Ceea ce cere în continuare timp este verificarea faptului că sursele nu s-au schimbat și nu au dispărut și adăugarea de resurse noi, mereu după același criteriu: să ajute la începerea, continuarea sau transmiterea unei ferme.",
+      "Publicarea este o decizie manuală. Ceea ce cere în continuare timp este verificarea faptului că sursele nu s-au schimbat și nu au dispărut și adăugarea de resurse noi, mereu după același criteriu: să ajute la începerea, continuarea sau transmiterea unei ferme. Am plătit o singură dată pentru căsuța de e-mail de contact de la OVH. Nu mai plătesc nimic pentru ea cât timp păstrez domeniul. Folosesc planul gratuit de la Formspree pentru formularul de sesizări și pe cel de la GoatCounter pentru a număra afișările paginilor.",
     ],
     free: [
       "Realizarea și întreținerea directorului au și valoare profesională pentru mine. Este un portofoliu public în care îmi pot aplica și arăta competențele de dezvoltare software, pot experimenta, învăța și lua inițiativa. Experiența profesională mi-a arătat că disponibilitatea de a învăța și inițiativa sunt apreciate.",
       "Accesul este gratuit, dar proiectul cere timp personal neplătit. Folosesc și instrumente cu plată, inclusiv inteligență artificială. Unele abonamente sunt opționale sau folosite pentru mai multe proiecte. Site-ul static publicat poate funcționa fără ele. Rezultatele instrumentelor nu constituie singure dovezi și nu înlocuiesc sursele, verificarea umană sau opinia unui specialist.",
-      "Valoarea personală și profesională a proiectului îmi permite să ofer acces gratuit la director. Întreținerea depinde de resursele disponibile.",
+      "Valoarea personală și profesională pe care o obțin din proiect îmi permite să ofer gratuit directorul, iar acesta va rămâne gratuit. Organizațiile nu plătesc niciodată nimic pentru a autoriza publicarea. Întreținerea viitoare nu este garantată.",
     ],
   },
   pl: {
@@ -287,12 +287,12 @@ export const founderStory = {
       "Kosztowną częścią tego katalogu nie jest strona, lecz dane: odnalezienie każdego zasobu, sprawdzenie go u źródła i, gdy wymagają tego jego warunki, uzyskanie zgody przed publikacją. Bez tej zgody zasób nie jest publikowany.",
       "Katalog liczy ponad 700 wpisów z co najmniej 12 krajów, opartych na ponad tysiącu źródeł i tysiącach dosłownych cytatów.",
       "Po wykonaniu tej pracy infrastruktura jest prosta: statyczna strona generowana z danych i utrzymywana na GitHub Pages, bez opłat, dopóki repozytorium jest publiczne. Domena farmsuccession.eu i jej DNS są w OVH, a odnowienie domeny to powtarzający się wydatek.",
-      "Publikacja jest ręczną decyzją. Czasu nadal wymaga sprawdzanie, czy źródła się nie zmieniły i nie zniknęły, oraz dodawanie nowych zasobów, zawsze według tego samego kryterium: mają pomagać rozpocząć, kontynuować lub przekazać gospodarstwo.",
+      "Publikacja jest ręczną decyzją. Czasu nadal wymaga sprawdzanie, czy źródła się nie zmieniły i nie zniknęły, oraz dodawanie nowych zasobów, zawsze według tego samego kryterium: mają pomagać rozpocząć, kontynuować lub przekazać gospodarstwo. Za skrzynkę kontaktową w OVH zapłaciłem raz. Dopóki utrzymuję domenę, nie ponoszę dodatkowych opłat za skrzynkę. Korzystam z bezpłatnego planu Formspree do obsługi formularza zgłoszeń i z bezpłatnego planu GoatCounter do zliczania odsłon.",
     ],
     free: [
       "Tworzenie i prowadzenie katalogu ma dla mnie również wartość zawodową. To publiczne portfolio, w którym mogę wykorzystywać i pokazywać swoje umiejętności programistyczne, eksperymentować, uczyć się i wychodzić z inicjatywą. Doświadczenie zawodowe pokazało mi, że chęć do nauki i inicjatywa są cenione.",
       "Dostęp jest bezpłatny, ale projekt wymaga mojego własnego, nieopłaconego czasu. Korzystam również z płatnych narzędzi, w tym ze sztucznej inteligencji. Część abonamentów jest opcjonalna lub służy kilku projektom. Opublikowana statyczna strona może działać bez nich. Wyniki narzędzi same w sobie nie stanowią dowodów i nie zastępują źródeł, sprawdzenia przez człowieka ani opinii specjalisty.",
-      "Osobista i zawodowa wartość projektu pozwala mi udostępniać katalog bezpłatnie. Jego dalsze utrzymanie zależy od dostępnych środków.",
+      "Projekt daje mi korzyści osobiste i zawodowe, dzięki czemu mogę udostępniać katalog bezpłatnie. Katalog pozostanie bezpłatny. Zgoda na publikację nigdy nic nie kosztuje organizacji. Nie gwarantuję dalszego utrzymania katalogu.",
     ],
   },
   el: {
@@ -318,12 +318,12 @@ export const founderStory = {
       "Το ακριβό μέρος αυτού του καταλόγου δεν είναι ο ιστότοπος, αλλά τα δεδομένα: να εντοπιστεί κάθε πόρος, να ελεγχθεί στην πηγή του και, όταν το απαιτούν οι όροι της, να ληφθεί άδεια πριν από τη δημοσίευση. Χωρίς την άδεια, δεν δημοσιεύεται.",
       "Ο κατάλογος έχει περισσότερες από 700 καταχωρίσεις από τουλάχιστον 12 χώρες, που στηρίζονται σε περισσότερες από χίλιες πηγές και χιλιάδες αυτολεξεί αποσπάσματα.",
       "Αφού γίνει αυτή η δουλειά, η υποδομή είναι απλή: ένας στατικός ιστότοπος που παράγεται από τα δεδομένα και φιλοξενείται στο GitHub Pages, χωρίς κόστος όσο το αποθετήριο είναι δημόσιο. Το όνομα χώρου farmsuccession.eu και το DNS του βρίσκονται στην OVH, και η ανανέωσή του είναι επαναλαμβανόμενη δαπάνη.",
-      "Η δημοσίευση είναι χειροκίνητη απόφαση. Χρόνο εξακολουθεί να απαιτεί ο έλεγχος ότι οι πηγές δεν άλλαξαν ούτε εξαφανίστηκαν και η προσθήκη νέων πόρων, πάντα με το ίδιο κριτήριο: να βοηθούν κάποιον να ξεκινήσει, να συνεχίσει ή να μεταβιβάσει μια γεωργική εκμετάλλευση.",
+      "Η δημοσίευση είναι χειροκίνητη απόφαση. Χρόνο εξακολουθεί να απαιτεί ο έλεγχος ότι οι πηγές δεν άλλαξαν ούτε εξαφανίστηκαν και η προσθήκη νέων πόρων, πάντα με το ίδιο κριτήριο: να βοηθούν κάποιον να ξεκινήσει, να συνεχίσει ή να μεταβιβάσει μια γεωργική εκμετάλλευση. Πλήρωσα μία φορά για το γραμματοκιβώτιο επικοινωνίας στην OVH. Δεν υπάρχει άλλη χρέωση για το γραμματοκιβώτιο όσο διατηρώ το όνομα χώρου. Χρησιμοποιώ το δωρεάν πακέτο της Formspree για τη φόρμα αναφοράς προβλημάτων και το αντίστοιχο πακέτο του GoatCounter για την καταμέτρηση των προβολών σελίδων.",
     ],
     free: [
       "Η δημιουργία και η συντήρηση του καταλόγου έχουν και επαγγελματική αξία για μένα. Είναι ένα δημόσιο δείγμα της δουλειάς μου, όπου μπορώ να εφαρμόζω και να δείχνω τις δεξιότητές μου στην ανάπτυξη λογισμικού, να πειραματίζομαι, να μαθαίνω και να παίρνω πρωτοβουλίες. Η επαγγελματική μου εμπειρία μού έχει δείξει ότι η διάθεση για μάθηση και η πρωτοβουλία εκτιμώνται.",
       "Η πρόσβαση είναι δωρεάν, αλλά το έργο απαιτεί προσωπικό χρόνο για τον οποίο δεν αμείβομαι. Χρησιμοποιώ και εργαλεία επί πληρωμή, ανάμεσά τους εργαλεία τεχνητής νοημοσύνης. Κάποιες συνδρομές είναι προαιρετικές ή χρησιμοποιούνται σε περισσότερα έργα. Ο στατικός ιστότοπος, όπως έχει δημοσιευτεί, μπορεί να λειτουργεί χωρίς αυτές. Τα αποτελέσματα των εργαλείων δεν αποτελούν από μόνα τους τεκμήρια και δεν υποκαθιστούν τις πηγές, τον έλεγχο από άνθρωπο ή τη γνώμη ενός ειδικού.",
-      "Η προσωπική και επαγγελματική αξία που έχει για μένα το έργο μού επιτρέπει να προσφέρω δωρεάν πρόσβαση στον κατάλογο. Η συντήρησή του εξαρτάται από τους διαθέσιμους πόρους.",
+      "Τα προσωπικά και επαγγελματικά οφέλη που μου προσφέρει το εγχείρημα μού επιτρέπουν να διαθέτω τον κατάλογο δωρεάν. Ο κατάλογος θα παραμείνει δωρεάν. Η άδεια δημοσίευσης δεν κοστίζει ποτέ τίποτα σε έναν φορέα. Η μελλοντική συντήρηση δεν είναι εγγυημένη.",
     ],
   },
   hu: {
@@ -349,12 +349,12 @@ export const founderStory = {
       "Ennek a gyűjteménynek nem a webhely a drága része, hanem az adat: minden forrásanyag felkutatása, ellenőrzése az eredeti helyén, és ha a feltételek megkövetelik, engedély beszerzése a közzététel előtt. Engedély nélkül nem jelenik meg.",
       "A gyűjtemény több mint 700 adatlapot tartalmaz legalább 12 országból, több mint ezer forrásra és több ezer szó szerinti idézetre támaszkodva.",
       "Ha ez a munka elkészült, az infrastruktúra egyszerű: az adatokból előállított statikus webhely a GitHub Pages szolgáltatáson, díjmentesen, amíg a tároló nyilvános. A farmsuccession.eu domain és a DNS-e az OVH-nál van, a domain megújítása pedig visszatérő kiadás.",
-      "A közzététel kézi döntés. Továbbra is időt igényel annak ellenőrzése, hogy a források nem változtak-e meg vagy nem tűntek-e el, valamint az új anyagok felvétele, mindig ugyanazon szempont szerint: segítsenek egy gazdaság elindításában, folytatásában vagy átadásában.",
+      "A közzététel kézi döntés. Továbbra is időt igényel annak ellenőrzése, hogy a források nem változtak-e meg vagy nem tűntek-e el, valamint az új anyagok felvétele, mindig ugyanazon szempont szerint: segítsenek egy gazdaság elindításában, folytatásában vagy átadásában. Az OVH-nál lévő, kapcsolattartásra szolgáló e-mail-fiókért egyszer fizettem. Amíg megtartom a domaint, a fiókért nem kell további díjat fizetnem. A bejelentőűrlaphoz a Formspree, az oldalmegtekintések számlálásához a GoatCounter ingyenes csomagját használom.",
     ],
     free: [
       "A gyűjtemény létrehozása és gondozása szakmailag is értékes számomra. Nyilvános portfólióként lehetőséget ad arra, hogy használjam és bemutassam a szoftverfejlesztői tudásomat, kísérletezzek, tanuljak és kezdeményezzek. A munkám során azt tapasztaltam, hogy a tanulási hajlandóságot és a kezdeményezőkészséget értékelik.",
       "A hozzáférés ingyenes, de a projekt saját, fizetetlen munkát igényel. Fizetős eszközöket is használok, köztük mesterséges intelligenciát. Egyes előfizetések választhatók, vagy több projekthez is használom őket. A közzétett statikus webhely nélkülük is működhet. Az eszközök eredményei önmagukban nem számítanak bizonyítéknak, és nem helyettesítik a forrásokat, az emberi ellenőrzést vagy a szakember véleményét.",
-      "A projekt személyes és szakmai értéke lehetővé teszi számomra, hogy ingyenes hozzáférést biztosítsak a gyűjteményhez. A fenntartás a rendelkezésre álló erőforrásoktól függ.",
+      "A projekt számomra személyes és szakmai értéket is képvisel, így díjmentesen tudom elérhetővé tenni a jegyzéket. A jegyzék ingyenes marad. A közzétételi engedély megadása soha nem kerül semmibe egy szervezetnek. A jövőbeli karbantartás nem garantált.",
     ],
   },
   hr: {
@@ -380,12 +380,12 @@ export const founderStory = {
       "Skupi dio ovog imenika nije web-mjesto, nego podaci: pronaći svaki resurs, provjeriti ga na izvoru i, kad to uvjeti izvora zahtijevaju, dobiti dopuštenje prije objave. Bez dopuštenja se ne objavljuje.",
       "Imenik ima više od 700 zapisa iz najmanje 12 zemalja, potkrijepljenih s više od tisuću izvora i tisućama doslovnih navoda.",
       "Kad je taj posao obavljen, infrastruktura je jednostavna: statičko web-mjesto izrađeno iz podataka i smješteno na GitHub Pages, bez troška dok je repozitorij javan. Domena farmsuccession.eu i njezin DNS su kod OVH-a, a obnova domene ponavljajući je trošak.",
-      "Objava je ručna odluka. Vrijeme i dalje zahtijevaju provjera da se izvori nisu promijenili ili nestali i dodavanje novih resursa, uvijek prema istom mjerilu: da pomažu pokrenuti, nastaviti ili prenijeti poljoprivredno gospodarstvo.",
+      "Objava je ručna odluka. Vrijeme i dalje zahtijevaju provjera da se izvori nisu promijenili ili nestali i dodavanje novih resursa, uvijek prema istom mjerilu: da pomažu pokrenuti, nastaviti ili prenijeti poljoprivredno gospodarstvo. Pretinac e-pošte za kontakt kod OVH-a platio sam jednokratno. Za njega nema dodatnih troškova dok zadržavam domenu. Za obrazac za prijavu problema koristim besplatni paket Formspreeja, a za brojanje pregleda stranica besplatni paket GoatCountera.",
     ],
     free: [
       "Izrada i održavanje imenika imaju i profesionalnu vrijednost za mene. To je javni portfelj u kojem mogu primijeniti i pokazati svoje programerske vještine, isprobavati ideje, učiti i preuzimati inicijativu. Radno iskustvo pokazalo mi je da se spremnost na učenje i inicijativa cijene.",
       "Pristup je besplatan, ali projekt zahtijeva neplaćeni rad u slobodno vrijeme. Koristim i alate koji se plaćaju, uključujući umjetnu inteligenciju. Neke pretplate nisu nužne ili ih koristim za više projekata. Objavljeno statičko web-mjesto može raditi i bez njih. Rezultati koje daju alati sami po sebi nisu dokaz i ne zamjenjuju izvore, ljudsku provjeru ni mišljenje stručnjaka.",
-      "Osobna i profesionalna vrijednost projekta omogućuje mi da ponudim besplatan pristup imeniku. Održavanje ovisi o raspoloživim resursima.",
+      "Osobna i profesionalna korist koju imam od projekta omogućuje mi da imenik nudim besplatno. Imenik će ostati besplatan. Davanje dopuštenja za objavu organizaciju nikad ništa ne košta. Buduće održavanje nije zajamčeno.",
     ],
   },
 } as const satisfies Record<Language, FounderStory>;
