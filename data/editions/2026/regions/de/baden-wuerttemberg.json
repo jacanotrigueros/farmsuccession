@@ -7,8 +7,8 @@
   "metaTitle": "Hofnachfolge in Baden-Württemberg: Hofbörse und Beratung",
   "metaDescription": "Wer einen Hof sucht oder übergeben möchte, findet in Baden-Württemberg eine landesweite Hofbörse, Beratung und Infos zum Zuschlag für Junglandwirte.",
   "officialName": "Baden-Württemberg",
-  "published": "2026-11-25",
-  "summary": "In Baden-Württemberg bestehen eine landesweite Hofbörse, ein zusätzlicher Junglandwirte-Zuschuss für geförderte Investitionen sowie Angebote zur außerfamiliären Hofnachfolge und Übergabeberatung. Ein gefördertes Beratungsmodul bezieht die Arbeitsorganisation bei geplanter Betriebsübergabe oder -übernahme ein. Die Zugangswege und Zuständigkeitsgebiete der Angebote unterscheiden sich.",
+  "published": "2026-12-14",
+  "summary": "In Baden-Württemberg bestehen eine landesweite Hofbörse, eine Flächenbörse für Rebflächen im Projektgebiet Weinbau Mittelbaden, ein zusätzlicher Junglandwirte-Zuschuss für geförderte Investitionen sowie Angebote zur außerfamiliären Hofnachfolge und Übergabeberatung. Ein gefördertes Beratungsmodul bezieht die Arbeitsorganisation bei geplanter Betriebsübergabe oder -übernahme ein. Die Zugangswege und Zuständigkeitsgebiete der Angebote unterscheiden sich.",
   "coverage": {
     "status": "PARTIAL",
     "note": "Landesförderung, Hofvermittlung, Finanzierung und Beratungsangebote von Verbänden, einem kirchlichen Träger und dem geförderten Landesberatungssystem wurden anhand ihrer Betreiberseiten geprüft. Einzelne kommunale Angebote und aktuelle individuelle Förderbedingungen bleiben offen.",
@@ -77,6 +77,13 @@
         "model": "gpt-6.2-sol",
         "promptVersion": "1.13.0",
         "processedAt": "2026-11-24"
+      },
+      {
+        "id": "claude-rastatt",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-5",
+        "promptVersion": "1.13.0",
+        "processedAt": "2026-12-14"
       }
     ]
   },
@@ -491,7 +498,7 @@
       "accessCostType": "FEE_REQUIRED",
       "languages": ["de"],
       "targetProfiles": ["TRANSFEROR", "SUCCESSOR"],
-      "lastEvidenceDate": "2026-05-21",
+      "lastEvidenceDate": "2026-12-07",
       "sources": [
         {
           "url": "https://bzl.landwirtschaft-bw.de/,Lde_DE/Startseite/Beratungsmodule/Unternehmen%2Bund%2BEinkommenskombinationen",
@@ -525,12 +532,12 @@
           }
         },
         {
-          "url": "https://bzl.landwirtschaft-bw.de/site/pbs-bw-rebrush2024/get/documents_E-1757831872/MLR.Beratung/Dokumente-Beratung/PDF-Datei_BOs/2026_05_21_Beratungsorganisationen.pdf",
-          "title": "Zugelassene Beratungsorganisationen — Stand 21.05.2026",
-          "consultedOn": "2026-10-26",
-          "quotes": ["Zugelassene Beratungsorganisationen", "(Stand: 21.05.2026)", "Weitere Information unter www.beratung-bw.de"],
+          "url": "https://bzl.landwirtschaft-bw.de/site/pbs-bw-rebrush2024/get/documents_E-1079305302/MLR.Beratung/Dokumente-Beratung/PDF-Datei_BOs/2026_12_07_Beratungsorganisationen.pdf",
+          "title": "Zugelassene Beratungsorganisationen — Stand 07.12.2026",
+          "consultedOn": "2026-12-14",
+          "quotes": ["Zugelassene Beratungsorganisationen", "(Stand: 07.12.2026)", "Weitere Information unter www.beratung-bw.de"],
           "verification": {
-            "checkedOn": "2026-11-24",
+            "checkedOn": "2026-12-14",
             "method": "FETCH"
           }
         }
@@ -739,6 +746,61 @@
         }
       ],
       "generatorId": "chatgpt-3"
+    },
+    {
+      "id": "baden-wuerttemberg-flaechenboerse-weinbau-mittelbaden",
+      "name": "Flächenbörse für Rebflächen (Weinbau Mittelbaden)",
+      "metaTitle": "Flächenbörse für Rebflächen Mittelbaden",
+      "metaDescription": "Die Flächenbörse im Projektgebiet Weinbau Mittelbaden bringt Eigentümer und Bewirtschafter von Rebflächen für Verkauf, Pacht oder Tausch zusammen.",
+      "kind": "LAND_BANK",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "SUBREGIONAL",
+        "area": "Projektgebiet Weinbau Mittelbaden"
+      },
+      "operator": "Landratsamt Rastatt",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Eine Flächenbörse für Rebflächen im Rahmen des Sonderprojekts Weinbau Mittelbaden. Flächen können zum Kauf oder Verkauf, zur Pacht oder zum Tausch im freiwilligen Landtausch angeboten und gesucht werden.",
+      "whoCanUseIt": "Eigentümerinnen und Eigentümer sowie Bewirtschaftende im Projektgebiet Weinbau Mittelbaden.",
+      "howToAccess": "Eine Rebfläche über die Flächenbörse anbieten oder suchen; Kontakt über die Seite des Landratsamts.",
+      "accessUrl": "https://www.landkreis-rastatt.de/landratsamt/aemteruebersicht/landwirtschaftsamt/flaechenboerse",
+      "assetTypes": ["PLOTS"],
+      "languages": ["de"],
+      "targetProfiles": ["LANDOWNER", "LAND_SEEKER"],
+      "notPublished": [
+        {
+          "question": "ACCESS_COST",
+          "sourceUrl": "https://www.landkreis-rastatt.de/landratsamt/aemteruebersicht/landwirtschaftsamt/flaechenboerse"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.landkreis-rastatt.de/landratsamt/aemteruebersicht/landwirtschaftsamt/flaechenboerse",
+          "title": "Flächenbörse | Landkreis Rastatt",
+          "consultedOn": "2026-12-14",
+          "quotes": [
+            "Flächenbörse für Rebflächen im Projektgebiet",
+            "Die Flächenbörse bringt Eigentümerinnen und Eigentümer sowie Bewirtschaftende zusammen",
+            "im Rahmen eines freiwilligen Landtauschs",
+            "Über die Flächenbörse können Sie gezielt nach geeigneten Weinbergsflächen suchen",
+            "flaechenboerse-weinbau@landkreis-rastatt.de"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-14",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "notes": "Die Börse gilt nur für Rebflächen im Projektgebiet Weinbau Mittelbaden, nicht für alle landwirtschaftlichen Flächen des Landkreises.",
+      "generatorId": "claude-rastatt",
+      "contactPoints": [
+        {
+          "channel": "EMAIL",
+          "label": "Flächenbörse Weinbau",
+          "value": "flaechenboerse-weinbau@landkreis-rastatt.de",
+          "sourceUrl": "https://www.landkreis-rastatt.de/landratsamt/aemteruebersicht/landwirtschaftsamt/flaechenboerse"
+        }
+      ]
     }
   ],
   "news": [],
