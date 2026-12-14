@@ -5,13 +5,14 @@
  * as the site can agree with them and still be wrong about what was published. Enumerating the built
  * files cannot: a page that exists is in it, a page that does not cannot be.
  *
- * `lastmod` is a date the data gives or it is absent. A territory page and a record page carry the day
+ * `lastmod` is a date the data gives or it is absent, and an about or history page's is the one `page-dates.ts` states. A territory page and a record page carry the day
  * their territory's file says it was published; the home page, the project pages and the search pages
  * carry nothing, because nothing in the corpus says when they last changed and a date invented here
  * would be a claim about freshness — the one claim this project cannot make up (`decisions/025`).
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { currentPageDates } from "./page-dates.ts";
 
 const DIST = path.join(import.meta.dirname, "..", "dist");
 
@@ -23,7 +24,7 @@ const DIST = path.join(import.meta.dirname, "..", "dist");
  * to keep in one place.
  */
 Object.assign(globalThis, { __REPOSITORY_ROOT__: path.join(import.meta.dirname, "..", "..") });
-const { href, recordHref, records, territoriesOf } = await import("../src/lib/corpus.ts");
+const { pageOf, href, recordHref, records, territoriesOf } = await import("../src/lib/corpus.ts");
 const SITE = "https://farmsuccession.eu";
 
 /**
@@ -52,7 +53,13 @@ function builtPages(dir = DIST): string[] {
 /** The day the corpus says each page's evidence was published, for the pages the corpus is about. */
 function published(): Map<string, string> {
   const dates = new Map<string, string>();
-  for (const territory of territoriesOf()) dates.set(href(territory.layer), territory.data.published);
+  for (const territory of territoriesOf()) dates.set(pageOf(territory.layer), territory.data.published);
+  // The home page counts and lists what every territory file holds, so it changed when the latest of them did.
+  const latest = territoriesOf()
+    .map(({ data }) => data.published)
+    .toSorted()
+    .at(-1);
+  if (latest !== undefined) dates.set("/", latest);
   for (const { resource, territory } of records()) dates.set(recordHref(resource.id, territory), territory.data.published);
   return dates;
 }
@@ -73,5 +80,5 @@ const pages = builtPages();
 if (pages.length === 0) throw new Error("no pages in dist/: run the build before writing the sitemap");
 // The 404 is served for addresses that do not exist, so it is not an address to offer anybody.
 const offered = pages.filter((page) => page !== "/404/");
-writeFileSync(path.join(DIST, "sitemap.xml"), sitemap(offered, published()));
+writeFileSync(path.join(DIST, "sitemap.xml"), sitemap(offered, new Map([...published(), ...currentPageDates()])));
 console.log(`sitemap.xml lists ${offered.length} page(s)`);

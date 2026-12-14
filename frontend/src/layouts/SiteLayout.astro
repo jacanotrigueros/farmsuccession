@@ -68,12 +68,15 @@ const defaultVersion = versions.find(({ language }) => language === "en");
  * titles do not have to spend their room repeating it. The home page names the site as a WebSite.
  */
 const siteName = words(language).siteName;
+const maintainer = { "@type": "Person", name: "José Antonio Cano Trigueros", url: new URL("/about/", Astro.site).href };
 const website =
   Astro.url.pathname === "/"
     ? JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebSite",
         name: siteName,
+        publisher: maintainer,
+        isAccessibleForFree: true,
         url: new URL("/", Astro.site).href,
         inLanguage: language,
       }).replaceAll("<", "\\u003c")
@@ -88,6 +91,8 @@ const webPage =
         "@context": "https://schema.org",
         "@type": "WebPage",
         name: title,
+        author: maintainer,
+        isAccessibleForFree: true,
         description,
         url: canonical,
         inLanguage: language,

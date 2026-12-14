@@ -576,6 +576,9 @@ test("every date in the sitemap is a date the data gives", () => {
       });
     })(editions),
   );
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- page-dates.json is written by scripts/page-dates.ts
+  const about = JSON.parse(readFileSync(path.join(DIST, "..", "page-dates.json"), "utf8")) as Record<string, { date: string }>;
+  for (const { date } of Object.values(about)) dates.add(date);
   assert.ok(dates.size > 0, "no published date in the data: this check would pass without checking anything");
 
   const stated = [...xml.matchAll(/<lastmod>([^<]*)<\/lastmod>/gu)].map(([, date]) => date ?? "");
