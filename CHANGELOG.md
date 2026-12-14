@@ -10,6 +10,13 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## Unreleased
+
+Every page now says who maintains the site and that it is free, and `llms.txt` describes what the directory holds
+and what it is not. The project page says that asking to be removed is checked and honoured within seven days.
+Every address in the sitemap carries a date that somebody stated, and the interface reads the same as
+FisheriesSuccession's in the languages both write.
+
 ## 2.11.0 — 2026-12-14
 
 Tirol gets back the consolidation loans of the Landeskulturfonds for a farm taken over with debts. A source whose
