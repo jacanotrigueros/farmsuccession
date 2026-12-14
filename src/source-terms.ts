@@ -94,6 +94,9 @@ export function refuses(register: SourceTerms, url: string): Reading | null {
     .filter((entry) => host === entry.host || host.endsWith(`.${entry.host}`))
     .toSorted((a, b) => b.host.length - a.host.length)[0];
   if (reading === undefined) return null;
+  // A notice that reserves nothing lets a record quote briefly and link (decision 052); the shape keeps
+  // both uses UNKNOWN there, so nothing below has to be read for it.
+  if (reading.ground === "UNRESERVED") return null;
   // A record quotes the page and sends the reader to it; either one refused is a record that cannot
   // stand. Extracting a listing is read here and never blocks a record, because a record never does it.
   return reading.uses.quote === "PERMITTED" && reading.uses.link === "PERMITTED" ? null : reading;
