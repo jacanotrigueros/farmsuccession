@@ -10,6 +10,14 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.11.0 — 2026-12-14
+
+Tirol gets back the consolidation loans of the Landeskulturfonds for a farm taken over with debts. A source whose
+legal notice neither grants nor reserves quoting can now be cited, with short attributed quotes and a link; a notice
+that reserves those uses, a refusal or a request to be taken out still keeps it out.
+
+- The directory now holds 732 records.
+
 ## 2.10.0 — 2026-12-13
 
 The project page says what keeping the directory costs: where the work is, how large the directory is and what it
