@@ -10,7 +10,7 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
-## Unreleased
+## 2.12.0 — 2026-12-14
 
 Every page now says who maintains the site and that it is free, and `llms.txt` describes what the directory holds
 and what it is not. The project page says that asking to be removed is checked and honoured within seven days.
