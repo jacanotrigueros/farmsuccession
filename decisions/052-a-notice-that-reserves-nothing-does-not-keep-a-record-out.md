@@ -29,6 +29,6 @@ quotation exception exists for. The withdrawal promise covers the case where an 
 
 - The schema gains `UNRESERVED`; it requires the notice's address and keeps both uses `UNKNOWN`, so a reading cannot
   claim more than the notice says.
-- The Landeskulturfonds Tirol record withdrawn on 26 November 2026 returns. Perspektive Landwirtschaft's host is
-  `UNRESERVED` as well, but the pages its records cited have moved, so those records return only after a new reading.
+- The Landeskulturfonds Tirol record withdrawn on 26 November 2026 returns. Perspektive Landwirtschaft's host stays
+  `NO_PERMISSION`: no permission for its pages is on record.
 - What reopens this: an organisation or an authority objecting to a quote published under it.
