@@ -10,6 +10,14 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.13.0 — 2026-12-14
+
+Baden-Württemberg gains the land exchange for vineyard plots in Mittelbaden, documented with the agreement of the
+Landratsamt Rastatt, and the list of approved advisory organisations is cited in its edition of 07.12.2026. The
+published "about" pages keep their date in the sitemap, which the analytics notice had removed.
+
+- The directory now holds 733 records.
+
 ## 2.12.0 — 2026-12-14
 
 Every page now says who maintains the site and that it is free, and `llms.txt` describes what the directory holds

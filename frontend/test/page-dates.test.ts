@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { writtenPages, statedDates } from "../scripts/page-dates.ts";
+import { fingerprint, writtenPages, statedDates } from "../scripts/page-dates.ts";
 
 test("every hand-written page is dated, and the date belongs to the words it shows", () => {
   const pages = writtenPages();
@@ -12,4 +12,10 @@ test("every hand-written page is dated, and the date belongs to the words it sho
     [],
     "the words of these pages changed without their date: run `npm run build && npm run page-dates && npm run build`",
   );
+});
+
+test("a paragraph that only the published build carries moves no date", () => {
+  const page = "<main><p>Words.</p></main>";
+  const published = '<main><p>Words.</p><p data-build-only class="mt-3">We count visits.</p></main>';
+  assert.equal(fingerprint(published), fingerprint(page));
 });

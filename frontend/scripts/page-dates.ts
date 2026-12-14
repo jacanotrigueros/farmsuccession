@@ -18,9 +18,11 @@ export const PAGE_DATES = path.join(import.meta.dirname, "..", "page-dates.json"
 export type PageDate = { date: string; text: string };
 
 /** The words a reader sees in the page's main part, so that a change of style or markup moves no date. */
-function fingerprint(html: string): string {
+export function fingerprint(html: string): string {
   const main = /<main[\s>][\s\S]*<\/main>/u.exec(html)?.[0] ?? html;
   const words = main
+    // A paragraph only some builds carry, such as the analytics notice of the published one, dates nothing.
+    .replaceAll(/<p[^>]*\sdata-build-only[^>]*>[\s\S]*?<\/p>/gu, " ")
     .replaceAll(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gu, " ")
     .replaceAll(/<[^>]+>/gu, " ")
     .replaceAll(/\s+/gu, " ")
