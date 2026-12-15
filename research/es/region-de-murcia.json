@@ -6,7 +6,7 @@
     "region": "region-de-murcia"
   },
   "language": "es",
-  "updatedOn": "2026-09-30",
+  "updatedOn": "2026-12-15",
   "context": [
     "Comunidad uniprovincial: por debajo del nivel regional hay municipios, mancomunidades y grupos LEADER; los bancos de tierras confirmados en esta revisión son municipales.",
     "La sede electrónica CARM es la fuente más estable para la ayuda de primera instalación; la convocatoria 2026 figura cerrada del 8 de marzo al 28 de mayo, con módulo básico de 27.500 euros y máximo de 67.000 euros.",
@@ -72,6 +72,11 @@
       "id": "murcia-bancos-locales-2026",
       "kinds": ["LAND_BANK"],
       "query": "Murcia bancos de tierras Ceutí Bullas Cehegín 2026 ayuntamiento"
+    },
+    {
+      "id": "murcia-apicultura-alta-2026",
+      "kinds": ["POLICY"],
+      "query": "Región de Murcia alta registro explotaciones apícolas sede CARM"
     }
   ],
   "leads": [
@@ -203,6 +208,16 @@
       "reason": "Se localizaron referencias a asesoramiento e incorporación, pero la evidencia accesible es histórica o no permite fechar una prestación específica en 2026 con una ruta actual suficientemente demostrada.",
       "foundBy": "murcia-organizaciones-2026",
       "checkedOn": "2026-09-28"
+    },
+    {
+      "id": "lead-murcia-registro-explotaciones-apicolas-alta",
+      "name": "Alta en el Registro de Explotaciones Apícolas de la Región de Murcia",
+      "url": "https://sede.carm.es/web/servlet/pagina?IDCONTENIDO=652&IDTIPO=240&RASTRO=c%24m40288",
+      "kind": "POLICY",
+      "status": "ADMITTED",
+      "foundBy": "murcia-apicultura-alta-2026",
+      "checkedOn": "2026-12-15",
+      "resourceId": "murcia-registro-explotaciones-apicolas-alta"
     }
   ],
   "instrumentChecks": [
@@ -268,6 +283,11 @@
       "date": "2026-09-30",
       "by": "CLAUDE (Claude Code)",
       "summary": "Revisión de fuentes: la página del Banco de Tierras de Molina de Segura cambió su redacción y sus citas se toman del texto actual; la nota de prensa de 2026 sobre el CIFEA de Torre Pacheco ya no existe (404) y se retira, porque la página del CIFEA de Jumilla sostiene sola el recurso."
+    },
+    {
+      "date": "2026-12-15",
+      "by": "CLAUDE (claude-sonnet-5-5)",
+      "summary": "Alta en el registro apícola admitida tras leer la sede en el navegador; contraste independiente con ChatGPT."
     }
   ]
 }

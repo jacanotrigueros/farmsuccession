@@ -5,14 +5,20 @@
     "country": "RO"
   },
   "language": "ro",
-  "updatedOn": "2026-11-27",
+  "updatedOn": "2026-12-15",
   "context": [
     "România: documentează resursele la nivelul la care se aplică.",
     "Județele Călărași și Ialomița fac parte din regiunea de dezvoltare Sud-Muntenia. Pentru serviciile AFIR, cele două județe sunt arondate CRFIR 8 București-Ilfov."
   ],
   "portals": [],
   "openData": [],
-  "queries": [],
+  "queries": [
+    {
+      "id": "ro-apicultura-cod-stupina-2026",
+      "kinds": ["POLICY"],
+      "query": "cod de identificare stupină ANZ OJZ cerere perioada"
+    }
+  ],
   "leads": [
     {
       "id": "ro-afir-dr30",
@@ -123,6 +129,16 @@
       "status": "ADMITTED",
       "checkedOn": "2026-11-27",
       "resourceId": "ro-anzm-consultanta-zona-montana"
+    },
+    {
+      "id": "lead-ro-anz-cod-identificare-stupina",
+      "name": "Codul de identificare a stupinei, alocat prin ANZ",
+      "url": "https://serviciipublice.gov.ro/serviciu/identificarea-stupinelor-si-stupilor-in-sistem-unitar",
+      "kind": "POLICY",
+      "status": "ADMITTED",
+      "foundBy": "ro-apicultura-cod-stupina-2026",
+      "checkedOn": "2026-12-15",
+      "resourceId": "ro-anz-cod-identificare-stupina"
     }
   ],
   "log": [
@@ -160,6 +176,11 @@
       "date": "2026-11-27",
       "by": "CLAUDE (claude-opus-5-5)",
       "summary": "Cercetare suplimentară (GPT-6.1 Terra și GPT-6 Luna), citate verificate de Claude."
+    },
+    {
+      "date": "2026-12-15",
+      "by": "CLAUDE (claude-sonnet-5-5)",
+      "summary": "Codul stupinei admis după citirea catalogului și a Ordinului 105/2021; verificare independentă cu ChatGPT."
     }
   ]
 }
