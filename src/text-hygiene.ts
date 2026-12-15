@@ -28,6 +28,9 @@ export const LANGUAGE_NAMES: Record<string, string> = {
   pl: "Polish",
   hu: "Hungarian",
   hr: "Croatian",
+  lt: "Lithuanian",
+  bg: "Bulgarian",
+  sl: "Slovenian",
 };
 
 /**
@@ -84,6 +87,15 @@ const OWN_ONLY: Record<string, ReadonlySet<string>> = {
     "a az egy és vagy de hanem viszont hogy ha mert mivel bár habár pedig csak is sem se nem még már majd meg mint amíg amikor ahol ahogy amit amely amelyik aki ami akik amelyek amik ez azt ezt azok ezek ő ők én te mi ti között alatt fölött mellett nélkül után előtt szerint",
   ),
   nl: words("de en van in is op te die met of als er aan om tot dan door zo dit nu wat wie kan moet zal"),
+  lt: words(
+    "ir ar bet o kad nes jei kai kur kaip su be iš į ant po per prie dėl yra buvo bus gali turi kurie kuris kurios šis ši šie taip pat dar jau tik nei arba",
+  ),
+  bg: words(
+    "и или но а че ако когато където как с със без от до на в във за по при след преди между не са е бе ще може трябва който която което които този тази това тези също още вече само като",
+  ),
+  sl: words(
+    "in ali pa ter da če ko kjer kako s z brez iz do na v za po pri med ne so je bo bodo lahko mora ki kateri katera katero ta te to ti tudi še že samo kot",
+  ),
 };
 
 /**
