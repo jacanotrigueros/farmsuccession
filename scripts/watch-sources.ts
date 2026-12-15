@@ -253,8 +253,8 @@ export async function watch(phase: "first" | "report"): Promise<void> {
   });
   const overdue = overduePeriods(facts, today);
   const warnings = [
-    ...(rendered > 0 && broken === rendered ? [`El navegador no ha arrancado (${broken} intentos): hoy habrá más páginas sin leer.`] : []),
-    ...(baseline === null ? ["No había lectura anterior con la que comparar: esta semana no se buscan novedades."] : []),
+    ...(rendered > 0 && broken === rendered ? [`The browser did not start (${broken} attempts): more pages will go unread today.`] : []),
+    ...(baseline === null ? ["There was no earlier reading to compare with: new content is not looked for this week."] : []),
   ];
   const blocks = reportBlocks(week, { day: today, confirmed: first !== null, facts, overdue, warnings });
   writeFileSync(path.join(WATCH_DIR, "report.md"), `${blocks.join("\n\n")}\n`);

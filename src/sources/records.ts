@@ -42,10 +42,10 @@ export function overduePeriods(facts: ReadonlyMap<string, RecordFacts>, today: s
   return [...facts.values()].flatMap(({ ref, periods }) =>
     periods.flatMap((period) => {
       if (period.state === "OPEN" && period.closes !== undefined && period.closes < today) {
-        return [{ ref, name: period.name, says: `figura abierta y cerraba el ${period.closes}` }];
+        return [{ ref, name: period.name, says: `is recorded as open and closed on ${period.closes}` }];
       }
       if (period.state === "UPCOMING" && period.opens !== undefined && period.opens <= today) {
-        return [{ ref, name: period.name, says: `figura por abrir y abría el ${period.opens}` }];
+        return [{ ref, name: period.name, says: `is recorded as upcoming and opened on ${period.opens}` }];
       }
       return [];
     }),

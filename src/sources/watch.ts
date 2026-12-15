@@ -142,22 +142,22 @@ export type ReportContext = {
 function recordLine(ref: string, facts: ReadonlyMap<string, RecordFacts>): string {
   const record = facts.get(ref);
   if (record === undefined) return code(ref);
-  const periods = record.periods.map((period) => `${period.state}${period.closes === undefined ? "" : ` hasta ${period.closes}`}`);
-  return `${code(ref)} (${record.status}${periods.length > 0 ? `; convocatorias: ${periods.join(", ")}` : ""})`;
+  const periods = record.periods.map((period) => `${period.state}${period.closes === undefined ? "" : ` until ${period.closes}`}`);
+  return `${code(ref)} (${record.status}${periods.length > 0 ? `; calls: ${periods.join(", ")}` : ""})`;
 }
 
 /** A block to paste into an assistant, so that correcting the record starts from the evidence. */
 function request(reading: Reading, day: string): string {
   const lines = [
-    `Revisa estas fichas: ${reading.citedBy.join(", ")}`,
-    `Fuente: ${reading.url} (leída el ${day})`,
+    `Review these records: ${reading.citedBy.join(", ")}`,
+    `Source: ${reading.url} (read on ${day})`,
     ...reading.missing
       .slice(0, 8)
       .flatMap((quote) => [
-        `Cita que ya no aparece: ${quote}`,
-        `Texto actual más parecido: ${reading.passages[quote] ?? "(sin pasaje equivalente)"}`,
+        `Quote no longer on the page: ${quote}`,
+        `Closest text now: ${reading.passages[quote] ?? "(no comparable passage)"}`,
       ]),
-    "Abre la fuente, comprueba qué ha cambiado y actualiza solo lo que la página diga: citas, estado, plazos, importes y fecha de consulta.",
+    "Open the source, check what changed and update only what the page says: quotes, status, periods, amounts and consultation date.",
   ];
   return ["```text", ...lines.map((line) => line.replaceAll("```", "'''").replaceAll(/\s+/gu, " ")), "```"].join("\n");
 }
@@ -166,15 +166,15 @@ function changedItem(reading: Reading, context: ReportContext): string {
   return [
     `- [ ] ${reading.url}`,
     "",
-    ...reading.citedBy.map((ref) => `  Ficha: ${recordLine(ref, context.facts)}`),
+    ...reading.citedBy.map((ref) => `  Record: ${recordLine(ref, context.facts)}`),
     "",
     ...reading.missing.slice(0, 8).flatMap((quote) => {
       const now = reading.passages[quote];
-      return [`  - Decía: ${code(quote)}`, `    Ahora: ${now === undefined ? "no hay ningún pasaje parecido" : code(now)}`];
+      return [`  - Was: ${code(quote)}`, `    Now: ${now === undefined ? "no comparable passage" : code(now)}`];
     }),
-    reading.missing.length === 0 ? `  Motivo: ${code(reading.note)}` : "",
+    reading.missing.length === 0 ? `  Reason: ${code(reading.note)}` : "",
     "",
-    "<details><summary>Copiar para corregir la ficha</summary>",
+    "<details><summary>Copy to correct the record</summary>",
     "",
     request(reading, context.day),
     "",
@@ -185,12 +185,12 @@ function changedItem(reading: Reading, context: ReportContext): string {
 function manualItem(reading: Reading, context: ReportContext, since: string): string {
   return [
     `- [ ] ${reading.url}`,
-    `  <details><summary>${reading.missing.length} cita(s) que buscar · sin leer desde ${since}</summary>`,
+    `  <details><summary>${reading.missing.length} quote(s) to look for · unread since ${since}</summary>`,
     "",
-    `  Motivo: ${code(reading.note)}`,
+    `  Reason: ${code(reading.note)}`,
     ...reading.missing.map((quote) => `  - ${code(quote)}`),
     "",
-    ...reading.citedBy.map((ref) => `  Ficha: ${recordLine(ref, context.facts)}`),
+    ...reading.citedBy.map((ref) => `  Record: ${recordLine(ref, context.facts)}`),
     "  </details>",
   ].join("\n");
 }
@@ -199,8 +199,8 @@ const newsItem = (reading: Reading, context: ReportContext): string =>
   [
     `- ${reading.url}`,
     ...reading.news.slice(0, 6).map((line) => `  - ${code(line)}`),
-    ...(reading.news.length > 6 ? [`  - … y ${reading.news.length - 6} más`] : []),
-    `  - Fichas: ${reading.citedBy.map((ref) => recordLine(ref, context.facts)).join(", ")}`,
+    ...(reading.news.length > 6 ? [`  - … and ${reading.news.length - 6} more`] : []),
+    `  - Records: ${reading.citedBy.map((ref) => recordLine(ref, context.facts)).join(", ")}`,
   ].join("\n");
 
 /** Records with a period close come first; then by address, so the order is the same every week. */
@@ -224,15 +224,15 @@ export function provisionalBlocks(readings: readonly Reading[], pressing: (readi
   const items = urgent.slice(0, 30).map((reading) => {
     const seen =
       reading.status === "PASS"
-        ? `líneas nuevas con fechas o importes (${reading.news.length})`
+        ? `new lines with dates or amounts (${reading.news.length})`
         : reading.status === "UNCHECKED"
-          ? "ninguna máquina la ha podido leer"
-          : `${reading.missing.length} cita(s) no encontrada(s)`;
+          ? "no machine could read it"
+          : `${reading.missing.length} quote(s) not found`;
     return `- ${reading.url}\n  Fichas: ${reading.citedBy.map((ref) => code(ref)).join(", ")}\n  Visto hoy: ${seen}.`;
   });
   return [
-    `## Aviso provisional, lunes ${day}`,
-    "> ⚠️ Una sola lectura: nada de esto está confirmado. Son páginas de fichas con un plazo abierto o cercano; si el martes sigue igual, saldrá en el informe de la semana.",
+    `## Provisional notice, Monday ${day}`,
+    "> ⚠️ One reading only: nothing here is confirmed. These pages sit behind records with an open or near period; if Tuesday finds the same, the week's report will say so.",
     ...items,
   ];
 }
@@ -240,52 +240,52 @@ export function provisionalBlocks(readings: readonly Reading[], pressing: (readi
 export function reportBlocks(week: Week, context: ReportContext): string[] {
   const total = week.passed + week.changed.length + week.known.length + week.unconfirmed.length + week.manual.length + week.handled.length;
   const blocks = [
-    `## Fuentes, semana del ${context.day}`,
-    `${total} páginas: **${week.passed} comprobadas**, **${week.changed.length} cambios nuevos**, ${week.known.length} ya avisados, ${week.unconfirmed.length} sin confirmar, **${week.manual.length} para mirar a mano** y ${week.handled.length} miradas hace poco. ${context.overdue.length} plazo(s) vencido(s) en fichas, ${week.news.length} página(s) con novedades.`,
+    `## Sources, week of ${context.day}`,
+    `${total} pages: **${week.passed} verified**, **${week.changed.length} new changes**, ${week.known.length} already reported, ${week.unconfirmed.length} unconfirmed, **${week.manual.length} to check by hand** and ${week.handled.length} recently checked. ${context.overdue.length} period(s) past due in records, ${week.news.length} page(s) with new content.`,
     ...(context.warnings ?? []).map((warning) => `> ⚠️ ${warning}`),
   ];
-  if (!context.confirmed) blocks.push("> ⚠️ Solo hay una lectura esta semana: ningún cambio está confirmado.");
+  if (!context.confirmed) blocks.push("> ⚠️ There is only one reading this week: no change is confirmed.");
   const section = (title: string, intro: string, items: readonly string[]): void => {
     if (items.length > 0) blocks.push(`### ${title} (${items.length})`, intro, ...items);
   };
   section(
-    "Cambios nuevos: corregir",
-    "La cita ha faltado en dos días distintos.",
+    "New changes: to correct",
+    "The quote was missing on two different days.",
     ordered(week.changed, context).map((reading) => changedItem(reading, context)),
   );
   section(
-    "Plazos vencidos según las propias fichas",
-    "No depende de leer ninguna página: conviene mirar si hay prórroga o convocatoria nueva.",
+    "Periods past due, by the records' own dates",
+    "This needs no page to be read: look for an extension or a new call.",
     context.overdue.map((entry) => `- [ ] ${recordLine(entry.ref, context.facts)}: ${code(entry.name)} ${entry.says}.`),
   );
   section(
-    "Novedades en páginas citadas",
-    "Las citas pueden seguir ahí, pero han aparecido líneas con fechas, importes o documentos. Mira si hay convocatoria, prórroga o tarifa nueva. Es una pista, no un cambio confirmado.",
+    "New content on cited pages",
+    "The quotes may still be there, but lines with dates, amounts or documents have appeared. Look for a new call, extension or fee. A lead, not a confirmed change.",
     ordered(week.news, context)
       .slice(0, MAX_NEWS)
       .map((reading) => newsItem(reading, context)),
   );
   section(
-    "Para mirar a mano",
+    "To check by hand",
     [
-      "Ninguna máquina ha podido leerlas. **No cuentan como verificadas.** Primero las que tienen plazos. Para cada una:",
+      "No machine could read these. **They do not count as verified.** Those with periods come first. For each one:",
       "",
-      "1. Abre el enlace en tu navegador y resuelve tú lo que pida.",
-      "2. Busca cada cita con Ctrl+F.",
-      "3. Si **la has podido abrir y están todas**, marca la casilla: no volverá a salir en cuatro semanas, salvo que alguna ficha tenga un plazo cerca o cambien las citas que se buscan. Si no has podido abrirla, déjala sin marcar. Si falta algo o dice otra cosa, abre una sesión y pide corregir las fichas.",
+      "1. Open the link in your browser and answer whatever it asks.",
+      "2. Search each quote with Ctrl+F.",
+      "3. If **you could open it and every quote is there**, tick the box: it will not come back for four weeks unless a record has a period close or the quotes to look for change. If you could not open it, leave it unticked. If something is missing or says otherwise, open a session and ask for the records to be corrected.",
       "",
-      "La casilla es para tu seguimiento: no cambia ningún dato.",
+      "The box is for your own follow-up: it changes no data.",
     ].join("\n"),
     ordered(week.manual, context).map((reading) => manualItem(reading, context, week.state.unread[reading.url] ?? context.day)),
   );
   section(
-    "Fallaron una sola vez",
-    "Todavía no se puede decir nada; la semana que viene se vuelven a leer.",
+    "Failed only once",
+    "Nothing can be said yet; they are read again next week.",
     ordered(week.unconfirmed, context).map((reading) => `- ${reading.url}`),
   );
   section(
-    "Ya avisados y sin cambios",
-    "Siguen pendientes de corregir.",
+    "Already reported and unchanged",
+    "Still waiting to be corrected.",
     ordered(week.known, context).map((reading) => `- ${reading.url}`),
   );
   return blocks;
