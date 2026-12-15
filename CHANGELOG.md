@@ -15,6 +15,9 @@ after the version was closed and is not a part of it.
 The about pages say that the same method is applied to professional fishing and aquaculture in FisheriesSuccession, and
 link to it.
 
+- Re-read every cited page once a week in GitHub Actions and report on an issue what changed, what is new and
+  what has to be read by hand (`docs/source-watch.md`). A page nothing could read is never counted as verified.
+
 - Add two records on starting out in beekeeping, quoted from their sources on 15 December 2026: registering new
   hives in the Region of Murcia and obtaining the apiary identification code in Romania.
 
