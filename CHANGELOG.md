@@ -12,6 +12,9 @@ after the version was closed and is not a part of it.
 
 ## Unreleased
 
+- Add two records on starting out in beekeeping, quoted from their sources on 15 December 2026: registering new
+  hives in the Region of Murcia and obtaining the apiary identification code in Romania.
+
 Nineteen records are brought back in line with their sources, read again on 15 December 2026.
 
 - Comunitat Valenciana: the establishment aid for young farmers shows the closing date the sede now gives, 16 December 2026.
@@ -27,7 +30,7 @@ Nineteen records are brought back in line with their sources, read again on 15 D
 - Poland: the KOWR schedules of six regional offices (Białystok, Bydgoszcz, Kielce, Rzeszów, Kraków, Olsztyn) are quoted from their December 2026 versions.
 - Guadeloupe: two records follow the plan version V7 of September 2026 and say that applications are taken continuously or, less often, through calls.
 - Illes Balears: the FOGAIBA portal record no longer shows a concrete open call for young farmers, only the menu entry for that line.
-- The directory still holds 733 records.
+- The directory holds 735 records.
 
 ## 2.14.0 — 2026-12-15
 

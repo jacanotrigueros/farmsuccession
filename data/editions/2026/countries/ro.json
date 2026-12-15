@@ -4,13 +4,13 @@
   "edition": "2026",
   "country": "RO",
   "officialName": "România",
-  "published": "2026-11-27",
+  "published": "2026-12-15",
   "metaTitle": "România: tineri fermieri, transferul fermei și teren agricol",
   "metaDescription": "Sprijin AFIR și APIA pentru tinerii fermieri, transferul exploatației, vânzarea și arendarea terenului agricol și cursuri DAJ și AJOFM în România.",
-  "summary": "Aici găsești sprijinul AFIR pentru instalarea tinerilor fermieri (DR-30) și pentru investiții (DR-12), plata APIA pentru tinerii fermieri, accesul la terenurile statului și la pajiștile comunale, vânzarea terenurilor agricole extravilane și cursuri de calificare. Alege un județ pentru a vedea ce se aplică acolo.",
+  "summary": "Aici găsești sprijinul AFIR pentru instalarea tinerilor fermieri (DR-30) și pentru investiții (DR-12), plata APIA pentru tinerii fermieri, accesul la terenurile statului și la pajiștile comunale, vânzarea terenurilor agricole extravilane și cursuri de calificare. Alege un județ pentru a vedea ce se aplică acolo. Pentru cine începe în apicultură, există procedura pentru codul de identificare a stupinei.",
   "coverage": {
     "status": "PARTIAL",
-    "note": "Sunt documentate resursele naționale pentru instalarea tinerilor fermieri, accesul la teren, transferul exploatației și formare, precum și câteva servicii județene. Majoritatea județelor nu au încă resurse proprii documentate.",
+    "note": "Sunt documentate resursele naționale pentru instalarea tinerilor fermieri, accesul la teren, transferul exploatației și formare, precum și câteva servicii județene. Majoritatea județelor nu au încă resurse proprii documentate. La 15 decembrie 2026 a fost adăugat codul de identificare a stupinei; nu s-a făcut o căutare completă pentru apicultură.",
     "methods": [
       {
         "method": "OFFICIAL_PORTAL",
@@ -95,6 +95,13 @@
         "model": "gpt-6.1-terra+gpt-6-luna",
         "promptVersion": "1.14.0",
         "processedAt": "2026-11-27"
+      },
+      {
+        "id": "claude-bee-entry",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-5",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-15"
       }
     ]
   },
@@ -695,6 +702,64 @@
         }
       ],
       "generatorId": "chatgpt-ro-sweep-1"
+    },
+    {
+      "id": "ro-anz-cod-identificare-stupina",
+      "name": "Codul de identificare a stupinei, alocat prin ANZ",
+      "metaTitle": "Codul stupinei: cerere la OJZ și perioada de depunere",
+      "metaDescription": "Codul de identificare a stupinei prin ANZ/OJZ: documente, perioada 1 aprilie–31 octombrie, excepția de iarnă și serviciu gratuit.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Agenția Națională pentru Zootehnie (ANZ), prin oficiile de zootehnie (OJZ)",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Alocarea codului de identificare a stupinei în sistemul unitar de identificare a stupinelor și stupilor. Catalogul serviciilor publice îl prezintă ca gratuit, cu un termen maxim de 10 zile.",
+      "whoCanUseIt": "Apicultori, persoane fizice și juridice.",
+      "howToAccess": "Cererile se depun la OJZ numai în perioada 1 aprilie–31 octombrie. Prin excepție, apicultorii care nu au cod și dobândesc familii de albine între 1 noiembrie și 31 martie pot depune cererea în acest interval, cu documentele cerute de ordin. Catalogul indică și depunerea documentelor prin aplicația apicolă apiculturaanz.madr.ro.",
+      "accessUrl": "https://serviciipublice.gov.ro/serviciu/identificarea-stupinelor-si-stupilor-in-sistem-unitar",
+      "languages": ["ro"],
+      "targetProfiles": ["NEW_ENTRANT"],
+      "legalBasis": [
+        {
+          "title": "Ordinul ministrului agriculturii și dezvoltării rurale nr. 251/2017",
+          "provisions": ["Articolul 11"],
+          "sourceUrl": "https://legislatie.just.ro/Public/DetaliiDocumentAfis/242921"
+        }
+      ],
+      "notPublished": [
+        {
+          "question": "CONTACT_CHANNEL",
+          "sourceUrl": "https://serviciipublice.gov.ro/serviciu/identificarea-stupinelor-si-stupilor-in-sistem-unitar"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://serviciipublice.gov.ro/serviciu/identificarea-stupinelor-si-stupilor-in-sistem-unitar",
+          "title": "Identificarea stupinelor si stupilor in sistem unitar — Catalogul Național al Serviciilor Publice",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "Identificarea stupinelor si stupilor in sistem unitar la toți apicultorii din România.",
+            "Persoane fizice și juridice",
+            "Cerere, copie act identitate, copie certificat de înregistrare, copie certificat de înregistrare fiscală, copie adeverință Registru agricol.",
+            "Persoana fizica/juridica creaza cont in aplicatia apicola https://apiculturaanz.madr.ro, incarca documentele.",
+            "Termen mediu de soluționare: 5 zile. Termen maxim: 10 zile.",
+            "Acest serviciu este gratuit."
+          ]
+        },
+        {
+          "url": "https://legislatie.just.ro/Public/DetaliiDocumentAfis/242921",
+          "title": "Ordin 105 21/05/2021 — Portal Legislativ",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "Ordinul ministrului agriculturii și dezvoltării rurale nr. 251/2017",
+            "Articolul 11 se modifică și va avea următorul cuprins:",
+            "Cererile pentru alocarea codurilor de identificare a stupinelor se depun la OJZ numai în perioada 1 aprilie-31 octombrie a fiecărui an.",
+            "apicultorii care nu dețin cod de identificare a stupinei și care achiziționează/dobândesc familii de albine în perioada 1 noiembrie-31 martie pot depune cererea"
+          ]
+        }
+      ]
     }
   ],
   "news": [],
