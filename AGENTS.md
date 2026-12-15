@@ -41,6 +41,8 @@ with its 16 Länder; France, with its 18 régions; Italy, with its 19 regions an
 autonomous provinces; Portugal, with its 9; Austria, with its 9 Länder; and the
 Netherlands, with its 12 provinces. They also hold Romania's prepared national layer,
 eight development-region hubs and 42 local leaves. Every territory has one research brief.
+Ireland (one unit), Lithuania (5), Bulgaria (28) and Slovenia (8) are prepared and hold no
+records yet (`decisions/054`).
 The catalogue and the edition files must name the same countries, including those prepared
 for research. The site builds a country's directory only when that edition has a national
 file and at least one resource recorded at its national, hub or regional layer.
