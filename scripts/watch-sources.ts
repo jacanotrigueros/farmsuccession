@@ -5,7 +5,7 @@
  * not pass or carries something new, and writes the week's report. Without `GITHUB_TOKEN` it writes the
  * report to `reports/watch/report.md` and posts nothing. `docs/source-watch.md` says how to read it.
  */
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import { loadSnapshots } from "../src/editions.ts";
@@ -38,6 +38,8 @@ const WATCH_DIR = path.join(REPORTS_DIR, "watch");
 const FIRST = path.join(WATCH_DIR, "first.json");
 /** For each page, the fingerprints of the dated or priced lines it has carried. */
 const BASELINE = path.join(WATCH_DIR, "baseline.json");
+/** Pages already read in this run, for a retry after a crash. */
+const PARTIAL = path.join(WATCH_DIR, "partial.jsonl");
 
 type Baseline = Record<string, string[]>;
 
@@ -55,8 +57,20 @@ const fetcher = (url: string, language?: string) =>
 const usable = (url: string, document: NormalizedDocument | null): document is NormalizedDocument =>
   document !== null && document.text.length >= 200 && !looksLikeBotChallenge(url, document);
 
-async function read(planned: readonly PlannedCheck[], render: Renderer) {
+/**
+ * Reads the pages and hands each one over as soon as its reading is final, so that a run that dies
+ * halfway has lost only the pages it had not finished.
+ */
+async function read(
+  planned: readonly PlannedCheck[],
+  render: Renderer,
+  done: (report: CheckReport, document: NormalizedDocument | undefined) => void,
+): Promise<void> {
   const documents = new Map<string, NormalizedDocument>();
+  const finish = (report: CheckReport): void => {
+    done(report, documents.get(report.url));
+    documents.delete(report.url);
+  };
   const plain = await runChecks(
     planned,
     async (url) => {
@@ -65,20 +79,21 @@ async function read(planned: readonly PlannedCheck[], render: Renderer) {
       if (page.httpStatus === 200 && usable(page.finalUrl, page.document)) documents.set(url, page.document);
       return page;
     },
-    { onReport: (report) => console.log(renderReport(report)) },
+    {
+      onReport: (report) => {
+        console.log(renderReport(report));
+        if (report.status === "PASS") finish(report);
+      },
+    },
   );
-  const reports: CheckReport[] = [];
   for (const [index, report] of plain.entries()) {
     const check = planned[index];
-    if (check === undefined || report.status === "PASS") {
-      reports.push(report);
-      continue;
-    }
+    if (check === undefined || report.status === "PASS") continue;
     const spaced = documents.get(report.url);
     const unspaced = spaced === undefined ? report : clearedIgnoringSpacing(report, spaced);
     if (unspaced.status === "PASS") {
       console.log(`spacing only: ${renderReport(unspaced)}`);
-      reports.push(unspaced);
+      finish(unspaced);
       continue;
     }
     // One at a time: a second route is slower and politer than it needs to be.
@@ -92,9 +107,27 @@ async function read(planned: readonly PlannedCheck[], render: Renderer) {
       return html;
     });
     if (second !== report) console.log(`second route: ${renderReport(second)}`);
-    reports.push(second);
+    finish(second);
   }
-  return { reports, documents };
+}
+
+/** A page whose reading is final, kept on disk until the run ends so that a retry does not read it again. */
+type Finished = { phase: string; day: string; url: string; report: CheckReport; reading: Reading; prints: string[] | null };
+
+export function finishedEarlier(file: string, phase: string, day: string): Map<string, Finished> {
+  const found = new Map<string, Finished>();
+  if (!existsSync(file)) return found;
+  for (const line of readFileSync(file, "utf8").split("\n")) {
+    if (line.trim() === "") continue;
+    try {
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- a line this script wrote itself
+      const entry = JSON.parse(line) as Finished;
+      if (entry.phase === phase && entry.day === day) found.set(entry.url, entry);
+    } catch {
+      // A line cut off by the crash: that page is read again.
+    }
+  }
+  return found;
 }
 
 /** Adds what a page says now to its reading: the passage behind each missing quote, and what is new. */
@@ -151,20 +184,44 @@ export async function watch(phase: "first" | "report"): Promise<void> {
     first?.readings.filter((reading) => reading.status === "PASS" && reading.news.length === 0).map((reading) => reading.url),
   );
   const toRead = planned.filter((check) => !settled.has(check.url));
-  console.log(`${phase}: reading ${toRead.length} of ${planned.length} cited page(s)`);
-  const { reports, documents } = await read(toRead, render);
-  recordRun({ edition: "", scope: "watch", totals: summarize(reports), reports });
-  const readings = readingsOf(toRead, reports).map((reading) => described(reading, documents.get(reading.url), baseline));
   mkdirSync(WATCH_DIR, { recursive: true });
+  const finished = finishedEarlier(PARTIAL, phase, today);
+  const remaining = toRead.filter((check) => !finished.has(check.url));
+  console.log(
+    `${phase}: reading ${remaining.length} of ${planned.length} cited page(s)${finished.size > 0 ? `, ${finished.size} already read by an earlier attempt` : ""}`,
+  );
+  const byUrl = new Map(toRead.map((check) => [check.url, check]));
+  await read(remaining, render, (report, document) => {
+    const check = byUrl.get(report.url);
+    if (check === undefined) return;
+    const [plainReading] = readingsOf([check], [report]);
+    if (plainReading === undefined) return;
+    const entry: Finished = {
+      phase,
+      day: today,
+      url: report.url,
+      report,
+      reading: described(plainReading, document, baseline),
+      prints: document === undefined ? null : signalsOf(document).map(fingerprint),
+    };
+    finished.set(report.url, entry);
+    appendFileSync(PARTIAL, `${JSON.stringify(entry)}\n`);
+  });
+  const entries = toRead.flatMap((check) => finished.get(check.url) ?? []);
+  const reports = entries.map((entry) => entry.report);
+  recordRun({ edition: "", scope: "watch", totals: summarize(reports), reports });
+  const readings = entries.map((entry) => entry.reading);
 
   // A page seen for the first time has nothing to be compared with: what it carries becomes its reference.
   const nextBaseline: Baseline = { ...baseline };
-  for (const [url, document] of documents) {
-    if (phase === "report" || baseline?.[url] === undefined) {
-      nextBaseline[url] = [...new Set([...signalsOf(document).map(fingerprint), ...(baseline?.[url] ?? [])])].slice(0, 600);
+  for (const { url, prints } of entries) {
+    if (prints !== null && (phase === "report" || baseline?.[url] === undefined)) {
+      nextBaseline[url] = [...new Set([...prints, ...(baseline?.[url] ?? [])])].slice(0, 600);
     }
   }
   writeFileSync(BASELINE, `${JSON.stringify(nextBaseline)}\n`);
+  // Everything is in its final place: what an attempt kept for a retry is no longer needed.
+  rmSync(PARTIAL, { force: true });
 
   if (phase === "first") {
     writeFileSync(FIRST, `${JSON.stringify({ day: today, readings } satisfies WeekReading)}\n`);

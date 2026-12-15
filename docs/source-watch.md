@@ -41,6 +41,13 @@ An announced change is new again when another quote goes missing or the figures 
 The full report and the readings are attached to the run as an artifact. A readings file can be
 committed into `reports/checks/` to join the series.
 
+## A run that dies halfway
+
+Each page is written to `reports/watch/partial.jsonl` as soon as its reading is final. The workflow tries
+the run up to three times, and an attempt that finds that file for the same phase and day reads only the
+pages that are missing. The file is deleted when the run finishes. If all three attempts fail, nothing is
+reported as read and the `unfinished` job says so in the issue.
+
 ## Monday notice
 
 On Monday nothing is confirmed, so the run stays quiet, with one exception: a page behind a record whose

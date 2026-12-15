@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 
+import { finishedEarlier } from "../scripts/watch-sources.ts";
 import { evaluate, type PlannedCheck } from "../src/sources/check.ts";
 import { normalizeHtml } from "../src/sources/document.ts";
 import type { FetchedPage, Fetcher } from "../src/sources/fetch.ts";
@@ -214,6 +218,24 @@ test("a provisional notice names only pages behind a near period", () => {
     provisionalBlocks(readings, () => false, "2026-12-14"),
     [],
   );
+});
+
+const savedLine = (url: string, day: string, phase = "first"): string =>
+  JSON.stringify({ phase, day, url, report: {}, reading: {}, prints: null });
+
+test("a retry takes up the pages an earlier attempt finished, and ignores what is cut off or from another day", () => {
+  const dir = mkdtempSync(join(tmpdir(), "watch-partial-"));
+  const file = join(dir, "partial.jsonl");
+  writeFileSync(
+    file,
+    `${savedLine("https://x.test/1", "2026-12-14")}\n${savedLine("https://x.test/2", "2026-12-13")}\n${savedLine("https://x.test/3", "2026-12-14", "report")}\n{"phase":"first","day":"2026-12-1`,
+  );
+  try {
+    assert.deepEqual([...finishedEarlier(file, "first", "2026-12-14").keys()], ["https://x.test/1"]);
+    assert.equal(finishedEarlier(join(dir, "none.jsonl"), "first", "2026-12-14").size, 0);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("an edition that has been retired is not watched", () => {
