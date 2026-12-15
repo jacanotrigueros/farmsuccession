@@ -14,6 +14,14 @@ const periodOf = ({ state, opens, closes, name }: Period): Period => ({
   ...(closes === undefined ? {} : { closes }),
 });
 
+/**
+ * The editions still in front of readers. One listed in `frontend/archives.json` is frozen as it was
+ * published (decisions/038): re-reading it would ask for corrections nobody may make.
+ */
+export function liveSnapshots(snapshots: readonly LoadedSnapshot[], retired: readonly string[]): LoadedSnapshot[] {
+  return snapshots.filter(({ file }) => !retired.includes(file.slice(0, 4)));
+}
+
 /** Records by the same reference the checks use: `<edition file>#<id>`. */
 export function factsOf(snapshots: readonly LoadedSnapshot[]): Map<string, RecordFacts> {
   const facts = new Map<string, RecordFacts>();

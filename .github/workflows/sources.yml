@@ -47,7 +47,7 @@ jobs:
       - run: npm ci
 
       - name: The first reading of this week, if there is one
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: reports/watch/first.json
           key: source-watch-${{ github.run_id }}
@@ -55,7 +55,7 @@ jobs:
 
       # What each page carried at the last report, to tell what is new.
       - name: The last report's reference
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: reports/watch/baseline.json
           key: watch-baseline-${{ github.run_id }}
@@ -76,20 +76,20 @@ jobs:
 
       - name: Keep the first reading for tomorrow
         if: env.PHASE == 'first'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: reports/watch/first.json
           key: source-watch-${{ github.run_id }}
 
       - name: Keep the reference for next week
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: reports/watch/baseline.json
           key: watch-baseline-${{ github.run_id }}
 
       - name: Keep the full report and the readings
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: source-watch-${{ github.run_id }}-${{ github.run_attempt }}
           path: |

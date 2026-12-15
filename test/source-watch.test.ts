@@ -5,7 +5,7 @@ import { evaluate, type PlannedCheck } from "../src/sources/check.ts";
 import { normalizeHtml } from "../src/sources/document.ts";
 import type { FetchedPage, Fetcher } from "../src/sources/fetch.ts";
 import { blocksOf, nearestPassage, signalsOf } from "../src/sources/evidence.ts";
-import { isPressing, overduePeriods, type RecordFacts } from "../src/sources/records.ts";
+import { isPressing, liveSnapshots, overduePeriods, type RecordFacts } from "../src/sources/records.ts";
 import { officialCopyOf, type Renderer, secondRoute } from "../src/sources/second-route.ts";
 import { type Api, bodyWith, findIssue, publish, stateIn, tickedPages } from "../src/sources/watch-issue.ts";
 import {
@@ -182,6 +182,15 @@ test("the report says what to do, with the quote, the text there now and the rec
   const manual = reportBlocks(judgeWeek(null, [reading("UNCHECKED")], emptyState(), tuesday), context).join("\n\n");
   assert.match(manual, /- \[ \] https:\/\/example\.org\/page/u);
   assert.ok(manual.includes("Ctrl+F"));
+});
+
+test("an edition that has been retired is not watched", () => {
+  const snapshots = [{ file: "2026/eu.json" }, { file: "2027/eu.json" }] as unknown as Parameters<typeof liveSnapshots>[0];
+  assert.deepEqual(
+    liveSnapshots(snapshots, ["2026"]).map(({ file }) => file),
+    ["2027/eu.json"],
+  );
+  assert.equal(liveSnapshots(snapshots, []).length, 2);
 });
 
 test("a long report is cut between blocks", () => {

@@ -41,6 +41,11 @@ An announced change is new again when another quote goes missing or the figures 
 The full report and the readings are attached to the run as an artifact. A readings file can be
 committed into `reports/checks/` to join the series.
 
+## Editions
+
+Every edition the site still shows as current is watched. An edition listed in
+`frontend/archives.json` is frozen and is left alone.
+
 ## Where it runs
 
 GitHub runs schedules only from the default branch, `develop` here, so nothing is scheduled until this

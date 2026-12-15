@@ -9,7 +9,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import path from "node:path";
 
 import { loadSnapshots } from "../src/editions.ts";
-import { isEntryPoint, runMain } from "../src/paths.ts";
+import { isEntryPoint, ROOT, runMain } from "../src/paths.ts";
 import { chromeRenderer } from "../src/sources/browser.ts";
 import { type CheckReport, type PlannedCheck, runChecks, summarize } from "../src/sources/check.ts";
 import { collectSourceChecks } from "../src/sources/collect.ts";
@@ -17,7 +17,7 @@ import { looksLikeBotChallenge, normalizeHtml, type NormalizedDocument } from ".
 import { blocksOf, fingerprint, nearestPassage, signalsOf } from "../src/sources/evidence.ts";
 import { DEFAULT_USER_AGENT, fetchPage } from "../src/sources/fetch.ts";
 import { recordRun } from "../src/sources/ledger.ts";
-import { factsOf, isPressing, overduePeriods } from "../src/sources/records.ts";
+import { factsOf, isPressing, liveSnapshots, overduePeriods } from "../src/sources/records.ts";
 import { renderReport, REPORTS_DIR } from "../src/sources/report.ts";
 import { type Renderer, secondRoute } from "../src/sources/second-route.ts";
 import { installIntermediates } from "../src/sources/tls.ts";
@@ -109,8 +109,12 @@ export async function watch(phase: "first" | "report"): Promise<void> {
   const { snapshots, problems } = loadSnapshots({});
   // A file that does not load would drop its pages from the watch without saying so.
   if (problems.length > 0) throw new Error(problems.map(({ file, message }) => `${file}: ${message}`).join("\n"));
-  const planned = collectSourceChecks(snapshots);
-  const facts = factsOf(snapshots);
+  const archived = readJson(path.join(ROOT, "frontend", "archives.json"));
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the file the site's archive build reads
+  const retired = ((archived as { archives: { edition: string }[] } | null)?.archives ?? []).map(({ edition }) => edition);
+  const live = liveSnapshots(snapshots, retired);
+  const planned = collectSourceChecks(live);
+  const facts = factsOf(live);
   const today = new Date().toISOString().slice(0, 10);
 
   let rendered = 0;
