@@ -4,7 +4,7 @@
   "edition": "2026",
   "country": "ES",
   "officialName": "España",
-  "published": "2026-11-27",
+  "published": "2026-12-15",
   "summary": "Si quieres empezar en el campo, consulta las ayudas de primera instalación de tu comunidad autónoma. También puedes buscar tierra, formación y asesoramiento, o encontrar recursos para traspasar tu explotación.",
   "metaDescription": "Consulta ayudas de primera instalación por comunidad autónoma, bancos de tierras y recursos para traspasar una explotación agraria en España.",
   "countryContext": {
@@ -52,7 +52,7 @@
   },
   "coverage": {
     "status": "PARTIAL",
-    "note": "Revisión del portal de relevo generacional del Ministerio, sus líneas de financiación, sus notas de prensa de 2026, la plataforma de la Red TERRAE y el Observatorio de espacios test agrarios de RETA. No se ha revisado la fiscalidad de la transmisión. Corrección puntual de CULTIVA el 25 de septiembre: página del programa, resolución de prórroga y sede de la fase de jóvenes. No es una revisión integral del resto de instrumentos.",
+    "note": "Revisión del portal de relevo generacional del Ministerio, sus líneas de financiación, sus notas de prensa de 2026, la plataforma de la Red TERRAE y el Observatorio de espacios test agrarios de RETA. No se ha revisado la fiscalidad de la transmisión. Corrección puntual de CULTIVA el 25 de septiembre: página del programa, resolución de prórroga y sede de la fase de jóvenes. No es una revisión integral del resto de instrumentos. Lectura dirigida de los textos consolidados del BOE sobre sucesión en arrendamientos rústicos, cambios de titular en concesiones de agua y comunicación de cambios en el REGA.",
     "methods": [
       {
         "method": "OFFICIAL_PORTAL",
@@ -81,6 +81,18 @@
       {
         "method": "OFFICIAL_PORTAL",
         "detail": "https://sede.mapa.gob.es/portal/site/seMAPA/ficha-procedimiento?procedure_id=1062&procedure_suborg_responsable=23"
+      },
+      {
+        "method": "KNOWN_SOURCE",
+        "detail": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21616"
+      },
+      {
+        "method": "KNOWN_SOURCE",
+        "detail": "https://www.boe.es/buscar/act.php?id=BOE-A-1986-10638"
+      },
+      {
+        "method": "KNOWN_SOURCE",
+        "detail": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-6426"
       }
     ]
   },
@@ -108,6 +120,13 @@
         "model": "gpt-6.2-sol",
         "promptVersion": "1.13.0",
         "processedAt": "2026-11-24"
+      },
+      {
+        "id": "chatgpt-4",
+        "tool": "CHATGPT",
+        "model": "Codex",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-15"
       }
     ]
   },
@@ -706,6 +725,122 @@
           "sourceUrl": "https://www.asaja.com/agro-emprende/"
         }
       ]
+    },
+    {
+      "id": "es-arrendamiento-rustico-fallecimiento",
+      "name": "Arrendamiento rústico tras la muerte del arrendatario",
+      "kind": "POLICY",
+      "status": "UNKNOWN",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Jefatura del Estado",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "El artículo 24.e de la Ley 49/2003 prevé la terminación del arrendamiento por muerte del arrendatario y salva el derecho de sus sucesores legítimos. Si el testador no designó expresamente a nadie, tiene preferencia el sucesor que sea joven agricultor. Si hay varios con esa condición, tiene preferencia el más antiguo. Si ninguno reúne esa condición, los sucesores eligen por mayoría quién se subroga. Solo en este último supuesto el artículo exige notificarlo por escrito al arrendador en el plazo de un año desde el fallecimiento.",
+      "howToAccess": "Para la cesión en vida, el artículo 23 remite a lo pactado por las partes. La cesión debe abarcar toda la finca o explotación y todo el plazo restante, con una renta no superior a la pactada. Se exige el consentimiento expreso del arrendador, salvo si la cesión es a favor del cónyuge o de algún descendiente del arrendatario. En ese caso ambas partes de la cesión deben notificarla fehacientemente al arrendador en los 60 días hábiles siguientes a su celebración.",
+      "notes": "Los contratos de arrendamiento o aparcería vigentes al entrar en vigor la Ley 49/2003 se rigen por la normativa aplicable cuando se celebraron (disposición transitoria primera). La disposición final primera preserva la aplicación preferente de los derechos civiles, forales o especiales, allí donde existan. Esta ficha se limita a la ley estatal.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21616",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21616",
+          "title": "Ley 49/2003, de 26 de noviembre, de Arrendamientos Rústicos.",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "Ley 49/2003, de 26 de noviembre, de Arrendamientos Rústicos.",
+            "Artículo 24. Terminación del arrendamiento.",
+            "Artículo 23. Cesión y subarriendo.",
+            "e) Por muerte del arrendatario, quedando a salvo el derecho de sus sucesores legítimos. En tal caso, a falta de designación expresa efectuada por el testador, tendrá preferencia el que tenga la condición de joven agricultor, y si hubiera varios, será preferente el más antiguo. Si ninguno la tuviera, los sucesores tendrán que escoger entre ellos, por mayoría, al que se subrogará en las, condiciones y derechos del arrendatario fallecido. Si se da esta última circunstancia, será necesaria la correspondiente notificación por escrito al arrendador, en el plazo de un año desde el fallecimiento.",
+            "Para la cesión y el subarriendo, se estará a lo pactado por las partes y, en todo caso, deberá referirse a la totalidad de la finca o explotación, y deberá otorgarse por todo el tiempo que reste del plazo del arrendamiento por una renta que no podrá ser superior a la pactada entre arrendador y arrendatario.",
+            "El arrendatario no podrá ceder o subarrendar la finca o explotación sin el consentimiento expreso del arrendador.",
+            "Dicho consentimiento no será necesario cuando la cesión o subarriendo se efectúe a favor del cónyuge o de uno de los descendientes del arrendatario. No obstante, el subrogante y el subrogado notificarán fehacientemente al arrendador la cesión o el subarriendo, en el plazo de 60 días hábiles a partir de su celebración.",
+            "Los contratos de arrendamiento y de aparcería vigentes a la entrada en vigor de esta ley, se regirán por la normativa aplicable al tiempo de su celebración.",
+            "sin perjuicio de la aplicación preferente de los derechos civiles, forales o especiales, allí donde existan, y de su conservación, modificación y desarrollo por las Comunidades Autónomas respectivas."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "generatorId": "chatgpt-4"
+    },
+    {
+      "id": "es-cambio-titular-concesion-agua",
+      "name": "Cambio de titular de una concesión de agua",
+      "kind": "POLICY",
+      "status": "UNKNOWN",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Organismo de cuenca",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "El artículo 146 del Reglamento del Dominio Público Hidráulico dispone que, cuando cambie la titularidad de una concesión, el nuevo titular debe solicitar al Organismo de cuenca la inscripción de la transferencia en el Registro de Aguas. El plazo se cuenta desde el cambio de titularidad: un año si se debe a sucesión por causa de muerte y tres meses en los demás casos.",
+      "howToAccess": "El artículo 146 exige un documento público o fehaciente que acredite la cadena de transmisiones de la concesión o su reanudación, y una declaración jurada que indique si las características de la derivación coinciden con las inscritas, qué ha variado y si el aprovechamiento está en condiciones de explotación. Si la cadena de transmisiones no puede acreditarse fehacientemente por los medios ordinarios, el solicitante lo declara bajo juramento y presenta títulos fehacientes de la propiedad o del derecho real sobre el inmueble al que se destinan las aguas o, en su defecto, sobre las instalaciones necesarias para el aprovechamiento.",
+      "notes": "La identidad del titular es una característica esencial de la derivación. Los artículos 143 y 144 exigen autorización previa del órgano otorgante para modificar las características de la concesión. Para las transmisiones y gravámenes, el artículo 145 remite al artículo 103 y a los artículos siguientes. Si el aprovechamiento implica un servicio público, el artículo 103 exige autorización previa para su transmisión total o parcial o para constituir un gravamen, y el artículo 146 exige acreditarla para la inscripción. En los demás casos del artículo 103, se exige acreditar fehacientemente la transferencia o el gravamen en el plazo y la forma previstos en el reglamento.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1986-10638",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1986-10638",
+          "title": "Real Decreto 849/1986, de 11 de abril, por el que se aprueba el Reglamento del Dominio Público Hidráulico, que desarrolla los títulos Preliminar, I, IV, V, VI y VII de la Ley 29/1985, de 2 de agosto, de Aguas.",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "Artículo 146.",
+            "Artículo 143.",
+            "Artículo 144.",
+            "Artículo 145.",
+            "1. Cuando cambie la titularidad de una concesión, el nuevo titular deberá solicitar mediante instancia presentada ante el Organismo de cuenca la oportuna inscripción de transferencia en el Registro de Aguas regulado en la sección 12.ª de este capítulo, aportando la documentación indicada en los artículos siguientes.",
+            "Especialmente, deberá acreditarse la existencia de la autorización administrativa previa a que se refiere el artículo 103 para la inscripción en dicho Registro de la transmisión total o parcial de los aprovechamientos de agua que impliquen un servicio público o de la constitución de gravámenes sobre los mismos, sin cuyo requisito no se efectuara dicha inscripción.",
+            "Tal instancia deberá presentarse dentro del año siguiente a producirse el cambio de titularidad, cuando éste sea debido a sucesión mortis causa, y dentro del plazo de tres meses a partir del cambio en cualquier otro supuesto.",
+            "a) Documento público o fehaciente que acredite el tracto sucesivo de la concesión o su reanudación.",
+            "b) Declaración jurada sobre la coincidencia o variaciones existentes, entre las características de la derivación en aquel momento y la que figuran en el Registro de Aguas, indicando asimismo si el aprovechamiento se encuentra en condiciones de explotación.",
+            "3. En el supuesto de que no sea posible acreditar fehacientemente el tracto sucesivo del derecho a la concesión por los medios ordinarios, el peticionario lo pondrá de manifiesto por declaración jurada, bastando con presentar el título o títulos fehacientes de la propiedad o derecho real del bien inmueble a que se destinan las aguas, o, en su defecto, de las instalaciones necesarias para el aprovechamiento.",
+            "Toda modificación de las características de una concesión requerirá previa autorización administrativa del mismo órgano otorgante (art. 64 del TR de la LA).",
+            "Identidad del titular, volumen máximo anual, volumen máximo mensual cuando así se haya establecido en el título concesional y caudal máximo instantáneo a derivar, corriente y punto de toma, finalidad de la derivación, superficie regable en las concesiones para riego y tramo afectado en las destinadas a producción de energía eléctrica.",
+            "La transmisión de aprovechamientos o la constitución de gravámenes sobre los mismos se ajustará a lo dispuesto en el artículo 103 de este Reglamento, así como a lo establecido en los artículos siguientes.",
+            "La transmisión total o parcial de los aprovechamientos de agua que impliquen un servicio público o la constitución de gravámenes sobre los mismos requerirá autorización administrativa previa.",
+            "En los demás casos sólo será necesario acreditar de modo fehaciente, en el plazo y forma establecidos en este Reglamento, la transferencia o la constitución del gravamen (art. 63 del TR de la LA)."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "generatorId": "chatgpt-4"
+    },
+    {
+      "id": "es-rega-cambios-datos",
+      "name": "Comunicación de cambios en el Registro general de explotaciones ganaderas (REGA)",
+      "kind": "POLICY",
+      "status": "UNKNOWN",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Autoridad competente",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "El apartado 2 del artículo 4 del Real Decreto 479/2004 obliga al titular de la explotación ganadera a comunicar a la autoridad competente los cambios en los datos inscritos. La autoridad fija el plazo, que no puede superar un mes desde que se producen los cambios.",
+      "sectors": ["LIVESTOCK"],
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-6426",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-6426",
+          "title": "Real Decreto 479/2004, de 26 de marzo, por el que se establece y regula el Registro general de explotaciones ganaderas.",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "Real Decreto 479/2004, de 26 de marzo, por el que se establece y regula el Registro general de explotaciones ganaderas.",
+            "Artículo 4. Obligaciones de los titulares de explotación.",
+            "2. El titular de explotación deberá comunicar los cambios en los datos consignados en el registro a la autoridad competente en el plazo que ésta determine, que no podrá exceder de un mes desde que se produzcan."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "generatorId": "chatgpt-4"
     }
   ],
   "news": [

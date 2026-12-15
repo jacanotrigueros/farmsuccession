@@ -10,6 +10,10 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## Unreleased
+
+- Add three national records for taking over a farm in Spain, based on BOE texts read on 15 December 2026. They explain succession and lifetime assignment of rural leases, registration and prior authorisation for water concession transfers, and notification deadlines for changes to livestock holding records.
+
 ## 2.15.0 — 2026-12-15
 
 The about pages say that the same method is applied to professional fishing and aquaculture in FisheriesSuccession, and
