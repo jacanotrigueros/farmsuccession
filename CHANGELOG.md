@@ -12,11 +12,14 @@ after the version was closed and is not a part of it.
 
 ## Unreleased
 
-Six more records are brought back in line with their sources, read again on 15 December 2026.
+Twelve more records are brought back in line with their sources, read again on 15 December 2026.
 
 - Canarias: the courses of the three Escuelas de Capacitación Agraria are shown for 2027, with applications from 11 January 2027.
 - Overijssel: the page now gives the 2027 rents for one-year leases of provincial land.
 - Castilla y León: the Junta's page announces a next call for the young farmers' establishment aid and no longer publishes the requirements or the contact address, so the record says so.
+- Poland: the KOWR schedules of six regional offices (Białystok, Bydgoszcz, Kielce, Rzeszów, Kraków, Olsztyn) are quoted from their December 2026 versions.
+- Guadeloupe: two records follow the plan version V7 of September 2026 and say that applications are taken continuously or, less often, through calls.
+- Illes Balears: the FOGAIBA portal record no longer shows a concrete open call for young farmers, only the menu entry for that line.
 - The directory still holds 733 records.
 
 ## 2.14.0 — 2026-12-15
