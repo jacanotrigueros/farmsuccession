@@ -1,4 +1,4 @@
-# 054 — Ireland, Lithuania, Bulgaria and Slovenia are prepared
+# 055 — Ireland, Lithuania, Bulgaria and Slovenia are prepared
 
 **2026-12-15.** Add the territorial catalogue, the empty edition files and the
 research briefs of four countries, ahead of their research passes. No route, page
