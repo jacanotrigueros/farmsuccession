@@ -10,6 +10,15 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## Unreleased
+
+Six more records are brought back in line with their sources, read again on 15 December 2026.
+
+- Canarias: the courses of the three Escuelas de Capacitación Agraria are shown for 2027, with applications from 11 January 2027.
+- Overijssel: the page now gives the 2027 rents for one-year leases of provincial land.
+- Castilla y León: the Junta's page announces a next call for the young farmers' establishment aid and no longer publishes the requirements or the contact address, so the record says so.
+- The directory still holds 733 records.
+
 ## 2.14.0 — 2026-12-15
 
 Galicia's aid for passing on a farm through a cooperation project (MR617D) is shown with the call for 2027, published
