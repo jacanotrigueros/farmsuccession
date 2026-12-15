@@ -1,0 +1,196 @@
+/**
+ * `npm run watch:sources -- first|report`: the weekly watch, run by `.github/workflows/sources.yml`.
+ *
+ * `first` reads every cited page and keeps the result. `report`, a day later, reads again whatever did
+ * not pass or carries something new, and writes the week's report. Without `GITHUB_TOKEN` it writes the
+ * report to `reports/watch/report.md` and posts nothing. `docs/source-watch.md` says how to read it.
+ */
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+import { loadSnapshots } from "../src/editions.ts";
+import { isEntryPoint, runMain } from "../src/paths.ts";
+import { chromeRenderer } from "../src/sources/browser.ts";
+import { type CheckReport, type PlannedCheck, runChecks, summarize } from "../src/sources/check.ts";
+import { collectSourceChecks } from "../src/sources/collect.ts";
+import { looksLikeBotChallenge, normalizeHtml, type NormalizedDocument } from "../src/sources/document.ts";
+import { blocksOf, fingerprint, nearestPassage, signalsOf } from "../src/sources/evidence.ts";
+import { DEFAULT_USER_AGENT, fetchPage } from "../src/sources/fetch.ts";
+import { recordRun } from "../src/sources/ledger.ts";
+import { factsOf, isPressing, overduePeriods } from "../src/sources/records.ts";
+import { renderReport, REPORTS_DIR } from "../src/sources/report.ts";
+import { type Renderer, secondRoute } from "../src/sources/second-route.ts";
+import { installIntermediates } from "../src/sources/tls.ts";
+import { findIssue, githubApi, publish, stateIn, tickedPages } from "../src/sources/watch-issue.ts";
+import {
+  isEarlierThisWeek,
+  judgeWeek,
+  needsAttention,
+  paginate,
+  type Reading,
+  readingsOf,
+  reportBlocks,
+  type WeekReading,
+} from "../src/sources/watch.ts";
+
+const WATCH_DIR = path.join(REPORTS_DIR, "watch");
+const FIRST = path.join(WATCH_DIR, "first.json");
+/** For each page, the fingerprints of the dated or priced lines it has carried. */
+const BASELINE = path.join(WATCH_DIR, "baseline.json");
+
+type Baseline = Record<string, string[]>;
+
+const readJson = (file: string): unknown => (existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null);
+
+/** Gazettes are large and slow, so the watch waits longer than a check somebody is waiting for. */
+const fetcher = (url: string, language?: string) =>
+  fetchPage(url, {
+    maxBytes: 80 * 1024 * 1024,
+    timeoutMs: 90_000,
+    ...(language === undefined ? {} : { acceptLanguage: language, userAgent: DEFAULT_USER_AGENT }),
+  });
+
+/** A document worth comparing: one that was read, and is not a shell or a holding page. */
+const usable = (url: string, document: NormalizedDocument | null): document is NormalizedDocument =>
+  document !== null && document.text.length >= 200 && !looksLikeBotChallenge(url, document);
+
+async function read(planned: readonly PlannedCheck[], render: Renderer) {
+  const documents = new Map<string, NormalizedDocument>();
+  const plain = await runChecks(
+    planned,
+    async (url) => {
+      const page = await fetcher(url);
+      // A holding page is served from where the request was redirected to, so that is what is judged.
+      if (page.httpStatus === 200 && usable(page.finalUrl, page.document)) documents.set(url, page.document);
+      return page;
+    },
+    { onReport: (report) => console.log(renderReport(report)) },
+  );
+  const reports: CheckReport[] = [];
+  for (const [index, report] of plain.entries()) {
+    const check = planned[index];
+    if (check === undefined || report.status === "PASS") {
+      reports.push(report);
+      continue;
+    }
+    // One at a time: a second route is slower and politer than it needs to be.
+    // oxlint-disable-next-line no-await-in-loop
+    const second = await secondRoute(check, report, fetcher, async (url) => {
+      const html = await render(url);
+      if (html !== null) {
+        const document = normalizeHtml(html);
+        if (usable(url, document)) documents.set(url, document);
+      }
+      return html;
+    });
+    if (second !== report) console.log(`second route: ${renderReport(second)}`);
+    reports.push(second);
+  }
+  return { reports, documents };
+}
+
+/** Adds what a page says now to its reading: the passage behind each missing quote, and what is new. */
+function described(reading: Reading, document: NormalizedDocument | undefined, baseline: Baseline | null): Reading {
+  if (document === undefined) return reading;
+  const blocks = blocksOf(document);
+  const passages = Object.fromEntries(
+    reading.missing.flatMap((quote) => {
+      const passage = nearestPassage(quote, blocks);
+      return passage === null ? [] : [[quote, passage]];
+    }),
+  );
+  const before = baseline?.[reading.url];
+  const news = before === undefined ? [] : signalsOf(document).filter((line) => !before.includes(fingerprint(line)));
+  return { ...reading, passages, news: news.slice(0, 20) };
+}
+
+export async function watch(phase: "first" | "report"): Promise<void> {
+  for (const intermediate of installIntermediates()) console.log(`trusting intermediate "${intermediate.subject}"`);
+  const { snapshots, problems } = loadSnapshots({});
+  // A file that does not load would drop its pages from the watch without saying so.
+  if (problems.length > 0) throw new Error(problems.map(({ file, message }) => `${file}: ${message}`).join("\n"));
+  const planned = collectSourceChecks(snapshots);
+  const facts = factsOf(snapshots);
+  const today = new Date().toISOString().slice(0, 10);
+
+  let rendered = 0;
+  let broken = 0;
+  const program = process.env.CHROME_PATH;
+  const chrome =
+    program === undefined
+      ? null
+      : chromeRenderer(program, (url, message) => {
+          broken += 1;
+          console.log(`could not render ${url}: ${message}`);
+        });
+  const render: Renderer = async (url) => {
+    if (chrome === null) return null;
+    rendered += 1;
+    return chrome(url);
+  };
+
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- a file this script wrote itself
+  const saved = readJson(FIRST) as WeekReading | null;
+  const first = phase === "report" && saved !== null && isEarlierThisWeek(saved, today) ? saved : null;
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- a file this script wrote itself
+  const baseline = readJson(BASELINE) as Baseline | null;
+  // With an earlier reading, only what did not pass or had something new is asked for again.
+  const settled = new Set(
+    first?.readings.filter((reading) => reading.status === "PASS" && reading.news.length === 0).map((reading) => reading.url),
+  );
+  const toRead = planned.filter((check) => !settled.has(check.url));
+  console.log(`${phase}: reading ${toRead.length} of ${planned.length} cited page(s)`);
+  const { reports, documents } = await read(toRead, render);
+  recordRun({ edition: "", scope: "watch", totals: summarize(reports), reports });
+  const readings = readingsOf(toRead, reports).map((reading) => described(reading, documents.get(reading.url), baseline));
+  mkdirSync(WATCH_DIR, { recursive: true });
+
+  // A page seen for the first time has nothing to be compared with: what it carries becomes its reference.
+  const nextBaseline: Baseline = { ...baseline };
+  for (const [url, document] of documents) {
+    if (phase === "report" || baseline?.[url] === undefined) {
+      nextBaseline[url] = [...new Set([...signalsOf(document).map(fingerprint), ...(baseline?.[url] ?? [])])].slice(0, 600);
+    }
+  }
+  writeFileSync(BASELINE, `${JSON.stringify(nextBaseline)}\n`);
+
+  if (phase === "first") {
+    writeFileSync(FIRST, `${JSON.stringify({ day: today, readings } satisfies WeekReading)}\n`);
+    return;
+  }
+
+  const current = new Set(planned.map((check) => check.url));
+  const kept = (first?.readings ?? []).filter((reading) => settled.has(reading.url) && current.has(reading.url));
+  const { GITHUB_TOKEN: token, GITHUB_REPOSITORY: repository, GITHUB_REPOSITORY_OWNER: owner } = process.env;
+  const api = token && repository ? githubApi(repository, token) : null;
+  const issue = api === null ? null : await findIssue(api);
+  const since = new Date(Date.now() - 10 * 86_400_000).toISOString();
+  const ticked = api === null || issue === null ? [] : await tickedPages(api, issue, since);
+  const week = judgeWeek(first, [...kept, ...readings], stateIn(issue?.body ?? null), {
+    today,
+    ticked,
+    pressing: (reading) => reading.citedBy.some((ref) => isPressing(facts.get(ref), today)),
+  });
+  const overdue = overduePeriods(facts, today);
+  const warnings = [
+    ...(rendered > 0 && broken === rendered ? [`El navegador no ha arrancado (${broken} intentos): hoy habrá más páginas sin leer.`] : []),
+    ...(baseline === null ? ["No había lectura anterior con la que comparar: esta semana no se buscan novedades."] : []),
+  ];
+  const blocks = reportBlocks(week, { day: today, confirmed: first !== null, facts, overdue, warnings });
+  writeFileSync(path.join(WATCH_DIR, "report.md"), `${blocks.join("\n\n")}\n`);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${blocks.slice(0, 2).join("\n\n")}\n`);
+  if (api !== null) {
+    const mention = owner ? [`@${owner}`] : [];
+    await publish(api, issue, week.state, needsAttention(week, overdue) ? paginate([...mention, ...blocks]) : []);
+  }
+  console.log(blocks.slice(0, 2).join("\n"));
+}
+
+if (isEntryPoint(import.meta.url)) {
+  runMain(async () => {
+    const phase = process.argv[2];
+    if (phase !== "first" && phase !== "report") throw new Error("say which reading of the week this is: first or report");
+    await watch(phase);
+    return 0;
+  });
+}

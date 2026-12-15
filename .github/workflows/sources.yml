@@ -1,0 +1,116 @@
+# Re-reads every cited page once a week and reports on an issue (docs/source-watch.md).
+#
+# Monday takes the first reading and Tuesday reads again whatever did not pass, so that a change is only
+# reported when it shows on two days (decisions/025). It reads public pages and writes one issue: it
+# publishes nothing and changes no file in the repository.
+#
+# GitHub runs a schedule only from the default branch, and switches schedules off in a public repository
+# after 60 days without activity.
+name: Source watch
+
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: "report: write the week's report now. first: only take a reading."
+        type: choice
+        options: [report, first]
+        default: report
+  schedule:
+    - cron: "17 5 * * 1"
+    - cron: "17 5 * * 2"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: source-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.event.repository.visibility == 'public'
+    timeout-minutes: 350
+    env:
+      PHASE: ${{ inputs.phase || (github.event.schedule == '17 5 * * 1' && 'first' || 'report') }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - run: npm ci
+
+      - name: The first reading of this week, if there is one
+        uses: actions/cache/restore@v4
+        with:
+          path: reports/watch/first.json
+          key: source-watch-${{ github.run_id }}
+          restore-keys: source-watch-
+
+      # What each page carried at the last report, to tell what is new.
+      - name: The last report's reference
+        uses: actions/cache/restore@v4
+        with:
+          path: reports/watch/baseline.json
+          key: watch-baseline-${{ github.run_id }}
+          restore-keys: watch-baseline-
+
+      # A run that crashes has recorded nothing, so it is taken again from the start.
+      - name: Read the cited pages
+        env:
+          CHROME_PATH: google-chrome
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in 1 2 3; do
+            npm run watch:sources -- "$PHASE" && exit 0
+            echo "attempt $attempt did not finish" >&2
+            sleep 120
+          done
+          exit 1
+
+      - name: Keep the first reading for tomorrow
+        if: env.PHASE == 'first'
+        uses: actions/cache/save@v4
+        with:
+          path: reports/watch/first.json
+          key: source-watch-${{ github.run_id }}
+
+      - name: Keep the reference for next week
+        uses: actions/cache/save@v4
+        with:
+          path: reports/watch/baseline.json
+          key: watch-baseline-${{ github.run_id }}
+
+      - name: Keep the full report and the readings
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: source-watch-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            reports/watch/
+            reports/checks/*--watch.json
+          if-no-files-found: ignore
+
+  # A job of its own: one that timed out or was cancelled cannot report itself.
+  unfinished:
+    needs: watch
+    if: failure() || cancelled()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      - name: Say that the run did not finish
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/watch-failed.ts

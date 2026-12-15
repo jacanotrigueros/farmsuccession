@@ -209,6 +209,7 @@ The live checks do reach the network, and therefore never gate a commit:
 
 ```bash
 npm run check:sources  # re-read every cited page and look for its quotes
+npm run watch:sources   # the weekly report of the same pages (docs/source-watch.md)
 npm run check:links    # ask every address the repository points at whether it answers
 npm run check:territory -- <year> eu | <iso> | <iso>/<region or hub>
 ```

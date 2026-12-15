@@ -10,6 +10,11 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## Unreleased
+
+- Re-read every cited page once a week in GitHub Actions and report on an issue what changed, what is new and
+  what has to be read by hand (`docs/source-watch.md`). A page nothing could read is never counted as verified.
+
 ## 2.14.0 — 2026-12-15
 
 Galicia's aid for passing on a farm through a cooperation project (MR617D) is shown with the call for 2027, published
