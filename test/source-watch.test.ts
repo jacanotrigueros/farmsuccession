@@ -5,6 +5,7 @@ import { evaluate, type PlannedCheck } from "../src/sources/check.ts";
 import { normalizeHtml } from "../src/sources/document.ts";
 import type { FetchedPage, Fetcher } from "../src/sources/fetch.ts";
 import { blocksOf, nearestPassage, signalsOf } from "../src/sources/evidence.ts";
+import { clearedIgnoringSpacing } from "../src/sources/second-route.ts";
 import { isPressing, liveSnapshots, overduePeriods, type RecordFacts } from "../src/sources/records.ts";
 import { officialCopyOf, type Renderer, secondRoute } from "../src/sources/second-route.ts";
 import { type Api, bodyWith, findIssue, publish, stateIn, tickedPages } from "../src/sources/watch-issue.ts";
@@ -182,6 +183,17 @@ test("the report says what to do, with the quote, the text there now and the rec
   const manual = reportBlocks(judgeWeek(null, [reading("UNCHECKED")], emptyState(), tuesday), context).join("\n\n");
   assert.match(manual, /- \[ \] https:\/\/example\.org\/page/u);
   assert.ok(manual.includes("Ctrl+F"));
+});
+
+const failing = (quote: string): Parameters<typeof clearedIgnoringSpacing>[0] =>
+  ({ url: "https://x.test/a.pdf", status: "FAIL", quotes: [{ quote, foundIn: null }], notes: [] }) as unknown as Parameters<
+    typeof clearedIgnoringSpacing
+  >[0];
+
+test("a quote that differs only in its spaces is found, a changed figure is not", () => {
+  const document = { title: null, text: "Aide au profi t de 12 000 euros", raw: "" };
+  assert.equal(clearedIgnoringSpacing(failing("Aide au profit de 12 000 euros"), document).status, "PASS");
+  assert.equal(clearedIgnoringSpacing(failing("Aide au profit de 15 000 euros"), document).status, "FAIL");
 });
 
 test("an edition that has been retired is not watched", () => {

@@ -19,7 +19,7 @@ import { DEFAULT_USER_AGENT, fetchPage } from "../src/sources/fetch.ts";
 import { recordRun } from "../src/sources/ledger.ts";
 import { factsOf, isPressing, liveSnapshots, overduePeriods } from "../src/sources/records.ts";
 import { renderReport, REPORTS_DIR } from "../src/sources/report.ts";
-import { type Renderer, secondRoute } from "../src/sources/second-route.ts";
+import { clearedIgnoringSpacing, type Renderer, secondRoute } from "../src/sources/second-route.ts";
 import { installIntermediates } from "../src/sources/tls.ts";
 import { findIssue, githubApi, publish, stateIn, tickedPages } from "../src/sources/watch-issue.ts";
 import {
@@ -73,9 +73,16 @@ async function read(planned: readonly PlannedCheck[], render: Renderer) {
       reports.push(report);
       continue;
     }
+    const spaced = documents.get(report.url);
+    const unspaced = spaced === undefined ? report : clearedIgnoringSpacing(report, spaced);
+    if (unspaced.status === "PASS") {
+      console.log(`spacing only: ${renderReport(unspaced)}`);
+      reports.push(unspaced);
+      continue;
+    }
     // One at a time: a second route is slower and politer than it needs to be.
     // oxlint-disable-next-line no-await-in-loop
-    const second = await secondRoute(check, report, fetcher, async (url) => {
+    const second = await secondRoute(check, unspaced, fetcher, async (url) => {
       const html = await render(url);
       if (html !== null) {
         const document = normalizeHtml(html);
