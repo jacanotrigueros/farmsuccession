@@ -8,6 +8,7 @@ import { decodeHTML } from "entities";
 
 import { dateIn } from "../src/lib/language.ts";
 import { words } from "../src/lib/words.ts";
+import territories from "../../data/territories.json" with { type: "json" };
 
 const DIST = path.join(import.meta.dirname, "..", "dist");
 function files(dir: string, suffix: string): string[] {
@@ -87,7 +88,10 @@ test("the date that qualifies an application answer is a time element, not only 
         time,
         `${file}: the source consultation date beside the answer must be a time element too; marking opening and closing dates does not mark when the evidence was read`,
       );
-      assert.equal(time[2], dateIn(time[1]!, language), `${file}: the machine-readable consultation date and the reader's date disagree`);
+      // Dates follow the country's locale when the catalogue names one: an Irish page is in "en" and writes en-IE.
+      const country = path.relative(DIST, file).split(path.sep)[0]!.toUpperCase();
+      const locale = (territories.jurisdictions as Record<string, { locale?: string }>)[country]?.locale ?? language;
+      assert.equal(time[2], dateIn(time[1]!, locale), `${file}: the machine-readable consultation date and the reader's date disagree`);
     }
   }
   assert.ok(checked > 0, "no application answers: the qualification date was never checked");
@@ -128,7 +132,8 @@ test("the document has one main heading and never skips a heading level", () => 
 });
 
 test("a served-area description keeps its source language beside the translated scope label", () => {
-  const { html } = pages.find(({ file }) => file.endsWith(path.join("search", "index.html")))!;
+  // The European search page exactly: an English-speaking country has a `search/` of its own.
+  const { html } = pages.find(({ file }) => file === path.join(DIST, "search", "index.html"))!;
   assert.ok(
     /<span lang="es"[^>]*>Seis zonas regables oficiales de las provincias de Cáceres y Badajoz<\/span>/u.test(html),
     "the English search fallback must label BOTREX’s Spanish served-area prose as Spanish; marking only its title does not mark the area",

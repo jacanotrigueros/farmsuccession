@@ -100,3 +100,4 @@ on the way in, which is the only honest reason for a measurement to move.
 | [048](048-distinguish-territory-links-from-record-disclosures.md) | Distinguish territory links from record disclosures               |
 | [049](049-filter-search-by-documented-open-calls.md)              | Filter search by documented open calls                            |
 | [054](054-the-sources-are-watched-weekly.md)                      | Watch the sources weekly and ask only for what needs a person     |
+| [055](055-four-countries-are-prepared.md)                         | Prepare Ireland, Lithuania, Bulgaria and Slovenia                 |
