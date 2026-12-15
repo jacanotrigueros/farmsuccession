@@ -10,6 +10,14 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.14.0 — 2026-12-15
+
+Galicia's aid for passing on a farm through a cooperation project (MR617D) is shown with the call for 2027, published
+in the DOG of 14 December 2026: applications run from 15 December 2026 to 31 March 2027, subject to the 2027 budget.
+The page said no call had been published.
+
+- The directory still holds 733 records.
+
 ## 2.13.0 — 2026-12-14
 
 Baden-Württemberg gains the land exchange for vineyard plots in Mittelbaden, documented with the agreement of the
