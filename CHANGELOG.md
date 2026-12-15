@@ -12,8 +12,15 @@ after the version was closed and is not a part of it.
 
 ## Unreleased
 
-Twelve more records are brought back in line with their sources, read again on 15 December 2026.
+Nineteen records are brought back in line with their sources, read again on 15 December 2026.
 
+- Comunitat Valenciana: the establishment aid for young farmers shows the closing date the sede now gives, 16 December 2026.
+- Utrecht: the young farmers' investment aid shows the moved application period, 27 January to 17 March 2027.
+- Thüringen: the young farmers' establishment aid shows the next application, possible until 31 January 2027.
+- Aragón: La Estiva shows its 2027 calendar and the registration notice.
+- Comunidad de Madrid: the 2026 call for the succession aid is shown as declared void by a resolution of 14 December 2026.
+- Croatia: the AKIS course deadline is 15 December 2026.
+- Cataluña: the call for leasing unused plots, resolution ARP/4619/2026, is shown.
 - Canarias: the courses of the three Escuelas de Capacitación Agraria are shown for 2027, with applications from 11 January 2027.
 - Overijssel: the page now gives the 2027 rents for one-year leases of provincial land.
 - Castilla y León: the Junta's page announces a next call for the young farmers' establishment aid and no longer publishes the requirements or the contact address, so the record says so.
