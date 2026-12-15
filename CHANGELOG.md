@@ -10,6 +10,19 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## Unreleased
+
+Seven records are brought back in line with their sources, which changed between 24 and 27 November and 15 December 2026.
+
+- Comunitat Valenciana: the establishment aid for young farmers shows the closing date the sede now gives, 16 December 2026.
+- Utrecht: the young farmers' investment aid shows the moved application period, 27 January to 17 March 2027.
+- Thüringen: the young farmers' establishment aid shows the next application, possible until 31 January 2027.
+- Aragón: La Estiva shows its 2027 calendar and the registration notice.
+- Comunidad de Madrid: the 2026 call for the succession aid is shown as declared void by a resolution of 14 December 2026.
+- Croatia: the AKIS course deadline is 15 December 2026.
+- Cataluña: the call for leasing unused plots, resolution ARP/4619/2026, is shown.
+- The directory still holds 733 records.
+
 ## 2.14.0 — 2026-12-15
 
 Galicia's aid for passing on a farm through a cooperation project (MR617D) is shown with the call for 2027, published
