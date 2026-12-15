@@ -9,7 +9,10 @@
   "metaDescription": "Resources on farm succession, access to land, support for young farmers, training and advice in Ireland.",
   "summary": "Resources on starting in farming, taking over or handing on a farm and finding land in Ireland. European Union resources are shown separately.",
   "news": [],
-  "limitations": [],
+  "limitations": [
+    "Scheme amounts and deadlines change each year; check the official page before applying.",
+    "Some training providers and local development company pages are not included."
+  ],
   "countryContext": {
     "consultedOn": "2026-12-15",
     "land": {
@@ -51,9 +54,18 @@
     }
   },
   "coverage": {
-    "status": "NOT_STARTED",
-    "note": "The territorial frame is ready. Research for this territory has not been completed in this edition.",
-    "methods": []
+    "status": "PARTIAL",
+    "note": "National schemes, tax reliefs, the land mobility service, Teagasc advice and several training routes are documented. Not every college, advisory route or local programme has been checked.",
+    "methods": [
+      {
+        "method": "KNOWN_SOURCE",
+        "detail": "Department of Agriculture, Revenue and Teagasc pages on succession, young farmers and land."
+      },
+      {
+        "method": "WEB_SEARCH",
+        "detail": "Discovery passes for training, land access and succession services across Irish counties."
+      }
+    ]
   },
   "metadata": {
     "language": "en",
@@ -64,8 +76,1230 @@
         "tool": "OTHER",
         "promptVersion": "1.14.0",
         "processedAt": "2026-12-15"
+      },
+      {
+        "id": "claude-ie-2026-12-15",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-5",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-15"
       }
     ]
   },
-  "resources": []
+  "resources": [
+    {
+      "id": "ie-succession-planning-advice-grant",
+      "generatorId": "claude-ie-2026-12-15",
+      "name": "Succession Planning Advice Grant",
+      "metaTitle": "Succession Planning Advice Grant in Ireland",
+      "metaDescription": "Grant towards succession advice costs for farmers aged 60 and over in Ireland. Applications reopen in 2027.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Department of Agriculture, Food and the Marine",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/succession-planning-advice-grant/",
+      "languages": ["en"],
+      "instrumentType": "GRANT",
+      "purposes": ["RETIREMENT_SUCCESSION", "TRANSFER"],
+      "targetProfiles": ["TRANSFEROR"],
+      "accessCostType": "NOT_APPLICABLE",
+      "whatItOffers": "A contribution of up to 50% of vouched legal, accounting and advisory costs for succession planning, VAT excluded, to a maximum of €1,500.",
+      "whoCanUseIt": "Farmers aged 60 or over who are not in a succession partnership, farm at least 3 hectares when they apply and have farmed for at least 2 years before applying.",
+      "howToAccess": "Send a completed application form, checklist, proof of age and address, and invoices with proof of payment. The next round opens on 1 January 2027 and closes on 30 November 2027.",
+      "calls": [
+        {
+          "name": "Tranche 5",
+          "state": "UPCOMING",
+          "opens": "2027-01-01",
+          "closes": "2027-11-30",
+          "sourceUrl": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/succession-planning-advice-grant/"
+        }
+      ],
+      "metrics": [
+        {
+          "measure": "AID_PER_BENEFICIARY_MAX",
+          "label": "Maximum grant",
+          "value": 1500,
+          "unit": "EUR",
+          "asOf": "2026-12-15",
+          "sourceUrl": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/succession-planning-advice-grant/"
+        }
+      ],
+      "contactPoints": [
+        {
+          "channel": "EMAIL",
+          "label": "Farm Partnership Unit, grant applications",
+          "value": "SPAGApplications@agriculture.gov.ie",
+          "sourceUrl": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/succession-planning-advice-grant/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/succession-planning-advice-grant/",
+          "title": "Succession Planning Advice Grant",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "encourage and support farmers aged 60 years and above to seek succession planning advice",
+            "up to 50% of vouched legal, accounting and advisory costs, subject to a maximum payment of €1,500",
+            "a farmer aged 60 years and above who is currently not in a succession partnership",
+            "farming at least a minimum of 3 hectares of land at the time of the application",
+            "farming for a minimum of 2 years prior to application",
+            "application will open on Friday 1st of January 2027 and will close on 30th November 2027",
+            "SPAGApplications@agriculture.gov.ie"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "BROWSER"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-succession-farm-partnership",
+      "generatorId": "claude-ie-2026-12-15",
+      "name": "Succession Farm Partnership",
+      "metaTitle": "Succession Farm Partnership tax credit in Ireland",
+      "metaDescription": "Annual income tax credit for a registered farm partnership that agrees to hand the farm on to a younger successor in Ireland.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Department of Agriculture, Food and the Marine",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/succession-farm-partnership/",
+      "languages": ["en"],
+      "instrumentType": "OTHER",
+      "purposes": ["TRANSFER", "RETIREMENT_SUCCESSION"],
+      "targetProfiles": ["TRANSFEROR", "SUCCESSOR"],
+      "accessCostType": "NOT_APPLICABLE",
+      "whatItOffers": "An annual income tax credit of €5,000 for up to five years, split between the farmer and the successor in line with the partnership's profit sharing.",
+      "whoCanUseIt": "A registered farm partnership with a member under 40 who holds an agricultural qualification, where a farmer has farmed at least 3 hectares for the two previous years and agrees to transfer or sell at least 80% of the farm assets.",
+      "howToAccess": "Speak to a farm advisor first, then apply in writing to the Department with a five-year business plan, a legally binding agreement and proof of age.",
+      "contactPoints": [
+        {
+          "channel": "EMAIL",
+          "label": "Farm Partnership Unit",
+          "value": "FarmPartnerships@agriculture.gov.ie",
+          "sourceUrl": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/succession-farm-partnership/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/succession-farm-partnership/",
+          "title": "Succession Farm Partnership",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "an income tax incentive to encourage farmers to transfer the farm business",
+            "annual income tax credit of €5,000 for up to five years",
+            "at least one must not yet have reached 40 years of age",
+            "must have farmed at least 3 hectares in their own right for the two previous years",
+            "transfer or sell a minimum of 80% of the registered farm partnership",
+            "you should speak to your farm advisor in the first instance",
+            "FarmPartnerships@agriculture.gov.ie"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "BROWSER"
+          }
+        },
+        {
+          "url": "https://www.revenue.ie/en/self-assessment-and-self-employment/farm/farming-tax-reliefs/succession-farm-partnerships.aspx",
+          "title": "Revenue: Succession farm partnerships",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "a farmer agrees to transfer at least 80% of the farm assets to a chosen successor within a specified period",
+            "annual tax credit worth up to €5,000 per year for a five year period"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-young-farmers-income-support",
+      "generatorId": "claude-ie-2026-12-15",
+      "name": "Complementary Income Support for Young Farmers",
+      "metaTitle": "Young farmer income support in Ireland",
+      "metaDescription": "Payment per hectare for trained farmers under 40 setting up in Ireland: conditions and the 2026 application deadline.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Department of Agriculture, Food and the Marine",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/complementary-income-support-for-young-farmers/",
+      "languages": ["en"],
+      "instrumentType": "GRANT",
+      "purposes": ["FIRST_ESTABLISHMENT"],
+      "targetProfiles": ["YOUNG_FARMER"],
+      "accessCostType": "NOT_APPLICABLE",
+      "whatItOffers": "A payment per eligible hectare, on up to 50 hectares, for up to 5 years. The Department expects payments to average about €150 per hectare over the term.",
+      "whoCanUseIt": "Farmers aged no more than 40 in the year they first apply, who set up a holding for the first time or within the five preceding years, hold a Level 6 agricultural qualification and are entitled to the basic income support.",
+      "howToAccess": "Apply online through agfood.ie. Applications for 2026 had to be submitted by 15 May 2026. An agricultural consultant or Teagasc advisor can apply for you.",
+      "calls": [
+        {
+          "name": "2026 applications",
+          "state": "CLOSED",
+          "closes": "2026-05-15",
+          "sourceUrl": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/complementary-income-support-for-young-farmers/"
+        }
+      ],
+      "contactPoints": [
+        {
+          "channel": "EMAIL",
+          "label": "National Reserve and young farmer support",
+          "value": "nationalreserveYFS@agriculture.gov.ie",
+          "sourceUrl": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/complementary-income-support-for-young-farmers/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/complementary-income-support-for-young-farmers/",
+          "title": "Complementary Income Support for Young Farmers",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "a payment made to farmers under the age of 40 who are educated in agriculture",
+            "It can be paid for up to 5 years.",
+            "made per eligible hectare, subject to a maximum of 50 hectares",
+            "Payments should average approximately €150 per eligible hectare",
+            "Level 6 or equivalent on the National Framework of Qualifications",
+            "must be submitted on or before 15 May 2026 through agfood.ie",
+            "nationalreserveYFS@agriculture.gov.ie"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "BROWSER"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-national-reserve-young-farmer",
+      "generatorId": "claude-ie-2026-12-15",
+      "name": "National Reserve, young farmer category",
+      "metaTitle": "National Reserve for young farmers in Ireland",
+      "metaDescription": "Payment entitlements for young farmers setting up in Ireland: age and training conditions and the 2026 deadline.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Department of Agriculture, Food and the Marine",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/national-reserve-young-farmer-category/",
+      "languages": ["en"],
+      "instrumentType": "GRANT",
+      "purposes": ["FIRST_ESTABLISHMENT"],
+      "targetProfiles": ["YOUNG_FARMER"],
+      "accessCostType": "NOT_APPLICABLE",
+      "whatItOffers": "Payment entitlements at the national average value, or a top-up to that value, for up to 50 entitlements or top-ups per applicant.",
+      "whoCanUseIt": "Farmers aged no more than 40 in the year they first apply, setting up as head of a farm for the first time or within the five preceding years, with a Level 6 agricultural qualification and taking part in the basic income support scheme.",
+      "howToAccess": "Apply online through agfood.ie. Applications for 2026 had to be submitted by 15 May 2026.",
+      "calls": [
+        {
+          "name": "2026 applications",
+          "state": "CLOSED",
+          "closes": "2026-05-15",
+          "sourceUrl": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/national-reserve-young-farmer-category/"
+        }
+      ],
+      "contactPoints": [
+        {
+          "channel": "EMAIL",
+          "label": "National Reserve and young farmer support",
+          "value": "nationalreserveYFS@agriculture.gov.ie",
+          "sourceUrl": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/national-reserve-young-farmer-category/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/national-reserve-young-farmer-category/",
+          "title": "National Reserve (Young Farmer Category)",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "provides income support to young farmers setting up farms",
+            "aged no more than 40 years of age at any time during the calendar year",
+            "setting up as the head of a farm for the first time",
+            "The maximum number of entitlements or top-ups allocated per applicant is 50.",
+            "Level 6 on the National Framework of Qualifications or its equivalent by 15 May 2026",
+            "must be submitted on or before 15 May 2026 through agfood.ie",
+            "nationalreserveYFS@agriculture.gov.ie"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "BROWSER"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-young-farmer-capital-investment-scheme",
+      "generatorId": "claude-ie-2026-12-15",
+      "name": "TAMS 3 Young Farmer Capital Investment Scheme",
+      "metaTitle": "Young farmer building and equipment grant, Ireland",
+      "metaDescription": "Grant aid for young farmers upgrading farm buildings and equipment in Ireland: rate, investment ceiling and who qualifies.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Department of Agriculture, Food and the Marine",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/young-farmer-capital-investment-scheme/",
+      "languages": ["en"],
+      "instrumentType": "GRANT",
+      "purposes": ["INVESTMENT", "FIRST_ESTABLISHMENT"],
+      "targetProfiles": ["YOUNG_FARMER"],
+      "accessCostType": "NOT_APPLICABLE",
+      "whatItOffers": "Grant aid of 60% on approved and completed spending on farm buildings and equipment, up to an investment ceiling of €90,000 per holding, or €160,000 for registered farm partnerships with two or more eligible partners.",
+      "whoCanUseIt": "Farmers over 18 and under 41 who set up for the first time within five years, own or lease the site, declare at least 5 hectares or meet the tillage, intensive or equine thresholds, and have the required skills.",
+      "howToAccess": "Read the scheme terms and conditions and the marking sheet linked from the Department's page, and contact the scheme unit.",
+      "contactPoints": [
+        {
+          "channel": "EMAIL",
+          "label": "Young Farmer Capital Investment Scheme",
+          "value": "tams@agriculture.gov.ie",
+          "sourceUrl": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/young-farmer-capital-investment-scheme/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/young-farmer-capital-investment-scheme/",
+          "title": "TAMS 3 Young Farmer Capital Investment Scheme",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "financial help to young farmers to upgrade their agricultural buildings and equipment",
+            "open to farmers who are aged over 18 and under 41 at the date of submitting the application",
+            "set up for the first time within five years of an application under this scheme",
+            "have a minimum of 5 hectares declared under the Basic Payment Scheme",
+            "at the rate of 60% up to the applicable maximum investment ceiling of €90,000 per holding",
+            "maximum eligible investment ceiling shall be increased to €160,000",
+            "tams@agriculture.gov.ie, tamsdocs@agriculture.gov.ie"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "BROWSER"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-inheritance-enquiry-unit",
+      "generatorId": "claude-ie-2026-12-15",
+      "name": "Inheritance Enquiry Unit for bereaved farming families",
+      "metaTitle": "Help after a farmer dies: Inheritance Enquiry Unit",
+      "metaDescription": "Irish Department of Agriculture unit that helps families settle payments, entitlements and herd registration after a farmer dies.",
+      "kind": "ADVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Department of Agriculture, Food and the Marine",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/service-to-assist-bereaved-farming-families/",
+      "languages": ["en"],
+      "targetProfiles": ["SUCCESSOR"],
+      "whatItOffers": "Advice to the representatives of a deceased farmer: finding outstanding payments, contacting sections of the Department, saying which legal documents are needed and arranging payments and the transfer of entitlements.",
+      "whoCanUseIt": "The executor or administrator of the estate of a deceased farmer, or the solicitor dealing with the estate.",
+      "howToAccess": "Contact the Inheritance Enquiry Unit by email or telephone.",
+      "contactPoints": [
+        {
+          "channel": "EMAIL",
+          "label": "Inheritance Enquiry Unit",
+          "value": "Inheritance@agriculture.gov.ie",
+          "sourceUrl": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/service-to-assist-bereaved-farming-families/"
+        }
+      ],
+      "notPublished": [
+        {
+          "question": "ACCESS_COST",
+          "sourceUrl": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/service-to-assist-bereaved-farming-families/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/services/service-to-assist-bereaved-farming-families/",
+          "title": "Service to Assist Bereaved Farming Families",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "helps representatives of a deceased farmer to secure outstanding payments",
+            "change to the registration details of the herdnumber/herdkeeper",
+            "advise on what legal documents are required",
+            "executor or administrator of the estate of the deceased farmer",
+            "Inheritance@agriculture.gov.ie"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "BROWSER"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-young-trained-farmer-stamp-duty-relief",
+      "generatorId": "claude-ie-2026-12-15",
+      "name": "Young Trained Farmer Relief from stamp duty",
+      "metaTitle": "Stamp duty relief for young trained farmers",
+      "metaDescription": "No stamp duty on farmland bought or received as a gift by a trained farmer under 35 in Ireland, up to a lifetime limit.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Revenue Commissioners",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.revenue.ie/en/property/stamp-duty/farming/young-trained-farmer-relief.aspx",
+      "languages": ["en"],
+      "instrumentType": "OTHER",
+      "purposes": ["LAND_ACQUISITION", "TRANSFER"],
+      "targetProfiles": ["YOUNG_FARMER", "SUCCESSOR"],
+      "accessCostType": "NOT_APPLICABLE",
+      "whatItOffers": "No stamp duty on agricultural land bought or received as a gift, up to a lifetime limit of €100,000 that also counts young farmer stock relief and the succession partnership tax credit. The deed must be executed by 31 December 2029.",
+      "whoCanUseIt": "People under 35 with an approved agricultural qualification who keep the land and farm it for at least half of their working time for 5 years and have submitted a business plan to Teagasc. Only micro and small enterprises.",
+      "howToAccess": "Claim it on the stamp duty return for the deed. A refund may be claimed if the qualification is obtained within 3 years.",
+      "metrics": [
+        {
+          "measure": "AID_PER_BENEFICIARY_MAX",
+          "label": "Lifetime limit of the relief",
+          "value": 100000,
+          "unit": "EUR",
+          "asOf": "2026-12-15",
+          "sourceUrl": "https://www.revenue.ie/en/property/stamp-duty/farming/young-trained-farmer-relief.aspx"
+        }
+      ],
+      "notPublished": [
+        {
+          "question": "CONTACT_CHANNEL",
+          "sourceUrl": "https://www.revenue.ie/en/property/stamp-duty/farming/young-trained-farmer-relief.aspx"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.revenue.ie/en/property/stamp-duty/farming/young-trained-farmer-relief.aspx",
+          "title": "Revenue: Young Trained Farmer Relief",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "You may be eligible for Young Trained Farmer Relief if you purchase agricultural land or receive agricultural land as a gift.",
+            "You must be under 35 years old.",
+            "farm the land, on a profitable basis, for not less than 50% of your normal working time for 5 years",
+            "You must have submitted a business plan to Teagasc.",
+            "the relief is restricted to micro, and small, enterprises",
+            "The lifetime limit is currently €100,000",
+            "must be executed (signed, sealed or both) by 31 December 2029",
+            "if you obtain such a qualification within 3 years, you may be entitled to claim a Stamp Duty refund"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-consanguinity-stamp-duty-relief",
+      "generatorId": "claude-ie-2026-12-15",
+      "name": "Consanguinity Relief from stamp duty on farmland",
+      "metaTitle": "Reduced stamp duty on family farm transfers",
+      "metaDescription": "A 1% stamp duty rate on farmland bought or received from a relative in Ireland, with the farming and training conditions that apply.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Revenue Commissioners",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.revenue.ie/en/property/stamp-duty/farming/consanguinity-relief.aspx",
+      "languages": ["en"],
+      "instrumentType": "OTHER",
+      "purposes": ["TRANSFER", "LAND_ACQUISITION"],
+      "targetProfiles": ["SUCCESSOR"],
+      "accessCostType": "NOT_APPLICABLE",
+      "whatItOffers": "A reduced stamp duty rate of 1% on a purchase or gift of farmland between related persons. Farmhouses are not covered. The deed must be executed by 31 December 2029.",
+      "whoCanUseIt": "An individual who acquires the whole interest in the land from a relative and farms it, or leases it to someone who farms it, for at least 6 years. The person farming needs a qualification or must spend at least 50% of working time on the land.",
+      "howToAccess": "Claim it on the stamp duty return for the deed. A company cannot claim the relief.",
+      "notPublished": [
+        {
+          "question": "CONTACT_CHANNEL",
+          "sourceUrl": "https://www.revenue.ie/en/property/stamp-duty/farming/consanguinity-relief.aspx"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.revenue.ie/en/property/stamp-duty/farming/consanguinity-relief.aspx",
+          "title": "Revenue: Consanguinity Relief",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "a reduced Stamp Duty rate of 1% to apply on a purchase or gift of land between related persons",
+            "does not apply to residential property such as a farmhouse",
+            "You must acquire the entire beneficial interest in the land from a related person.",
+            "farm the land for profit for at least 6 years",
+            "spend at least 50% of their normal working time farming the transferred land",
+            "must be executed (signed, sealed or both) by 31 December 2029",
+            "A company cannot claim the relief."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-capital-gains-retirement-relief",
+      "generatorId": "claude-ie-2026-12-15",
+      "name": "Retirement Relief from capital gains tax on a farm",
+      "metaTitle": "Retirement Relief when passing on a farm",
+      "metaDescription": "Capital gains tax relief for farmers aged 55 or over who hand a farm to a child or sell it, with limits by age. You need not retire.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Revenue Commissioners",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.revenue.ie/en/gains-gifts-and-inheritance/cgt-reliefs/disposal-of-a-business-or-farm.aspx",
+      "languages": ["en"],
+      "instrumentType": "OTHER",
+      "purposes": ["TRANSFER", "RETIREMENT_SUCCESSION"],
+      "targetProfiles": ["TRANSFEROR"],
+      "accessCostType": "NOT_APPLICABLE",
+      "whatItOffers": "Relief from capital gains tax on disposing of farm assets. For transfers to a child since 2025 it is limited to €10 million between ages 55 and 69, and to €3 million from 70. Outside the family, full relief applies up to €750,000 between 55 and 69 and €500,000 from 70.",
+      "whoCanUseIt": "Farmers aged 55 or over, or younger in some ill health cases. You do not need to stop farming. The relief on a transfer to a child is clawed back if the child disposes of the asset within six years.",
+      "howToAccess": "Include the relief when calculating capital gains tax and give details of the gain and the claim on your tax return.",
+      "notPublished": [
+        {
+          "question": "CONTACT_CHANNEL",
+          "sourceUrl": "https://www.revenue.ie/en/gains-gifts-and-inheritance/cgt-reliefs/disposal-of-a-business-or-farm.aspx"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.revenue.ie/en/gains-gifts-and-inheritance/cgt-reliefs/disposal-of-a-business-or-farm.aspx",
+          "title": "Revenue: Disposal of a business or farm (Retirement Relief)",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "you do not need to retire from the business or farming",
+            "If you are 55 years of age or older, you might be able to claim Retirement Relief.",
+            "between 55 and 69, the relief is restricted to €10 million",
+            "70 or older, the relief is restricted to €3 million",
+            "from 1 January 2025, if you are:",
+            "€750,000 for disposals made:",
+            "€500,000 for disposals made",
+            "You are unable to continue to run your farm or business due to ill health",
+            "your child disposes of the asset within six years",
+            "Include the relief when you calculate your CGT."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-agricultural-relief-gift-inheritance-tax",
+      "generatorId": "claude-ie-2026-12-15",
+      "name": "Agricultural Relief from gift and inheritance tax",
+      "metaTitle": "Agricultural Relief on an inherited farm",
+      "metaDescription": "Reduces the taxable value of farm property received as a gift or inheritance in Ireland by 90%, subject to asset and farming tests.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Revenue Commissioners",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.revenue.ie/en/gains-gifts-and-inheritance/cat-reliefs/agricultural-relief/index.aspx",
+      "languages": ["en"],
+      "instrumentType": "OTHER",
+      "purposes": ["TRANSFER"],
+      "targetProfiles": ["SUCCESSOR"],
+      "accessCostType": "NOT_APPLICABLE",
+      "whatItOffers": "Reduces the taxable value of agricultural property, including land, by 90% when it is received as a gift or inheritance.",
+      "whoCanUseIt": "Beneficiaries whose property is at least 80% agricultural after the gift or inheritance and who farm it, or lease it to someone who farms it, for at least six years, with a trained farmer qualification or at least 50% of working hours on it.",
+      "howToAccess": "Claim it on the IT38 return through myAccount or the Revenue Online Service.",
+      "notPublished": [
+        {
+          "question": "CONTACT_CHANNEL",
+          "sourceUrl": "https://www.revenue.ie/en/gains-gifts-and-inheritance/cat-reliefs/agricultural-relief/index.aspx"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.revenue.ie/en/gains-gifts-and-inheritance/cat-reliefs/agricultural-relief/index.aspx",
+          "title": "Revenue: Agricultural Relief",
+          "consultedOn": "2026-12-15",
+          "quotes": ["This relief reduces the taxable value of the property, including land, by 90%."],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        },
+        {
+          "url": "https://www.revenue.ie/en/gains-gifts-and-inheritance/cat-reliefs/agricultural-relief/what-are-the-conditions-for-agricultural-relief.aspx",
+          "title": "Revenue: conditions for Agricultural Relief",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "at least 80% of the total value of your property must consist of agricultural property",
+            "farm the agricultural property on a commercial basis for at least six years from the valuation date",
+            "farm the agricultural property for at least 50% of their normal working hours"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        },
+        {
+          "url": "https://www.revenue.ie/en/gains-gifts-and-inheritance/cat-reliefs/agricultural-relief/how-do-you-claim-agricultural-relief.aspx",
+          "title": "Revenue: how to claim Agricultural Relief",
+          "consultedOn": "2026-12-15",
+          "quotes": ["Use myAccount or Revenue Online Service (ROS) to claim Agricultural Relief through your IT38 Return."],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-stock-relief-young-trained-farmers",
+      "generatorId": "claude-ie-2026-12-15",
+      "name": "Stock relief for young trained farmers and partnerships",
+      "metaTitle": "Stock relief for young trained farmers in Ireland",
+      "metaDescription": "Income tax deduction on increases in farm stock: a higher rate for young trained farmers and for partners in a registered farm partnership.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Revenue Commissioners",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.revenue.ie/en/self-assessment-and-self-employment/farm/farming-tax-reliefs/stock-relief.aspx",
+      "languages": ["en"],
+      "instrumentType": "OTHER",
+      "purposes": ["FIRST_ESTABLISHMENT", "OTHER"],
+      "targetProfiles": ["YOUNG_FARMER"],
+      "accessCostType": "NOT_APPLICABLE",
+      "whatItOffers": "A deduction from trading income on the increase in value of farm trading stock: 100% for young trained farmers and 50% for partners in a registered farm partnership, subject to limits, against 25% for other farmers. It applies to accounting periods ending by 31 December 2027.",
+      "whoCanUseIt": "Farmers whose trading stock grows in value; the higher rates are for young trained farmers and for partners in a registered farm partnership.",
+      "howToAccess": "Claim it as a deduction when working out farm trading income for your tax return.",
+      "notPublished": [
+        {
+          "question": "CONTACT_CHANNEL",
+          "sourceUrl": "https://www.revenue.ie/en/self-assessment-and-self-employment/farm/farming-tax-reliefs/stock-relief.aspx"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.revenue.ie/en/self-assessment-and-self-employment/farm/farming-tax-reliefs/stock-relief.aspx",
+          "title": "Revenue: Stock relief",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "a tax deduction in respect of increases in the value of your farm trading stock",
+            "25% standard relief for farmers",
+            "50% if you are a partner in a Registered Farm Partnership, subject to certain limits",
+            "100% for young trained farmers, subject to certain limits.",
+            "Standard stock relief applies for accounting periods ending on, or before, 31 December 2027."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-long-term-land-leasing-tax-relief",
+      "generatorId": "claude-ie-2026-12-15",
+      "name": "Income tax relief for long-term leasing of farmland",
+      "metaTitle": "Tax relief for leasing farmland long term",
+      "metaDescription": "Income tax relief for owners who lease farmland in Ireland for five years or more to someone who farms it, not to a close relative.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Revenue Commissioners",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.revenue.ie/en/self-assessment-and-self-employment/farm/farming-tax-reliefs/leasing-farm-land.aspx",
+      "languages": ["en"],
+      "instrumentType": "OTHER",
+      "purposes": ["OTHER"],
+      "targetProfiles": ["LANDOWNER"],
+      "accessCostType": "NOT_APPLICABLE",
+      "whatItOffers": "A reduction of taxable rental income from long-term leasing of farmland: up to €18,000 a year for leases of 5 to under 7 years, €22,500 for 7 to under 10, €30,000 for 10 to under 15 and €40,000 for 15 years or more.",
+      "whoCanUseIt": "Individuals who lease land in Ireland in writing for at least five years to an unconnected person who farms it. Land bought under a contract made since 2024 must be owned for at least 7 years first. Leasing to a close relative does not qualify.",
+      "howToAccess": "Declare the income on your Income Tax Return (Form 11) through the Revenue Online Service.",
+      "notPublished": [
+        {
+          "question": "CONTACT_CHANNEL",
+          "sourceUrl": "https://www.revenue.ie/en/self-assessment-and-self-employment/farm/farming-tax-reliefs/leasing-farm-land.aspx"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.revenue.ie/en/self-assessment-and-self-employment/farm/farming-tax-reliefs/leasing-farm-land.aspx",
+          "title": "Revenue: Leasing farm land",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "Income Tax (IT) relief on certain income that you earn from the long-term leasing of your farm land",
+            "You cannot lease your land to a close relative.",
+            "declare this income on your Income Tax Return (Form 11)",
+            "for a definite term of five years or more",
+            "Only lessors who are individuals can qualify for the relief.",
+            "A 7 year holding requirement applies to land purchased under a contract entered into on, or after, 1 January 2024.",
+            "The lessee cannot be connected to the lessor.",
+            "5 years or more but less than 7 years",
+            "7 years or more but less than 10 years",
+            "10 years or more but less than 15 years"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "measure": "AID_PER_BENEFICIARY_MAX",
+          "label": "Maximum yearly reduction, lease of 5 to under 7 years",
+          "value": 18000,
+          "unit": "EUR",
+          "asOf": "2026-12-15",
+          "sourceUrl": "https://www.revenue.ie/en/self-assessment-and-self-employment/farm/farming-tax-reliefs/leasing-farm-land.aspx"
+        },
+        {
+          "measure": "AID_PER_BENEFICIARY_MAX",
+          "label": "Maximum yearly reduction, lease of 7 to under 10 years",
+          "value": 22500,
+          "unit": "EUR",
+          "asOf": "2026-12-15",
+          "sourceUrl": "https://www.revenue.ie/en/self-assessment-and-self-employment/farm/farming-tax-reliefs/leasing-farm-land.aspx"
+        },
+        {
+          "measure": "AID_PER_BENEFICIARY_MAX",
+          "label": "Maximum yearly reduction, lease of 10 to under 15 years",
+          "value": 30000,
+          "unit": "EUR",
+          "asOf": "2026-12-15",
+          "sourceUrl": "https://www.revenue.ie/en/self-assessment-and-self-employment/farm/farming-tax-reliefs/leasing-farm-land.aspx"
+        },
+        {
+          "measure": "AID_PER_BENEFICIARY_MAX",
+          "label": "Maximum yearly reduction, lease of 15 years or more",
+          "value": 40000,
+          "unit": "EUR",
+          "asOf": "2026-12-15",
+          "sourceUrl": "https://www.revenue.ie/en/self-assessment-and-self-employment/farm/farming-tax-reliefs/leasing-farm-land.aspx"
+        }
+      ]
+    },
+    {
+      "id": "ie-land-mobility-service",
+      "generatorId": "claude-ie-2026-12-15",
+      "name": "Land Mobility Service",
+      "metaTitle": "Land Mobility Service: matching farms and farmers",
+      "metaDescription": "Confidential Irish service that matches landowners with farmers for long leases, share farming and partnerships, within or outside the family.",
+      "kind": "SUCCESSION_SERVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Land Mobility Service, an initiative of Macra na Feirme and FBD Trust",
+      "operatorType": "NONPROFIT",
+      "accessUrl": "https://landmobility.ie/",
+      "languages": ["en"],
+      "targetProfiles": ["LANDOWNER", "LAND_SEEKER", "YOUNG_FARMER", "TRANSFEROR"],
+      "assetTypes": ["WHOLE_HOLDINGS", "PLOTS"],
+      "whatItOffers": "A confidential facilitation service that helps people explore their options and matches landowners with farmers for long leases, share farming and partnerships. It publishes some opportunities and takes expressions of interest.",
+      "whoCanUseIt": "Farmers and farm families thinking about expanding, changing enterprise or stepping back, and young trained farmers looking for an opportunity.",
+      "howToAccess": "Contact the service with your name, contact details, preferred location and farm type, current activity and farming experience.",
+      "contactPoints": [
+        {
+          "channel": "EMAIL",
+          "label": "Land Mobility Service",
+          "value": "info@landmobility.ie",
+          "sourceUrl": "https://landmobility.ie/"
+        }
+      ],
+      "notPublished": [
+        {
+          "question": "ACCESS_COST",
+          "sourceUrl": "https://landmobility.ie/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://landmobility.ie/",
+          "title": "The Land Mobility Service",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "A MACRA NA FEIRME & FBD TRUST INITIATIVE",
+            "facilitating collaborative farming arrangements such as long leases, share farming, and partnerships",
+            "will help match landowners with farmers interested in long leases and collaborative arrangements",
+            "contemplating Expansion, Changing Enterprise or Stepping Back",
+            "info@landmobility.ie"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        },
+        {
+          "url": "https://landmobility.ie/land-mobility-service-opportunities/",
+          "title": "Land Mobility Service Opportunities",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "we need your name, contact details, location preferences, farm type preferences",
+            "not all opportunities are included here"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-teagasc-succession-clinics",
+      "generatorId": "claude-ie-2026-12-15",
+      "name": "Teagasc clinics and webinars on transferring the family farm",
+      "metaTitle": "Teagasc farm succession clinics and webinars",
+      "metaDescription": "Teagasc clinics and webinars on handing over the family farm: tax, law, partnerships and wills. 2026 clinic dates.",
+      "kind": "ADVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Teagasc",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://teagasc.ie/rural-economy/farm-management/succession-inheritance/transferring-the-family-farm-clinics/",
+      "languages": ["en"],
+      "targetProfiles": ["TRANSFEROR", "SUCCESSOR"],
+      "whatItOffers": "Clinics held every year to help farm families through a farm transfer, with a guide on taxes, legal issues, collaborative farming, pensions and education. A series of five weekly webinars starts on 7 January.",
+      "whoCanUseIt": "Farm families planning or going through the transfer of a farm.",
+      "howToAccess": "Check the clinic dates on the Teagasc page and register for the webinars from their page. The 2026 clinics ran from 6 October to 26 November.",
+      "calls": [
+        {
+          "name": "Autumn 2026 clinics",
+          "state": "CLOSED",
+          "opens": "2026-10-06",
+          "closes": "2026-11-26",
+          "sourceUrl": "https://teagasc.ie/rural-economy/farm-management/succession-inheritance/transferring-the-family-farm-clinics/"
+        }
+      ],
+      "notPublished": [
+        {
+          "question": "ACCESS_COST",
+          "sourceUrl": "https://teagasc.ie/rural-economy/farm-management/succession-inheritance/transferring-the-family-farm-clinics/"
+        },
+        {
+          "question": "CONTACT_CHANNEL",
+          "sourceUrl": "https://teagasc.ie/rural-economy/farm-management/succession-inheritance/transferring-the-family-farm-clinics/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://teagasc.ie/rural-economy/farm-management/succession-inheritance/transferring-the-family-farm-clinics/",
+          "title": "Teagasc: Transferring the Family Farm Clinics",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "October 6th 2026 – November 26th 2026",
+            "Teagasc run Transferring the Family Farm clinics every year.",
+            "essential information on taxes, legal issues, collaborative farming options, pensions and education issues"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        },
+        {
+          "url": "https://teagasc.ie/rural-economy/farm-management/succession-inheritance/planning-the-future-supporting-the-transition/",
+          "title": "Teagasc: Planning the Future, Supporting the Transition",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "Commencing on Thursday, 7 January at 7:30pm",
+            "farm succession, partnerships, inheritance, wills and planning for the unexpected",
+            "The webinars will run for five consecutive Thursday evenings"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-teagasc-green-cert",
+      "generatorId": "claude-ie-2026-12-15",
+      "name": "Teagasc Green Cert agricultural courses",
+      "metaTitle": "Green Cert courses for new farmers in Ireland",
+      "metaDescription": "Full-time, part-time and distance routes to the Green Cert with Teagasc, the agricultural qualification asked for by young farmer schemes.",
+      "kind": "TRAINING",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Teagasc",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://teagasc.ie/education/courses/green-cert/",
+      "languages": ["en"],
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT", "SUCCESSOR"],
+      "trainingFormats": ["IN_PERSON", "OTHER"],
+      "qualifiesForEstablishmentAid": true,
+      "whatItOffers": "Routes to the Green Cert: full-time courses in agriculture at six colleges over two years, part-time courses and distance education, and horticulture, forestry and equine courses at Level 5 and 6.",
+      "whoCanUseIt": "School leavers and returners. Full-time applicants must be 17 by 1st January after enrolment. The part-time course is for people aged 23 or over, and distance education for those with a non-agricultural qualification at Level 6.",
+      "howToAccess": "Contact an agricultural college or a Teagasc advisory education centre. Part-time and distance courses start on a rolling basis.",
+      "notPublished": [
+        {
+          "question": "ACCESS_COST",
+          "sourceUrl": "https://teagasc.ie/education/courses/green-cert/"
+        },
+        {
+          "question": "CONTACT_CHANNEL",
+          "sourceUrl": "https://teagasc.ie/education/courses/green-cert/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://teagasc.ie/education/courses/green-cert/",
+          "title": "Teagasc: Green Cert",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "Teagasc offers fulltime programmes in agriculture through a network of six colleges:",
+            "Full-time applicants must be 17 years of age by the 1st January following their enrolment.",
+            "over a two year cycle",
+            "intended for applicants who are 23 years of age or older",
+            "non-agricultural major award qualification at or equivalent to Level 6",
+            "courses commence on a rolling basis",
+            "meet the education requirements for young trained farmer schemes and incentives",
+            "contacting colleges or Teagasc advisory education centres",
+            "horticultural, equine and forestry options meet the education qualifications"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-farm-technician-apprenticeship",
+      "generatorId": "claude-ie-2026-12-15",
+      "name": "Farm Technician Apprenticeship",
+      "metaTitle": "Farm Technician Apprenticeship in Ireland",
+      "metaDescription": "Two-year Teagasc apprenticeship in Ireland leading to a Level 6 award, learning while employed on a farm. Entry conditions and cost.",
+      "kind": "TRAINING",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Teagasc",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://teagasc.ie/education/apprenticeships/farm-technician/",
+      "languages": ["en"],
+      "targetProfiles": ["NEW_ENTRANT"],
+      "trainingFormats": ["HYBRID"],
+      "accessCostType": "FEE_REQUIRED",
+      "whatItOffers": "A two-year apprenticeship leading to a Higher Certificate in Technical Farm Operations at Level 6, combining work on the employer's farm with block release and online classes. It costs €1,077 per year, plus travel and accommodation.",
+      "whoCanUseIt": "People employed by a SOLAS approved employer who meet the entry requirements: a Leaving Certificate pass, a Level 5 or 6 award, or two years of full-time land-based work for adults.",
+      "howToAccess": "The employer, approved by SOLAS, starts the registration; Teagasc assesses the application with SOLAS and the apprentice is then registered.",
+      "contactPoints": [
+        {
+          "channel": "EMAIL",
+          "label": "Teagasc apprenticeships",
+          "value": "apprenticeships@teagasc.ie",
+          "sourceUrl": "https://teagasc.ie/education/apprenticeships/farm-technician/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://teagasc.ie/education/apprenticeships/farm-technician/",
+          "title": "Teagasc: Farm Technician Apprenticeship",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "Duration: Two years",
+            "Be directly employed by a SOLAS approved",
+            "The cost of the apprenticeship is €1,077* per year of the programme.",
+            "The approved SOLAS employer will start the registration process with SOLAS",
+            "Block release allows for employers to plan",
+            "online live classes",
+            "apprenticeships@teagasc.ie",
+            "Higher Certificate in Technical Farm Operations",
+            "two full-time years of work experience in a land-based sector"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-farm-manager-apprenticeship",
+      "generatorId": "claude-ie-2026-12-15",
+      "name": "Farm Manager Apprenticeship",
+      "metaTitle": "Farm Manager Apprenticeship in Ireland",
+      "metaDescription": "Two-year Teagasc apprenticeship in Ireland leading to a Level 7 award, learning while employed on a farm. Entry conditions and cost.",
+      "kind": "TRAINING",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Teagasc",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://teagasc.ie/education/apprenticeships/farm-manager/",
+      "languages": ["en"],
+      "targetProfiles": ["NEW_ENTRANT"],
+      "trainingFormats": ["HYBRID"],
+      "accessCostType": "FEE_REQUIRED",
+      "whatItOffers": "A two-year apprenticeship leading to a Bachelor of Science in Professional Sustainable Farm Management at Level 7, combining work on the employer's farm with block release and online classes. It costs €1,077 per year, plus travel and accommodation.",
+      "whoCanUseIt": "People employed by a SOLAS approved employer who hold the Farm Technician certificate, a Level 6 agricultural award or equivalent experience.",
+      "howToAccess": "The employer, approved by SOLAS, starts the registration; Teagasc assesses the application with SOLAS and the apprentice is then registered.",
+      "contactPoints": [
+        {
+          "channel": "EMAIL",
+          "label": "Teagasc apprenticeships",
+          "value": "apprenticeships@teagasc.ie",
+          "sourceUrl": "https://teagasc.ie/education/apprenticeships/farm-manager/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://teagasc.ie/education/apprenticeships/farm-manager/",
+          "title": "Teagasc: Farm Manager Apprenticeship",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "Duration: Two years",
+            "Be directly employed by a SOLAS approved",
+            "The cost of the apprenticeship is €1,077* per year of the programme.",
+            "The approved SOLAS Employer will start the registration process with SOLAS",
+            "Block release allows for employers to plan",
+            "online live classes",
+            "apprenticeships@teagasc.ie",
+            "Bachelor of Science in Professional Sustainable Farm Management",
+            "Level 6 Advanced Certificate in Agriculture (or equivalent)",
+            "Farm Technician Apprenticeship qualification"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-kildalton-agricultural-college",
+      "generatorId": "claude-ie-2026-12-15",
+      "name": "Teagasc Kildalton College agriculture courses",
+      "metaTitle": "Kildalton College agriculture courses, Kilkenny",
+      "metaDescription": "Agriculture certificates in dairy, drystock and crops at Teagasc Kildalton College, County Kilkenny, leading to the Green Cert.",
+      "kind": "TRAINING",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Teagasc",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://teagasc.ie/education/teagasc-colleges/kildalton/agriculture/agriculture-courses",
+      "languages": ["en"],
+      "targetProfiles": ["NEW_ENTRANT"],
+      "trainingFormats": ["IN_PERSON", "OTHER"],
+      "whatItOffers": "A Level 5 Certificate in Agriculture and Level 6 Advanced Certificates in dairy herd management, drystock management and crops and machinery, plus part-time and distance Green Cert programmes. The Green Cert needs both Level 5 and Level 6.",
+      "whoCanUseIt": "People seeking an agricultural qualification.",
+      "howToAccess": "See the course options on the college page.",
+      "notPublished": [
+        {
+          "question": "ACCESS_COST",
+          "sourceUrl": "https://teagasc.ie/education/teagasc-colleges/kildalton/agriculture/agriculture-courses"
+        },
+        {
+          "question": "CONTACT_CHANNEL",
+          "sourceUrl": "https://teagasc.ie/education/teagasc-colleges/kildalton/agriculture/agriculture-courses"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://teagasc.ie/education/teagasc-colleges/kildalton/agriculture/agriculture-courses",
+          "title": "Teagasc Kildalton College agriculture courses",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "Level 5 Certificate in Agriculture.",
+            "Level 6 Advanced Certificate in Dairy Herd Management.",
+            "Level 6 Advanced Certificate in Crops and Machinery.",
+            "Distance Education Green Cert Courses",
+            "achieve a ‘Green Cert’ on completion of the Level 5 Certificate in Agriculture and a Level 6 Advanced Certificate course",
+            "It also meets the criteria for schemes or grants"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "qualifiesForEstablishmentAid": true
+    },
+    {
+      "id": "ie-clonakilty-agricultural-college",
+      "generatorId": "claude-ie-2026-12-15",
+      "name": "Teagasc Clonakilty Agricultural College courses",
+      "metaTitle": "Clonakilty Agricultural College courses, Cork",
+      "metaDescription": "Dairy, mechanisation and pig management courses, apprenticeship and adult Green Cert routes at Clonakilty Agricultural College, County Cork.",
+      "kind": "TRAINING",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Teagasc",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://teagasc.ie/education/teagasc-colleges/clonakilty-agricultural-college/courses",
+      "languages": ["en"],
+      "targetProfiles": ["NEW_ENTRANT"],
+      "trainingFormats": ["IN_PERSON", "OTHER"],
+      "whatItOffers": "Two-year Level 5 and 6 courses in dairy herd management, agricultural mechanisation and pig management, the Farm Technician apprenticeship, adult part-time and distance courses, and degrees with Munster Technological University.",
+      "whoCanUseIt": "People seeking an agricultural qualification; part-time courses are for those over 23.",
+      "howToAccess": "See the courses listed on the college page.",
+      "notPublished": [
+        {
+          "question": "ACCESS_COST",
+          "sourceUrl": "https://teagasc.ie/education/teagasc-colleges/clonakilty-agricultural-college/courses"
+        },
+        {
+          "question": "CONTACT_CHANNEL",
+          "sourceUrl": "https://teagasc.ie/education/teagasc-colleges/clonakilty-agricultural-college/courses"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://teagasc.ie/education/teagasc-colleges/clonakilty-agricultural-college/courses",
+          "title": "Teagasc Clonakilty Agricultural College courses",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "Level 5 and Level 6 Courses",
+            "Dairy Herd Management (2 Year Course)",
+            "Teagasc Distance Education Green Cert (For Non-Agricultural Award Holders)",
+            "Part-Time Courses (over 23’s)",
+            "BSc in Agriculture (MT750) (In conjunction with Munster Technological University"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-mountbellew-agricultural-college",
+      "generatorId": "claude-ie-2026-12-15",
+      "name": "Mountbellew Agricultural College courses",
+      "metaTitle": "Mountbellew Agricultural College, Galway",
+      "metaDescription": "Full-time, part-time and distance agriculture courses and degrees at Mountbellew Agricultural College in County Galway.",
+      "kind": "TRAINING",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Mountbellew Agricultural College",
+      "operatorType": "UNKNOWN",
+      "accessUrl": "https://mountbellewagri.ie/courses",
+      "languages": ["en"],
+      "targetProfiles": ["NEW_ENTRANT"],
+      "trainingFormats": ["IN_PERSON", "OTHER"],
+      "whatItOffers": "Full-time Level 5 and Level 6 courses in agriculture, drystock, dairy and mechanisation, part-time and distance Green Cert programmes and degrees with Atlantic Technological University. Degree graduates meet the education requirement for trained farmer status.",
+      "whoCanUseIt": "People seeking an agricultural qualification; the part-time course is for those balancing work and other commitments.",
+      "howToAccess": "Apply to the college, or write to its admissions address for full-time courses.",
+      "notPublished": [
+        {
+          "question": "ACCESS_COST",
+          "sourceUrl": "https://mountbellewagri.ie/courses"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mountbellewagri.ie/courses",
+          "title": "Mountbellew Agricultural College courses",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "We offer a full-time level 5 course in Agriculture and level 6 courses in Agriculture Drystock Herd Management",
+            "balancing work and other commitments",
+            "To apply for a place at Mountbellew Agricultural College click here.",
+            "We partner with Atlantic Technological University, Galway City to deliver the degree courses listed below.",
+            "meet the educational requirements for Trained Farmer Status",
+            "For further information, click on the title of the course or email admissions@mountbellewac.ie"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "contactPoints": [
+        {
+          "channel": "EMAIL",
+          "label": "Mountbellew admissions",
+          "value": "admissions@mountbellewac.ie",
+          "sourceUrl": "https://mountbellewagri.ie/courses"
+        }
+      ]
+    },
+    {
+      "id": "ie-loetb-family-farm-programme",
+      "generatorId": "claude-ie-2026-12-15",
+      "name": "LOETB agriculture training and Family Farm Programme",
+      "metaTitle": "Family farm and agriculture courses, Laois and Offaly",
+      "metaDescription": "Green Cert routes, practical short courses and a Family Farm Programme on succession from Laois and Offaly Education and Training Board.",
+      "kind": "TRAINING",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Laois and Offaly Education and Training Board",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://loetb.ie/agriculture-and-equine-training/",
+      "languages": ["en"],
+      "targetProfiles": ["NEW_ENTRANT", "SUCCESSOR", "TRANSFEROR"],
+      "trainingFormats": ["IN_PERSON"],
+      "whatItOffers": "A full-time Level 4 Certificate in Agriculture and part-time Level 5 and 6 sustainable agriculture with Gurteen College, short practical courses, and a Family Farm Programme with guidance on succession and future planning.",
+      "whoCanUseIt": "School leavers and new entrants, working farmers aged 23 and over who need the Green Cert, and farm families planning the future of the farm.",
+      "howToAccess": "Follow the course links on the training page to register.",
+      "notPublished": [
+        {
+          "question": "ACCESS_COST",
+          "sourceUrl": "https://loetb.ie/agriculture-and-equine-training/"
+        },
+        {
+          "question": "CONTACT_CHANNEL",
+          "sourceUrl": "https://loetb.ie/agriculture-and-equine-training/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://loetb.ie/agriculture-and-equine-training/",
+          "title": "LOETB: Agriculture and Equine Training",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "Jointly delivered by LOETB Birr and Gurteen Agricultural College",
+            "Delivered by Gurteen College in partnership with LOETB.",
+            "School leavers, new entrants to farming and individuals seeking to develop agricultural knowledge and skills.",
+            "for individuals aged 23 and over",
+            "Green Cert” requirements",
+            "Family Farm Programme provides practical guidance and peer support",
+            "supports farm succession and future planning",
+            "Learn more and register for Part-time Sustainable Agriculture"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "FETCH"
+          }
+        }
+      ]
+    }
+  ]
 }
