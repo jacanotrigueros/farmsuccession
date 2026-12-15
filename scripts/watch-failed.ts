@@ -9,6 +9,6 @@ if (!token || !repository) throw new Error("GITHUB_TOKEN and GITHUB_REPOSITORY a
 
 const api = githubApi(repository, token);
 const issue = await findIssue(api);
-await publish(api, issue, stateIn(issue?.body ?? null), [
+await publish(api, issue, await stateIn(api, issue), [
   `@${owner ?? ""}\n\n⚠️ The source check **did not finish**: whether anything changed is unknown. Log: ${run ?? "in Actions"}. It can be run again from Actions → Source watch → Run workflow.`,
 ]);

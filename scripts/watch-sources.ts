@@ -5,34 +5,24 @@
  * not pass or carries something new, and writes the week's report. Without `GITHUB_TOKEN` it writes the
  * report to `reports/watch/report.md` and posts nothing. `docs/source-watch.md` says how to read it.
  */
-import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import { loadSnapshots } from "../src/editions.ts";
 import { isEntryPoint, ROOT, runMain } from "../src/paths.ts";
 import { chromeRenderer } from "../src/sources/browser.ts";
-import { type CheckReport, type PlannedCheck, runChecks, summarize } from "../src/sources/check.ts";
+import { type CheckReport, type PlannedCheck, runByHost, runChecks, summarize } from "../src/sources/check.ts";
 import { collectSourceChecks } from "../src/sources/collect.ts";
-import { looksLikeBotChallenge, normalizeHtml, type NormalizedDocument } from "../src/sources/document.ts";
+import { looksLikeBotChallenge, looksLikeSoftNotFound, normalizeHtml, type NormalizedDocument } from "../src/sources/document.ts";
 import { blocksOf, fingerprint, nearestPassage, signalsOf } from "../src/sources/evidence.ts";
 import { DEFAULT_USER_AGENT, fetchPage } from "../src/sources/fetch.ts";
 import { recordRun } from "../src/sources/ledger.ts";
-import { factsOf, isPressing, liveSnapshots, overduePeriods } from "../src/sources/records.ts";
+import { factsOf, liveSnapshots } from "../src/sources/records.ts";
 import { renderReport, REPORTS_DIR } from "../src/sources/report.ts";
-import { clearedIgnoringSpacing, type Renderer, secondRoute } from "../src/sources/second-route.ts";
+import { clearedIgnoringSpacing, mayRender, officialCopyOf, type Renderer, secondRoute } from "../src/sources/second-route.ts";
 import { installIntermediates } from "../src/sources/tls.ts";
-import { findIssue, githubApi, publish, stateIn, tickedPages } from "../src/sources/watch-issue.ts";
-import {
-  isEarlierThisWeek,
-  judgeWeek,
-  needsAttention,
-  paginate,
-  provisionalBlocks,
-  type Reading,
-  readingsOf,
-  reportBlocks,
-  type WeekReading,
-} from "../src/sources/watch.ts";
+import { publishWatch, type Collected, type Baseline } from "./watch-publish.ts";
+import { matchingFirst, type Reading, readingsOf, repeatedNews, type WeekReading } from "../src/sources/watch.ts";
 
 const WATCH_DIR = path.join(REPORTS_DIR, "watch");
 const FIRST = path.join(WATCH_DIR, "first.json");
@@ -40,8 +30,6 @@ const FIRST = path.join(WATCH_DIR, "first.json");
 const BASELINE = path.join(WATCH_DIR, "baseline.json");
 /** Pages already read in this run, for a retry after a crash. */
 const PARTIAL = path.join(WATCH_DIR, "partial.jsonl");
-
-type Baseline = Record<string, string[]>;
 
 const readJson = (file: string): unknown => (existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null);
 
@@ -55,7 +43,7 @@ const fetcher = (url: string, language?: string) =>
 
 /** A document worth comparing: one that was read, and is not a shell or a holding page. */
 const usable = (url: string, document: NormalizedDocument | null): document is NormalizedDocument =>
-  document !== null && document.text.length >= 200 && !looksLikeBotChallenge(url, document);
+  document !== null && document.text.length >= 200 && !looksLikeBotChallenge(url, document) && !looksLikeSoftNotFound(document);
 
 /**
  * Reads the pages and hands each one over as soon as its reading is final, so that a run that dies
@@ -71,6 +59,7 @@ async function read(
     done(report, documents.get(report.url));
     documents.delete(report.url);
   };
+  const started = Date.now();
   const plain = await runChecks(
     planned,
     async (url) => {
@@ -86,29 +75,71 @@ async function read(
       },
     },
   );
-  for (const [index, report] of plain.entries()) {
+  console.log(`plain fetch: ${plain.length} page(s), ${Date.now() - started} ms elapsed`);
+  let copies = 0;
+  let copyMs = 0;
+  let renders = 0;
+  let renderMs = 0;
+  const fallbackStarted = Date.now();
+  const fallbacks = plain.flatMap((report, index) => {
     const check = planned[index];
-    if (check === undefined || report.status === "PASS") continue;
+    if (check === undefined || report.status === "PASS") return [];
     const spaced = documents.get(report.url);
     const unspaced = spaced === undefined ? report : clearedIgnoringSpacing(report, spaced);
     if (unspaced.status === "PASS") {
       console.log(`spacing only: ${renderReport(unspaced)}`);
       finish(unspaced);
-      continue;
+      return [];
     }
-    // One at a time: a second route is slower and politer than it needs to be.
-    // oxlint-disable-next-line no-await-in-loop
-    const second = await secondRoute(check, unspaced, fetcher, async (url) => {
-      const html = await render(url);
-      if (html !== null) {
-        const document = normalizeHtml(html);
-        if (usable(url, document)) documents.set(url, document);
-      }
-      return html;
-    });
-    if (second !== report) console.log(`second route: ${renderReport(second)}`);
-    finish(second);
-  }
+    const copy = officialCopyOf(check.url);
+    if (copy === null && !mayRender(unspaced)) {
+      if (unspaced.status === "UNCHECKED" || unspaced.quotes.length === 0) documents.delete(report.url);
+      finish(unspaced);
+      return [];
+    }
+    return [{ check, report: unspaced, host: new URL(copy?.url ?? report.finalUrl).host }];
+  });
+  await runByHost(
+    fallbacks,
+    ({ host }) => host,
+    async ({ check, report }) => {
+      const second = await secondRoute(
+        check,
+        report,
+        async (url, language) => {
+          const start = Date.now();
+          copies += 1;
+          try {
+            return await fetcher(url, language);
+          } finally {
+            copyMs += Date.now() - start;
+          }
+        },
+        async (url) => {
+          const start = Date.now();
+          renders += 1;
+          try {
+            const html = await render(url);
+            if (html !== null) {
+              const document = normalizeHtml(html);
+              if (usable(url, document)) documents.set(url, document);
+            }
+            return html;
+          } finally {
+            renderMs += Date.now() - start;
+          }
+        },
+      );
+      if (second !== report) console.log(`second route: ${renderReport(second)}`);
+      // A page-level failure or an unread response supplies no evidence for news.
+      if (second.status === "UNCHECKED" || (second.status === "FAIL" && second.quotes.length === 0)) documents.delete(report.url);
+      finish(second);
+    },
+    { concurrentHosts: 3 },
+  );
+  console.log(
+    `fallbacks: ${fallbacks.length} page(s), ${Date.now() - fallbackStarted} ms elapsed; ${copies} official copies (${copyMs} ms total), ${renders} render routes (${renderMs} ms total)`,
+  );
 }
 
 /** A page whose reading is final, kept on disk until the run ends so that a retry does not read it again. */
@@ -142,10 +173,23 @@ function described(reading: Reading, document: NormalizedDocument | undefined, b
   );
   const before = baseline?.[reading.url];
   const news = before === undefined ? [] : signalsOf(document).filter((line) => !before.includes(fingerprint(line)));
-  return { ...reading, passages, news: news.slice(0, 20) };
+  return { ...reading, passages, news };
 }
 
-export async function watch(phase: "first" | "report"): Promise<void> {
+/** Seed unseen pages; add a candidate to an existing reference only after it repeats. */
+export function baselineAfter(baseline: Baseline | null, entries: readonly Finished[], first: WeekReading | null): Baseline {
+  const next = { ...baseline };
+  const earlier = new Map((first?.readings ?? []).map((reading) => [reading.url, reading]));
+  for (const { url, prints, reading } of entries) {
+    if (prints === null) continue;
+    const known = baseline?.[url];
+    next[url] =
+      known === undefined ? prints : [...new Set([...repeatedNews(earlier.get(url), reading).map(fingerprint), ...known])].slice(0, 600);
+  }
+  return next;
+}
+
+export async function watch(phase: "first" | "report", collectOnly = false): Promise<void> {
   for (const intermediate of installIntermediates()) console.log(`trusting intermediate "${intermediate.subject}"`);
   const { snapshots, problems } = loadSnapshots({});
   // A file that does not load would drop its pages from the watch without saying so.
@@ -156,7 +200,7 @@ export async function watch(phase: "first" | "report"): Promise<void> {
   const live = liveSnapshots(snapshots, retired);
   const planned = collectSourceChecks(live);
   const facts = factsOf(live);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = process.env.WATCH_DAY ?? new Date().toISOString().slice(0, 10);
 
   let rendered = 0;
   let broken = 0;
@@ -176,7 +220,7 @@ export async function watch(phase: "first" | "report"): Promise<void> {
 
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- a file this script wrote itself
   const saved = readJson(FIRST) as WeekReading | null;
-  const first = phase === "report" && saved !== null && isEarlierThisWeek(saved, today) ? saved : null;
+  const first = phase === "report" ? matchingFirst(saved, planned, today) : null;
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- a file this script wrote itself
   const baseline = readJson(BASELINE) as Baseline | null;
   // With an earlier reading, only what did not pass or had something new is asked for again.
@@ -201,76 +245,41 @@ export async function watch(phase: "first" | "report"): Promise<void> {
       day: today,
       url: report.url,
       report,
-      reading: described(plainReading, document, baseline),
+      reading: described({ ...plainReading, observedDay: new Date().toISOString().slice(0, 10) }, document, baseline),
       prints: document === undefined ? null : signalsOf(document).map(fingerprint),
     };
     finished.set(report.url, entry);
-    appendFileSync(PARTIAL, `${JSON.stringify(entry)}\n`);
+    appendFileSync(PARTIAL, `\n${JSON.stringify(entry)}\n`);
   });
   const entries = toRead.flatMap((check) => finished.get(check.url) ?? []);
   const reports = entries.map((entry) => entry.report);
   recordRun({ edition: "", scope: "watch", totals: summarize(reports), reports });
   const readings = entries.map((entry) => entry.reading);
-
-  // A page seen for the first time has nothing to be compared with: what it carries becomes its reference.
-  const nextBaseline: Baseline = { ...baseline };
-  for (const { url, prints } of entries) {
-    if (prints !== null && (phase === "report" || baseline?.[url] === undefined)) {
-      nextBaseline[url] = [...new Set([...prints, ...(baseline?.[url] ?? [])])].slice(0, 600);
-    }
-  }
-  writeFileSync(BASELINE, `${JSON.stringify(nextBaseline)}\n`);
-  // Everything is in its final place: what an attempt kept for a retry is no longer needed.
-  rmSync(PARTIAL, { force: true });
-
-  if (phase === "first") {
-    writeFileSync(FIRST, `${JSON.stringify({ day: today, readings } satisfies WeekReading)}\n`);
-    const early = provisionalBlocks(readings, (reading) => reading.citedBy.some((ref) => isPressing(facts.get(ref), today)), today);
-    const { GITHUB_TOKEN: firstToken, GITHUB_REPOSITORY: firstRepository, GITHUB_REPOSITORY_OWNER: firstOwner } = process.env;
-    if (early.length > 0) writeFileSync(path.join(WATCH_DIR, "provisional.md"), `${early.join("\n\n")}\n`);
-    if (early.length > 0 && firstToken && firstRepository) {
-      const firstApi = githubApi(firstRepository, firstToken);
-      const firstIssue = await findIssue(firstApi);
-      // The state is handed back as it was: a provisional notice remembers nothing.
-      await publish(firstApi, firstIssue, stateIn(firstIssue?.body ?? null), [
-        [...(firstOwner ? [`@${firstOwner}`] : []), ...early].join("\n\n"),
-      ]);
-    }
-    return;
-  }
-
-  const current = new Set(planned.map((check) => check.url));
-  const kept = (first?.readings ?? []).filter((reading) => settled.has(reading.url) && current.has(reading.url));
-  const { GITHUB_TOKEN: token, GITHUB_REPOSITORY: repository, GITHUB_REPOSITORY_OWNER: owner } = process.env;
-  const api = token && repository ? githubApi(repository, token) : null;
-  const issue = api === null ? null : await findIssue(api);
-  const since = new Date(Date.now() - 10 * 86_400_000).toISOString();
-  const ticked = api === null || issue === null ? [] : await tickedPages(api, issue, since);
-  const week = judgeWeek(first, [...kept, ...readings], stateIn(issue?.body ?? null), {
+  const kept = (first?.readings ?? []).filter((reading) => settled.has(reading.url));
+  const result: Collected = {
+    phase,
     today,
-    ticked,
-    pressing: (reading) => reading.citedBy.some((ref) => isPressing(facts.get(ref), today)),
-  });
-  const overdue = overduePeriods(facts, today);
-  const warnings = [
-    ...(rendered > 0 && broken === rendered ? [`The browser did not start (${broken} attempts): more pages will go unread today.`] : []),
-    ...(baseline === null ? ["There was no earlier reading to compare with: new content is not looked for this week."] : []),
-  ];
-  const blocks = reportBlocks(week, { day: today, confirmed: first !== null, facts, overdue, warnings });
-  writeFileSync(path.join(WATCH_DIR, "report.md"), `${blocks.join("\n\n")}\n`);
-  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${blocks.slice(0, 2).join("\n\n")}\n`);
-  if (api !== null) {
-    const mention = owner ? [`@${owner}`] : [];
-    await publish(api, issue, week.state, needsAttention(week, overdue) ? paginate([...mention, ...blocks]) : []);
-  }
-  console.log(blocks.slice(0, 2).join("\n"));
+    first,
+    readings: [...kept, ...readings],
+    facts: [...facts.values()],
+    nextBaseline: baselineAfter(baseline, entries, first),
+    warnings: [
+      ...(rendered > 0 && broken === rendered ? [`Every browser render failed (${broken} attempts).`] : []),
+      ...(baseline === null ? ["There was no reference for new content. The readings establish one."] : []),
+    ],
+  };
+  const pending = path.join(WATCH_DIR, "collected.json.tmp");
+  writeFileSync(pending, `${JSON.stringify(result)}\n`);
+  renameSync(pending, path.join(WATCH_DIR, "collected.json"));
+  if (!collectOnly) await publishWatch();
 }
 
 if (isEntryPoint(import.meta.url)) {
   runMain(async () => {
     const phase = process.argv[2];
     if (phase !== "first" && phase !== "report") throw new Error("say which reading of the week this is: first or report");
-    await watch(phase);
+    const collectOnly = process.argv[3] === "--collect";
+    await watch(phase, collectOnly);
     return 0;
   });
 }

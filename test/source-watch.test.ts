@@ -4,18 +4,20 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { finishedEarlier } from "../scripts/watch-sources.ts";
+import { baselineAfter, finishedEarlier } from "../scripts/watch-sources.ts";
 import { evaluate, type PlannedCheck } from "../src/sources/check.ts";
 import { normalizeHtml } from "../src/sources/document.ts";
 import type { FetchedPage, Fetcher } from "../src/sources/fetch.ts";
-import { blocksOf, nearestPassage, signalsOf } from "../src/sources/evidence.ts";
+import { blocksOf, fingerprint, nearestPassage, signalsOf } from "../src/sources/evidence.ts";
 import { clearedIgnoringSpacing } from "../src/sources/second-route.ts";
 import { isPressing, liveSnapshots, overduePeriods, type RecordFacts } from "../src/sources/records.ts";
 import { officialCopyOf, type Renderer, secondRoute } from "../src/sources/second-route.ts";
-import { type Api, bodyWith, findIssue, publish, stateIn, tickedPages } from "../src/sources/watch-issue.ts";
+import { type Api, findIssue, publish, stateIn, tickedPages } from "../src/sources/watch-issue.ts";
 import {
   emptyState,
   isEarlierThisWeek,
+  manualPrint,
+  matchingFirst,
   judgeWeek,
   needsAttention,
   paginate,
@@ -118,7 +120,8 @@ test("a change is reported when it shows on two days, and only once", () => {
   assert.equal(next.changed.length, 0);
   assert.equal(next.known.length, 1);
   assert.equal(needsAttention(next, []), false);
-  const another = judgeWeek(monday("FAIL"), [reading("FAIL", check.url, [FIRST_QUOTE])], week.state, tuesday);
+  const newFailure = reading("FAIL", check.url, [FIRST_QUOTE]);
+  const another = judgeWeek({ ...monday("FAIL"), readings: [newFailure] }, [newFailure], week.state, tuesday);
   assert.equal(another.changed.length, 1, "a different quote going missing is news");
   const moved = reading("FAIL", check.url, [SECOND_QUOTE], { passages: { [SECOND_QUOTE]: "Applications close on 31 May." } });
   assert.equal(judgeWeek(monday("FAIL"), [moved], week.state, tuesday).changed.length, 1, "new figures in its place are news");
@@ -130,7 +133,10 @@ test("an unread page is listed to read by hand, never counted as passed, and res
   assert.equal(week.manual.length, 1);
   assert.equal(week.passed, 0);
   assert.deepEqual(week.state.seen, seen.seen);
-  const ticked = judgeWeek(null, [reading("UNCHECKED")], week.state, { today: "2026-12-22", ticked: [check.url] });
+  const ticked = judgeWeek(null, [reading("UNCHECKED")], week.state, {
+    today: "2026-12-22",
+    ticked: [{ url: check.url, day: "2026-12-22", print: manualPrint(reading("UNCHECKED")) }],
+  });
   assert.equal(ticked.handled.length, 1);
   assert.equal(ticked.state.unread[check.url], "2026-12-15");
   assert.equal(judgeWeek(null, [reading("UNCHECKED")], ticked.state, { today: "2027-01-05" }).handled.length, 1);
@@ -255,10 +261,11 @@ test("a long report is cut between blocks", () => {
   );
 });
 
-test("the memory survives the issue body", () => {
-  const state = { ...emptyState(), seen: { "https://example.org/--><b>": ["0123456789ab"] } };
-  assert.deepEqual(stateIn(bodyWith(state)), state);
-  assert.deepEqual(stateIn(null), emptyState());
+test("the watch can still read legacy issue state", async () => {
+  const state = { ...emptyState(), seen: { "https://example.org/page": ["0123456789ab"] } };
+  const api = recorder([]).api;
+  assert.deepEqual(await stateIn(api, { number: 4, body: `<!-- source-watch-state ${JSON.stringify(state)} -->`, user: null }), state);
+  assert.deepEqual(await stateIn(api, null), emptyState());
 });
 
 function recorder(answer: unknown): { api: Api; calls: string[] } {
@@ -278,10 +285,12 @@ test("there is one issue: it is reused, reopened by a report, and never taken fr
   assert.equal(await findIssue(recorder([stranger]).api), null);
   assert.equal((await findIssue(recorder([stranger, own]).api))?.number, 4);
   const comments = [
-    { body: `- [x] ${check.url}\n- [ ] https://example.org/other`, user: own.user },
-    { body: "- [x] https://example.org/forged", user: stranger.user },
+    { body: `- [x] ${check.url} <!-- watch-tick 2026-12-15 0123456789ab -->\n- [ ] https://example.org/other`, user: own.user },
+    { body: "- [x] https://example.org/forged <!-- watch-tick 2026-12-15 0123456789ab -->", user: stranger.user },
   ];
-  assert.deepEqual(await tickedPages(recorder(comments).api, own, "2026-12-01"), [check.url]);
+  assert.deepEqual(await tickedPages(recorder(comments).api, own, "2026-12-01"), [
+    { url: check.url, day: "2026-12-15", print: "0123456789ab" },
+  ]);
 
   const quiet = recorder([]);
   await publish(quiet.api, null, emptyState(), []);
@@ -292,4 +301,133 @@ test("there is one issue: it is reused, reopened by a report, and never taken fr
   const reused = recorder([]);
   await publish(reused.api, own, emptyState(), ["report"]);
   assert.deepEqual(reused.calls, ["POST /issues/4/comments", "PATCH /issues/4"]);
+});
+
+test("only each shared missing quote is confirmed and a 404 never confirms quote absence", () => {
+  const mixed = judgeWeek(monday("FAIL"), [reading("FAIL", check.url, [FIRST_QUOTE, SECOND_QUOTE])], emptyState(), tuesday);
+  assert.deepEqual(mixed.changed[0]?.missing, [SECOND_QUOTE]);
+  assert.deepEqual(mixed.unconfirmed[0]?.missing, [FIRST_QUOTE]);
+  assert.equal(mixed.total, 1);
+  const disjoint = judgeWeek(monday("FAIL"), [reading("FAIL", check.url, [FIRST_QUOTE])], emptyState(), tuesday);
+  assert.equal(disjoint.changed.length, 0);
+
+  const readings = readingsOf([check], [evaluate(check, page(404, ""))]);
+  const unavailable = { ...monday("FAIL"), readings };
+  assert.equal(judgeWeek(unavailable, [reading("FAIL")], emptyState(), tuesday).changed.length, 0);
+  const again = judgeWeek(unavailable, readings, emptyState(), tuesday);
+  assert.equal(again.changed[0]?.pageFailure, "404");
+  assert.deepEqual(again.changed[0]?.missing, []);
+});
+
+test("a rendered soft 404 supplies no quote matches", async () => {
+  const unread = evaluate(check, page(null, ""));
+  const result = await secondRoute(check, unread, noFetch, () => Promise.resolve("<title>Page not found</title>"));
+  assert.deepEqual(result, unread);
+});
+
+test("access failures and a readable 202 holding page are unchecked", () => {
+  for (const status of [401, 405, 451]) assert.equal(evaluate(check, page(status, "")).status, "UNCHECKED");
+  for (const body of [PADDING, `${FIRST_QUOTE} ${SECOND_QUOTE}`]) {
+    const holding = { ...page(202, ""), document: normalizeHtml(html(body)) };
+    assert.equal(evaluate(check, holding).status, "UNCHECKED");
+  }
+});
+
+test("a saved pass applies only to the same week's current quote set", () => {
+  const source = evaluate(check, page(200, `${FIRST_QUOTE} ${SECOND_QUOTE}`));
+  const first = { day: "2026-12-14", readings: readingsOf([check], [source]) };
+  const revised = { ...check, quotes: [...check.quotes, "The new quotation."] };
+  assert.deepEqual(matchingFirst(first, [revised], tuesday.today)?.readings, []);
+  const moved = { ...check, quotes: check.quotes.toReversed(), citedBy: ["moved"] };
+  assert.deepEqual(matchingFirst(first, [moved], tuesday.today)?.readings[0]?.citedBy, ["moved"]);
+  assert.equal(matchingFirst({ ...first, day: "2026-12-11" }, [check], tuesday.today), null);
+});
+
+test("a Tuesday-only lead stays eligible to be confirmed in a later week", () => {
+  const news = "Applications for 2027 close on 18 December.";
+  const prior = { [check.url]: [fingerprint("A previous line")] };
+  const candidate = reading("PASS", check.url, [], { news: [news] });
+  const entry = {
+    phase: "report",
+    day: tuesday.today,
+    url: check.url,
+    report: evaluate(check, page(200, `${FIRST_QUOTE} ${SECOND_QUOTE}`)),
+    reading: candidate,
+    prints: [fingerprint(news)],
+  };
+  assert.deepEqual(judgeWeek(null, [candidate], emptyState(), tuesday).news, []);
+  assert.deepEqual(baselineAfter(prior, [entry], monday("PASS")), prior);
+  const both = monday("PASS", { news: [news] });
+  assert.equal(judgeWeek(both, [candidate], emptyState(), tuesday).news.length, 1);
+  assert.ok(baselineAfter(prior, [entry], both)[check.url]?.includes(fingerprint(news)));
+});
+
+test("a checkbox keeps its evidence and report date", () => {
+  const initial = reading("UNCHECKED");
+  const tick = { url: check.url, day: "2026-12-14", print: manualPrint(initial) };
+  const acknowledged = judgeWeek(null, [initial], emptyState(), { ...tuesday, ticked: [tick] });
+  assert.equal(acknowledged.state.handled[check.url]?.day, tick.day);
+  const changed = reading("UNCHECKED", check.url, [FIRST_QUOTE]);
+  const later = { today: "2026-12-22", ticked: [tick] };
+  assert.equal(judgeWeek(null, [changed], acknowledged.state, later).manual.length, 1);
+  assert.equal(judgeWeek(null, [initial], acknowledged.state, later).state.handled[check.url]?.day, tick.day);
+});
+
+test("oversized issue state round-trips through bounded comments and a small issue body", async () => {
+  const bot = { login: "github-actions[bot]" };
+  const issue = { number: 7, body: "", user: bot };
+  const saved = new Map<number, object>();
+  const api: Api = (method, path, body) => {
+    const payload = body as { body: string } | undefined;
+    if (payload) assert.ok(payload.body.length <= 60_000, "GitHub must accept the request body");
+    if (method === "PATCH" && payload) issue.body = payload.body;
+    if (method === "POST") {
+      const id = saved.size + 1;
+      saved.set(id, { id, body: payload?.body, user: bot, issue_url: "https://api.github.com/repos/example/example/issues/7" });
+      return Promise.resolve({ id });
+    }
+    const id = Number(path.split("/").at(-1));
+    return Promise.resolve(method === "GET" ? saved.get(id) : issue);
+  };
+  const seen = Object.fromEntries(
+    Array.from({ length: 10_000 }, (_, i) => [`https://example.org/${fingerprint(String(i))}`, [fingerprint(`quote ${i}`)]]),
+  );
+  const state = { ...emptyState(), seen };
+  await publish(api, issue, state, ["report"]);
+  assert.match(issue.body, /source-watch-refs/u);
+  assert.ok(saved.size > 2);
+  assert.deepEqual(await stateIn(api, issue), state);
+});
+
+test("publication retries skip posted parts and commit the memory only after the last part", async () => {
+  const bot = { login: "github-actions[bot]" };
+  const issue = { number: 7, body: "", user: bot };
+  const saved: { body: string; user: typeof bot }[] = [];
+  let interrupted = false;
+  const api: Api = (method, _, body) => {
+    const payload = body as { body: string } | undefined;
+    if (method === "GET") return Promise.resolve(saved);
+    assert.ok(payload);
+    if (method === "PATCH") {
+      issue.body = payload.body;
+    } else {
+      if (saved.length === 1 && !interrupted) {
+        interrupted = true;
+        return Promise.reject(new Error("GitHub timed out"));
+      }
+      saved.push({ body: payload.body, user: bot });
+    }
+    return Promise.resolve(issue);
+  };
+  const run = { id: "123", since: "2026-12-15T00:00:00Z" };
+  const state = { ...emptyState(), unread: { [check.url]: "2026-12-15" } };
+  await assert.rejects(publish(api, issue, state, ["one", "two"], run), /timed out/u);
+  assert.deepEqual(await stateIn(api, issue), emptyState());
+  await publish(api, issue, state, ["one", "two"], run);
+  await publish(api, issue, state, ["one", "two"], run);
+  assert.deepEqual(
+    saved.map(({ body }) => body.split("\n").at(-1)),
+    ["one", "two"],
+  );
+  assert.deepEqual(await stateIn(api, issue), state);
 });

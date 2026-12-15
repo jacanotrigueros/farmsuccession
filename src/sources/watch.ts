@@ -15,6 +15,10 @@ export type Reading = {
   status: CheckStatus;
   note: string;
   missing: string[];
+  /** A page-level failure cannot confirm the absence of an individual quote. */
+  pageFailure?: string;
+  quotePrint?: string;
+  observedDay?: string;
   citedBy: string[];
   /** For a missing quote, the passage of the page that looks most like it. */
   passages: Record<string, string>;
@@ -24,6 +28,8 @@ export type Reading = {
 
 /** A full reading of the corpus, kept from the first day of the week until the second. */
 export type WeekReading = { day: string; readings: Reading[] };
+
+export type Tick = { url: string; day: string; print: string };
 
 export type State = {
   /** Changes already reported: page address to the fingerprints of what was wrong. */
@@ -37,18 +43,24 @@ export type State = {
 export const emptyState = (): State => ({ seen: {}, handled: {}, unread: {} });
 
 export function readingsOf(planned: readonly PlannedCheck[], reports: readonly CheckReport[]): Reading[] {
-  const quotes = new Map(planned.map((check) => [check.url, check.quotes]));
+  const checks = new Map(planned.map((check) => [check.url, check]));
   return reports.map((report) => ({
     url: report.url,
     status: report.status,
     note: report.status === "PASS" ? "" : (report.notes.at(-1) ?? ""),
-    // With no quote matched either way, every recorded quote is still to be looked at.
+    quotePrint: quotePrint(checks.get(report.url)?.quotes ?? []),
+    ...(report.status === "FAIL" && report.quotes.length === 0
+      ? { pageFailure: report.httpStatus === 404 || report.httpStatus === 410 ? String(report.httpStatus) : "soft-not-found" }
+      : {}),
+    // An unread page can still need every quote checked by hand.
     missing:
       report.status === "PASS"
         ? []
         : report.quotes.length > 0
           ? report.quotes.filter((match) => match.foundIn === null).map((match) => match.quote)
-          : (quotes.get(report.url) ?? []),
+          : report.status === "UNCHECKED"
+            ? (checks.get(report.url)?.quotes ?? [])
+            : [],
     citedBy: report.citedBy,
     passages: {},
     news: [],
@@ -60,8 +72,30 @@ const daysBetween = (from: string, to: string): number => (Date.parse(to) - Date
 /** The first day's reading still counts for the second one only if it is from an earlier day of this week. */
 export function isEarlierThisWeek(first: WeekReading, today: string): boolean {
   const age = daysBetween(first.day, today);
-  return age >= 1 && age <= 5;
+  const daysSinceMonday = (new Date(today).getUTCDay() + 6) % 7;
+  return age >= 1 && age <= daysSinceMonday;
 }
+
+const quotePrint = (quotes: readonly string[]): string => fingerprint(JSON.stringify([...new Set(quotes)].toSorted()));
+
+export function matchingFirst(first: WeekReading | null, planned: readonly PlannedCheck[], today: string): WeekReading | null {
+  if (first === null || !isEarlierThisWeek(first, today)) return null;
+  const checks = new Map(planned.map((check) => [check.url, check]));
+  return {
+    ...first,
+    readings: first.readings.flatMap((reading) => {
+      const check = checks.get(reading.url);
+      return check !== undefined && reading.quotePrint === quotePrint(check.quotes) ? [{ ...reading, citedBy: check.citedBy }] : [];
+    }),
+  };
+}
+
+export const manualPrint = (reading: Reading): string => fingerprint(JSON.stringify([reading.quotePrint, quotePrint(reading.missing)]));
+
+export const repeatedNews = (earlier: Reading | undefined, current: Reading): string[] =>
+  current.news.filter(
+    (line) => earlier?.news.includes(line) && (earlier.observedDay === undefined || earlier.observedDay !== current.observedDay),
+  );
 
 /** A change is the same one while the same quote is missing and the figures standing in its place are the same. */
 const fingerprints = (reading: Reading): string[] =>
@@ -86,6 +120,7 @@ export type Week = {
   /** Pages carrying dated or priced lines that are new. */
   news: Reading[];
   passed: number;
+  total: number;
   state: State;
 };
 
@@ -93,16 +128,27 @@ export function judgeWeek(
   first: WeekReading | null,
   second: readonly Reading[],
   state: State,
-  options: { today: string; ticked?: readonly string[]; pressing?: (reading: Reading) => boolean },
+  options: { today: string; ticked?: readonly Tick[]; pressing?: (reading: Reading) => boolean },
 ): Week {
   const { today, ticked = [], pressing = () => false } = options;
   const before = new Map((first?.readings ?? []).map((reading) => [reading.url, reading]));
-  const week: Week = { changed: [], known: [], unconfirmed: [], manual: [], handled: [], news: [], passed: 0, state: emptyState() };
+  const week: Week = {
+    changed: [],
+    known: [],
+    unconfirmed: [],
+    manual: [],
+    handled: [],
+    news: [],
+    passed: 0,
+    total: second.length,
+    state: emptyState(),
+  };
   for (const reading of second) {
-    const earlier = before.get(reading.url);
+    const saved = before.get(reading.url);
+    const earlier = saved?.observedDay !== undefined && saved.observedDay === reading.observedDay ? undefined : saved;
     const reported = state.seen[reading.url] ?? [];
     // New content counts when it was there on both days: a rotating banner is not.
-    const news = earlier === undefined ? reading.news : reading.news.filter((line) => earlier.news.includes(line));
+    const news = repeatedNews(earlier, reading);
     if (news.length > 0) week.news.push({ ...reading, news });
 
     if (reading.status === "PASS") {
@@ -111,18 +157,32 @@ export function judgeWeek(
       // Unread is not repaired: what was reported stays reported.
       if (reported.length > 0) week.state.seen[reading.url] = reported;
       week.state.unread[reading.url] = state.unread[reading.url] ?? today;
-      const print = fingerprint(reading.missing.join("|"));
-      const tick = ticked.includes(reading.url) ? { day: today, print } : state.handled[reading.url];
-      const still = tick !== undefined && tick.print === print && daysBetween(tick.day, today) < HANDLED_DAYS;
+      const print = manualPrint(reading);
+      const tick = [state.handled[reading.url], ...ticked.filter((item) => item.url === reading.url)]
+        .filter((item) => item?.print === print && daysBetween(item.day, today) >= 0)
+        .toSorted((a, b) => (b?.day ?? "").localeCompare(a?.day ?? ""))[0];
+      const still = tick !== undefined && daysBetween(tick.day, today) < HANDLED_DAYS;
       if (still) week.state.handled[reading.url] = tick;
       (still && !pressing(reading) ? week.handled : week.manual).push(reading);
-    } else if (earlier?.status === "FAIL") {
-      const now = fingerprints(reading);
-      (now.every((print) => reported.includes(print)) ? week.known : week.changed).push(reading);
-      week.state.seen[reading.url] = now;
     } else {
-      week.unconfirmed.push(reading);
-      if (reported.length > 0) week.state.seen[reading.url] = reported;
+      const shared =
+        earlier?.status === "FAIL" && earlier.pageFailure === undefined && reading.pageFailure === undefined
+          ? reading.missing.filter((quote) => earlier.missing.includes(quote))
+          : [];
+      const repeatedPageFailure = reading.pageFailure !== undefined && reading.pageFailure === earlier?.pageFailure;
+      const stillReported = reported.filter((print) => fingerprints(reading).includes(print));
+      if (shared.length > 0 || repeatedPageFailure) {
+        const confirmed = { ...reading, missing: shared };
+        const prints = fingerprints(confirmed);
+        (prints.every((print) => reported.includes(print)) ? week.known : week.changed).push(confirmed);
+        week.state.seen[reading.url] = [...new Set([...stillReported, ...prints])];
+      } else if (stillReported.length > 0) {
+        week.state.seen[reading.url] = stillReported;
+      }
+      const onlyNow = reading.missing.filter((quote) => !shared.includes(quote));
+      if (!repeatedPageFailure && (shared.length === 0 || onlyNow.length > 0)) {
+        week.unconfirmed.push({ ...reading, missing: onlyNow });
+      }
     }
   }
   return week;
@@ -151,6 +211,7 @@ function request(reading: Reading, day: string): string {
   const lines = [
     `Review these records: ${reading.citedBy.join(", ")}`,
     `Source: ${reading.url} (read on ${day})`,
+    ...(reading.pageFailure === undefined ? [] : [`Page failure: ${reading.note}`]),
     ...reading.missing
       .slice(0, 8)
       .flatMap((quote) => [
@@ -184,7 +245,7 @@ function changedItem(reading: Reading, context: ReportContext): string {
 
 function manualItem(reading: Reading, context: ReportContext, since: string): string {
   return [
-    `- [ ] ${reading.url}`,
+    `- [ ] ${reading.url} <!-- watch-tick ${context.day} ${manualPrint(reading)} -->`,
     `  <details><summary>${reading.missing.length} quote(s) to look for · unread since ${since}</summary>`,
     "",
     `  Reason: ${code(reading.note)}`,
@@ -198,7 +259,7 @@ function manualItem(reading: Reading, context: ReportContext, since: string): st
 const newsItem = (reading: Reading, context: ReportContext): string =>
   [
     `- ${reading.url}`,
-    ...reading.news.slice(0, 6).map((line) => `  - ${code(line)}`),
+    ...reading.news.slice(0, 6).map((line) => `  - ${code(line.replace(/^documento: /u, "Document: "))}`),
     ...(reading.news.length > 6 ? [`  - … and ${reading.news.length - 6} more`] : []),
     `  - Records: ${reading.citedBy.map((ref) => recordLine(ref, context.facts)).join(", ")}`,
   ].join("\n");
@@ -238,10 +299,9 @@ export function provisionalBlocks(readings: readonly Reading[], pressing: (readi
 }
 
 export function reportBlocks(week: Week, context: ReportContext): string[] {
-  const total = week.passed + week.changed.length + week.known.length + week.unconfirmed.length + week.manual.length + week.handled.length;
   const blocks = [
     `## Sources, week of ${context.day}`,
-    `${total} pages: **${week.passed} verified**, **${week.changed.length} new changes**, ${week.known.length} already reported, ${week.unconfirmed.length} unconfirmed, **${week.manual.length} to check by hand** and ${week.handled.length} recently checked. ${context.overdue.length} period(s) past due in records, ${week.news.length} page(s) with new content.`,
+    `${week.total} pages: **${week.passed} verified**, **${week.changed.length} new changes**, ${week.known.length} already reported, ${week.unconfirmed.length} unconfirmed, **${week.manual.length} to check by hand** and ${week.handled.length} recently checked. ${context.overdue.length} period(s) past due in records, ${week.news.length} page(s) with new content.`,
     ...(context.warnings ?? []).map((warning) => `> ⚠️ ${warning}`),
   ];
   if (!context.confirmed) blocks.push("> ⚠️ There is only one reading this week: no change is confirmed.");
@@ -250,7 +310,7 @@ export function reportBlocks(week: Week, context: ReportContext): string[] {
   };
   section(
     "New changes: to correct",
-    "The quote was missing on two different days.",
+    "The same quote was missing or the same page failure was seen on two different days.",
     ordered(week.changed, context).map((reading) => changedItem(reading, context)),
   );
   section(
@@ -280,8 +340,13 @@ export function reportBlocks(week: Week, context: ReportContext): string[] {
   );
   section(
     "Failed only once",
-    "Nothing can be said yet; they are read again next week.",
-    ordered(week.unconfirmed, context).map((reading) => `- ${reading.url}`),
+    "These findings still need a second reading. The pages are read again next week.",
+    ordered(week.unconfirmed, context).map((reading) =>
+      [
+        `- ${reading.url}`,
+        ...(reading.missing.length > 0 ? reading.missing.map((quote) => `  - ${code(quote)}`) : [`  - ${code(reading.note)}`]),
+      ].join("\n"),
+    ),
   );
   section(
     "Already reported and unchanged",
