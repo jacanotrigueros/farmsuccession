@@ -3213,30 +3213,310 @@
       "name": "Ireland",
       "lang": "en",
       "locale": "en-IE",
-      "hubLabel": "Ireland",
-      "leafLevel": "state",
-      "leafLabel": "Ireland",
+      "hubLabel": "Counties",
+      "leafLevel": "county",
+      "leafLabel": "Counties",
       "sources": [
+        {
+          "url": "https://revisedacts.lawreform.ie/eli/2001/act/37/schedule/5/revised/en/html",
+          "authority": "Law Reform Commission",
+          "purpose": "names the counties in the local government areas of Ireland"
+        },
         {
           "url": "https://teagasc.ie/about/farm-advisory/advisory-regions/",
           "authority": "Teagasc",
           "purpose": "farm advisory regions, which are service routes and not separate territories here"
         }
       ],
-      "rationale": "Ireland is one documentary unit. The CAP strategic plan, the paying department and the tax reliefs are national, and the first searches found few resources belonging to one county or advisory region. A local service is recorded in the national layer with the area it serves. The division will be reopened if research shows recurring local resources.",
+      "rationale": "Each of the 26 counties is one territory, the unit a reader looks for. Schemes, tax reliefs and the paying department are national and are recorded once in the national layer; a resource belonging to one county is recorded there, and one serving several counties stays national and names them.",
       "hubs": [
         {
-          "slug": "ireland",
-          "name": "Ireland",
-          "members": ["ireland"]
+          "slug": "carlow",
+          "name": "Carlow",
+          "members": ["carlow"]
+        },
+        {
+          "slug": "cavan",
+          "name": "Cavan",
+          "members": ["cavan"]
+        },
+        {
+          "slug": "clare",
+          "name": "Clare",
+          "members": ["clare"]
+        },
+        {
+          "slug": "cork",
+          "name": "Cork",
+          "members": ["cork"]
+        },
+        {
+          "slug": "donegal",
+          "name": "Donegal",
+          "members": ["donegal"]
+        },
+        {
+          "slug": "dublin",
+          "name": "Dublin",
+          "members": ["dublin"]
+        },
+        {
+          "slug": "galway",
+          "name": "Galway",
+          "members": ["galway"]
+        },
+        {
+          "slug": "kerry",
+          "name": "Kerry",
+          "members": ["kerry"]
+        },
+        {
+          "slug": "kildare",
+          "name": "Kildare",
+          "members": ["kildare"]
+        },
+        {
+          "slug": "kilkenny",
+          "name": "Kilkenny",
+          "members": ["kilkenny"]
+        },
+        {
+          "slug": "laois",
+          "name": "Laois",
+          "members": ["laois"]
+        },
+        {
+          "slug": "leitrim",
+          "name": "Leitrim",
+          "members": ["leitrim"]
+        },
+        {
+          "slug": "limerick",
+          "name": "Limerick",
+          "members": ["limerick"]
+        },
+        {
+          "slug": "longford",
+          "name": "Longford",
+          "members": ["longford"]
+        },
+        {
+          "slug": "louth",
+          "name": "Louth",
+          "members": ["louth"]
+        },
+        {
+          "slug": "mayo",
+          "name": "Mayo",
+          "members": ["mayo"]
+        },
+        {
+          "slug": "meath",
+          "name": "Meath",
+          "members": ["meath"]
+        },
+        {
+          "slug": "monaghan",
+          "name": "Monaghan",
+          "members": ["monaghan"]
+        },
+        {
+          "slug": "offaly",
+          "name": "Offaly",
+          "members": ["offaly"]
+        },
+        {
+          "slug": "roscommon",
+          "name": "Roscommon",
+          "members": ["roscommon"]
+        },
+        {
+          "slug": "sligo",
+          "name": "Sligo",
+          "members": ["sligo"]
+        },
+        {
+          "slug": "tipperary",
+          "name": "Tipperary",
+          "members": ["tipperary"]
+        },
+        {
+          "slug": "waterford",
+          "name": "Waterford",
+          "members": ["waterford"]
+        },
+        {
+          "slug": "westmeath",
+          "name": "Westmeath",
+          "members": ["westmeath"]
+        },
+        {
+          "slug": "wexford",
+          "name": "Wexford",
+          "members": ["wexford"]
+        },
+        {
+          "slug": "wicklow",
+          "name": "Wicklow",
+          "members": ["wicklow"]
         }
       ],
       "regions": [
         {
-          "slug": "ireland",
-          "name": "Ireland",
-          "inPhrase": "in Ireland",
-          "parentHub": "ireland"
+          "slug": "carlow",
+          "name": "Carlow",
+          "inPhrase": "in County Carlow",
+          "parentHub": "carlow"
+        },
+        {
+          "slug": "cavan",
+          "name": "Cavan",
+          "inPhrase": "in County Cavan",
+          "parentHub": "cavan"
+        },
+        {
+          "slug": "clare",
+          "name": "Clare",
+          "inPhrase": "in County Clare",
+          "parentHub": "clare"
+        },
+        {
+          "slug": "cork",
+          "name": "Cork",
+          "inPhrase": "in County Cork",
+          "parentHub": "cork"
+        },
+        {
+          "slug": "donegal",
+          "name": "Donegal",
+          "inPhrase": "in County Donegal",
+          "parentHub": "donegal"
+        },
+        {
+          "slug": "dublin",
+          "name": "Dublin",
+          "inPhrase": "in County Dublin",
+          "parentHub": "dublin"
+        },
+        {
+          "slug": "galway",
+          "name": "Galway",
+          "inPhrase": "in County Galway",
+          "parentHub": "galway"
+        },
+        {
+          "slug": "kerry",
+          "name": "Kerry",
+          "inPhrase": "in County Kerry",
+          "parentHub": "kerry"
+        },
+        {
+          "slug": "kildare",
+          "name": "Kildare",
+          "inPhrase": "in County Kildare",
+          "parentHub": "kildare"
+        },
+        {
+          "slug": "kilkenny",
+          "name": "Kilkenny",
+          "inPhrase": "in County Kilkenny",
+          "parentHub": "kilkenny"
+        },
+        {
+          "slug": "laois",
+          "name": "Laois",
+          "inPhrase": "in County Laois",
+          "parentHub": "laois"
+        },
+        {
+          "slug": "leitrim",
+          "name": "Leitrim",
+          "inPhrase": "in County Leitrim",
+          "parentHub": "leitrim"
+        },
+        {
+          "slug": "limerick",
+          "name": "Limerick",
+          "inPhrase": "in County Limerick",
+          "parentHub": "limerick"
+        },
+        {
+          "slug": "longford",
+          "name": "Longford",
+          "inPhrase": "in County Longford",
+          "parentHub": "longford"
+        },
+        {
+          "slug": "louth",
+          "name": "Louth",
+          "inPhrase": "in County Louth",
+          "parentHub": "louth"
+        },
+        {
+          "slug": "mayo",
+          "name": "Mayo",
+          "inPhrase": "in County Mayo",
+          "parentHub": "mayo"
+        },
+        {
+          "slug": "meath",
+          "name": "Meath",
+          "inPhrase": "in County Meath",
+          "parentHub": "meath"
+        },
+        {
+          "slug": "monaghan",
+          "name": "Monaghan",
+          "inPhrase": "in County Monaghan",
+          "parentHub": "monaghan"
+        },
+        {
+          "slug": "offaly",
+          "name": "Offaly",
+          "inPhrase": "in County Offaly",
+          "parentHub": "offaly"
+        },
+        {
+          "slug": "roscommon",
+          "name": "Roscommon",
+          "inPhrase": "in County Roscommon",
+          "parentHub": "roscommon"
+        },
+        {
+          "slug": "sligo",
+          "name": "Sligo",
+          "inPhrase": "in County Sligo",
+          "parentHub": "sligo"
+        },
+        {
+          "slug": "tipperary",
+          "name": "Tipperary",
+          "inPhrase": "in County Tipperary",
+          "parentHub": "tipperary"
+        },
+        {
+          "slug": "waterford",
+          "name": "Waterford",
+          "inPhrase": "in County Waterford",
+          "parentHub": "waterford"
+        },
+        {
+          "slug": "westmeath",
+          "name": "Westmeath",
+          "inPhrase": "in County Westmeath",
+          "parentHub": "westmeath"
+        },
+        {
+          "slug": "wexford",
+          "name": "Wexford",
+          "inPhrase": "in County Wexford",
+          "parentHub": "wexford"
+        },
+        {
+          "slug": "wicklow",
+          "name": "Wicklow",
+          "inPhrase": "in County Wicklow",
+          "parentHub": "wicklow"
         }
       ]
     },
