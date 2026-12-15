@@ -15,6 +15,31 @@ after the version was closed and is not a part of it.
 - Add two records on starting out in beekeeping, quoted from their sources on 15 December 2026: registering new
   hives in the Region of Murcia and obtaining the apiary identification code in Romania.
 
+Nineteen records are brought back in line with their sources, read again on 15 December 2026.
+
+- Comunitat Valenciana: the establishment aid for young farmers shows the closing date the sede now gives, 16 December 2026.
+- Utrecht: the young farmers' investment aid shows the moved application period, 27 January to 17 March 2027.
+- Thüringen: the young farmers' establishment aid shows the next application, possible until 31 January 2027.
+- Aragón: La Estiva shows its 2027 calendar and the registration notice.
+- Comunidad de Madrid: the 2026 call for the succession aid is shown as declared void by a resolution of 14 December 2026.
+- Croatia: the AKIS course deadline is 15 December 2026.
+- Cataluña: the call for leasing unused plots, resolution ARP/4619/2026, is shown.
+- Canarias: the courses of the three Escuelas de Capacitación Agraria are shown for 2027, with applications from 11 January 2027.
+- Overijssel: the page now gives the 2027 rents for one-year leases of provincial land.
+- Castilla y León: the Junta's page announces a next call for the young farmers' establishment aid and no longer publishes the requirements or the contact address, so the record says so.
+- Poland: the KOWR schedules of six regional offices (Białystok, Bydgoszcz, Kielce, Rzeszów, Kraków, Olsztyn) are quoted from their December 2026 versions.
+- Guadeloupe: two records follow the plan version V7 of September 2026 and say that applications are taken continuously or, less often, through calls.
+- Illes Balears: the FOGAIBA portal record no longer shows a concrete open call for young farmers, only the menu entry for that line.
+- The directory holds 735 records.
+
+## 2.14.0 — 2026-12-15
+
+Galicia's aid for passing on a farm through a cooperation project (MR617D) is shown with the call for 2027, published
+in the DOG of 14 December 2026: applications run from 15 December 2026 to 31 March 2027, subject to the 2027 budget.
+The page said no call had been published.
+
+- The directory still holds 733 records.
+
 ## 2.13.0 — 2026-12-14
 
 Baden-Württemberg gains the land exchange for vineyard plots in Mittelbaden, documented with the agreement of the
