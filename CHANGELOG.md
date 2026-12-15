@@ -10,6 +10,11 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## Unreleased
+
+- Add two records on starting out in beekeeping, quoted from their sources on 15 December 2026: registering new
+  hives in the Region of Murcia and obtaining the apiary identification code in Romania.
+
 ## 2.13.0 — 2026-12-14
 
 Baden-Württemberg gains the land exchange for vineyard plots in Mittelbaden, documented with the agreement of the
