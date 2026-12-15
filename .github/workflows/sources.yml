@@ -20,9 +20,7 @@ on:
     - cron: "17 5 * * 1"
     - cron: "17 5 * * 2"
 
-permissions:
-  contents: read
-  issues: write
+permissions: {}
 
 concurrency:
   group: source-watch
@@ -30,6 +28,11 @@ concurrency:
 
 jobs:
   watch:
+    permissions:
+      contents: read
+    outputs:
+      evidence: ${{ steps.evidence.outputs.name }}
+      phase: ${{ steps.evidence.outputs.phase }}
     runs-on: ubuntu-latest
     if: github.event_name == 'workflow_dispatch' || github.event.repository.visibility == 'public'
     timeout-minutes: 350
@@ -37,6 +40,8 @@ jobs:
       PHASE: ${{ inputs.phase || (github.event.schedule == '17 5 * * 1' && 'first' || 'report') }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v5
         with:
@@ -50,7 +55,7 @@ jobs:
         uses: actions/cache/restore@v5
         with:
           path: reports/watch/first.json
-          key: source-watch-${{ github.run_id }}
+          key: source-watch-input-${{ github.run_id }}
           restore-keys: source-watch-
 
       # What each page carried at the last report, to tell what is new.
@@ -58,24 +63,71 @@ jobs:
         uses: actions/cache/restore@v5
         with:
           path: reports/watch/baseline.json
-          key: watch-baseline-${{ github.run_id }}
+          key: watch-baseline-input-${{ github.run_id }}
           restore-keys: watch-baseline-
 
-      # A run that crashes has recorded nothing, so it is taken again from the start.
       - name: Read the cited pages
         env:
           CHROME_PATH: google-chrome
-          GITHUB_TOKEN: ${{ github.token }}
         run: |
+          export WATCH_DAY="$(date -u +%F)"
           for attempt in 1 2 3; do
-            npm run watch:sources -- "$PHASE" && exit 0
+            npm run watch:sources -- "$PHASE" --collect && exit 0
             echo "attempt $attempt did not finish" >&2
             sleep 120
           done
           exit 1
 
+      - name: Name this attempt's evidence
+        id: evidence
+        run: |
+          echo "name=source-watch-readings-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+          echo "phase=${PHASE}" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the collected evidence and readings
+        uses: actions/upload-artifact@v6
+        with:
+          name: ${{ steps.evidence.outputs.name }}
+          path: |
+            reports/watch/collected.json
+            reports/checks/*--watch.json
+          if-no-files-found: error
+
+  publish:
+    needs: watch
+    permissions:
+      contents: read
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: ${{ needs.watch.outputs.evidence }}
+          path: reports/
+
+      - name: Write the report to the issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in 1 2 3; do
+            node scripts/watch-publish.ts && exit 0
+            echo "publication attempt $attempt did not finish" >&2
+            sleep 15
+          done
+          exit 1
+
       - name: Keep the first reading for tomorrow
-        if: env.PHASE == 'first'
+        if: needs.watch.outputs.phase == 'first'
         uses: actions/cache/save@v5
         with:
           path: reports/watch/first.json
@@ -87,27 +139,31 @@ jobs:
           path: reports/watch/baseline.json
           key: watch-baseline-${{ github.run_id }}
 
-      - name: Keep the full report and the readings
+      - name: Keep the report
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: source-watch-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            reports/watch/
-            reports/checks/*--watch.json
+          name: source-watch-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports/watch/*.md
           if-no-files-found: ignore
 
   # A job of its own: one that timed out or was cancelled cannot report itself.
   unfinished:
-    needs: watch
+    needs: [watch, publish]
     if: failure() || cancelled()
+    permissions:
+      contents: read
+      issues: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
+          package-manager-cache: false
 
       - name: Say that the run did not finish
         env:

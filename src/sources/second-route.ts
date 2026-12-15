@@ -75,7 +75,7 @@ function clearedBy(check: PlannedCheck, report: CheckReport, document: Normalize
     elapsedMs: 0,
   });
   // An UNCHECKED second reading is a shell or a challenge: it has read nothing.
-  if (second.status === "UNCHECKED" || check.quotes.length === 0) return report;
+  if (second.status === "UNCHECKED" || check.quotes.length === 0 || second.quotes.length !== check.quotes.length) return report;
   const earlier = new Map(report.quotes.map((match) => [match.quote, match]));
   const quotes = second.quotes.map((match) => {
     const first = earlier.get(match.quote);
