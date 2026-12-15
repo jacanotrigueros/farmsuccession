@@ -33,6 +33,7 @@ export const founderStory = {
     origin: [
       "The initial idea was commercial: I explored a platform or land bank connecting farm owners with people interested in taking over. Research revealed specialist intermediaries already working in this field, and human, legal and economic difficulties that are not resolved simply by introducing two people.",
       "It also revealed useful resources scattered across European administrations, associations and other organisations. Rather than reproduce their work, I chose to organise descriptions and links so people could find those providers. That became FarmSuccession, an independent documentary directory. It does not broker transfers, process applications or replace official sources or specialist advice.",
+      "I have since applied the same method to professional fishing and to aquaculture in a sister directory, FisheriesSuccession.",
     ],
     costsTitle: "What it costs to maintain",
     costs: [
@@ -64,6 +65,7 @@ export const founderStory = {
     origin: [
       "La idea inicial era comercial: exploré una plataforma o banco de tierras que conectara a titulares de explotaciones con personas interesadas en continuarlas. La investigación mostró intermediarios especializados que ya trabajaban en este ámbito y dificultades humanas, jurídicas y económicas que no se resuelven simplemente poniendo en contacto a dos personas.",
       "También encontré recursos útiles dispersos entre administraciones, asociaciones y otras organizaciones europeas. En lugar de reproducir su trabajo, decidí organizar descripciones y enlaces para facilitar que se encontrara a quienes prestan esos servicios. Así nació FarmSuccession, un directorio documental independiente. No intermedia en transmisiones, no tramita solicitudes ni sustituye a las fuentes oficiales o al asesoramiento especializado.",
+      "Desde entonces he aplicado el mismo método a la pesca profesional y a la acuicultura en un directorio hermano, FisheriesSuccession.",
     ],
     costsTitle: "Qué cuesta mantenerlo",
     costs: [
@@ -95,6 +97,7 @@ export const founderStory = {
     origin: [
       "L’idée de départ était commerciale. J’ai exploré une plateforme ou une banque de terres qui mettrait en relation des propriétaires d’exploitations et des personnes souhaitant reprendre l’activité. J’ai découvert des intermédiaires spécialisés déjà présents, ainsi que des difficultés humaines, juridiques et économiques qu’une simple mise en relation ne résout pas.",
       "J’ai également trouvé des ressources utiles dispersées entre administrations, associations et autres organismes européens. Plutôt que de reproduire leur travail, j’ai choisi d’organiser des descriptions et des liens pour aider à trouver ces prestataires. C’est ainsi qu’est né FarmSuccession, un annuaire documentaire indépendant. Il n’intervient pas dans les transmissions, ne traite pas de demandes et ne remplace ni les sources officielles ni les conseils spécialisés.",
+      "J’ai ensuite appliqué la même méthode à la pêche professionnelle et à l’aquaculture dans un annuaire jumeau, FisheriesSuccession.",
     ],
     costsTitle: "Ce que coûte sa maintenance",
     costs: [
@@ -126,6 +129,7 @@ export const founderStory = {
     origin: [
       "Die ursprüngliche Idee war kommerziell. Ich untersuchte eine Plattform oder Bodenbörse, die Hofeigentümer mit Menschen zusammenbringen sollte, die den Betrieb weiterführen möchten. Dabei fand ich bereits tätige Fachvermittler und erkannte menschliche, rechtliche und wirtschaftliche Schwierigkeiten, die ein bloßer Kontakt zwischen zwei Personen nicht löst.",
       "Zugleich fand ich hilfreiche Angebote verstreut bei europäischen Behörden, Verbänden und anderen Organisationen. Statt deren Arbeit nachzubilden, entschied ich mich, Beschreibungen und Links zu ordnen, damit Menschen diese Anbieter finden. Daraus entstand FarmSuccession als unabhängiges dokumentarisches Verzeichnis. Es vermittelt keine Hofübergaben, bearbeitet keine Anträge und ersetzt weder amtliche Quellen noch Fachberatung.",
+      "Inzwischen habe ich dieselbe Methode im verwandten Verzeichnis FisheriesSuccession auf die Berufsfischerei und die Aquakultur angewendet.",
     ],
     costsTitle: "Was die Pflege kostet",
     costs: [
@@ -157,6 +161,7 @@ export const founderStory = {
     origin: [
       "L’idea iniziale era commerciale. Ho esplorato una piattaforma o banca della terra che mettesse in contatto titolari di aziende e persone interessate a proseguirne l’attività. Ho trovato intermediari specializzati già attivi e difficoltà umane, giuridiche ed economiche che non si risolvono semplicemente presentando due persone.",
       "Ho anche trovato risorse utili sparse tra amministrazioni, associazioni e altre organizzazioni europee. Anziché riprodurre il loro lavoro, ho scelto di organizzare descrizioni e collegamenti per aiutare a trovare chi offre quei servizi. È nato così FarmSuccession, un repertorio documentale indipendente. Non media trasferimenti, non gestisce domande e non sostituisce le fonti ufficiali o la consulenza specialistica.",
+      "In seguito ho applicato lo stesso metodo alla pesca professionale e all’acquacoltura in un repertorio gemello, FisheriesSuccession.",
     ],
     costsTitle: "Quanto costa mantenerlo",
     costs: [
@@ -188,6 +193,7 @@ export const founderStory = {
     origin: [
       "A ideia inicial era comercial. Explorei uma plataforma ou banco de terras que aproximasse titulares de explorações e pessoas interessadas em continuar a atividade. Encontrei intermediários especializados já ativos e dificuldades humanas, jurídicas e económicas que não se resolvem simplesmente pondo duas pessoas em contacto.",
       "Também encontrei recursos úteis dispersos entre administrações, associações e outras organizações europeias. Em vez de reproduzir o trabalho dessas entidades, decidi organizar descrições e ligações para ajudar a encontrá-las. Assim nasceu o FarmSuccession, um diretório documental independente. Não faz intermediação de transmissões, não trata candidaturas e não substitui fontes oficiais ou aconselhamento especializado.",
+      "Entretanto, apliquei o mesmo método à pesca profissional e à aquicultura num diretório irmão, o FisheriesSuccession.",
     ],
     costsTitle: "Quanto custa mantê-lo",
     costs: [
@@ -219,6 +225,7 @@ export const founderStory = {
     origin: [
       "Het oorspronkelijke idee was commercieel. Ik onderzocht een platform of grondbank om eigenaren van landbouwbedrijven in contact te brengen met mensen die het bedrijf wilden voortzetten. Daarbij vond ik gespecialiseerde bemiddelaars die al actief waren, en menselijke, juridische en economische moeilijkheden die een kennismaking tussen twee mensen niet oplost.",
       "Ik vond ook nuttige informatie, verspreid over Europese overheden, verenigingen en andere organisaties. In plaats van hun werk over te doen, koos ik ervoor beschrijvingen en links te ordenen, zodat mensen deze aanbieders kunnen vinden. Zo ontstond FarmSuccession, een onafhankelijke documentatiegids. De gids bemiddelt niet bij overdrachten, behandelt geen aanvragen en vervangt geen officiële bronnen of deskundig advies.",
+      "Inmiddels heb ik dezelfde methode in een verwante gids, FisheriesSuccession, toegepast op de beroepsvisserij en de aquacultuur.",
     ],
     costsTitle: "Wat het onderhoud kost",
     costs: [
@@ -250,6 +257,7 @@ export const founderStory = {
     origin: [
       "Ideea inițială era comercială. Am analizat o platformă sau o bancă de terenuri care să îi pună în legătură pe proprietarii de ferme cu persoanele interesate să le preia. Am găsit intermediari specializați și dificultăți umane, juridice și economice pe care o simplă punere în contact nu le rezolvă.",
       "Am găsit și informații utile răspândite între administrații, asociații și alte organizații europene. Am ales să organizez descrierile și linkurile pentru a-i face mai ușor de găsit pe cei care oferă serviciile. Așa a apărut FarmSuccession, un director documentar independent. Nu intermediază transferuri, nu procesează cereri și nu înlocuiește sursele oficiale sau consilierea specializată.",
+      "Ulterior, am aplicat aceeași metodă pentru pescuitul comercial și pentru acvacultură într-un director înrudit, FisheriesSuccession.",
     ],
     costsTitle: "Cât costă întreținerea",
     costs: [
@@ -281,6 +289,7 @@ export const founderStory = {
     origin: [
       "Pierwotny pomysł miał charakter komercyjny. Rozważałem stworzenie platformy lub banku ziemi, które pomagałyby właścicielom gospodarstw nawiązać kontakt z osobami zainteresowanymi ich przejęciem. Znalazłem wyspecjalizowanych pośredników i zobaczyłem trudności w sprawach międzyludzkich, prawnych i finansowych, których samo nawiązanie kontaktu nie rozwiązuje.",
       "Znalazłem też przydatne informacje rozproszone po urzędach, stowarzyszeniach i innych organizacjach europejskich. Postanowiłem uporządkować opisy i linki, żeby łatwiej było znaleźć podmioty oferujące te usługi. Tak powstał FarmSuccession, niezależny katalog informacji i źródeł. Nie pośredniczy w przekazywaniu gospodarstw, nie rozpatruje wniosków i nie zastępuje oficjalnych źródeł ani specjalistycznego doradztwa.",
+      "Później zastosowałem tę samą metodę do zawodowego rybołówstwa i akwakultury w bliźniaczym katalogu FisheriesSuccession.",
     ],
     costsTitle: "Ile kosztuje utrzymanie",
     costs: [
@@ -312,6 +321,7 @@ export const founderStory = {
     origin: [
       "Η αρχική ιδέα ήταν εμπορική. Εξέτασα τη δημιουργία μιας πλατφόρμας ή τράπεζας γης που θα έφερνε σε επαφή ιδιοκτήτες αγροτικών εκμεταλλεύσεων με όσους ενδιαφέρονταν να τις αναλάβουν. Βρήκα εξειδικευμένους διαμεσολαβητές, αλλά και δυσκολίες ανθρώπινες, νομικές και οικονομικές που δεν λύνονται απλώς φέρνοντας τις δύο πλευρές σε επαφή.",
       "Βρήκα επίσης χρήσιμες πληροφορίες διάσπαρτες σε δημόσιες υπηρεσίες, συλλόγους και άλλους ευρωπαϊκούς φορείς. Επέλεξα να οργανώσω τις περιγραφές και τους συνδέσμους ώστε να βρίσκει κανείς πιο εύκολα τους φορείς που προσφέρουν τις υπηρεσίες. Έτσι προέκυψε το FarmSuccession, ένας ανεξάρτητος κατάλογος τεκμηριωμένων πληροφοριών. Δεν μεσολαβεί σε μεταβιβάσεις, δεν επεξεργάζεται αιτήσεις και δεν υποκαθιστά τις επίσημες πηγές ή τις συμβουλές ειδικών.",
+      "Στη συνέχεια εφάρμοσα την ίδια μέθοδο στην επαγγελματική αλιεία και στην υδατοκαλλιέργεια, σε έναν συναφή κατάλογο με την ονομασία FisheriesSuccession.",
     ],
     costsTitle: "Τι κοστίζει η συντήρησή του",
     costs: [
@@ -343,6 +353,7 @@ export const founderStory = {
     origin: [
       "Az eredeti ötlet üzleti jellegű volt. Megvizsgáltam egy olyan platform vagy földbank lehetőségét, amely összekötné a gazdaságok tulajdonosait azokkal, akik szívesen átvennék a gazdaságukat. Találtam szakosodott közvetítőket, és olyan emberi, jogi és gazdasági nehézségeket is láttam, amelyeket a kapcsolat létrehozása önmagában nem old meg.",
       "Hasznos információkat is találtam, elszórva a közigazgatási szervek, egyesületek és más európai szervezetek oldalain. Úgy döntöttem, rendszerezem a leírásokat és a hivatkozásokat, hogy könnyebb legyen megtalálni a szolgáltatókat. Így született meg a FarmSuccession, a forrásokat bemutató független gyűjtemény. Nem közvetít gazdaságátadásokat, nem dolgoz fel kérelmeket, és nem helyettesíti a hivatalos forrásokat vagy a szaktanácsadást.",
+      "Később ugyanezt a módszert alkalmaztam a kereskedelmi halászatra és az akvakultúrára is a kapcsolódó FisheriesSuccession gyűjteményben.",
     ],
     costsTitle: "Mibe kerül a fenntartása",
     costs: [
@@ -374,6 +385,7 @@ export const founderStory = {
     origin: [
       "Početna ideja bila je komercijalna. Razmatrao sam platformu ili banku zemljišta koja bi povezivala vlasnike gospodarstava s osobama zainteresiranima za njihovo preuzimanje. Naišao sam na specijalizirane posrednike te na osobne, pravne i gospodarske poteškoće koje se ne mogu riješiti samim povezivanjem ljudi.",
       "Pronašao sam i korisne informacije raspršene među javnim tijelima, udrugama i drugim europskim organizacijama. Odlučio sam prikupiti i urediti opise i poveznice kako bi ljudi lakše pronašli pružatelje usluga. Tako je nastao FarmSuccession, neovisni imenik dokumentiranih resursa. Ne posreduje pri prijenosu gospodarstava, ne obrađuje zahtjeve i ne zamjenjuje službene izvore ni stručno savjetovanje.",
+      "Poslije sam istu metodu primijenio na gospodarski ribolov i akvakulturu u srodnom imeniku FisheriesSuccession.",
     ],
     costsTitle: "Koliko košta održavanje",
     costs: [
