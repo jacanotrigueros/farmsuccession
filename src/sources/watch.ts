@@ -213,6 +213,30 @@ const ordered = (readings: readonly Reading[], context: ReportContext): Reading[
 const MAX_NEWS = 60;
 
 /** The report as blocks, so it can be cut between pages when it is longer than one comment. */
+/**
+ * What cannot wait for Tuesday: on the first day, a page behind a record with an open or close period
+ * near that failed, could not be read, or carries new lines. Provisional: nothing here is confirmed, and
+ * the full report on the second day says what held. Empty when nothing is near.
+ */
+export function provisionalBlocks(readings: readonly Reading[], pressing: (reading: Reading) => boolean, day: string): string[] {
+  const urgent = readings.filter((reading) => pressing(reading) && (reading.status !== "PASS" || reading.news.length > 0));
+  if (urgent.length === 0) return [];
+  const items = urgent.slice(0, 30).map((reading) => {
+    const seen =
+      reading.status === "PASS"
+        ? `líneas nuevas con fechas o importes (${reading.news.length})`
+        : reading.status === "UNCHECKED"
+          ? "ninguna máquina la ha podido leer"
+          : `${reading.missing.length} cita(s) no encontrada(s)`;
+    return `- ${reading.url}\n  Fichas: ${reading.citedBy.map((ref) => code(ref)).join(", ")}\n  Visto hoy: ${seen}.`;
+  });
+  return [
+    `## Aviso provisional, lunes ${day}`,
+    "> ⚠️ Una sola lectura: nada de esto está confirmado. Son páginas de fichas con un plazo abierto o cercano; si el martes sigue igual, saldrá en el informe de la semana.",
+    ...items,
+  ];
+}
+
 export function reportBlocks(week: Week, context: ReportContext): string[] {
   const total = week.passed + week.changed.length + week.known.length + week.unconfirmed.length + week.manual.length + week.handled.length;
   const blocks = [
@@ -248,7 +272,7 @@ export function reportBlocks(week: Week, context: ReportContext): string[] {
       "",
       "1. Abre el enlace en tu navegador y resuelve tú lo que pida.",
       "2. Busca cada cita con Ctrl+F.",
-      "3. Si están todas, marca la casilla: no volverá a salir en cuatro semanas, salvo que la ficha tenga un plazo cerca. Si falta algo o dice otra cosa, abre una sesión y pide corregir las fichas.",
+      "3. Si **la has podido abrir y están todas**, marca la casilla: no volverá a salir en cuatro semanas, salvo que alguna ficha tenga un plazo cerca o cambien las citas que se buscan. Si no has podido abrirla, déjala sin marcar. Si falta algo o dice otra cosa, abre una sesión y pide corregir las fichas.",
       "",
       "La casilla es para tu seguimiento: no cambia ningún dato.",
     ].join("\n"),

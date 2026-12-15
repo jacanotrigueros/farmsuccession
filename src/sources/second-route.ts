@@ -87,8 +87,13 @@ function clearedBy(check: PlannedCheck, report: CheckReport, document: Normalize
   return { ...report, quotes, notes: [...report.notes, `${quotes.length - missing} of ${quotes.length} quote(s) found through ${route}`] };
 }
 
-/** The text with every space taken out, which is how a split word compares equal to a whole one. */
-const squash = (text: string): string => text.replaceAll(/\s+/gu, "").toLowerCase();
+/** The text with every space taken out and typographic quotes made plain: a split word or a curly apostrophe is not an edit. */
+const squash = (text: string): string =>
+  text
+    .replaceAll(/[\u2018\u2019\u02BC]/gu, "'")
+    .replaceAll(/[\u201C\u201D]/gu, '"')
+    .replaceAll(/\s+/gu, "")
+    .toLowerCase();
 
 /**
  * A quote that differs from the page only in its spaces is still on the page: a PDF that splits "profit"

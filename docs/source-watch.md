@@ -41,6 +41,13 @@ An announced change is new again when another quote goes missing or the figures 
 The full report and the readings are attached to the run as an artifact. A readings file can be
 committed into `reports/checks/` to join the series.
 
+## Monday notice
+
+On Monday nothing is confirmed, so the run stays quiet, with one exception: a page behind a record whose
+period is open, upcoming or closes within 60 days, and that failed, could not be read or carries new
+dated or priced lines, is posted as a provisional notice that day. A deadline that is published after
+Monday's reading would otherwise be seen only in the report of the following Tuesday, which may be too late.
+
 ## Editions
 
 Every edition the site still shows as current is watched. An edition listed in

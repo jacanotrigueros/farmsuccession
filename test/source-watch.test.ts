@@ -15,6 +15,7 @@ import {
   judgeWeek,
   needsAttention,
   paginate,
+  provisionalBlocks,
   type Reading,
   readingsOf,
   reportBlocks,
@@ -194,6 +195,25 @@ test("a quote that differs only in its spaces is found, a changed figure is not"
   const document = { title: null, text: "Aide au profi t de 12 000 euros", raw: "" };
   assert.equal(clearedIgnoringSpacing(failing("Aide au profit de 12 000 euros"), document).status, "PASS");
   assert.equal(clearedIgnoringSpacing(failing("Aide au profit de 15 000 euros"), document).status, "FAIL");
+  assert.equal(
+    clearedIgnoringSpacing(failing("Les services de l'État"), { title: null, text: "Les services de l’État", raw: "" }).status,
+    "PASS",
+  );
+});
+
+test("a provisional notice names only pages behind a near period", () => {
+  const readings = [
+    reading("FAIL", "https://x.test/1"),
+    reading("PASS", "https://x.test/2"),
+    reading("PASS", "https://x.test/3", [], { news: ["12 €"] }),
+  ];
+  const text = provisionalBlocks(readings, (item) => item.url !== "https://x.test/3", "2026-12-14").join("\n");
+  assert.match(text, /x\.test\/1/u);
+  assert.doesNotMatch(text, /x\.test\/2|x\.test\/3/u);
+  assert.deepEqual(
+    provisionalBlocks(readings, () => false, "2026-12-14"),
+    [],
+  );
 });
 
 test("an edition that has been retired is not watched", () => {

@@ -27,6 +27,7 @@ import {
   judgeWeek,
   needsAttention,
   paginate,
+  provisionalBlocks,
   type Reading,
   readingsOf,
   reportBlocks,
@@ -167,6 +168,17 @@ export async function watch(phase: "first" | "report"): Promise<void> {
 
   if (phase === "first") {
     writeFileSync(FIRST, `${JSON.stringify({ day: today, readings } satisfies WeekReading)}\n`);
+    const early = provisionalBlocks(readings, (reading) => reading.citedBy.some((ref) => isPressing(facts.get(ref), today)), today);
+    const { GITHUB_TOKEN: firstToken, GITHUB_REPOSITORY: firstRepository, GITHUB_REPOSITORY_OWNER: firstOwner } = process.env;
+    if (early.length > 0) writeFileSync(path.join(WATCH_DIR, "provisional.md"), `${early.join("\n\n")}\n`);
+    if (early.length > 0 && firstToken && firstRepository) {
+      const firstApi = githubApi(firstRepository, firstToken);
+      const firstIssue = await findIssue(firstApi);
+      // The state is handed back as it was: a provisional notice remembers nothing.
+      await publish(firstApi, firstIssue, stateIn(firstIssue?.body ?? null), [
+        [...(firstOwner ? [`@${firstOwner}`] : []), ...early].join("\n\n"),
+      ]);
+    }
     return;
   }
 
