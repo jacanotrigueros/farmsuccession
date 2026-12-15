@@ -10,7 +10,10 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
-## Unreleased
+## 2.15.0 — 2026-12-15
+
+The about pages say that the same method is applied to professional fishing and aquaculture in FisheriesSuccession, and
+link to it.
 
 - Add two records on starting out in beekeeping, quoted from their sources on 15 December 2026: registering new
   hives in the Region of Murcia and obtaining the apiary identification code in Romania.
