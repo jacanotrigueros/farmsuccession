@@ -184,7 +184,7 @@ test("the report says what to do, with the quote, the text there now and the rec
   const changed = reading("FAIL", check.url, [SECOND_QUOTE], { passages: { [SECOND_QUOTE]: "Applications close on 31 May." } });
   const text = reportBlocks(judgeWeek(monday("FAIL"), [changed], emptyState(), tuesday), context).join("\n\n");
   assert.ok(text.includes(SECOND_QUOTE) && text.includes("Applications close on 31 May."));
-  assert.match(text, /OPEN hasta 2026-12-01/u);
+  assert.match(text, /OPEN until 2026-12-01/u);
   const manual = reportBlocks(judgeWeek(null, [reading("UNCHECKED")], emptyState(), tuesday), context).join("\n\n");
   assert.match(manual, /- \[ \] https:\/\/example\.org\/page/u);
   assert.ok(manual.includes("Ctrl+F"));

@@ -36,8 +36,8 @@ const STATE = /<!-- source-watch-state (\{.*\}) -->/u;
 
 export const bodyWith = (state: State): string =>
   [
-    "Informe semanal de las fuentes citadas. Cada informe es un comentario de este issue.",
-    "Cómo funciona: `docs/source-watch.md`.",
+    "Weekly report on the cited sources. Each report is a comment on this issue.",
+    "How it works: `docs/source-watch.md`.",
     "",
     `<!-- source-watch-state ${JSON.stringify(state).replaceAll("<", "\\u003c").replaceAll(">", "\\u003e")} -->`,
   ].join("\n");
