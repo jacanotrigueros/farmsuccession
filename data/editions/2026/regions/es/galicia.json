@@ -7,11 +7,11 @@
   "metaTitle": "Ayudas a jóvenes y Banco de Terras en Galicia",
   "metaDescription": "Consulta las ayudas de primera instalación, cómo buscar parcelas en el Banco de Tierras, cómo ceder una explotación y dónde formarte en Galicia.",
   "officialName": "Galicia",
-  "published": "2026-11-27",
-  "summary": "Galicia combina un Banco de Tierras con acceso real a parcelas, un Banco de Explotaciones con procedimientos abiertos todo el año para cedentes y personas sucesoras, ayudas 2026 a la primera instalación de jóvenes, formación oficial y tutorización pública. La ayuda MR617D para quien cede una explotación tiene bases reguladoras, pero no se ha verificado una convocatoria operativa en 2026.",
+  "published": "2026-12-15",
+  "summary": "Galicia combina un Banco de Tierras con acceso real a parcelas, un Banco de Explotaciones con procedimientos abiertos todo el año para cedentes y personas sucesoras, ayudas 2026 a la primera instalación de jóvenes, formación oficial y tutorización pública. La ayuda MR617D para quien cede una explotación tiene convocatoria para 2027, con un plazo publicado del 15 de diciembre de 2026 al 31 de marzo de 2027.",
   "coverage": {
     "status": "PARTIAL",
-    "note": "Revisión 1.9.0 de las cinco familias españolas y de niveles locales. Se revalidaron Banco de Tierras, Banco de Explotaciones, MR404A/MR404B, formación AGACAL, Escola de Pastores y Nó Rural; se corrigió la operatividad de MR617D y se incorporó la tutorización pública de jóvenes. No se verificó un servicio específico de incorporación/relevo de una organización agraria o cooperativa ni un banco de tierras local independiente del autonómico.",
+    "note": "Revisión 1.9.0 de las cinco familias españolas y de niveles locales. Se revalidaron Banco de Tierras, Banco de Explotaciones, MR404A/MR404B, formación AGACAL, Escola de Pastores y Nó Rural; se corrigió la operatividad de MR617D y se incorporó la tutorización pública de jóvenes. No se verificó un servicio específico de incorporación/relevo de una organización agraria o cooperativa ni un banco de tierras local independiente del autonómico. El 15 de diciembre de 2026 se releyó MR617D: la convocatoria 2027 se publicó en el DOG el 14 de diciembre.",
     "methods": [
       {
         "method": "OFFICIAL_PORTAL",
@@ -23,7 +23,7 @@
       },
       {
         "method": "OFFICIAL_GAZETTE",
-        "detail": "DOG 2026 de MR404A y MR711G; bases MR617D de diciembre de 2025"
+        "detail": "DOG 2026 de MR404A y MR711G; bases MR617D de diciembre de 2025 y convocatoria MR617D 2027"
       },
       {
         "method": "OFFICIAL_PORTAL",
@@ -64,6 +64,13 @@
         "model": "gpt-6.2-sol",
         "promptVersion": "1.13.0",
         "processedAt": "2026-11-24"
+      },
+      {
+        "id": "claude-2",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-5",
+        "promptVersion": "1.13.0",
+        "processedAt": "2026-12-15"
       }
     ]
   },
@@ -349,17 +356,17 @@
       "id": "galicia-cooperacion-sucesion-explotaciones",
       "name": "Cooperación para la sucesión de explotaciones agrarias (MR617D)",
       "metaTitle": "Ayudas a la sucesión de explotaciones en Galicia (MR617D)",
-      "metaDescription": "Las bases del MR617D prevén hasta 30.000 euros para quien cede su explotación mediante un proyecto de cooperación. La convocatoria está por publicar.",
+      "metaDescription": "Hasta 30.000 euros para quien cede su explotación con un proyecto de cooperación. Convocatoria 2027, con solicitudes hasta el 31 de marzo de 2027.",
       "kind": "FINANCIAL_SUPPORT",
-      "status": "ANNOUNCED_NOT_OPERATING",
+      "status": "ACTIVE",
       "scope": {
         "level": "REGIONAL"
       },
       "operator": "Consellería do Medio Rural, Xunta de Galicia",
       "operatorType": "PUBLIC",
-      "whatItOffers": "Las bases reguladoras prevén apoyo a agricultores o ganaderos que cesen en su actividad y cedan su explotación mediante un proyecto de cooperación ligado al Banco de Explotaciones.",
-      "whoCanUseIt": "Según las bases, personas físicas jefas de explotación que cumplan requisitos de jubilación al transmitirla o tengan incapacidad permanente y cedan la explotación a una persona sucesora mediante un proyecto de cooperación.",
-      "howToAccess": "No se ha verificado una convocatoria abierta. La sede indica que el plazo se abrirá cuando se publique la correspondiente convocatoria en el DOG.",
+      "whatItOffers": "Ayuda en cinco anualidades, con un máximo de 30.000 euros en total, a agricultores o ganaderos que cesen en su actividad y cedan su explotación mediante un proyecto de cooperación ligado al Banco de Explotaciones.",
+      "whoCanUseIt": "Personas físicas jefas de explotación que puedan jubilarse al transmitirla o tengan incapacidad permanente, no superen los 70 años y cedan la explotación mediante un proyecto de cooperación a una persona que no sea familiar de primer grado.",
+      "howToAccess": "Presentar la solicitud por la sede electrónica de la Xunta. La convocatoria 2027 publica un plazo del 15 de diciembre de 2026 al 31 de marzo de 2027. La explotación debe estar en el Banco de Explotaciones, o haber pedido su inclusión un mes antes del fin del plazo, y la persona sucesora debe haber pedido intermediación (MR617C) antes de que termine. La convocatoria está condicionada a que haya crédito en los presupuestos de 2027.",
       "accessUrl": "https://sede.xunta.gal/es/detalle-procedemento?codtram=MR617D",
       "instrumentType": "GRANT",
       "purposes": ["RETIREMENT_SUCCESSION", "TRANSFER"],
@@ -371,30 +378,38 @@
           "label": "Importe máximo total previsto en cinco anualidades",
           "value": 30000,
           "unit": "EUR",
-          "asOf": "2025-12-22",
-          "sourceUrl": "https://www.xunta.gal/dog/Publicados/2025/20251222/AnuncioG0426-111225-0005_gl.html"
+          "asOf": "2026-12-14",
+          "sourceUrl": "https://www.xunta.gal/dog/Publicados/2026/20261214/AnuncioG0426-021226-0001_es.html"
         }
       ],
       "sources": [
         {
           "url": "https://sede.xunta.gal/es/detalle-procedemento?codtram=MR617D",
           "title": "MR617D - Cooperación para la sucesión de explotaciones agrarias",
-          "consultedOn": "2026-09-28",
-          "quotes": ["Plazo de presentación: CERRADO", "Se abrirá el plazo cuándo salga la convocatoria publicada en el DOG"],
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "Convocatoria 2027 - Plazo abierto: 15/12/2026 00:00 - 31/03/2027 23:59",
+            "El plazo de presentación de solicitudes se iniciará el día siguiente al de la publicación de la convocatoria en el Diario Oficial de Galicia y finalizará el día 31 de marzo de 2027."
+          ],
           "verification": {
-            "checkedOn": "2026-11-24",
-            "method": "FETCH"
+            "checkedOn": "2026-12-15",
+            "method": "BROWSER"
           }
         },
         {
-          "url": "https://mediorural.xunta.gal/gl/recursos/novas/xunta-mobilizara-mais-de-21-meu-no-periodo-2025-2027-co-plan-de-conservacion-dos",
-          "title": "Axudas neste ano para a sucesión de explotacións",
-          "consultedOn": "2026-09-28",
+          "url": "https://www.xunta.gal/dog/Publicados/2026/20261214/AnuncioG0426-021226-0001_es.html",
+          "title": "Diario Oficial de Galicia — convocatoria 2027 de la ayuda a la cooperación para la sucesión de explotaciones",
+          "consultedOn": "2026-12-15",
           "quotes": [
-            "a Consellería do Medio Rural publicará este ano a convocatoria de axudas para o fomento da sucesión de explotacións agrarias"
+            "la ayuda podrá alcanzar en el total de todas las anualidades la cuantía de 30.000 euros",
+            "queda condicionada su eficacia a que exista crédito adecuado y suficiente en los presupuestos de la Comunidad Autónoma de Galicia",
+            "Non tener más de 70 años.",
+            "no podrá ser familiar de primer grado de la persona cedente",
+            "Tener inscrita la explotación agraria en el Banco de Explotaciones o realizar una solicitud de inclusión de la explotación al Banco de Explotaciones con un mes de antelación a la fecha de fin del plazo",
+            "antes del fin del plazo de presentación de solicitudes de ayuda"
           ],
           "verification": {
-            "checkedOn": "2026-11-24",
+            "checkedOn": "2026-12-15",
             "method": "BROWSER"
           }
         },
@@ -415,8 +430,8 @@
           "quotes": ["oficinasrurais.medio-rural@xunta.gal"]
         }
       ],
-      "notes": "Las bases reguladoras existen desde diciembre de 2025, pero no demuestran por sí solas una convocatoria operativa.",
-      "generatorId": "chatgpt-1",
+      "notes": "La convocatoria 2027 se publicó en el DOG el 14 de diciembre de 2026, con tramitación anticipada del gasto.",
+      "generatorId": "claude-2",
       "contactPoints": [
         {
           "channel": "EMAIL",
@@ -427,8 +442,10 @@
       ],
       "calls": [
         {
-          "name": "Convocatoria",
-          "state": "NOT_PUBLISHED",
+          "name": "Convocatoria 2027",
+          "state": "OPEN",
+          "opens": "2026-12-15",
+          "closes": "2027-03-31",
           "sourceUrl": "https://sede.xunta.gal/es/detalle-procedemento?codtram=MR617D"
         }
       ]
@@ -1064,10 +1081,33 @@
         }
       ],
       "generatorId": "chatgpt-1"
+    },
+    {
+      "id": "galicia-2026-convocatoria-sucesion-explotaciones-2027",
+      "date": "2026-12-15",
+      "type": "CALL_OPENED",
+      "headline": "Abre la convocatoria 2027 de ayudas a la sucesión de explotaciones",
+      "summary": "La convocatoria MR617D, publicada en el DOG el 14 de diciembre de 2026, fija un plazo del 15 de diciembre de 2026 al 31 de marzo de 2027.",
+      "resourceIds": ["galicia-cooperacion-sucesion-explotaciones"],
+      "sources": [
+        {
+          "url": "https://sede.xunta.gal/es/detalle-procedemento?codtram=MR617D",
+          "title": "MR617D - Cooperación para la sucesión de explotaciones agrarias",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "Convocatoria 2027 - Plazo abierto: 15/12/2026 00:00 - 31/03/2027 23:59",
+            "El plazo de presentación de solicitudes se iniciará el día siguiente al de la publicación de la convocatoria en el Diario Oficial de Galicia y finalizará el día 31 de marzo de 2027."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-15",
+            "method": "BROWSER"
+          }
+        }
+      ],
+      "generatorId": "claude-2"
     }
   ],
   "limitations": [
-    "No se verificó una convocatoria operativa de MR617D a 28 de septiembre de 2026; las bases reguladoras no bastan para marcar la ayuda como activa.",
     "No se verificó una convocatoria de MR404B posterior a 2024.",
     "No se encontró un banco de tierras municipal, comarcal o provincial independiente del Banco de Tierras autonómico en la pasada de 28 de septiembre de 2026.",
     "No se verificó un servicio propio de una organización profesional agraria o cooperativa específicamente accesible para incorporación, primera instalación, sucesión o transmisión. La tutorización incorporada es un servicio público de la Xunta.",
