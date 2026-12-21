@@ -320,3 +320,13 @@ fit; re-evaluate if provider terms change, spam prevents useful reports, or firs
 hosting gains a suitable endpoint. Keep the same public boundaries: no account for
 contributors, no private documents, no automatic publication and no third-party
 request just to read the directory.
+
+### Optional reply address — 22 December 2026
+
+The shared intake accepts one voluntary `email` field of type `email` for all five reasons. A blank
+address must not prevent a report. Formspree documents that this field supplies the notification's
+[Reply-To header](https://help.formspree.io/articles/building-your-form/email-reply-to-address).
+No account, mailing list, identity verification or automatic reply is introduced. Use the address
+only to respond to or clarify the report, retain it only while needed, and keep it out of analytics,
+the corpus and repository history. The delivery notice discloses this purpose. Verify both a blank
+address and a supplied address from the published domain, including notification receipt and Reply-To.

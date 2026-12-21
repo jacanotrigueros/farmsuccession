@@ -64,6 +64,7 @@ const fieldClass =
         data-subject={text.reportMailSubject}
         data-validation-required={text.reportRequiredMessage}
         data-validation-url={text.reportUrlMessage}
+        data-validation-email={text.reportEmailMessage}
         action={reportEndpoint || "mailto:contact@farmsuccession.eu"}
         data-report-transport={reportEndpoint ? "post" : "email"}
         method="post"
@@ -160,6 +161,24 @@ const fieldClass =
             type="text"
             aria-describedby="report-where-hint"
             data-mail-label={text.reportLookingWhereLabel}
+            class={fieldClass}
+          />
+        </div>
+        <div>
+          <label for="report-email" class="block font-bold">
+            {text.reportEmailLabel}
+          </label>
+          <p id="report-email-hint" class="meta mt-1">
+            {text.reportEmailHint}
+          </p>
+          <input
+            id="report-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            inputmode="email"
+            aria-describedby="report-email-hint"
+            data-mail-label={text.reportEmailLabel}
             class={fieldClass}
           />
         </div>
