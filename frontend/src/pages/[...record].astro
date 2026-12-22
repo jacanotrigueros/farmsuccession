@@ -426,7 +426,12 @@ const searchTerms = isEuropean
         ]),
       ),
     ].join(" · ")
-  : territorySearchNames(territory.layer, territories).join(" · ");
+  : [
+      ...new Set([
+        ...searchLanguages.map((other) => countryNameIn("country" in territory.layer ? territory.layer.country : "", other)),
+        ...territorySearchNames(territory.layer, territories),
+      ]),
+    ].join(" · ");
 const trail = [
   { label: text.allCountries, href: "/" },
   ...view(territory)
