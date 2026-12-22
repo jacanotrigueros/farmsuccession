@@ -775,6 +775,15 @@ test("a European record can be searched for in every language, through the site'
   }
 });
 
+test("the words a record is findable by close its indexed text, so an excerpt does not open on them", () => {
+  const records = pages.filter(({ html }) => html.includes('data-pagefind-index-attrs="data-terms"'));
+  assert.ok(records.length > 0, "no record page was checked");
+  for (const { file, html } of records) {
+    const afterTerms = html.slice(html.indexOf('data-pagefind-index-attrs="data-terms"'));
+    assert.match(afterTerms, /^[^>]*><\/span>\s*<\/div>/u, `${file}: text after the search words puts them inside ordinary excerpts`);
+  }
+});
+
 test("a search box shows what kind of word goes in it, in the page's language", () => {
   const boxes = pages.filter(({ html }) => html.includes('type="search"'));
   assert.ok(boxes.length > 0, "no page offers a search box: this check would pass without checking anything");

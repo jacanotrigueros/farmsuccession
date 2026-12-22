@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { resultDescription } from "../public/result-description.js";
+import { resultDescription, TERM_SEPARATOR } from "../public/result-description.js";
 
 const result = {
   meta: { summary: "Access to documented land offers." },
@@ -58,4 +58,15 @@ test("a record in another language than the page shows what it offers, even for 
     { format: "html", value: english.excerpt },
     "a record in the page's own language keeps the excerpt that shows where the words matched",
   );
+});
+
+test("an excerpt that reaches the hidden word list, or marks nothing, gives way to the summary", () => {
+  const meta = { summary: "Aid for a transfer.", language: "es" };
+  for (const excerpt of [["<mark>Spanje</mark>", "Spania"].join(TERM_SEPARATOR), "All countries. A title. A territory."]) {
+    assert.deepEqual(
+      resultDescription({ meta, excerpt }, "Spanje", "es"),
+      { format: "text", value: meta.summary },
+      "a reader must see what the record offers, not the words it is findable by or the top of its page",
+    );
+  }
 });
