@@ -137,3 +137,23 @@ test("the answer to whether a reader can apply comes before what the resource of
   }
   assert.ok(checked > 0, "no record answers whether a reader can apply, so this check proved nothing");
 });
+
+test("a record with one documented call names the call before the answer, so the answer reads as being about that call", () => {
+  // A call can be for a different applicant than the people the record is for: an advisory body is the
+  // applicant, the farmer is the reader. "No: the call is closed" under the question "Can I apply now?"
+  // is then read as the farmer's answer by anyone who takes the headline without the page.
+  const single = records.filter(({ resource }) => resource.calls?.length === 1);
+  assert.ok(single.length > 0, "no single-call record: this regression would prove nothing");
+  for (const { resource, country } of single) {
+    const block = blocksOf(htmlOf(resource, country))[0];
+    if (!block) continue;
+    const body = decodeHTML(block[2] ?? "");
+    const named = body.indexOf(resource.calls![0]!.name);
+    const answered = body.indexOf("data-apply-text");
+    assert.ok(named !== -1, `${resource.id}: the answer does not name its call`);
+    assert.ok(
+      named < answered,
+      `${resource.id}: the call is named after its answer, so the answer comes first and reads as the resource's`,
+    );
+  }
+});
