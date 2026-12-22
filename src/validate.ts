@@ -103,10 +103,14 @@ export function validateEditions(
     reviews.push(...report.reviews);
 
     // What a reader of two editions can no longer follow. A warning, because only a person can say
-    // whether a record ended or was renamed by mistake.
+    // whether a record ended or was renamed by mistake. It is judged only where the newer edition has
+    // written the territory: one it has not reached yet is work to do (`npm run readiness`), and judging
+    // it would bury every real warning of an edition being prepared under hundreds of unwritten records.
     const earlier = years[position - 1];
     if (earlier !== undefined) {
-      warnings.push(...continuityWarnings(diffEditions(earlier, byEdition.get(earlier) ?? [], year, group)));
+      const written = new Set(group.map(({ file }) => file.slice(year.length)));
+      const compared = (byEdition.get(earlier) ?? []).filter(({ file }) => written.has(file.slice(earlier.length)));
+      warnings.push(...continuityWarnings(diffEditions(earlier, compared, year, group)));
     }
   }
 

@@ -235,3 +235,29 @@ test("the gate runs the rules of one file and of the whole edition together", ()
   assert.match(messages(result.errors), /officialName "Northern Isle" must be "North Isle"/u, "a rule about one file");
   assert.match(messages(result.errors), /is already used in/u, "and a rule about the edition");
 });
+
+test("a territory the next edition has not been written for yet is work to do, not a vanished record", () => {
+  const extra = fakeResource({
+    id: "north-isle-extra",
+    name: "Extra",
+    accessUrl: "https://example.test/extra",
+    sources: [fakeSource({ url: "https://example.test/extra" })],
+  });
+  const { editionsDir, researchDir, territoriesFile } = repository([
+    [FAKE_EDITION_FILE, fakeEdition({ resources: [fakeResource(), extra] })],
+    [SOUTH_ISLE_FILE, southIsle()],
+    // 2027 has had its pass over North Isle, which dropped a record, and has not reached South Isle.
+    ["2027/regions/xa/north-isle.json", fakeEdition({ edition: "2027", published: "2027-01-12", resources: [fakeResource()] })],
+  ]);
+  const result = validateEditions({ editionsDir, researchDir, territoriesFile, today: "2027-01-12" });
+  const vanished = result.warnings
+    .filter(({ message }) => /is in edition 2026 and not in 2027/u.test(message))
+    .map(({ message }) => message)
+    .join(" | ");
+  assert.match(vanished, /north-isle-extra/u, "a record missing from a territory the new edition did write is still a break in the series");
+  assert.doesNotMatch(
+    vanished,
+    /south-isle-land-bank/u,
+    "a territory with no new file yet has not lost its records: during a pass that would be hundreds of warnings hiding the real ones",
+  );
+});
