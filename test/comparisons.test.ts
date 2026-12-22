@@ -319,6 +319,8 @@ test("the Spain comparison is complete: both columns reach every dimension or sa
       assert.ok(["VERIFIED", "GAP"].includes(cell.evidenceState), `${key}/${column} must be verified or an honest gap, not a lead`);
     }
   }
-  // Selling has no aid of its own in the texts read; that is a finding stated as a gap, never a blank.
-  assert.equal(spain.rows.find(({ key }) => key === "PUBLIC_SUPPORT")?.cells.SELL.evidenceState, "GAP");
+  // The CAP transfer rules name the sale itself, so selling is verified in the public-support row: it is no gap.
+  const support = spain.rows.find(({ key }) => key === "PUBLIC_SUPPORT");
+  assert.equal(support?.cells.SELL.evidenceState, "VERIFIED");
+  assert.equal(support?.cells.CONTINUITY.evidenceState, "VERIFIED");
 });
