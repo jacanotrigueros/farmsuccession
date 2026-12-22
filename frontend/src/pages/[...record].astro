@@ -17,6 +17,7 @@
  * record links here rather than carrying a copy of the evidence at an address of its own.
  */
 import { resourcePlaceParts } from "../../public/resource-place.js";
+import { TERM_SEPARATOR } from "../../public/result-description.js";
 import { countryFilters, searchUrl } from "../../public/search-scope.js";
 import { Icon } from "astro-icon/components";
 import { LANGUAGES } from "../lib/language.ts";
@@ -425,13 +426,13 @@ const searchTerms = isEuropean
           words(other).euName,
         ]),
       ),
-    ].join(" · ")
+    ].join(TERM_SEPARATOR)
   : [
       ...new Set([
         ...searchLanguages.map((other) => countryNameIn("country" in territory.layer ? territory.layer.country : "", other)),
         ...territorySearchNames(territory.layer, territories),
       ]),
-    ].join(" · ");
+    ].join(TERM_SEPARATOR);
 const trail = [
   { label: text.allCountries, href: "/" },
   ...view(territory)
@@ -478,7 +479,6 @@ const browseHere = searchUrl("/", {
     {countryFilters(country || "EU", reaches).map((code) => (
       <span hidden data-pagefind-filter={`country:${code}`}></span>
     ))}
-    {searchTerms && <span hidden data-pagefind-index-attrs="data-terms" data-terms={searchTerms}></span>}
     {/* The search title is the name readers type ("Niederlassungsprämie"), and the official name often is
         not. It is given to the index as an attribute, so the site's own search finds the record by it while
         the page shows only the official name (decisions/042). */}
@@ -876,6 +876,9 @@ const browseHere = searchUrl("/", {
         </a>
       </p>
     </section>
+    {/* Last in the indexed block: an excerpt is a window of the block's text, and at the top these words
+      opened the excerpts of ordinary matches. */}
+    {searchTerms && <span hidden data-pagefind-index-attrs="data-terms" data-terms={searchTerms}></span>}
   </div>
   <script is:inline type="module" src="/fold.js" defer></script>
 </SiteLayout>
