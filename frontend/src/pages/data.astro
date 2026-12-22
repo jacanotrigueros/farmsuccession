@@ -9,7 +9,7 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { currentEdition, euTerritory, languageOf } from "../lib/corpus.ts";
 import { countryNameIn } from "../lib/language.ts";
-import { exportFiles, LICENCE_URL, SITE } from "../lib/open-data.ts";
+import { exportFiles, languagesOf, LICENCE_URL, SITE } from "../lib/open-data.ts";
 
 const europe = euTerritory();
 if (!europe) throw new Error("no European layer: there is nothing to describe");
@@ -30,7 +30,7 @@ const dataset = JSON.stringify({
   license: LICENCE_URL,
   isAccessibleForFree: true,
   creator: { "@type": "Person", name: "José Antonio Cano Trigueros", url: `${SITE}/about/` },
-  inLanguage: language,
+  inLanguage: languagesOf(files),
   distribution: files.map((file) => ({
     "@type": "DataDownload",
     encodingFormat: "application/json",

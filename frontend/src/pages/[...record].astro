@@ -444,19 +444,8 @@ const reaches = leafLayers(territory.layer)
   .map((leaf) => (leaf.level === "REGION" ? `${leaf.country}/${leaf.region}` : ""))
   .filter(Boolean);
 
-/**
- * What a machine reads about this record's freshness: the day its file was published (the sitemap's date),
- * the latest day a source's quotes were found again, and the sources themselves, as the evidence shows them.
- */
-const evidence = {
-  dateModified: territory.data.published,
-  lastReviewed: resource.sources
-    .map((source) => source.verification?.checkedOn)
-    .filter((day): day is string => day !== undefined)
-    .toSorted()
-    .at(-1),
-  citation: resource.sources.map(({ title, url }) => ({ title, url })),
-};
+/** The sources a machine reads in this record's structured data: the ones the evidence section shows. */
+const citation = resource.sources.map(({ title, url }) => ({ title, url }));
 
 /** A way back into the same territorial catalogue after checking the evidence. */
 const browseHere = searchUrl("/", {
@@ -465,7 +454,7 @@ const browseHere = searchUrl("/", {
 });
 ---
 
-<SiteLayout title={pageTitle} description={pageDescription} language={language} current={pageOf(territory.layer)} evidence={evidence}>
+<SiteLayout title={pageTitle} description={pageDescription} language={language} current={pageOf(territory.layer)} citation={citation}>
   {/*
    * This page is the unit the search index is built from, and the only one: the territory pages list the
    * same records, and indexing them too would return a reader the same record several times over, once

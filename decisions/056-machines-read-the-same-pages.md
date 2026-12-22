@@ -26,14 +26,17 @@ the first?
 
 - No page is served differently to a machine. There is no Markdown copy of each page and no single long text
   file of the whole corpus.
-- A record's structured data states what the page already shows and nothing else: its address as `@id`, the
-  day its file was published as `dateModified` (the day its sitemap entry gives), the latest day a source's
-  quotations were found again as `lastReviewed`, and its sources as `citation`. A territory page states
-  `dateModified` only. None of these is the day of a build (decisions/053).
+- A record's structured data names its address as `@id` and its sources as `citation`, which are what the page
+  already shows. It states no `dateModified` and no `lastReviewed`: the day a territory file was published is the
+  sitemap's date, but a record can change through news held in another file, and finding a source's quotations
+  again is not a review of the whole record. The data files call that day `published` and give each source's own
+  dates.
 - The open data is one JSON file per country and one for the European Union, a manifest, and a page, `/data/`,
-  that describes them as a `Dataset`. `src/lib/open-data.ts` writes the files and the page lists them, so the
-  page cannot offer a file the build did not write. The files hold each record as the corpus holds it, with the
-  address of its page and its sources with the dates they were read and checked.
+  that describes them as a `Dataset` in the languages of its records. `src/lib/open-data.ts` writes the files and
+  the page lists them, so the page cannot offer a file the build did not write. Which fields of a record are
+  published is a list, `src/lib/open-data-record.ts`: a field the schema gains is not published until somebody
+  adds it, and a test fails until it is either published or withheld with its reason. Each file states its
+  version and that a status is what its source said on the day it was read.
 - They hold no quotation: those are other people's words, shown beside their source on the record's page. They
   write no absent field as `null`, `false` or an empty list.
 - `llms.txt` stays, because it costs nothing and is generated from the corpus, and now names the data. No
@@ -43,8 +46,8 @@ the first?
 
 ## What it costs
 
-Each build writes about 14 more files. A new field in the schema reaches the data files without anybody
-choosing it, so a field that must not be published needs to be removed in `open-data.ts`.
+Each build writes about 14 more files. Adding a field to the schema needs one more decision, in
+`open-data-record.ts`, before the checks pass.
 
 ## What would overturn it
 

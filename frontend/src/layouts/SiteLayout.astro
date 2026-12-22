@@ -39,12 +39,11 @@ type Props = {
   /** Only these documents have language versions; country directories describe different things. */
   documentKind?: "about" | "history";
   /**
-   * What the page states about its own freshness and evidence, only ever dates and sources the corpus gives
-   * (decisions/053: a date is one somebody stated, never the day of a build). `dateModified` is the day the
-   * territory file was published, the same day the sitemap gives; `lastReviewed` is the latest day a source's
-   * quotes were found again on the live page; `citation` is the sources the page shows.
+   * The sources the page shows, named in its structured data. The page states no date of modification or
+   * review: the day a territory file was published is the sitemap's date, but a record can change through
+   * news held in another file, so it is not the day this page last changed (decisions/056).
    */
-  evidence?: { dateModified: string; lastReviewed?: string; citation?: { title: string; url: string }[] };
+  citation?: { title: string; url: string }[];
 };
 
 const {
@@ -56,7 +55,7 @@ const {
   noindex = false,
   canonical: hasAddress = true,
   documentKind,
-  evidence,
+  citation,
 } = Astro.props;
 const here = new URL(Astro.url.pathname, Astro.site).href;
 const socialCard = new URL("/social-card.png", Astro.site).href;
@@ -115,13 +114,7 @@ const webPage =
         "@id": canonical,
         inLanguage: language,
         isPartOf: { "@type": "WebSite", name: siteName, url: new URL("/", Astro.site).href },
-        ...(evidence && {
-          dateModified: evidence.dateModified,
-          ...(evidence.lastReviewed && { lastReviewed: evidence.lastReviewed }),
-          ...(evidence.citation?.length && {
-            citation: evidence.citation.map(({ title, url }) => ({ "@type": "WebPage", name: title, url })),
-          }),
-        }),
+        ...(citation?.length && { citation: citation.map(({ title, url }) => ({ "@type": "WebPage", name: title, url })) }),
       }).replaceAll("<", "\\u003c")
     : undefined;
 ---

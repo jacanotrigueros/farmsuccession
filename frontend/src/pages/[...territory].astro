@@ -341,7 +341,6 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
   current={pageOf(territory.layer)}
   search={!isCountry && !isEurope ? searchPath("/", country || undefined) + pinnedQuery : undefined}
   noindex={!indexed}
-  evidence={{ dateModified: territory.data.published }}
 >
   <PageHeader
     crumbs={
