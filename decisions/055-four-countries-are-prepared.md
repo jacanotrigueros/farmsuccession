@@ -5,10 +5,10 @@ research briefs of four countries, ahead of their research passes. No route, pag
 or selector changes: under decision 050 a country reaches the public build only
 when its own layers record a resource.
 
-- **Ireland** is one documentary unit. The plan, the paying department and the tax
-  reliefs are national, and local services are recorded nationally with the area
-  they serve. Recurring local resources would reopen the choice (counties or
-  Teagasc advisory regions).
+- **Ireland** uses its 26 counties. It was first prepared as one unit, because the
+  plan, the paying department and the tax reliefs are national; it was divided on
+  2026-12-16 so a reader can look for their county. National schemes stay in the
+  national layer.
 - **Lithuania** uses the five land-administration areas of the National Land
   Service.
 - **Bulgaria** uses the 28 oblasti, keeping Sofia city and Sofia province apart.
