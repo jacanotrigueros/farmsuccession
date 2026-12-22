@@ -96,9 +96,16 @@ are in, see how many records fall in the quick pile, and decide then.
    `research/findings-2027.md` regenerated.
 4. **Until 2027 is published,** corrections go into 2026 in place, as they do now.
 5. **Publication day:** in one change, list 2026 in `frontend/archives.json` with the last release tag that published
-   it and set `data/current-edition.json` to 2027; the gate refuses either alone. Then release;
+   it and set `data/current-edition.json` to 2027, and make `CITATION.md` cite 2027; the gate refuses any of the three
+   alone. Then release;
    `npm run checksums:edition -- 2027` and the new revision in `CITATION.md`; `npm run diff -- 2026 2027` read before
    the changelog is written.
+
+Rehearsed end to end on a copy with a stand-in 2027 for all 320 territories (the 2026 files with new dates, not
+researched) and the clock set to January 2027: validation, `check:territory`, `report`, `diff`, `readiness`, the site
+build and the archive build all ran, the site published 2027 at its addresses and froze 2026 under `/2026/`. The two
+things it caught are now checked by the gate: an older edition missing from the archives, and `CITATION.md` naming a
+different edition from the one published.
 
 ## Decisions for the founder
 

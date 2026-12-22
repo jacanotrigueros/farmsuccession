@@ -6,6 +6,7 @@ import { test } from "node:test";
 
 import {
   type CurrentEditionFacts,
+  citedEdition,
   currentEditionProblems,
   currentEditionProblemsOfRepository,
   readArchivedEditions,
@@ -17,6 +18,7 @@ const facts = (overrides: Partial<CurrentEditionFacts> = {}): CurrentEditionFact
   held: ["2026"],
   hasEuropeanFile: true,
   archived: [],
+  cited: "2026",
   ...overrides,
 });
 
@@ -48,7 +50,7 @@ test("an edition without its European file cannot be the one published", () => {
 });
 
 test("moving the current edition forward requires the one it replaces to be archived first", () => {
-  const moved = facts({ declared: "2027", held: ["2026", "2027"] });
+  const moved = facts({ declared: "2027", held: ["2026", "2027"], cited: "2027" });
   assert.match(
     currentEditionProblems(moved).join("\n"),
     /2026 is older than the current edition 2027 and is not listed in frontend\/archives\.json/u,
@@ -81,4 +83,19 @@ test("the list of archives is read exactly, or refused", () => {
   assert.deepEqual(readArchivedEditions(fileWith('{"archives":[{"edition":"2026","tag":"v2.16.0"}]}')), ["2026"]);
   assert.throws(() => readArchivedEditions(fileWith('{"archives":[{"tag":"v1.0.0"}]}')), /no edition/u);
   assert.throws(() => readArchivedEditions(fileWith("{}")), /"archives" list/u);
+});
+
+test("the citation page has to name the edition the site publishes", () => {
+  // The day 2027 is published, a CITATION.md that still says 2026 would send readers to the old data.
+  const problems = currentEditionProblems(facts({ declared: "2027", held: ["2026", "2027"], archived: ["2026"], cited: "2026" }));
+  assert.equal(problems.length, 1);
+  assert.match(problems[0] ?? "", /CITATION\.md.*2026.*publishes 2027/u);
+  assert.equal(currentEditionProblems(facts({ cited: null })).length, 1);
+  assert.deepEqual(currentEditionProblems(facts({ declared: "2027", held: ["2026", "2027"], archived: ["2026"], cited: "2027" })), []);
+});
+
+test("the edition to cite is read from the title of CITATION.md", () => {
+  assert.equal(citedEdition("# Cite the 2027 edition\n\nbody"), "2027");
+  assert.equal(citedEdition("# How to cite\n"), null);
+  assert.equal(citedEdition("text\n## Cite the 2027 edition\n"), null);
 });

@@ -17,6 +17,7 @@ import { ROOT } from "./paths.ts";
 
 export const CURRENT_EDITION_PATH = path.join(ROOT, "data", "current-edition.json");
 export const ARCHIVES_PATH = path.join(ROOT, "frontend", "archives.json");
+const CITATION_PATH = path.join(ROOT, "CITATION.md");
 
 const YEAR = /^[0-9]{4}$/u;
 
@@ -62,6 +63,8 @@ export type CurrentEditionFacts = {
   hasEuropeanFile: boolean;
   /** The editions `frontend/archives.json` freezes. */
   archived: readonly string[];
+  /** The edition `CITATION.md` tells a reader to cite, or null when its title does not say one. */
+  cited: string | null;
 };
 
 /**
@@ -70,7 +73,7 @@ export type CurrentEditionFacts = {
  * not show it, and the gate still checks every file of it like any other.
  */
 export function currentEditionProblems(facts: CurrentEditionFacts): string[] {
-  const { declared, held, hasEuropeanFile, archived } = facts;
+  const { declared, held, hasEuropeanFile, archived, cited } = facts;
   if (!held.includes(declared)) {
     return [`data/current-edition.json declares ${declared} but data/editions/${declared} holds no file: the site would publish nothing`];
   }
@@ -95,7 +98,19 @@ export function currentEditionProblems(facts: CurrentEditionFacts): string[] {
         `an edition that is published, or still being prepared, is not an archive`,
     );
   }
+  if (cited !== declared) {
+    problems.push(
+      `CITATION.md tells readers to cite the ${cited ?? "(no edition named)"} edition but the site publishes ${declared}: ` +
+        `a citation that names another edition sends a reader to data the site no longer shows. ` +
+        `Rewrite it with the edition's commit when ${declared} is published (npm run checksums:edition -- ${declared})`,
+    );
+  }
   return problems;
+}
+
+/** The edition CITATION.md's title asks a reader to cite: `# Cite the <year> edition`. */
+export function citedEdition(markdown: string): string | null {
+  return /^# Cite the ([0-9]{4}) edition\s*$/mu.exec(markdown)?.[1] ?? null;
 }
 
 /** The problems of this repository, read from its own files. */
@@ -103,5 +118,6 @@ export function currentEditionProblemsOfRepository(editionsDir = EDITIONS_DIR): 
   const declared = readCurrentEdition();
   const held = [...new Set(listEditionFiles(editionsDir).map((file) => file.slice(0, 4)))].toSorted();
   const hasEuropeanFile = existsSync(path.join(editionsDir, declared, "eu.json"));
-  return currentEditionProblems({ declared, held, hasEuropeanFile, archived: readArchivedEditions() });
+  const cited = citedEdition(readFileSync(CITATION_PATH, "utf8"));
+  return currentEditionProblems({ declared, held, hasEuropeanFile, archived: readArchivedEditions(), cited });
 }
