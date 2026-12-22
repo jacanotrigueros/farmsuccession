@@ -49,7 +49,14 @@ export type Territory = { file: string; layer: Layer; data: EditionSnapshot };
 /** A resource as a reader meets it, which includes where it came from: its own territory, or one above. */
 export type ViewedResource = { resource: Resource; from: Territory; inherited: boolean };
 
-const loaded = loadSnapshots({});
+/**
+ * The edition the site publishes as current: the one `data/current-edition.json` declares, not the newest
+ * folder. It is also the only one loaded: an edition being prepared next to it is held by the gate like any
+ * other, but it neither slows this build nor can break it, and never reaches a reader.
+ */
+export const currentEdition: string = readCurrentEdition();
+
+const loaded = loadSnapshots({ edition: currentEdition });
 if (loaded.problems.length > 0) {
   const problems = loaded.problems.map(({ file, message }) => `${file} ${message}`).join("; ");
   throw new Error(`the site will not build over data the loader could not read: ${problems}`);
@@ -59,15 +66,7 @@ export const territories: Territories = loadTerritories();
 
 const all: Territory[] = publicSnapshots(loaded.snapshots).map(({ file, data }) => ({ file, layer: snapshotLayer(data), data }));
 
-/** The editions this repository holds, newest first, read from the paths rather than from a list. */
-export const editions: string[] = [...new Set(all.map(({ file }) => file.slice(0, 4)))].toSorted().toReversed();
-
-/**
- * The edition the site publishes as current: the one `data/current-edition.json` declares, not the newest
- * folder. An edition being prepared next to it is held by the gate like any other and never reaches a reader.
- */
-export const currentEdition: string = readCurrentEdition();
-if (!editions.includes(currentEdition)) {
+if (all.length === 0) {
   throw new Error(
     `data/current-edition.json declares ${currentEdition}, but no public file of that edition exists: the site would be empty`,
   );

@@ -2,16 +2,14 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
+import { readCurrentEdition } from "../../src/current-edition.ts";
 import { loadSnapshots } from "../../src/editions.ts";
 import { recordSlug } from "../public/search-scope.js";
 
 test("a national record that applies a European measure is named once on that measure's card on its country page", () => {
   const { snapshots, problems } = loadSnapshots({});
   assert.deepEqual(problems, []);
-  const current = snapshots
-    .map(({ data }) => data.edition)
-    .toSorted()
-    .at(-1);
+  const current = readCurrentEdition();
   for (const { data } of snapshots) {
     if (data.schemaId !== "country-snapshot") continue;
     const applied = new Map<string, string[]>();
