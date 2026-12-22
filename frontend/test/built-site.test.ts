@@ -182,6 +182,10 @@ test("every link inside the site reaches a page the build produced", () => {
       });
     })(PUBLIC),
   );
+  // The open data files are written by their own build step (scripts/export-data.ts), not by a page.
+  for (const name of readdirSync(path.join(DIST, "data"), { recursive: true, encoding: "utf8" })) {
+    if (name.endsWith(".json")) assets.add(`/data/${name.split(path.sep).join("/")}`);
+  }
   for (const { file, html } of pages) {
     for (const [, link] of html.matchAll(/<a\b[^>]*\bhref\s*=\s*["'](\/[^"'#]*)/giu)) {
       // A query narrows what a page shows; it does not name a different page.
