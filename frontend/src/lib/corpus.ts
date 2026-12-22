@@ -32,6 +32,7 @@ const fromRepository = <T>(file: string): Promise<T> =>
   import(/* @vite-ignore */ pathToFileURL(path.join(__REPOSITORY_ROOT__, file)).href) as Promise<T>;
 
 const { loadSnapshots } = await fromRepository<typeof import("../../../src/editions.ts")>("src/editions.ts");
+const { readCurrentEdition } = await fromRepository<typeof import("../../../src/current-edition.ts")>("src/current-edition.ts");
 const { loadTerritories } = await fromRepository<typeof import("../../../src/territories.ts")>("src/territories.ts");
 const {
   ancestorLayers,
@@ -61,8 +62,16 @@ const all: Territory[] = publicSnapshots(loaded.snapshots).map(({ file, data }) 
 /** The editions this repository holds, newest first, read from the paths rather than from a list. */
 export const editions: string[] = [...new Set(all.map(({ file }) => file.slice(0, 4)))].toSorted().toReversed();
 
-/** The edition the site publishes as current, which is simply the newest one there is. */
-export const currentEdition: string = editions[0] ?? "";
+/**
+ * The edition the site publishes as current: the one `data/current-edition.json` declares, not the newest
+ * folder. An edition being prepared next to it is held by the gate like any other and never reaches a reader.
+ */
+export const currentEdition: string = readCurrentEdition();
+if (!editions.includes(currentEdition)) {
+  throw new Error(
+    `data/current-edition.json declares ${currentEdition}, but no public file of that edition exists: the site would be empty`,
+  );
+}
 
 export const territoriesOf = (edition = currentEdition): Territory[] => all.filter(({ file }) => file.startsWith(`${edition}/`));
 

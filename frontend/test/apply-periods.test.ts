@@ -5,6 +5,7 @@ import { test } from "node:test";
 
 import { decodeHTML } from "entities";
 
+import { readCurrentEdition } from "../../src/current-edition.ts";
 import type { Call, Resource } from "../../src/types/edition.ts";
 import { APPLY_RANK, applyKey } from "../public/apply.js";
 import { recordSlug } from "../public/search-scope.js";
@@ -14,8 +15,7 @@ import { words } from "../src/lib/words.ts";
 const ROOT = path.join(import.meta.dirname, "..", "..");
 const DIST = path.join(ROOT, "frontend", "dist");
 const EDITIONS = path.join(ROOT, "data", "editions");
-const edition = readdirSync(EDITIONS).toSorted().at(-1);
-assert.ok(edition, "no edition to check application answers against");
+const edition = readCurrentEdition();
 
 type Snapshot = { country?: string; metadata: { language: string }; resources: Resource[] };
 function snapshots(dir: string): Snapshot[] {

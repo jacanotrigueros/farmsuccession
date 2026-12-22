@@ -13,6 +13,7 @@
  * It says how many files it checked, so a run over nothing cannot read as a clean run.
  */
 import { checkBrief, listBriefFiles, loadBriefs, RESEARCH_DIR } from "./briefs.ts";
+import { currentEditionProblemsOfRepository } from "./current-edition.ts";
 import { continuityWarnings, diffEditions } from "./diff.ts";
 import { editionOf, EDITIONS_DIR, listEditionFiles, loadSnapshots, type LoadedSnapshot } from "./editions.ts";
 import { damageInFile, damageInTree, type JsonDamage } from "./json-damage.ts";
@@ -131,6 +132,10 @@ if (isEntryPoint(import.meta.url)) {
   runMain(() => {
     const edition = process.argv[2];
     const result = validateEditions({ edition });
+    // What the site would publish is a property of the repository, not of one edition's files, so it is
+    // checked on every run and not only when no edition was asked for.
+    const publication = currentEditionProblemsOfRepository().map((message) => ({ file: "data/current-edition.json", message }));
+    result.errors.push(...publication);
     for (const review of result.reviews) console.log(`review   ${review.file}: ${review.message}`);
     for (const warning of result.warnings) console.warn(`warning  ${warning.file}: ${warning.message}`);
     for (const error of result.errors) console.error(`error    ${error.file}: ${error.message}`);
