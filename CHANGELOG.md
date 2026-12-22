@@ -10,7 +10,7 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
-## Unreleased
+## 2.17.0 — 2026-12-22
 
 - Let readers leave an optional contact email on the shared report form so that the maintainer can reply or ask for clarification.
 - Search: a country's name, in any of the site's languages, now finds that country's records ("Spain", "Spanien").
