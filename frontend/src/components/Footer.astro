@@ -92,6 +92,12 @@ const aboutPath = country ? `/${country.toLowerCase()}/${text.aboutSlug}/` : `/$
       <a class="inline-flex min-h-(--spacing-target) items-center underline" href={`${aboutPath}#privacy`}>
         {text.privacyTitle}
       </a>
+      {/* The open data page is written in English only, so the link says so instead of passing English off
+          as this page's language. Without a link from the pages, a reader who did not know the files existed
+          could only find them through llms.txt or the sitemap. */}
+      <a class="inline-flex min-h-(--spacing-target) items-center underline" href="/data/" lang="en">
+        Open data (JSON)
+      </a>
       {/* The header is not fixed, and the place selector and search live there, so a long page offers the way back. */}
       <a class="inline-flex min-h-(--spacing-target) items-center underline" href="#top">
         {text.backToTop}
