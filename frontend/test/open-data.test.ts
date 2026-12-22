@@ -58,6 +58,36 @@ test("every field of a resource is either exported or withheld, and never both",
   assert.equal(new Set(decided).size, decided.length, "a field is both exported and withheld, or listed twice");
 });
 
+/**
+ * The fields of the objects nested inside a resource that the open data has decided to publish. A nested object
+ * is copied whole, so a field the schema adds to one of them would reach the files the day it is added unless
+ * this list says so: the same decision `EXPORTED_FIELDS` forces for a resource's own fields. `source` is not
+ * here because the export builds it field by field (it holds the quotations, which stay on the page).
+ */
+const NESTED_FIELDS_DECIDED: Record<string, string[]> = {
+  scope: ["level", "area"],
+  call: ["name", "state", "opens", "closes", "sourceUrl"],
+  metric: ["measure", "label", "value", "unit", "asOf", "sourceUrl"],
+  contactPoint: ["channel", "label", "value", "sourceUrl", "areas"],
+  notPublished: ["question", "sourceUrl"],
+  legalAct: ["title", "provisions", "sourceUrl", "actUrl"],
+  implementation: ["resourceId", "named", "sourceUrl"],
+  interventionCode: ["code", "sourceUrl"],
+};
+
+test("a field added inside a nested object is not published until somebody decides it", () => {
+  const schema = JSON.parse(readFileSync(SCHEMA, "utf8")) as { $defs: Record<string, { properties?: Record<string, unknown> }> };
+  for (const [name, decided] of Object.entries(NESTED_FIELDS_DECIDED)) {
+    const inSchema = Object.keys(schema.$defs[name]?.properties ?? {});
+    assert.ok(inSchema.length > 0, `${name}: no field was read from the schema: this check would pass without checking anything`);
+    assert.deepEqual(
+      inSchema.toSorted(),
+      decided.toSorted(),
+      `the schema's ${name} no longer has the fields the open data decided to publish: decide the change in NESTED_FIELDS_DECIDED in test/open-data.test.ts`,
+    );
+  }
+});
+
 test("a field nobody decided on is not exported", () => {
   const resource = {
     id: "x-record",
@@ -103,6 +133,24 @@ test("every exported field and source says what the corpus says", () => {
       Object.keys(record).filter((key) => !allowed.has(key)),
       [],
       `${record.id}: carries a field nobody decided to publish`,
+    );
+  }
+});
+
+test("a record's language and territory are the ones its page is written in and sits under", () => {
+  for (const record of exported) {
+    const html = pageOf(record.url);
+    assert.match(
+      html,
+      new RegExp(`<html[^>]*\\slang="${record.language}"`, "u"),
+      `${record.id}: its page is not written in ${record.language}`,
+    );
+    const path = record.url.replace(SITE, "");
+    // The European layer's records live under /resources/; a country's, and its regions', under the country.
+    const prefix = record.territory === "eu" ? "/resources/" : `/${record.territory.split("/")[0]}/`;
+    assert.ok(
+      path.startsWith(prefix),
+      `${record.id}: ${record.url} is not under ${prefix}, where territory ${record.territory} puts its records`,
     );
   }
 });
