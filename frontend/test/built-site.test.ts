@@ -5,6 +5,7 @@ import { test } from "node:test";
 
 import { decodeHTML } from "entities";
 
+import { readCurrentEdition } from "../../src/current-edition.ts";
 import { reportEndpoint } from "../reporting.config.mjs";
 import { goatCounterEndpoint } from "../goatcounter.config.mjs";
 import { recordSlug, regionSlug, searchPath, SEARCH_SLUGS } from "../public/search-scope.js";
@@ -305,9 +306,7 @@ test("the 2014-2016 history stays reachable from each project page", () => {
  * every quote was found again on the official page.
  */
 test("a record shows its plan code and the act it rests on, labelled in the page's language", () => {
-  const editions = readdirSync(path.join(REPOSITORY, "data", "editions"))
-    .toSorted()
-    .toReversed();
+  const editions = [readCurrentEdition()];
   const files = readdirSync(path.join(REPOSITORY, "data", "editions", editions[0]!), { recursive: true, encoding: "utf8" })
     .filter((file) => file.endsWith(".json"))
     .map(
@@ -340,9 +339,7 @@ test("a record shows its plan code and the act it rests on, labelled in the page
 });
 
 test("a measure and the records that apply it link to each other, so neither page stands alone", () => {
-  const editions = readdirSync(path.join(REPOSITORY, "data", "editions"))
-    .toSorted()
-    .toReversed();
+  const editions = [readCurrentEdition()];
   const links = readdirSync(path.join(REPOSITORY, "data", "editions", editions[0]!), { recursive: true, encoding: "utf8" })
     .filter((file) => file.endsWith(".json"))
     .flatMap((file) => {
@@ -366,9 +363,7 @@ test("a measure and the records that apply it link to each other, so neither pag
 });
 
 test("a record says when each source was verified, and never that it awaits review", () => {
-  const editions = readdirSync(path.join(REPOSITORY, "data", "editions"))
-    .toSorted()
-    .toReversed();
+  const editions = [readCurrentEdition()];
   const edition = editions[0];
   assert.ok(edition, "no edition to render");
   for (const { file, html } of pages) {
