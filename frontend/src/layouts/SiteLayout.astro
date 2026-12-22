@@ -38,9 +38,26 @@ type Props = {
   canonical?: false;
   /** Only these documents have language versions; country directories describe different things. */
   documentKind?: "about" | "history";
+  /**
+   * What the page states about its own freshness and evidence, only ever dates and sources the corpus gives
+   * (decisions/053: a date is one somebody stated, never the day of a build). `dateModified` is the day the
+   * territory file was published, the same day the sitemap gives; `lastReviewed` is the latest day a source's
+   * quotes were found again on the live page; `citation` is the sources the page shows.
+   */
+  evidence?: { dateModified: string; lastReviewed?: string; citation?: { title: string; url: string }[] };
 };
 
-const { title, description, language, current, search, noindex = false, canonical: hasAddress = true, documentKind } = Astro.props;
+const {
+  title,
+  description,
+  language,
+  current,
+  search,
+  noindex = false,
+  canonical: hasAddress = true,
+  documentKind,
+  evidence,
+} = Astro.props;
 const here = new URL(Astro.url.pathname, Astro.site).href;
 const socialCard = new URL("/social-card.png", Astro.site).href;
 const europe = documentKind ? euTerritory() : undefined;
@@ -95,8 +112,16 @@ const webPage =
         isAccessibleForFree: true,
         description,
         url: canonical,
+        "@id": canonical,
         inLanguage: language,
         isPartOf: { "@type": "WebSite", name: siteName, url: new URL("/", Astro.site).href },
+        ...(evidence && {
+          dateModified: evidence.dateModified,
+          ...(evidence.lastReviewed && { lastReviewed: evidence.lastReviewed }),
+          ...(evidence.citation?.length && {
+            citation: evidence.citation.map(({ title, url }) => ({ "@type": "WebPage", name: title, url })),
+          }),
+        }),
       }).replaceAll("<", "\\u003c")
     : undefined;
 ---
