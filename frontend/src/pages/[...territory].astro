@@ -365,21 +365,13 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
     {
       // The header's actions share one row that wraps, with a fixed gap: two buttons side by side read as one
       // when they touch.
-      // Every country shows the same actions in the same order: choosing a territory, then its national
-      // first-establishment aid where it has one. The search below is the page's one primary action; a green
-      // button here led to the territories in six countries and to national aid in six others.
-      isCountry && (children.length > 0 || showsNationalInstall) && (
+      // The search below is the page's one primary action. The territories have their own entry in the strip, so no
+      // button here claims to choose one: nothing is chosen or remembered. National first-establishment aid keeps its shortcut.
+      isCountry && showsNationalInstall && (
         <div class="header-actions mt-4 flex flex-wrap items-center gap-3">
-          {children.length > 0 && (
-            <a href="#territories" class="btn btn-quiet">
-              {text.chooseTerritory}
-            </a>
-          )}
-          {showsNationalInstall && (
-            <a href="#own" class="btn btn-quiet">
-              {text.installNationalShortcut}
-            </a>
-          )}
+          <a href="#own" class="btn btn-quiet">
+            {text.installNationalShortcut}
+          </a>
         </div>
       )
     }

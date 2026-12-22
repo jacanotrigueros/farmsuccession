@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { readCurrentEdition } from "../../src/current-edition.ts";
 import { loadSnapshots } from "../../src/editions.ts";
 import { snapshotLayer } from "../../src/layers.ts";
 import { loadTerritories } from "../../src/territories.ts";
@@ -67,10 +68,7 @@ test("Hungarian aliases apply to the three Romanian leaves without changing the 
 
 test("prepared countries stay out of public routes, selectors and search filters", () => {
   const { snapshots } = loadSnapshots({});
-  const current = snapshots
-    .map(({ data }) => data.edition)
-    .toSorted()
-    .at(-1);
+  const current = readCurrentEdition();
   const thisYear = snapshots.filter(({ data }) => data.edition === current);
   const withLocalResources = new Set(
     thisYear.flatMap(({ data }) => (data.schemaId !== "eu-snapshot" && data.resources.length > 0 ? [data.country] : [])),

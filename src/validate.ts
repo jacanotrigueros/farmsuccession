@@ -13,6 +13,7 @@
  * It says how many files it checked, so a run over nothing cannot read as a clean run.
  */
 import { checkBrief, listBriefFiles, loadBriefs, RESEARCH_DIR } from "./briefs.ts";
+import { currentEditionProblemsOfRepository } from "./current-edition.ts";
 import { continuityWarnings, diffEditions } from "./diff.ts";
 import { editionOf, EDITIONS_DIR, listEditionFiles, loadSnapshots, type LoadedSnapshot } from "./editions.ts";
 import { damageInFile, damageInTree, type JsonDamage } from "./json-damage.ts";
@@ -102,10 +103,14 @@ export function validateEditions(
     reviews.push(...report.reviews);
 
     // What a reader of two editions can no longer follow. A warning, because only a person can say
-    // whether a record ended or was renamed by mistake.
+    // whether a record ended or was renamed by mistake. It is judged only where the newer edition has
+    // written the territory: one it has not reached yet is work to do (`npm run readiness`), and judging
+    // it would bury every real warning of an edition being prepared under hundreds of unwritten records.
     const earlier = years[position - 1];
     if (earlier !== undefined) {
-      warnings.push(...continuityWarnings(diffEditions(earlier, byEdition.get(earlier) ?? [], year, group)));
+      const written = new Set(group.map(({ file }) => file.slice(year.length)));
+      const compared = (byEdition.get(earlier) ?? []).filter(({ file }) => written.has(file.slice(earlier.length)));
+      warnings.push(...continuityWarnings(diffEditions(earlier, compared, year, group)));
     }
   }
 
@@ -131,6 +136,10 @@ if (isEntryPoint(import.meta.url)) {
   runMain(() => {
     const edition = process.argv[2];
     const result = validateEditions({ edition });
+    // What the site would publish is a property of the repository, not of one edition's files, so it is
+    // checked on every run and not only when no edition was asked for.
+    const publication = currentEditionProblemsOfRepository().map((message) => ({ file: "data/current-edition.json", message }));
+    result.errors.push(...publication);
     for (const review of result.reviews) console.log(`review   ${review.file}: ${review.message}`);
     for (const warning of result.warnings) console.warn(`warning  ${warning.file}: ${warning.message}`);
     for (const error of result.errors) console.error(`error    ${error.file}: ${error.message}`);

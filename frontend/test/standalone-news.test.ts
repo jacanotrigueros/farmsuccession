@@ -5,6 +5,7 @@ import { test } from "node:test";
 
 import { decodeHTML } from "entities";
 
+import { readCurrentEdition } from "../../src/current-edition.ts";
 import type { EditionSnapshot } from "../../src/types/edition.ts";
 import { regionSlug } from "../public/search-scope.js";
 import { dateIn } from "../src/lib/language.ts";
@@ -12,8 +13,7 @@ import { dateIn } from "../src/lib/language.ts";
 const ROOT = path.join(import.meta.dirname, "..", "..");
 const DIST = path.join(ROOT, "frontend", "dist");
 const editions = path.join(ROOT, "data", "editions");
-const edition = readdirSync(editions).toSorted().at(-1);
-assert.ok(edition, "no edition: a news check over nothing would prove nothing");
+const edition = readCurrentEdition();
 function read(dir: string): EditionSnapshot[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const file = path.join(dir, entry.name);

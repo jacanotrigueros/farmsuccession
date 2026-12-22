@@ -26,6 +26,29 @@ const NEAREST_FIRST = ["REGION", "HUB", "COUNTRY", "EU"];
 const wordsIn = (text) => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
 const foldedWords = (text) => wordsIn(text.normalize("NFD").replace(/\p{M}/gu, ""));
 
+// The index can glue the end of one element to the start of the next, as in "accesoDe".
+const JOINED = /([\p{Ll}\p{N}])(\p{Lu})/gu;
+
+/**
+ * Whether a matched token holds only a leftover of what was typed. When a bundle does not hold a word,
+ * Pagefind shortens it until something matches, so "Denmark" finds the Swedish "den" and an invented word
+ * finds real records. A stem or a plural shares most of its beginning with what was typed; a leftover shares
+ * a little of it. The parts of a token are judged together, because Pagefind joins "word.De" into one. A
+ * token that shares nothing was matched some other way and is left alone.
+ */
+function isLeftover(parts, wanted) {
+  let little = false;
+  for (const found of parts) {
+    for (const typed of wanted) {
+      let shared = 0;
+      while (shared < typed.length && typed[shared] === found[shared]) shared += 1;
+      if (shared >= (typed.length <= 4 ? Math.min(3, typed.length) : Math.max(4, Math.floor(typed.length * 0.6)))) return false;
+      little ||= shared > 0;
+    }
+  }
+  return little;
+}
+
 /**
  * Pagefind's prefix fallback can match an untyped initial, such as "N." for "Niederlassungsprämie".
  * Check each hit's matched positions in its original fragment. Keep stemmed words and typed initials.
@@ -41,7 +64,15 @@ async function documentedResults(term, results, openOn) {
       results.slice(start, start + batchSize).map(async (hit) => {
         const { raw_content: content, filters, meta } = await hit.data();
         const indexed = content.includes("\u200B") ? content.split("\u200B") : content.split(/\s+/u);
-        const matchesTerm = !term || hit.words.some((at) => wordsIn(indexed[at] ?? "").some((word) => word.length > 1 || typed.has(word)));
+        const matchesTerm =
+          !term ||
+          hit.words.some((at) => {
+            const token = indexed[at] ?? "";
+            return (
+              wordsIn(token).some((word) => word.length > 1 || typed.has(word)) &&
+              !isLeftover(foldedWords(token.replace(JOINED, "$1 $2")), [...queryWords])
+            );
+          });
         const matchesPeriod = !openOn || rankedPeriods(JSON.parse(meta?.periods ?? "[]"), openOn).some(({ key }) => key === "openByDates");
         const hasMatch = matchesTerm && matchesPeriod;
         const wordsInRecord = hasMatch && queryWords.size > 1 ? new Set(foldedWords(content)) : null;

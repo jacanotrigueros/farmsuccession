@@ -16,7 +16,7 @@ published as **yearly editions** of JSON files per EU / country / region.
 | Path         | Purpose                                                                        |
 | ------------ | ------------------------------------------------------------------------------ |
 | `schema/`    | JSON Schemas (Draft 2020-12): the single source of truth for data shapes       |
-| `data/`      | The territory catalogue and the yearly editions                                |
+| `data/`      | The territory catalogue, the yearly editions and the one the site publishes    |
 | `research/`  | One research brief per territory, and the generated account of what each found |
 | `decisions/` | Why each rule is the way it is, and the evidence that decided it               |
 | `prompts/`   | The standard research process, used by any assistant or person                 |
@@ -198,6 +198,7 @@ npm run report         # rewrite research/findings-<year>.md; --check fails if o
 npm run prompt -- <year> eu | <iso> | <iso>/<region or hub> [--compact]
 npm run ingest -- <saved answer.md>
 npm run diff -- <from year> <to year>
+npm run readiness -- <year>   # what a new edition still has to re-read, per territory (docs/edition-2027.md)
 npm run --silent checksums:edition -- <year> # SHA-256 of exact JSON bytes, no network or writes
 npm run measure:recency  # what a rule about recency would move, from the committed runs only
 ```

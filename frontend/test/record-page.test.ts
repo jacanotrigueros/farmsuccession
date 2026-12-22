@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 
+import { readCurrentEdition } from "../../src/current-edition.ts";
 import { recordSlug } from "../public/search-scope.js";
 
 import { words } from "../src/lib/words.ts";
@@ -24,8 +25,7 @@ type Source = { url: string; title: string; consultedOn: string; quotes: string[
 type Resource = { id: string; name: string; sources: Source[]; calls?: unknown[] };
 type Snapshot = { schemaId: string; country?: string; region?: string; hub?: string; resources: Resource[] };
 
-const edition = readdirSync(EDITIONS).toSorted().toReversed()[0];
-assert.ok(edition, "no edition to render");
+const edition = readCurrentEdition();
 
 function snapshots(dir: string): Snapshot[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

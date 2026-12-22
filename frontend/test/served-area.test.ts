@@ -5,6 +5,7 @@ import { test } from "node:test";
 
 import { decodeHTML } from "entities";
 
+import { readCurrentEdition } from "../../src/current-edition.ts";
 import type { EditionSnapshot } from "../../src/types/edition.ts";
 import { resourcePlace } from "../public/resource-place.js";
 import { searchPath, recordSlug, regionSlug } from "../public/search-scope.js";
@@ -13,8 +14,7 @@ import { words } from "../src/lib/words.ts";
 const ROOT = path.join(import.meta.dirname, "..", "..");
 const DIST = path.join(ROOT, "frontend", "dist");
 const EDITIONS = path.join(ROOT, "data", "editions");
-const edition = readdirSync(EDITIONS).toSorted().at(-1);
-assert.ok(edition, "no edition: a served-area regression would prove nothing");
+const edition = readCurrentEdition();
 function read(dir: string): EditionSnapshot[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const file = path.join(dir, entry.name);
