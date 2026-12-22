@@ -15,6 +15,7 @@ after the version was closed and is not a part of it.
 - Let readers leave an optional contact email on the shared report form so that the maintainer can reply or ask for clarification.
 - Search: a country's name, in any of the site's languages, now finds that country's records ("Spain", "Spanien").
 - Search no longer returns records for a word that only shares its first letters with what they say.
+- Add three national records for taking over a farm in Spain, based on BOE texts read on 15 December 2026. They explain succession and lifetime assignment of rural leases, registration and prior authorisation for water concession transfers, and notification deadlines for changes to livestock holding records.
 
 ## 2.16.0 — 2026-12-22
 
