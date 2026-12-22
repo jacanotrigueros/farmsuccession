@@ -31,6 +31,13 @@ export const LANGUAGE_NAMES: Record<string, string> = {
   lt: "Lithuanian",
   bg: "Bulgarian",
   sl: "Slovenian",
+  et: "Estonian",
+  fi: "Finnish",
+  da: "Danish",
+  lv: "Latvian",
+  sv: "Swedish",
+  cs: "Czech",
+  sk: "Slovak",
 };
 
 /**
@@ -95,6 +102,27 @@ const OWN_ONLY: Record<string, ReadonlySet<string>> = {
   ),
   sl: words(
     "in ali pa ter da če ko kjer kako s z brez iz do na v za po pri med ne so je bo bodo lahko mora ki kateri katera katero ta te to ti tudi še že samo kot",
+  ),
+  et: words(
+    "ja ning või ega aga kuid ent sest et kui kuna kuigi ehk kas ka siis vaid ainult isegi ei jah on olen oled oleme olete olin olid oli olime olite olnud olema ole oleks oleksin oleksid pole polnud minu sinu tema meie teie nende ma sa ta me te nad mind sind teda meid teid neid mulle sulle talle meile teile neile see need seda kes mis mille kelle mida keda kus kuhu kust kuidas miks millal nii siin seal enne pärast kuni ilma üle all kaudu",
+  ),
+  fi: words(
+    "ja tai vai mutta että jotta koska kun jos vaikka sekä eli sillä kuin vaan joten silläkin kuitenkin myös vain jopa sekäkin eikä ei en et emme ette eivät ole on olen olet olemme olette ovat olla oli olin olit olimme olitte olivat olisi se sen sitä siinä siitä siihen ne niiden niitä tämä tämän tätä nämä nuo tuo joka mikä mitä missä mistä mihin kuka kenelle kenen minä sinä hän me te he itse kaikki jokin joku jokainen kanssa ilman ennen jälkeen mukaan varten kautta",
+  ),
+  da: words(
+    "og eller men at som der det den de en et jeg du han hun vi i dem os dig mig sig man min mit mine din dit dine sin sit sine hans hendes vores jeres deres er var være været bliver blev blive har havde have haft til fra af med for på om ved under over mellem gennem efter før hos mod uden inden blandt omkring bag siden indtil ifølge hvis når fordi mens da end så ikke også kun både enten hver hvad hvem hvor hvordan hvilken hvilket hvilke hvis",
+  ),
+  lv: words(
+    "un vai bet arī ar bez no uz pie pa par pēc pirms līdz starp caur pret zem virs ap aiz gar dēļ kopš labad ja jo ka lai kaut gan tā kā kad kur kamēr tiklīdz kas ko kam kāds kura kurš kuru kuri kuras es tu viņš viņa mēs jūs viņi viņas man tev mums jums viņiem viņām mans tavs mūsu jūsu viņu savs sevi sev šis šī tas tā tie tās šie šīs ir bija būs būtu būt esmu esi esam esat nav ne",
+  ),
+  sv: words(
+    "och att det som en ett i på av till för med om från utan över under mellan genom mot hos vid efter före inom utanför enligt är var vara varit vore blir blev bli blivit har hade ha jag du han hon den vi ni de dem man mig dig sig oss er min mitt mina din ditt dina vår vårt våra deras sin sitt sina inte ingen inget inga alla någon något några varje samma eller men samt än när där här då så hur vad vem",
+  ),
+  cs: words(
+    "a i ani ale avšak nebo či anebo že aby když pokud protože jelikož zda jestli než až jak jako tedy proto tak též také však v ve z ze s se k ke o u na do od po pod nad před za mezi přes pro bez při podle proti já ty on ona ono my vy oni ony nás vás nám vám mě mně tě sebe si svůj ten ta to tento který kdo co je jsou jsem jsi jsme jste byl byla bylo být",
+  ),
+  sk: words(
+    "a aj i ani ale no alebo či že aby keby ak keď kým hoci lebo pretože než ako bez do od k ku v vo na nad pod pred za z zo s so o u pri pre cez medzi po podľa ja ty on ona ono my vy oni ony sa si seba sebe svoj môj tvoj jeho jej náš váš ich kto čo ktorý aký ten tá to tí tie tento každý nie som si je sme ste sú bol bola bolo boli byť bude",
   ),
 };
 
