@@ -12,7 +12,29 @@ after the version was closed and is not a part of it.
 
 ## Unreleased
 
+- Let readers leave an optional contact email on the shared report form so that the maintainer can reply or ask for clarification.
+- Search: a country's name, in any of the site's languages, now finds that country's records ("Spain", "Spanien").
+- Search no longer returns records for a word that only shares its first letters with what they say.
 - Add three national records for taking over a farm in Spain, based on BOE texts read on 15 December 2026. They explain succession and lifetime assignment of rural leases, registration and prior authorisation for water concession transfers, and notification deadlines for changes to livestock holding records.
+
+## 2.16.0 — 2026-12-22
+
+- Cite the CSO classification for the 26 counties.
+- Harden weekly source watch reporting.
+- Divide Ireland into its 26 counties.
+- Add every European flag from flag-icons.
+- Write the source watch report in English.
+- Link the Irish measures to the European records.
+- Record the first Irish resources.
+- Give Ireland its flag and search words.
+- Prepare Ireland, Lithuania, Bulgaria and Slovenia.
+- Give Lithuanian, Bulgarian and Slovenian their formatting and language check.
+- Keep each page read so a retry does not start again.
+- Give a provisional notice on Monday for near deadlines.
+- Do not report a quote that differs only in its spaces.
+- Leave retired editions alone and use current action runtimes.
+- Report weekly what changed in the cited pages.
+- Add two beekeeping entry records for murcia and romania.
 
 ## 2.15.0 — 2026-12-15
 

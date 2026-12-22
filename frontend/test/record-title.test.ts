@@ -5,6 +5,7 @@ import { test } from "node:test";
 
 import { decodeHTML } from "entities";
 
+import { readCurrentEdition } from "../../src/current-edition.ts";
 import type { EditionSnapshot } from "../../src/types/edition.ts";
 import { recordSlug } from "../public/search-scope.js";
 import { namesPlace, SHORT_TITLE, shortTitleTail } from "../src/lib/place-name.ts";
@@ -31,8 +32,7 @@ function snapshots(dir: string): EditionSnapshot[] {
   });
 }
 const editions = path.join(ROOT, "data", "editions");
-const edition = readdirSync(editions).toSorted().at(-1);
-assert.ok(edition, "no edition: a record-title regression would prove nothing");
+const edition = readCurrentEdition();
 const entries = snapshots(path.join(editions, edition)).flatMap((snapshot) =>
   snapshot.resources.map((resource) => ({ snapshot, resource })),
 );

@@ -13,6 +13,7 @@
  * the full `checkedAt` is read rather than a history's `day` is that two readings of one page on one day
  * cannot be ordered by a date.
  */
+import { readCurrentEdition } from "../src/current-edition.ts";
 import { EDITIONS_DIR, loadSnapshots } from "../src/editions.ts";
 import { isEntryPoint, runMain } from "../src/paths.ts";
 import { collectSourceChecks } from "../src/sources/collect.ts";
@@ -35,7 +36,7 @@ export type RecencyMeasurement = {
 };
 
 export function recencyMeasurement(options: { checksDir?: string; editionsDir?: string; edition?: string } = {}): RecencyMeasurement {
-  const { checksDir = CHECKS_DIR, editionsDir = EDITIONS_DIR, edition = "2026" } = options;
+  const { checksDir = CHECKS_DIR, editionsDir = EDITIONS_DIR, edition = readCurrentEdition() } = options;
   const runs = readRuns(checksDir);
   if (runs.length === 0) throw new Error(`${checksDir}: no recorded runs, so there is nothing to measure`);
 
