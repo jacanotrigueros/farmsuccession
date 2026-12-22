@@ -4163,6 +4163,48 @@
           "parentHub": "ghawdex-u-kemmuna"
         }
       ]
+    },
+    "LU": {
+      "name": "Luxembourg",
+      "lang": "fr",
+      "locale": "fr-LU",
+      "hubLabel": "Services régionaux de l’ASTA",
+      "leafLevel": "service régional",
+      "leafLabel": "Services régionaux de l’ASTA",
+      "sources": [
+        {
+          "url": "https://ma.gouvernement.lu/en/administrations/asta.html",
+          "authority": "Ministère de l’Agriculture du Luxembourg",
+          "purpose": "deux services régionaux de l’Administration des services techniques de l’agriculture"
+        }
+      ],
+      "rationale": "La politique agricole est nationale. Les deux services régionaux de l’ASTA couvrent ensemble tout le pays.",
+      "hubs": [
+        {
+          "slug": "nord",
+          "name": "Nord",
+          "members": ["nord"]
+        },
+        {
+          "slug": "sud",
+          "name": "Sud",
+          "members": ["sud"]
+        }
+      ],
+      "regions": [
+        {
+          "slug": "nord",
+          "name": "Nord",
+          "inPhrase": "dans la zone du service régional Nord de l’ASTA",
+          "parentHub": "nord"
+        },
+        {
+          "slug": "sud",
+          "name": "Sud",
+          "inPhrase": "dans la zone du service régional Sud de l’ASTA",
+          "parentHub": "sud"
+        }
+      ]
     }
   }
 }

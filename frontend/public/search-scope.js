@@ -27,6 +27,7 @@ export const SEARCH_SLUGS = {
   EU: "search",
   ES: "buscar",
   FR: "rechercher",
+  LU: "rechercher",
   IT: "cerca",
   PT: "pesquisar",
   DE: "suchen",
@@ -54,6 +55,7 @@ export const SEARCH_SLUGS = {
 export const REGION_SLUGS = {
   ES: "regiones",
   FR: "regions",
+  LU: "regions",
   IT: "regioni",
   PT: "regioes",
   DE: "regionen",
@@ -82,6 +84,7 @@ export const regionSlug = (country) => REGION_SLUGS[country] ?? "regions";
 export const RECORD_SLUGS = {
   ES: "recursos",
   FR: "ressources",
+  LU: "ressources",
   IT: "risorse",
   PT: "recursos",
   DE: "angebote",
