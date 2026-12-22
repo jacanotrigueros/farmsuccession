@@ -13,6 +13,9 @@ const LOCALES = {
   pl: "pl-PL",
   hu: "hu-HU",
   hr: "hr-HR",
+  lt: "lt-LT",
+  bg: "bg-BG",
+  sl: "sl-SI",
 };
 
 /**

@@ -128,7 +128,9 @@ function territorySection(territory: Territory, expected: Map<string, string>): 
 
   if (data.resources.length === 0) {
     lines.push(
-      "Publishes nothing, which is a finding rather than a gap: the pass ran and found nothing a reader of this territory could use.",
+      data.coverage.status === "NOT_STARTED"
+        ? "Publishes nothing: no research pass has run for this territory in this edition."
+        : "Publishes nothing, which is a finding rather than a gap: the pass ran and found nothing a reader of this territory could use.",
       "",
     );
   } else {

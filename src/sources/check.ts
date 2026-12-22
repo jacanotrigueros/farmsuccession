@@ -72,7 +72,10 @@ export function evaluate(check: PlannedCheck, page: FetchedPage): CheckReport {
     return result("UNCHECKED", `HTTP ${page.httpStatus}: host refused an automated request`);
   }
   if (page.httpStatus >= 500) return result("UNCHECKED", `HTTP ${page.httpStatus}: server error`);
-  if (page.httpStatus >= 400) return result("FAIL", `HTTP ${page.httpStatus}`);
+  if (page.httpStatus === 404 || page.httpStatus === 410) return result("FAIL", `HTTP ${page.httpStatus}`);
+  if (page.httpStatus === 202 || page.httpStatus < 200 || page.httpStatus >= 300) {
+    return result("UNCHECKED", `HTTP ${page.httpStatus}: no readable source response`);
+  }
   if (!page.document) return result("UNCHECKED", page.error ?? `content type ${page.contentType ?? "unknown"} could not be read`);
   if (looksLikeSoftNotFound(page.document)) {
     return result("FAIL", `page answers ${page.httpStatus} but its title says it does not exist: "${page.document.title}"`);
@@ -124,32 +127,47 @@ export type RunOptions = {
  * Grouping by host is what makes that possible, and it is also why the reports are reordered at the
  * end: the answer belongs to the citation, not to the order the hosts happened to finish in.
  */
-export async function runChecks(checks: readonly PlannedCheck[], fetcher: Fetcher, options: RunOptions = {}): Promise<CheckReport[]> {
+export async function runByHost<T>(
+  tasks: readonly T[],
+  hostOf: (task: T) => string,
+  run: (task: T) => Promise<void>,
+  options: RunOptions = {},
+): Promise<void> {
   const sleep = options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
-  const byHost = new Map<string, PlannedCheck[]>();
-  for (const check of checks) {
-    const host = new URL(check.url).host;
+  const byHost = new Map<string, T[]>();
+  for (const task of tasks) {
+    const host = hostOf(task);
     const queue = byHost.get(host);
-    if (queue) queue.push(check);
-    else byHost.set(host, [check]);
+    if (queue) queue.push(task);
+    else byHost.set(host, [task]);
   }
   const queues = [...byHost.values()];
-  const reports = new Map<string, CheckReport>();
-
   const worker = async (): Promise<void> => {
     for (let queue = queues.shift(); queue; queue = queues.shift()) {
-      for (const [index, check] of queue.entries()) {
-        // Sequential on purpose: one request at a time per host is the politeness guarantee.
-        // oxlint-disable-next-line no-await-in-loop
+      for (const [index, task] of queue.entries()) {
+        // oxlint-disable-next-line no-await-in-loop -- pace requests to this host
         if (index > 0) await sleep(options.perHostDelayMs ?? 1_000);
-        // oxlint-disable-next-line no-await-in-loop
-        const report = evaluate(check, await fetchWithRetry(check.url, fetcher, sleep, options.retryDelayMs));
-        reports.set(check.url, report);
-        options.onReport?.(report);
+        // oxlint-disable-next-line no-await-in-loop -- one request at a time per host
+        await run(task);
       }
     }
   };
   await Promise.all(Array.from({ length: Math.min(options.concurrentHosts ?? 6, queues.length) }, worker));
+}
+
+export async function runChecks(checks: readonly PlannedCheck[], fetcher: Fetcher, options: RunOptions = {}): Promise<CheckReport[]> {
+  const sleep = options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+  const reports = new Map<string, CheckReport>();
+  await runByHost(
+    checks,
+    (check) => new URL(check.url).host,
+    async (check) => {
+      const report = evaluate(check, await fetchWithRetry(check.url, fetcher, sleep, options.retryDelayMs));
+      reports.set(check.url, report);
+      options.onReport?.(report);
+    },
+    { ...options, sleep },
+  );
 
   return checks.map((check) => {
     const report = reports.get(check.url);

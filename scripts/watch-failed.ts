@@ -1,0 +1,14 @@
+/**
+ * Says on the watch's issue that a run did not finish, so that silence never reads as "nothing changed".
+ * It imports nothing that needs installing, so it can report a failed installation too.
+ */
+import { findIssue, githubApi, publish, stateIn } from "../src/sources/watch-issue.ts";
+
+const { GITHUB_TOKEN: token, GITHUB_REPOSITORY: repository, GITHUB_REPOSITORY_OWNER: owner, RUN_URL: run } = process.env;
+if (!token || !repository) throw new Error("GITHUB_TOKEN and GITHUB_REPOSITORY are needed to report a failed run");
+
+const api = githubApi(repository, token);
+const issue = await findIssue(api);
+await publish(api, issue, await stateIn(api, issue), [
+  `@${owner ?? ""}\n\n⚠️ The source check **did not finish**: whether anything changed is unknown. Log: ${run ?? "in Actions"}. It can be run again from Actions → Source watch → Run workflow.`,
+]);

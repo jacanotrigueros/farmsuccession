@@ -10,10 +10,35 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.16.0 — 2026-12-22
+
+- Cite the CSO classification for the 26 counties.
+- Harden weekly source watch reporting.
+- Divide Ireland into its 26 counties.
+- Add every European flag from flag-icons.
+- Write the source watch report in English.
+- Link the Irish measures to the European records.
+- Record the first Irish resources.
+- Give Ireland its flag and search words.
+- Prepare Ireland, Lithuania, Bulgaria and Slovenia.
+- Give Lithuanian, Bulgarian and Slovenian their formatting and language check.
+- Keep each page read so a retry does not start again.
+- Give a provisional notice on Monday for near deadlines.
+- Do not report a quote that differs only in its spaces.
+- Leave retired editions alone and use current action runtimes.
+- Report weekly what changed in the cited pages.
+- Add two beekeeping entry records for murcia and romania.
+
 ## 2.15.0 — 2026-12-15
 
 The about pages say that the same method is applied to professional fishing and aquaculture in FisheriesSuccession, and
 link to it.
+
+- Re-read every cited page once a week in GitHub Actions and report on an issue what changed, what is new and
+  what has to be read by hand (`docs/source-watch.md`). A page nothing could read is never counted as verified.
+
+- Add two records on starting out in beekeeping, quoted from their sources on 15 December 2026: registering new
+  hives in the Region of Murcia and obtaining the apiary identification code in Romania.
 
 Nineteen records are brought back in line with their sources, read again on 15 December 2026.
 
@@ -30,7 +55,7 @@ Nineteen records are brought back in line with their sources, read again on 15 D
 - Poland: the KOWR schedules of six regional offices (Białystok, Bydgoszcz, Kielce, Rzeszów, Kraków, Olsztyn) are quoted from their December 2026 versions.
 - Guadeloupe: two records follow the plan version V7 of September 2026 and say that applications are taken continuously or, less often, through calls.
 - Illes Balears: the FOGAIBA portal record no longer shows a concrete open call for young farmers, only the menu entry for that line.
-- The directory still holds 733 records.
+- The directory holds 735 records.
 
 ## 2.14.0 — 2026-12-15
 

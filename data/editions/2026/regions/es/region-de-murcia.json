@@ -7,11 +7,11 @@
   "metaTitle": "Ayudas, formación y bancos de tierras en Murcia",
   "metaDescription": "Consulta la ayuda a la primera instalación de jóvenes, la formación de los CIFEA y las vías municipales para buscar tierras en la Región de Murcia.",
   "officialName": "Región de Murcia",
-  "published": "2026-11-27",
-  "summary": "La Región de Murcia mantiene ayudas a la creación de empresas agrarias por jóvenes, con una convocatoria 2026 ya cerrada, y dispone de formación agraria pública a través de los CIFEA. No se ha verificado un banco de tierras regional, pero siguen operativos bancos de tierras municipales en Murcia y Molina de Segura.",
+  "published": "2026-12-15",
+  "summary": "La Región de Murcia mantiene ayudas a la creación de empresas agrarias por jóvenes, con una convocatoria 2026 ya cerrada, y dispone de formación agraria pública a través de los CIFEA. No se ha verificado un banco de tierras regional, pero siguen operativos bancos de tierras municipales en Murcia y Molina de Segura. Quien empieza en la apicultura tiene el alta en el Registro de Explotaciones Apícolas.",
   "coverage": {
     "status": "PARTIAL",
-    "note": "Pasada regional 1.9.0 sobre incorporación, sucesión/cese, acceso a tierra, formación y asesoramiento. Se revalidó la convocatoria 2026 de primera instalación directamente en la sede CARM, los bancos municipales de Murcia y Molina de Segura y la red CIFEA. No se verificó una medida regional de sucesión/cese ni un servicio permanente de una organización agraria o cooperativa específicamente dedicado a incorporación o relevo.",
+    "note": "Pasada regional 1.9.0 sobre incorporación, sucesión/cese, acceso a tierra, formación y asesoramiento. Se revalidó la convocatoria 2026 de primera instalación directamente en la sede CARM, los bancos municipales de Murcia y Molina de Segura y la red CIFEA. No se verificó una medida regional de sucesión/cese ni un servicio permanente de una organización agraria o cooperativa específicamente dedicado a incorporación o relevo. El 15 de diciembre de 2026 se añadió el alta en el registro apícola; no hubo una pasada completa sobre apicultura.",
     "methods": [
       {
         "method": "OFFICIAL_PORTAL",
@@ -58,6 +58,13 @@
         "tool": "CHATGPT",
         "model": "GPT-5.6 Sol",
         "promptVersion": "1.9.0"
+      },
+      {
+        "id": "claude-bee-entry",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-5",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-15"
       }
     ]
   },
@@ -306,6 +313,52 @@
       ],
       "generatorId": "chatgpt-1",
       "accessCostType": "FREE"
+    },
+    {
+      "id": "murcia-registro-explotaciones-apicolas-alta",
+      "name": "Alta en el Registro de Explotaciones Apícolas de la Región de Murcia",
+      "metaTitle": "Alta de colmenas en el registro apícola de Murcia",
+      "metaDescription": "Cómo inscribir una nueva instalación de colmenas en el Registro de Explotaciones Apícolas de Murcia: requisitos, tasa y trámite 652 de la sede CARM.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Dirección General de Producción Agrícola, Ganadera y Pesquera de la Región de Murcia",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "El trámite 652 inscribe una nueva instalación de colmenas en el Registro de Explotaciones Apícolas. El mismo trámite recoge la ampliación, el cambio de orientación productiva, el cambio de titularidad y la baja.",
+      "whoCanUseIt": "Personas físicas o jurídicas residentes a efectos fiscales en la Región de Murcia que posean colmenas.",
+      "howToAccess": "La solicitud se presenta por vía electrónica o presencial y el plazo figura abierto de forma continua. Hay que abonar la tasa correspondiente, cuyo importe se consulta en el simulador de la sede. El plazo de resolución es de seis meses y el silencio es positivo.",
+      "accessUrl": "https://sede.carm.es/web/servlet/pagina?IDCONTENIDO=652&IDTIPO=240&RASTRO=c%24m40288",
+      "languages": ["es"],
+      "targetProfiles": ["NEW_ENTRANT"],
+      "notes": "La sede considera explotación apícola profesional la que tiene 150 colmenas o más y de autoconsumo la que no supera las 15, y fija distancias mínimas para los asentamientos.",
+      "notPublished": [
+        {
+          "question": "ACCESS_COST",
+          "sourceUrl": "https://sede.carm.es/web/servlet/pagina?IDCONTENIDO=652&IDTIPO=240&RASTRO=c%24m40288"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://sede.carm.es/web/servlet/pagina?IDCONTENIDO=652&IDTIPO=240&RASTRO=c%24m40288",
+          "title": "Registro de explotaciones apícolas: Inscripción, Ampliación, Cambio de orientación productiva, Cambio de titularidad y baja de una explotación (código 652)",
+          "consultedOn": "2026-12-15",
+          "quotes": [
+            "Las instalaciones de Colmenas.",
+            "La inscripción de una explotación apícola la puede realizar cualquier persona física o jurídica residente a efectos fiscales en la Comunidad Autónoma de Región de Murcia.",
+            "Requisitos para la inscripción de una nueva instalación en el registro de explotaciones apícolas:",
+            "Poseer Colmenas",
+            "El cambio de titularidad de las instalaciones de una explotación apícola.",
+            "Plazo de Presentación: Abierto",
+            "Cada una de las actuaciones administrativas excepto la de Baja requiere del abono de la tasa correspondiente, cuyo importe puede consultar en el simulador.",
+            "Plazo de resolución: 6 Mes/es",
+            "Por el interesado: Positivo",
+            "Tiene consideración de explotación apícola profesional cuando se contienen 150 colmenas o más.",
+            "Se considera Autoconsumo cuando la obtención de productos de las colmenas con destino exclusivo al consumo familiar: No pudiendo superarse las 15 colmenas."
+          ]
+        }
+      ]
     }
   ],
   "news": [
