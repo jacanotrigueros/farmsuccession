@@ -1,0 +1,213 @@
+---
+/**
+ * Two ways of leaving a farm, side by side, for one country: what its official texts say about each.
+ *
+ * One component for every country: it renders whatever comparison the data holds, in the words of that
+ * comparison's language. Nothing on it is written here. Each statement names who it applies to, under which
+ * regime and on which condition, and shows the exact words of every page it rests on, never folded away: a
+ * reader who is right to be wary of what they find online can search the page for those words. A cell the
+ * texts do not cover says so in words and carries no claim, and nothing ranks the two columns or tells a
+ * reader which to choose.
+ *
+ * The seven questions are rows and the two routes are columns on a wide screen; on a narrow one each row
+ * becomes two stacked blocks, each with the name of its route, so no cell depends on being read beside
+ * another. The kind of a statement is a word and an icon as well as a colour.
+ */
+import { Icon } from "astro-icon/components";
+import Fold from "./Fold.astro";
+import type { ExitComparison } from "../../../src/types/exit-comparison.ts";
+import { exitWords, publishersOf, ROUTES, shownRows } from "../lib/exit-comparison.ts";
+import { ICON, KIND_ICON } from "../lib/icons.ts";
+import { dateIn } from "../lib/language.ts";
+
+type Props = { comparison: ExitComparison; language: string; locale?: string; draft?: boolean; id?: string };
+const { comparison, language, locale = language, draft = false, id = "exit-comparison" } = Astro.props;
+const text = exitWords(language);
+const rows = shownRows(comparison);
+const publishers = publishersOf(comparison);
+const informational = comparison.sources.some(({ kind }) => kind === "CONSOLIDATED_LEGISLATION");
+
+const KIND_ICONS = { ADVANTAGE: "lucide:circle-plus", LIMITATION: "lucide:circle-minus", DISTINCTION: "lucide:scale" } as const;
+const KIND_TONE = {
+  ADVANTAGE: "bg-status-active-tint text-status-active ring-status-active-line",
+  LIMITATION: "bg-accent-tint text-accent ring-accent-line",
+  DISTINCTION: "bg-status-other-tint text-status-other ring-status-other-line",
+} as const;
+---
+
+<section class="band wrap border-t border-line py-12" aria-labelledby={id} data-exit-comparison={comparison.country}>
+  <Fold>
+    <h2 slot="heading" id={id} class="flex scroll-mt-6 items-center gap-3 text-2xl font-bold">
+      <Icon name={KIND_ICON.SUCCESSION_SERVICE} aria-hidden="true" class="size-6 shrink-0 text-brand" />
+      {text.title}
+    </h2>
+    {draft && (
+      <p class="notice mt-4 max-w-3xl font-bold" role="note" data-exit-draft>
+        <Icon name={ICON.limits} aria-hidden="true" class="mt-0.5 size-5 shrink-0" />
+        <span>{text.draftNotice}</span>
+      </p>
+    )}
+    <p class="mt-3 max-w-3xl text-lg text-muted">{text.lead}</p>
+    <p class="mt-2 max-w-3xl text-muted">{text.notAdvice}</p>
+
+    <nav aria-label={text.rowsNav} class="mt-6">
+      <ul class="flex flex-wrap gap-x-5">
+        {rows.map((row) => (
+          <li>
+            <a href={`#${id}-${row.key}`} class="inline-flex min-h-(--spacing-target) items-center font-bold underline">
+              {text.rows[row.key]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="mt-4 grid gap-8">
+      {rows.map((row) => (
+        <article class="card p-4 sm:p-6" aria-labelledby={`${id}-${row.key}`}>
+          <h3 id={`${id}-${row.key}`} class="text-xl font-bold">
+            {text.rows[row.key]}
+          </h3>
+          <div class="mt-4 grid gap-6 md:grid-cols-2">
+            {ROUTES.map((route) => {
+              const cell = row.cells[route];
+              return (
+                <section class="min-w-0" aria-labelledby={`${id}-${row.key}-${route}`}>
+                  <h4 id={`${id}-${row.key}-${route}`} class="border-b-2 border-brand pb-2 font-bold text-brand-strong">
+                    {text.columns[route].title}
+                  </h4>
+                  {cell.state === "VERIFIED" ? (
+                    <ul class="mt-4 grid gap-5">
+                      {cell.statements.map((statement) => (
+                        <li id={`${id}-${statement.id}`} class="scroll-mt-6">
+                          <p class="mb-2">
+                            <span class:list={["tag ring-1 ring-inset", KIND_TONE[statement.kind]]}>
+                              <Icon name={KIND_ICONS[statement.kind]} aria-hidden="true" class="size-4 shrink-0" />
+                              {text.kinds[statement.kind]}
+                            </span>
+                          </p>
+                          <p>{statement.text}</p>
+                          <dl class="meta mt-2 grid gap-1">
+                            <div>
+                              <dt class="inline font-bold">{text.appliesTo}:</dt> <dd class="inline">{statement.appliesTo}</dd>
+                            </div>
+                            <div>
+                              <dt class="inline font-bold">{text.regime}:</dt> <dd class="inline">{statement.regime}</dd>
+                            </div>
+                            {statement.condition && (
+                              <div>
+                                <dt class="inline font-bold">{text.condition}:</dt> <dd class="inline">{statement.condition}</dd>
+                              </div>
+                            )}
+                          </dl>
+                          <div class="mt-3 grid gap-3">
+                            {statement.sources.map((evidence) => (
+                              <figure class="m-0">
+                                <figcaption class="meta flex flex-wrap items-center gap-x-3 gap-y-1">
+                                  <span class="font-bold">{text.evidence}:</span>
+                                  <a href={evidence.url} rel="noopener" class="inline-flex items-center gap-1.5 [overflow-wrap:anywhere]">
+                                    {`${evidence.source.title}, ${evidence.locator}`}
+                                    <Icon name={ICON.external} aria-hidden="true" class="size-4 shrink-0" />
+                                    <span class="sr-only">
+                                      ({text.external}: {evidence.host})
+                                    </span>
+                                  </a>
+                                </figcaption>
+                                <blockquote
+                                  cite={evidence.url}
+                                  class="mt-2 max-w-3xl border-s-3 border-accent-line ps-4 font-serif text-base leading-relaxed text-ink"
+                                >
+                                  {evidence.quote}
+                                </blockquote>
+                              </figure>
+                            ))}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p class="mt-4 flex items-start gap-2 text-muted" data-evidence-state={cell.state}>
+                      <Icon name="lucide:circle-help" aria-hidden="true" class="mt-1 size-5 shrink-0" />
+                      <span>{text.states[cell.state]}</span>
+                    </p>
+                  )}
+                </section>
+              );
+            })}
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <h3 class="mt-10 flex items-center gap-3 text-xl font-bold" id={`${id}-limits`}>
+      <Icon name={ICON.limits} aria-hidden="true" class="size-6 shrink-0 text-accent" />
+      {text.limitsTitle}
+    </h3>
+    <p class="mt-2 max-w-3xl text-muted">{text.limitsLead}</p>
+    <ul class="mt-4 grid max-w-4xl gap-5" aria-labelledby={`${id}-limits`}>
+      {comparison.limits.map((limit) => (
+        <li>
+          <p>{limit.text}</p>
+          {limit.evidence.map((evidence) => {
+            const source = comparison.sources.find(({ id: sourceId }) => sourceId === evidence.source);
+            return (
+              <figure class="m-0 mt-2">
+                <figcaption class="meta">
+                  <a href={evidence.url} rel="noopener" class="[overflow-wrap:anywhere]">
+                    {`${source?.title ?? evidence.source}, ${evidence.locator}`}
+                  </a>
+                </figcaption>
+                <blockquote
+                  cite={evidence.url}
+                  class="mt-2 max-w-3xl border-s-3 border-accent-line ps-4 font-serif text-base leading-relaxed text-ink"
+                >
+                  {evidence.quote}
+                </blockquote>
+              </figure>
+            );
+          })}
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="mt-10 flex items-center gap-3 text-xl font-bold" id={`${id}-sources`}>
+      <Icon name={ICON.sources} aria-hidden="true" class="size-6 shrink-0 text-brand" />
+      {text.sourcesTitle}
+    </h3>
+    <p class="mt-2 max-w-3xl text-muted">{text.sourcesLead}</p>
+    <ol class="mt-4 grid max-w-4xl gap-3">
+      {comparison.sources.map((source) => (
+        <li class="card p-3">
+          <a href={source.url} rel="noopener" class="font-bold [overflow-wrap:anywhere]">
+            {source.title}
+          </a>
+          <p class="meta mt-1">
+            {source.publisher} · {text.consultedOn} <time datetime={source.consultedOn}>{dateIn(source.consultedOn, locale)}</time>
+            {source.updatedOn && (
+              <>
+                {" "}
+                · {text.updatedOn} <time datetime={source.updatedOn}>{dateIn(source.updatedOn, locale)}</time>
+              </>
+            )}
+          </p>
+        </li>
+      ))}
+    </ol>
+    <div class="meta mt-4 max-w-4xl">
+      <p>
+        {text.basedOn}{" "}
+        {publishers.map((publisher, position) => (
+          <>
+            {position > 0 && (position === publishers.length - 1 ? " / " : ", ")}
+            <a href={publisher.home} rel="noopener">
+              {publisher.name}
+            </a>
+          </>
+        ))}
+        .
+      </p>
+      {informational && <p class="mt-1">{text.informational}</p>}
+      <p class="mt-1">{text.notOfficial}</p>
+    </div>
+  </Fold>
+</section>

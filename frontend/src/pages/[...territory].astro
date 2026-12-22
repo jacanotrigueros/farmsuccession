@@ -17,6 +17,7 @@ import { snippet } from "../lib/snippet.ts";
 import { codesInBrackets, TITLE_CODES } from "../lib/subdivision.ts";
 import AgeComparison from "../components/AgeComparison.astro";
 import CountryContext from "../components/CountryContext.astro";
+import FarmExitComparison from "../components/FarmExitComparison.astro";
 import InheritedResources from "../components/InheritedResources.astro";
 import Needs from "../components/Needs.astro";
 import PageHeader from "../components/PageHeader.astro";
@@ -34,6 +35,7 @@ import {
   countryTerritories,
   euTerritory,
   currentEdition,
+  exitComparisonOf,
   EUROPE_PAGE,
   href,
   hubTerritories,
@@ -45,6 +47,7 @@ import {
   type Territory,
   view,
 } from "../lib/corpus.ts";
+import { exitWords } from "../lib/exit-comparison.ts";
 import { GOALS, isFirstEstablishmentAid } from "../lib/goals.ts";
 import { flagOf, ICON } from "../lib/icons.ts";
 import { dateIn } from "../lib/language.ts";
@@ -209,6 +212,13 @@ const inheritedForms = isCountry ? text.euAppliesIn : text.alsoApplies;
 const hubEntry = hubSlug === undefined ? undefined : territories.jurisdictions[country]?.hubs.find(({ slug }) => slug === hubSlug);
 const territoriesTitle = hubEntry?.membersTitle ?? text.installTerritoriesTitle;
 
+/**
+ * What a country's official texts say about selling a holding and about planning its continuity, when a
+ * reviewed comparison exists (a draft shows only in the development server). It belongs to a country, so
+ * it is read for a country page and for no other.
+ */
+const exitComparison = isCountry ? exitComparisonOf(country) : undefined;
+
 /** The strip names the sections it leads to. Coverage closes the page and is not one of its answers. */
 /** The strip names the sections in the order the page shows them (see the sequence in the body). */
 const sections = [
@@ -218,6 +228,7 @@ const sections = [
   ...inheritedSection,
   ...(!isCountry && !isEurope ? [{ id: "needs", label: text.navNeeds }] : []),
   ...(isEurope ? [{ id: "countries", label: text.euCountriesTitle }] : []),
+  ...(exitComparison ? [{ id: "exit-comparison", label: exitWords(language).navLabel }] : []),
   ...(context ? [{ id: "country-context", label: text.countryContext.title }] : []),
   ...(territory.data.news.some((item) => !item.resourceIds?.length) ? [{ id: "news", label: text.newsTitle }] : []),
 ];
@@ -648,6 +659,8 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
       <AgeComparison language={language} locale={locale} />
     </>
   )}
+
+  {exitComparison && <FarmExitComparison {...exitComparison} language={language} locale={locale} />}
 
   {context && <CountryContext context={context} language={language} locale={locale} name={name} />}
 

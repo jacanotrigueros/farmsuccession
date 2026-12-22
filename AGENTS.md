@@ -159,10 +159,13 @@ The rules, which are requirements rather than preferences:
   `.astro` files are checked too. Keep logic in `.ts` anyway: there the compiler sees
   it without a template around it, and a test can reach it.
 
-Three data schemas are settled: `territories.schema.json` (the catalogue),
-`edition.schema.json` (one territory in one year) and
-`research-brief.schema.json` (the research memory of a territory). They stay at
-`schemaVersion` `1.0.0` until the first public release.
+Four data schemas are settled: `territories.schema.json` (the catalogue),
+`edition.schema.json` (one territory in one year),
+`research-brief.schema.json` (the research memory of a territory) and
+`exit-comparison.schema.json` (what a country's official texts say about selling
+a farm and about planning its continuity, in `data/comparisons/`; a person sets
+`reviewState` to `REVIEWED`, an agent never does, and a draft is never built —
+decision 057). They stay at `schemaVersion` `1.0.0` until the first public release.
 `tls-intermediates.schema.json` describes the one piece of configuration in
 `config/` and carries no version, because nothing publishes it.
 

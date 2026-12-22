@@ -14,6 +14,7 @@ import { pathToFileURL } from "node:url";
 
 import type { Layer } from "../../../src/layers.ts";
 import type { Call, ContactPoint, EditionSnapshot, Metric, NewsItem, Resource, Source } from "../../../src/types/edition.ts";
+import type { ExitComparison } from "../../../src/types/exit-comparison.ts";
 import type { Territories } from "../../../src/types/territories.ts";
 import { recordSlug, regionSlug } from "../../public/search-scope.js";
 import { countryNameIn } from "./language.ts";
@@ -32,6 +33,7 @@ const fromRepository = <T>(file: string): Promise<T> =>
   import(/* @vite-ignore */ pathToFileURL(path.join(__REPOSITORY_ROOT__, file)).href) as Promise<T>;
 
 const { loadSnapshots } = await fromRepository<typeof import("../../../src/editions.ts")>("src/editions.ts");
+const { loadComparisons } = await fromRepository<typeof import("../../../src/comparisons.ts")>("src/comparisons.ts");
 const { readCurrentEdition } = await fromRepository<typeof import("../../../src/current-edition.ts")>("src/current-edition.ts");
 const { loadTerritories } = await fromRepository<typeof import("../../../src/territories.ts")>("src/territories.ts");
 const {
@@ -264,4 +266,31 @@ export function corpusStats(edition = currentEdition): {
     verified: sources.filter(({ verification }) => verification !== undefined).length,
     files: here.length,
   };
+}
+
+const loadedComparisons = loadComparisons({ edition: currentEdition });
+if (loadedComparisons.problems.length > 0) {
+  const problems = loadedComparisons.problems.map(({ file, message }) => `${file} ${message}`).join("; ");
+  throw new Error(`the site will not build over a comparison the loader could not read: ${problems}`);
+}
+
+/**
+ * True only in the development server. Vite sets it and a build never does, which is the whole point: it is
+ * read through a cast because this file is also type-checked outside Astro, where `import.meta.env` has no type.
+ */
+const developing = (import.meta as { env?: { DEV?: boolean } }).env?.DEV === true;
+
+/**
+ * The comparison of two ways of leaving a farm that a country's page shows, with whether it is a draft.
+ *
+ * Only a comparison a person has reviewed reaches a built site. A draft, assembled from the evidence and
+ * not yet read by anybody, shows in the development server, marked as one, so it can be judged in place,
+ * and in no build: a production build that contained a draft would publish something nobody decided to
+ * publish.
+ */
+export function exitComparisonOf(country: string, edition = currentEdition): { comparison: ExitComparison; draft: boolean } | undefined {
+  const found = loadedComparisons.comparisons.find(({ data }) => data.country === country && data.edition === edition);
+  if (found === undefined) return undefined;
+  if (found.data.reviewState === "REVIEWED") return { comparison: found.data, draft: false };
+  return developing ? { comparison: found.data, draft: true } : undefined;
 }

@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farmsuccession.eu/schema/exit-comparison-1.0.0.json",
+  "title": "ExitComparison",
+  "description": "What the official texts of one country say about two ways of leaving a farm, side by side: selling the holding and arranging its continuity. One file per country and edition. It is a reading of sources, never advice: it ranks nothing, recommends nothing and says nothing about a particular holding. Every statement names who it applies to, under which regime and on which condition, and rests on verbatim quotes from public official pages with the day they were read. A cell with no verified statement says so with its evidence state and carries no claim. Rules this schema cannot state (every reference resolves, a quote lives on the page its source names, both columns have something verified, a country has an edition) are enforced by `src/validate-comparison.ts`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaId", "schemaVersion", "edition", "country", "language", "reviewState", "limits", "sources", "statements", "rows"],
+  "properties": {
+    "schemaId": {
+      "const": "exit-comparison"
+    },
+    "schemaVersion": {
+      "description": "Stays at 1.0.0 until the first public release, like the other data schemas.",
+      "const": "1.0.0"
+    },
+    "edition": {
+      "description": "The yearly edition this comparison belongs to; the file lives under `data/comparisons/<edition>/`.",
+      "type": "string",
+      "pattern": "^\\d{4}$"
+    },
+    "country": {
+      "description": "ISO 3166-1 alpha-2 code of a country that has a national edition file in the same edition. A comparison describes one country's national rules; regional rules stay outside it.",
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "language": {
+      "description": "ISO 639-1 language of every free-text field in this file, which is the language of the country's national edition file. Quotes stay in the language of the page they were copied from.",
+      "type": "string",
+      "pattern": "^[a-z]{2}$"
+    },
+    "reviewState": {
+      "description": "DRAFT: assembled from the evidence and not yet read by a person; the site does not publish it. REVIEWED: a person read every statement against its source and decided it may be shown. An agent never sets REVIEWED.",
+      "enum": ["DRAFT", "REVIEWED"]
+    },
+    "reviewedOn": {
+      "description": "The day a person finished that reading. Present exactly when the state is REVIEWED.",
+      "$ref": "#/$defs/isoDate"
+    },
+    "limits": {
+      "description": "What the comparison deliberately does not cover (foral regimes, regional tax rules, territories outside a tax), each with the passage that makes it a limit. They are shown with the comparison, because a national reading that hid its territorial scope would claim more than it knows.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/limit"
+      }
+    },
+    "sources": {
+      "description": "The official pages the evidence is read from, each once, with the day it was read and, where the page states it, the day the text was last updated.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "statements": {
+      "description": "Every statement, written once. A cell points at statements by id, so a statement that belongs in two rows is not copied.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/statement"
+      }
+    },
+    "rows": {
+      "description": "The seven shared dimensions, in the order they are shown, each with the two columns.",
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "$ref": "#/$defs/row"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "reviewState": {
+            "const": "REVIEWED"
+          }
+        },
+        "required": ["reviewState"]
+      },
+      "then": {
+        "required": ["reviewedOn"],
+        "properties": {
+          "reviewedOn": true
+        }
+      },
+      "else": {
+        "properties": {
+          "reviewedOn": false
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "isoDate": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "httpsUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9]+(-[A-Za-z0-9]+)*$",
+      "maxLength": 60
+    },
+    "rowKey": {
+      "title": "ExitDimension",
+      "description": "The seven questions an owner asks of either route, shared by every country. TRANSFER_OBJECT: what is handed over. RECIPIENT: who may receive it. TIMING: periods and deadlines. FORMALITIES: deeds, registers, notifications. PUBLIC_SUPPORT: aid tied to the route. TAX_ORIENTATION: which taxes the texts name, with no calculation. RISKS: what a text itself says can go wrong.",
+      "enum": ["TRANSFER_OBJECT", "RECIPIENT", "TIMING", "FORMALITIES", "PUBLIC_SUPPORT", "TAX_ORIENTATION", "RISKS"]
+    },
+    "evidenceState": {
+      "title": "EvidenceState",
+      "description": "VERIFIED: an official primary page was opened and a literal passage supports the narrow statement. NOT_OPENED: a lead, or a page that could not be read; not evidence. GAP: no adequate source was found, which is not a finding that nothing exists. STALE: the evidence needs a new reading.",
+      "enum": ["VERIFIED", "NOT_OPENED", "GAP", "STALE"]
+    },
+    "statementKind": {
+      "title": "StatementKind",
+      "description": "ADVANTAGE: the text itself gives something to the person or the route. LIMITATION: the text itself imposes a condition, a period or a duty. DISTINCTION: a fact that sets the two routes apart without being better or worse. The kind describes what the text says, never which route is preferable.",
+      "enum": ["ADVANTAGE", "LIMITATION", "DISTINCTION"]
+    },
+    "evidenceRef": {
+      "title": "EvidenceRef",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "locator", "url", "quote"],
+      "properties": {
+        "source": {
+          "description": "The id of an entry of `sources`.",
+          "$ref": "#/$defs/id"
+        },
+        "locator": {
+          "description": "Where on the page the passage is: an article, a disposition, a section. Short, in the file's language.",
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "url": {
+          "description": "The address of that part of the page, which is the source's address with an anchor where the page offers one.",
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "quote": {
+          "description": "The words as the page has them, in the page's language. Never shortened to fit a layout: a reader must be able to search the page for it.",
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 700
+        }
+      }
+    },
+    "statement": {
+      "title": "ExitStatement",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "text", "appliesTo", "regime", "evidence"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "$ref": "#/$defs/statementKind"
+        },
+        "text": {
+          "description": "One proposition in plain language, in the file's language. It says what the text says and no more: no advice, no estimate, no comparison of the two routes.",
+          "type": "string",
+          "minLength": 30,
+          "maxLength": 700
+        },
+        "appliesTo": {
+          "description": "Who the statement is about (the seller, a tenant, an heir). A tax benefit for the buyer says so here, in the seller's column.",
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "regime": {
+          "description": "Under which body of rules the statement holds (common civil law, the common tax regime, a territory of a tax). A regime is never implied.",
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 240
+        },
+        "condition": {
+          "description": "The conditions the source itself states, and only those. A statement with none leaves this out.",
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 900
+        },
+        "evidence": {
+          "description": "Every passage the statement rests on, each with its page, place and exact words. One passage is enough; a second page that says the same (an administration's manual repeating the law) strengthens it.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/evidenceRef"
+          }
+        }
+      }
+    },
+    "source": {
+      "title": "ExitSource",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "publisher", "url", "kind", "consultedOn"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "description": "The title the official page gives itself.",
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400
+        },
+        "publisher": {
+          "description": "The public body that publishes the page.",
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "url": {
+          "description": "The page, without an anchor. Every evidence reference of this source starts with it.",
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "kind": {
+          "description": "CONSOLIDATED_LEGISLATION: the informational consolidated text of a law, which is not the legally authoritative publication. OFFICIAL_GUIDANCE: an administration's own explanation of its rules.",
+          "enum": ["CONSOLIDATED_LEGISLATION", "OFFICIAL_GUIDANCE"]
+        },
+        "consultedOn": {
+          "description": "The day the page was read.",
+          "$ref": "#/$defs/isoDate"
+        },
+        "updatedOn": {
+          "description": "The day the text was last updated, when the page says it. A source whose terms ask for it keeps it here.",
+          "$ref": "#/$defs/isoDate"
+        }
+      }
+    },
+    "limit": {
+      "title": "ExitLimit",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "evidence"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "description": "What the comparison does not cover, in one plain sentence in the file's language.",
+          "type": "string",
+          "minLength": 30,
+          "maxLength": 500
+        },
+        "evidence": {
+          "description": "The passage that makes it a limit, with its page, place and exact words.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/evidenceRef"
+          }
+        }
+      }
+    },
+    "cell": {
+      "title": "ExitCell",
+      "description": "One route in one dimension. A VERIFIED cell lists its statements; any other state lists none, and the page shows the state, never an invented claim. The gate enforces that pairing (`src/validate-comparison.ts`).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidenceState"],
+      "properties": {
+        "evidenceState": {
+          "$ref": "#/$defs/evidenceState"
+        },
+        "statementIds": {
+          "description": "The statements shown in this cell, in display order, each defined once in `statements`. Present exactly when the state is VERIFIED.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "row": {
+      "title": "ExitRow",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "cells"],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/rowKey"
+        },
+        "cells": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["SELL", "CONTINUITY"],
+          "properties": {
+            "SELL": {
+              "$ref": "#/$defs/cell"
+            },
+            "CONTINUITY": {
+              "$ref": "#/$defs/cell"
+            }
+          },
+          "description": "SELL: selling the holding, without a separate continuity objective. CONTINUITY: a planned handover of the holding or of the farming activity to a successor. A sale can also be the means of a handover, so the two are objectives, not exclusive legal categories."
+        }
+      }
+    }
+  }
+}
