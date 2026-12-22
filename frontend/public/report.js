@@ -32,14 +32,16 @@ const requested = kinds.includes(params.get("type")) ? params.get("type") : "mis
 
 for (const form of document.querySelectorAll("form[data-report]")) {
   // Native browser validation normally uses the reader's browser language rather than the page
-  // language. Keep required/type=url and native POST; replace only the built-in error sentence.
+  // language. Keep native constraints and native POST; replace only the built-in error sentence.
   form.addEventListener(
     "invalid",
     (event) => {
       const field = event.target;
       if (typeof field?.setCustomValidity !== "function") return;
       if (field.validity?.valueMissing) field.setCustomValidity(form.dataset.validationRequired);
-      else if (field.validity?.typeMismatch) field.setCustomValidity(form.dataset.validationUrl);
+      else if (field.validity?.typeMismatch) {
+        field.setCustomValidity(field.type === "email" ? form.dataset.validationEmail : form.dataset.validationUrl);
+      }
     },
     true,
   );

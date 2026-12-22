@@ -12,6 +12,7 @@ after the version was closed and is not a part of it.
 
 ## Unreleased
 
+- Let readers leave an optional contact email on the shared report form so that the maintainer can reply or ask for clarification.
 - Search: a country's name, in any of the site's languages, now finds that country's records ("Spain", "Spanien").
 - Search no longer returns records for a word that only shares its first letters with what they say.
 
