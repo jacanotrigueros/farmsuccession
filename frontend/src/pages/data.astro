@@ -1,0 +1,98 @@
+---
+/**
+ * The open data: where to download the records, and what the files contain.
+ *
+ * Written in the language of the European layer, which is the layer every country sits under. The list of
+ * files is read from the module that writes them (lib/open-data.ts), so this page cannot offer a file the
+ * build does not produce, and it carries no date of its own: the files say when each record was published.
+ */
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { currentEdition, euTerritory, languageOf } from "../lib/corpus.ts";
+import { countryNameIn } from "../lib/language.ts";
+import { exportFiles, languagesOf, LICENCE_URL, SITE } from "../lib/open-data.ts";
+
+const europe = euTerritory();
+if (!europe) throw new Error("no European layer: there is nothing to describe");
+const language = languageOf(europe);
+
+const files = exportFiles();
+const label = (code: string): string => (code === "eu" ? "European Union" : countryNameIn(code.toUpperCase(), "en"));
+const title = "Open data: the records as JSON files · FarmSuccession";
+const description =
+  "Download the resources of the directory as JSON, one file per country and one for the European Union, with the address of each record, the sources it rests on and the dates they were read.";
+
+const dataset = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  name: `FarmSuccession records, edition ${currentEdition}`,
+  description,
+  url: `${SITE}/data/`,
+  license: LICENCE_URL,
+  isAccessibleForFree: true,
+  creator: { "@type": "Person", name: "José Antonio Cano Trigueros", url: `${SITE}/about/` },
+  inLanguage: languagesOf(files),
+  distribution: files.map((file) => ({
+    "@type": "DataDownload",
+    encodingFormat: "application/json",
+    contentUrl: `${SITE}/data/${file.path}`,
+    name: label(file.code),
+  })),
+}).replaceAll("<", "\\u003c");
+---
+
+<SiteLayout title={title} description={description} language={language} current="/">
+  <script type="application/ld+json" set:html={dataset} />
+  <div class="border-b border-line bg-card">
+    <div class="wrap py-10">
+      <h1 class="page-title max-w-4xl text-3xl text-balance sm:text-4xl">Open data</h1>
+      <p class="mt-5 max-w-3xl text-lg">
+        Every record of the directory, as JSON, for people who want to count, compare or build on it. The files are made from the same data
+        as the pages and say nothing the pages do not.
+      </p>
+    </div>
+  </div>
+  <div class="wrap py-10">
+    <article class="max-w-3xl">
+      <section>
+        <h2 class="text-2xl font-bold">Files, edition {currentEdition}</h2>
+        <ul class="mt-4 space-y-1">
+          <li>
+            <a class="inline-flex min-h-(--spacing-target) items-center underline" href="/data/manifest.json">
+              The list of files (manifest.json)
+            </a>
+          </li>
+          {files.map((file) => (
+            <li>
+              <a class="inline-flex min-h-(--spacing-target) items-center underline" href={`/data/${file.path}`}>
+                {label(file.code)}
+              </a>{" "}
+              <span class="meta">({file.records.length} records)</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section class="mt-12 border-t border-line pt-8">
+        <h2 class="text-2xl font-bold">What a record contains</h2>
+        <p class="mt-4">
+          The record as the page holds it: its name, kind, status, who runs it and what it offers, in the language of its country, with the
+          address of its page, the day its file was published, and its sources with the day each was read and the day its quotations were
+          last found again on the live page.
+        </p>
+        <p class="mt-4">
+          A field that is missing was not published for that record. It does not mean no. The quotations are not in the files: they are on
+          each record's page, beside their source.
+        </p>
+      </section>
+      <section class="mt-12 border-t border-line pt-8">
+        <h2 class="text-2xl font-bold">Licence</h2>
+        <p class="mt-4">
+          The directory's own descriptions, selection and organisation are under
+          <a class="underline" href={LICENCE_URL}>
+            CC BY 4.0
+          </a>
+          . Linked material keeps its own rights.
+        </p>
+      </section>
+    </article>
+  </div>
+</SiteLayout>

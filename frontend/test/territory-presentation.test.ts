@@ -216,9 +216,8 @@ test("territory names lead to the territory and only separate disclosures open m
 
 test("Spain points to its documented grants, puts loans inside the disclosure, and explains inherited island resources", () => {
   const html = htmlAt("es");
-  const form = html.indexOf('role="search"');
-  const shortcut = html.indexOf('href="#territories"');
-  assert.ok(shortcut >= 0 && shortcut < form, "the primary action must come before the search form");
+  assert.match(html, /<nav[^>]*\bpage-index\b[\s\S]*?href="#territories"/u, "the territories stay one link away, in the strip");
+  assert.doesNotMatch(html, /href="#territories" class="btn/u, "no button claims to choose a territory: nothing is chosen or remembered");
   assert.match(html, /<h2[^>]*id="territories"[^>]*>[\s\S]*?Ayudas y recursos por comunidad autónoma<\/h2>/u);
   assert.doesNotMatch(html, /aria-label="El directorio en cifras"/u);
   const aragon = html.slice(html.indexOf('href="/es/regiones/aragon/"'), html.indexOf('href="/es/regiones/cantabria/"'));
@@ -463,8 +462,8 @@ test("territory cards expose a separate, counted native show and hide action in 
   }
 });
 
-test("header actions share one wrapping row with a gap, so two buttons never touch", () => {
-  let pairs = 0;
+test("header actions sit in one wrapping row with a gap, so buttons never touch", () => {
+  let rows = 0;
   for (const { layer } of snapshots) {
     if (layer.level !== "COUNTRY") continue;
     const html = htmlAt(layer.country.toLowerCase());
@@ -473,9 +472,9 @@ test("header actions share one wrapping row with a gap, so two buttons never tou
     if (buttons === 0) continue;
     assert.ok(row, `${layer.country}: header buttons must sit inside the shared actions row`);
     assert.equal((row.match(/class="btn /gu) ?? []).length, buttons, `${layer.country}: every header button belongs to that row`);
-    if (buttons > 1) pairs += 1;
+    rows += 1;
   }
-  assert.ok(pairs > 0, "at least one country shows two header actions; the founder saw them touch on /gr/ and /at/");
+  assert.ok(rows > 0, "no country shows a header action: this check would pass without checking anything");
 });
 
 const sectionOrder = (html: string): string[] =>

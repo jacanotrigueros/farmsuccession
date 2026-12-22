@@ -69,6 +69,20 @@ function richness(resource: Resource): number {
   );
 }
 
+/**
+ * The file this territory had in the most recent earlier edition, for a pass that starts a new one.
+ * Without it a 2027 pass begins from nothing and invents new ids, which is the break `npm run validate`
+ * warns about; with it the pass knows which records exist and opens each of them again.
+ */
+function previousEditionFile(editionsDir: string, edition: string, file: string): { year: string; full: string } | undefined {
+  const years = existsSync(editionsDir) ? readdirSync(editionsDir).filter((name) => /^[0-9]{4}$/u.test(name) && name < edition) : [];
+  for (const year of years.toSorted().toReversed()) {
+    const full = path.join(editionsDir, year, file);
+    if (existsSync(full)) return { year, full };
+  }
+  return undefined;
+}
+
 function listEditionJson(dir: string): string[] {
   if (!existsSync(dir)) return [];
   return readdirSync(dir, { recursive: true, withFileTypes: true })
@@ -100,12 +114,16 @@ function higherLayerResources(layer: Layer, territories: Territories, edition: s
   const schema = compileSchema<EditionSnapshot>("schema/edition.schema.json");
   const lines = ancestorLayers(layer, territories).flatMap((above) => {
     const file = editionPathFor(above);
-    const full = path.join(editionsDir, edition, file);
+    const own = path.join(editionsDir, edition, file);
+    // A layer not yet written for a new edition still lists what it published in the last one, said as such.
+    const before = existsSync(own) ? undefined : previousEditionFile(editionsDir, edition, file);
+    const full = before?.full ?? own;
     // A hub file is optional, so its absence is not a gap worth reporting.
     if (!existsSync(full)) return above.level === "HUB" ? [] : [`- ${file}: not written yet for ${edition}`];
     const data: unknown = JSON.parse(readFileSync(full, "utf8"));
     if (!schema.accepts(data)) return [`- ${file}: not valid against the schema; run npm run validate`];
-    return data.resources.map((resource) => `- ${file}: \`${resource.id}\` — ${resource.name} — ${resource.accessUrl}`);
+    const where = before === undefined ? "" : ` (${before.year}, not yet re-read for ${edition})`;
+    return data.resources.map((resource) => `- ${file}${where}: \`${resource.id}\` — ${resource.name} — ${resource.accessUrl}`);
   });
   return lines.length ? lines.join("\n") : "None: this is the highest layer.";
 }
@@ -152,6 +170,8 @@ function buildContext(layer: Layer, request: PromptRequest, dirs: PromptDirs, te
       : ["## Research context", "", ...shared.map(({ title, file, content }) => fenced(`${title} (${file})`, content()))];
 
   const editionFile = `${request.edition}/${editionPathFor(layer)}`;
+  const ownFile = path.join(dirs.editions, editionFile);
+  const before = existsSync(ownFile) ? undefined : previousEditionFile(dirs.editions, request.edition, editionPathFor(layer));
   return [
     ...sharedSection,
     "## This territory",
@@ -164,13 +184,36 @@ function buildContext(layer: Layer, request: PromptRequest, dirs: PromptDirs, te
     "",
     higherLayerResources(layer, territories, request.edition, dirs.editions),
     "",
-    fenced(
-      `Current edition file (data/editions/${editionFile})`,
-      readOr(path.join(dirs.editions, editionFile), `{ "note": "No file yet for ${request.edition}. Write it." }`),
-    ),
+    before === undefined
+      ? fenced(
+          `Current edition file (data/editions/${editionFile})`,
+          readOr(ownFile, `{ "note": "No file yet for ${request.edition}. Write it." }`),
+        )
+      : previousEditionSection(request.edition, before.year, editionPathFor(layer), read(before.full)),
   ]
     .join("\n")
     .trim();
+}
+
+/**
+ * What a pass for a new edition is given in place of a file to update: last time's file, as the list of
+ * records to open again. A date, an amount or a status in it is what a page said once, so nothing in it
+ * is carried over without the page saying it again (decisions/016, decisions/015).
+ */
+function previousEditionSection(edition: string, year: string, file: string, json: string): string {
+  return [
+    `### Previous edition's file (data/editions/${year}/${file}): to re-read, not to copy`,
+    "",
+    `There is no ${edition} file for this territory yet, so this pass writes it whole. The ${year} file below is what was`,
+    `published the last time these pages were read, and it is for one thing: the records to open again. Keep each`,
+    `record's id. Read its sources again and write every status, call, date, amount and quote only from what the`,
+    `page says today; nothing carries over because it was true in ${year}. A record whose page no longer supports it`,
+    `keeps its id and takes the status the page supports: DISCONTINUED or HISTORICAL when the page says it ended,`,
+    `UNKNOWN when the page is gone or silent. It is never dropped. Anything the pages offer now that this file did`,
+    `not list is added like any other record.`,
+    "",
+    `\`\`\`json\n${json}\n\`\`\`\n`,
+  ].join("\n");
 }
 
 /** What a territory is called and what kind of territory it is, in the words the prompt addresses it by. */

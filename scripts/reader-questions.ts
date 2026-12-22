@@ -1,20 +1,21 @@
 /**
- * The inventory of reader questions each record of the current edition leaves open, as JSON on stdout:
+ * The inventory of reader questions each record of an edition leaves open, as JSON on stdout:
  * one row per record with its territory file, kind, answers and open questions, then a count by kind.
  * It reads the edition and writes nothing, so the review that fills the gaps can be planned from it.
+ * The edition is the one the site publishes unless a year is given (`node scripts/reader-questions.ts 2027`),
+ * which is how an edition being prepared is read.
  */
+import { readCurrentEdition } from "../src/current-edition.ts";
 import { loadSnapshots } from "../src/editions.ts";
 import { isEntryPoint, runMain } from "../src/paths.ts";
 import { questionsOf } from "../src/reader-questions.ts";
 
-export function inventory(): { records: unknown[]; byKind: Record<string, { total: number; complete: number }> } {
-  const { snapshots, problems } = loadSnapshots({});
+export function inventory(edition = readCurrentEdition()): {
+  records: unknown[];
+  byKind: Record<string, { total: number; complete: number }>;
+} {
+  const { snapshots: current, problems } = loadSnapshots({ edition });
   if (problems.length) throw new Error(`the edition does not load: ${JSON.stringify(problems)}`);
-  const edition = snapshots
-    .map(({ data }) => data.edition)
-    .toSorted()
-    .at(-1);
-  const current = snapshots.filter(({ data }) => data.edition === edition);
   const appliedBy = new Map<string, number>();
   for (const { data } of current) {
     for (const resource of data.resources) {
@@ -40,7 +41,7 @@ export function inventory(): { records: unknown[]; byKind: Record<string, { tota
 
 if (isEntryPoint(import.meta.url)) {
   runMain(() => {
-    process.stdout.write(`${JSON.stringify(inventory(), null, 2)}\n`);
+    process.stdout.write(`${JSON.stringify(inventory(process.argv[2]), null, 2)}\n`);
     return 0;
   });
 }

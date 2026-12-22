@@ -10,6 +10,12 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.17.0 — 2026-12-22
+
+- Let readers leave an optional contact email on the shared report form so that the maintainer can reply or ask for clarification.
+- Search: a country's name, in any of the site's languages, now finds that country's records ("Spain", "Spanien").
+- Search no longer returns records for a word that only shares its first letters with what they say.
+
 ## 2.16.0 — 2026-12-22
 
 - Cite the CSO classification for the 26 counties.
