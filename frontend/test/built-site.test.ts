@@ -10,8 +10,9 @@ import { reportEndpoint } from "../reporting.config.mjs";
 import { goatCounterEndpoint } from "../goatcounter.config.mjs";
 import { recordSlug, regionSlug, searchPath, SEARCH_SLUGS } from "../public/search-scope.js";
 import { publicCountryCodes, publicJurisdictions } from "./public-corpus.ts";
-import { countryNameIn } from "../src/lib/language.ts";
+import { countryNameIn, LANGUAGES } from "../src/lib/language.ts";
 import { words } from "../src/lib/words.ts";
+import { siteLanguages } from "./site-languages.ts";
 
 /**
  * What the built pages may and may not contain. These are the promises the site makes to a reader on a
@@ -385,6 +386,20 @@ test("a record says when each source was verified, and never that it awaits revi
   assert.ok(page.html.includes(words("de").sourceCheckedOn), "the verification date is not labelled as a check");
 });
 
+/** Listed by hand: a new page under a country is added here, on purpose. */
+const HANDOVER_SLUGS: Record<string, string[]> = {
+  ES: [
+    "heredar-tierras-arrendadas",
+    "cambio-titular-explotacion-ganadera",
+    "traspasar-explotacion-apicola",
+    "herencia-derechos-pac",
+    "cambio-titular-concesion-riego",
+    "ayudas-jovenes-agricultores",
+    "jubilacion-agricultor",
+    "titularidad-compartida",
+  ],
+};
+
 /**
  * Two namespaces that must not become one.
  *
@@ -400,7 +415,16 @@ test("a territory never shares a namespace with a page of the site", () => {
 
   for (const [iso, { lang }] of countries) {
     const text = words(lang);
-    const own = new Set([text.aboutSlug, text.historySlug, text.reportSlug, SEARCH_SLUGS[iso] ?? "", regionSlug(iso), recordSlug(iso)]);
+    const written = HANDOVER_SLUGS[iso] ?? [];
+    const own = new Set([
+      text.aboutSlug,
+      text.historySlug,
+      text.reportSlug,
+      SEARCH_SLUGS[iso] ?? "",
+      regionSlug(iso),
+      recordSlug(iso),
+      ...written,
+    ]);
     const published = new Set(
       pages
         .map(({ file }) => file.split(path.sep))
@@ -1084,11 +1108,7 @@ test("every record prioritises actionable feedback with its context and retains 
     }
   }
   assert.ok(checked > 100, `only ${checked} records asked the question; every record page should`);
-  assert.equal(
-    byLanguage.size,
-    12,
-    "the question was not checked in all twelve languages: Hungarian and Croatian records joined the ten after 2.5.0",
-  );
+  assert.equal(byLanguage.size, siteLanguages, "the question was not checked in every language the site publishes");
 });
 
 test("every page links its scoped licence notice and every evidence block warns about third-party rights", () => {
@@ -1253,4 +1273,14 @@ test("a territory list sizes each row to its own cards", () => {
     .filter(({ html }) => /<ul\b[^>]*class="[^"]*\bterritory-list\b[^"]*\bauto-rows-fr\b/u.test(html))
     .map(({ file }) => file);
   assert.deepEqual(offenders, [], "pages whose territory list gives every row the tallest card's height");
+});
+
+test("the search example is short enough to be read in the narrowest search box", () => {
+  for (const language of LANGUAGES) {
+    const example = words(language).searchExamples;
+    assert.ok(
+      example.length <= 16,
+      `${language}: "${example}" is cut off on the results page at 320 px, where the box holds about 16 characters`,
+    );
+  }
 });

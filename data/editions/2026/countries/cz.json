@@ -1,0 +1,483 @@
+{
+  "schemaVersion": "1.0.0",
+  "schemaId": "country-snapshot",
+  "edition": "2026",
+  "country": "CZ",
+  "officialName": "Česko",
+  "published": "2026-12-23",
+  "metaTitle": "Česko – předávání farem a začínající zemědělci",
+  "metaDescription": "Přehled zdrojů o podpoře začínajících zemědělců, financování nákupu půdy, odborném vzdělávání a zemědělském poradenství v Česku.",
+  "summary": "Přehled dokumentovaných zdrojů pro zahájení zemědělského podnikání, financování, odborné vzdělávání a hledání zemědělského poradenství v Česku. Zdroje na úrovni Evropské unie jsou uvedeny samostatně.",
+  "news": [],
+  "limitations": [
+    "Výše podpor, podmínky a termíny podávání žádostí se mohou měnit; aktuální informace ověřte na oficiálních stránkách.",
+    "Dosud nejsou podrobně zdokumentovány právní a daňové postupy při předávání zemědělských podniků, pronájem státní půdy ani služby zprostředkovávající předání farem.",
+    "Úplná shoda navrženého územního členění s aktuální působností krajských pozemkových úřadů nebyla potvrzena."
+  ],
+  "countryContext": {
+    "consultedOn": "2026-12-22",
+    "land": {
+      "year": 2023,
+      "hectares": 3521210,
+      "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_lus?lang=en&time=2023&so_eur=TOTAL&crops=UAA&unit=HA&geo=CZ",
+      "europe": {
+        "year": 2023,
+        "hectares": 156217050,
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_lus?lang=en&time=2023&so_eur=TOTAL&crops=UAA&unit=HA&geo=EU27_2020",
+        "flag": "IMPUTED"
+      }
+    },
+    "economy": {
+      "year": 2024,
+      "sectorValueAdded": 4605.3,
+      "gdp": 321231.1,
+      "sectorSourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a64?lang=en&time=2024&unit=CP_MEUR&nace_r2=A01&na_item=B1G&geo=CZ",
+      "gdpSourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=en&time=2024&unit=CP_MEUR&na_item=B1GQ&geo=CZ"
+    },
+    "succession": {
+      "year": 2023,
+      "holdings": 33170,
+      "under25": 610,
+      "from25To34": 3090,
+      "from35To39": 2340,
+      "atLeast65": 6850,
+      "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_agesex?lang=en&time=2023&so_eur=TOTAL&sex=T&unit=HLD&age=TOTAL&age=Y_LT25&age=Y25-34&age=Y35-39&age=Y_GE65&geo=CZ",
+      "europe": {
+        "year": 2023,
+        "holdings": 8771680,
+        "under25": 49740,
+        "from25To34": 437990,
+        "from35To39": 446920,
+        "atLeast65": 3064730,
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_agesex?lang=en&time=2023&so_eur=TOTAL&sex=T&unit=HLD&age=TOTAL&age=Y_LT25&age=Y25-34&age=Y35-39&age=Y_GE65&geo=EU27_2020",
+        "flag": "IMPUTED"
+      }
+    }
+  },
+  "coverage": {
+    "status": "PARTIAL",
+    "note": "Přehled zahrnuje celostátní dotační a úvěrové programy, evidenci podnikatelů, odbornou kvalifikaci a vybrané regionální poradenské služby. Úplnost regionálních zdrojů ani existence samostatných krajských programů nebyly ověřeny.",
+    "methods": [
+      {
+        "method": "KNOWN_SOURCE",
+        "detail": "Kontrola stránek Ministerstva zemědělství, Státního zemědělského intervenčního fondu, PGRLF, ÚZEI, agrárních komor a krajských informačních středisek."
+      },
+      {
+        "method": "WEB_SEARCH",
+        "detail": "Předchozí vyhledávání podle dodaného výzkumného podkladu zahrnovalo generační obměnu, předávání farem, přístup k půdě, podporu mladých zemědělců a odborné vzdělávání. V této etapě byly otevřeny a zkontrolovány předem vybrané stránky."
+      }
+    ]
+  },
+  "metadata": {
+    "language": "cs",
+    "sourcePolicy": "PUBLIC_SOURCES_ONLY",
+    "generatedBy": [
+      {
+        "id": "territory-preparation",
+        "tool": "OTHER",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      },
+      {
+        "id": "claude-cz-2026-12-22",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "id": "cz-general-agricultural-activities-course",
+      "generatorId": "claude-cz-2026-12-22",
+      "name": "Kurz pro výkon obecných zemědělských činností",
+      "metaTitle": "Kurz pro výkon obecných zemědělských činností",
+      "metaDescription": "Vzdělávací program umožňující získat minimální zemědělskou kvalifikaci. Přehled pořádajících škol a dostupných kurzů.",
+      "kind": "TRAINING",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Ústav zemědělské ekonomiky a informací",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://agronavigator.cz/vzdelavani/kurz-pro-vykon-obecnych-zemedelskych-cinnosti",
+      "languages": ["cs"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT"],
+      "whatItOffers": "Vzdělávací program zaměřený na zemědělské hospodaření. Osvědčení o absolvování kurzu představuje jednu z možností doložení minimální zemědělské kvalifikace.",
+      "howToAccess": "Na stránce jsou uvedeny vzdělávací instituce a aktuálně otevřené kurzy.",
+      "sources": [
+        {
+          "url": "https://agronavigator.cz/vzdelavani/kurz-pro-vykon-obecnych-zemedelskych-cinnosti",
+          "title": "Kurz pro výkon obecných zemědělských činností",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "potvrzuje získání minimální zemědělské kvalifikace",
+            "Pro rychlý přehled nabízených škol využijte níže uvedenou tabulku.",
+            "Aktuálně otevřené kurzy"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cz-young-farmer-establishment-ministry",
+      "generatorId": "claude-cz-2026-12-22",
+      "name": "49.75 - Zahájení činnosti mladého zemědělce",
+      "metaTitle": "Dotace na zahájení činnosti mladého zemědělce",
+      "metaDescription": "Informace Ministerstva zemědělství o podpoře mladých začínajících zemědělců a dokumentech k jednotlivým kolům příjmu žádostí.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Ministerstvo zemědělství",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://mze.gov.cz/public/portal/mze/dotace/szp-pro-obdobi-2021-2027/rozvoj-venkova/x49-75-zahajeni-cinnosti-mladeho",
+      "languages": ["cs"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT"],
+      "whatItOffers": "Intervence podporuje zahájení zemědělského podnikání mladých lidí prostřednictvím grantu na uskutečnění podnikatelského plánu.",
+      "sources": [
+        {
+          "url": "https://mze.gov.cz/public/portal/mze/dotace/szp-pro-obdobi-2021-2027/rozvoj-venkova/x49-75-zahajeni-cinnosti-mladeho",
+          "title": "49.75 - Zahájení činnosti mladého zemědělce",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "formou grantu na realizaci podnikatelského plánu k zahájení činnosti",
+            "49.75 - Zahájení činnosti mladého zemědělce",
+            "Podpora pomůže rozjezdu podnikání mladých začínajících zemědělců",
+            "Zahájení činnosti mladého zemědělce"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-23",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "implements": [
+        {
+          "resourceId": "eu-cap-young-farmers",
+          "named": "Zahájení činnosti mladého zemědělce",
+          "sourceUrl": "https://mze.gov.cz/public/portal/mze/dotace/szp-pro-obdobi-2021-2027/rozvoj-venkova/x49-75-zahajeni-cinnosti-mladeho"
+        }
+      ]
+    },
+    {
+      "id": "cz-agricultural-entrepreneur-register",
+      "generatorId": "claude-cz-2026-12-22",
+      "name": "Evidence zemědělských podnikatelů",
+      "metaTitle": "Evidence zemědělských podnikatelů",
+      "metaDescription": "Informace o evidenci zemědělského podnikání a veřejném vyhledávání v evidenci, včetně formulářů pro fyzické a právnické osoby.",
+      "kind": "OFFICIAL_PORTAL",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Ministerstvo zemědělství",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://mze.gov.cz/public/portal/mze/farmar/EZP",
+      "languages": ["cs"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["NEW_ENTRANT", "SUCCESSOR", "GENERAL"],
+      "whatItOffers": "Ministerstvo vysvětluje fungování evidence zemědělských podnikatelů a zpřístupňuje formuláře pro zápis. Veřejnou část evidence lze prohledávat elektronicky.",
+      "howToAccess": "Stránka obsahuje formuláře žádostí o zápis a odkazuje na evidenční aplikaci.",
+      "sources": [
+        {
+          "url": "https://mze.gov.cz/public/portal/mze/farmar/EZP",
+          "title": "Evidence zemědělských podnikatelů",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "aplikace EZP, která umožňuje vyhledávání v Evidenci zemědělských podnikatelů",
+            "Žádost o zápis do evidence zemědělského podnikatele (fyzická osoba)",
+            "Žádost o zápis do evidence zemědělského podnikatele (právnická osoba)"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cz-national-agricultural-advisory-system",
+      "generatorId": "claude-cz-2026-12-22",
+      "name": "Zemědělský poradenský systém Ministerstva zemědělství",
+      "metaTitle": "Zemědělský poradenský systém MZe",
+      "metaDescription": "Informace Ministerstva zemědělství o systému odborného a individuálního zemědělského poradenství a registru poradců.",
+      "kind": "ADVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Ministerstvo zemědělství",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://mze.gov.cz/public/portal/mze/poradenstvi-a-vyzkum/poradenstvi",
+      "languages": ["cs"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["GENERAL"],
+      "whatItOffers": "Ministerstvo představuje systém zemědělského poradenství, jeho různé formy a informace týkající se evidence a akreditace poradců.",
+      "sources": [
+        {
+          "url": "https://mze.gov.cz/public/portal/mze/poradenstvi-a-vyzkum/poradenstvi",
+          "title": "Poradenství",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "od informativního všeobecného poradenství, přes odborné poradenství, individuální terénní poradenství",
+            "Registr poradců a akreditace poradců MZe"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cz-minimum-agricultural-qualification",
+      "generatorId": "claude-cz-2026-12-22",
+      "name": "Minimální zemědělská kvalifikace",
+      "metaTitle": "Minimální zemědělská kvalifikace",
+      "metaDescription": "Informace Ministerstva zemědělství o způsobech prokazování minimální zemědělské kvalifikace v souvislosti s podporou mladých zemědělců.",
+      "kind": "TRAINING",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Ministerstvo zemědělství",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://mze.gov.cz/public/portal/mze/poradenstvi-a-vyzkum/vzdelavani/minimalni-zemedelska-kvalifikace",
+      "languages": ["cs"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT"],
+      "whatItOffers": "Stránka vysvětluje způsoby doložení minimální zemědělské kvalifikace, která je požadována v souvislosti s podporou mladých zemědělců. Obsahuje odkazy na podrobné postupy posuzování kvalifikace.",
+      "sources": [
+        {
+          "url": "https://mze.gov.cz/public/portal/mze/poradenstvi-a-vyzkum/vzdelavani/minimalni-zemedelska-kvalifikace",
+          "title": "Minimální zemědělská kvalifikace",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "poskytování finančních podpor pro mladé zemědělce",
+            "Minimální zemědělskou kvalifikaci lze doložit jedním z následujících způsobů",
+            "Postupy pro posuzování minimální zemědělské kvalifikace"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cz-authorised-agricultural-course-providers",
+      "generatorId": "claude-cz-2026-12-22",
+      "name": "Seznam vzdělávacích institucí pro zemědělské kurzy",
+      "metaTitle": "Seznam pověřených škol pro zemědělské kurzy",
+      "metaDescription": "Seznamy vzdělávacích institucí pověřených Ministerstvem zemědělství k pořádání kurzů pro výkon obecných zemědělských činností.",
+      "kind": "TRAINING",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Ministerstvo zemědělství",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://mze.gov.cz/public/portal/mze/poradenstvi-a-vyzkum/vzdelavani/minimalni-zemedelska-kvalifikace/seznam-poverenych-subjektu-k-poradani",
+      "languages": ["cs"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT"],
+      "whatItOffers": "Přehled pověřených vzdělávacích institucí, které pořádají kurzy pro výkon obecných zemědělských činností.",
+      "howToAccess": "Seznamy škol jsou dostupné v přílohách stránky ke stažení.",
+      "sources": [
+        {
+          "url": "https://mze.gov.cz/public/portal/mze/poradenstvi-a-vyzkum/vzdelavani/minimalni-zemedelska-kvalifikace/seznam-poverenych-subjektu-k-poradani",
+          "title": "Seznam pověřených subjektů k pořádání kurzu pro výkon obecných zemědělských činností",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "seznamy vzdělávacích subjektů trvalé vzdělávací základně a mimo trvalou vzdělávací základnu",
+            "Seznam akreditovaných škol (mimo TVZ)",
+            "Seznam škol v TVZ a jejich akreditace"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cz-farmer-investment-loans",
+      "generatorId": "claude-cz-2026-12-22",
+      "name": "Investiční úvěry Zemědělec",
+      "metaTitle": "Investiční úvěry Zemědělec – PGRLF",
+      "metaDescription": "Program investičních úvěrů na pořízení majetku pro zemědělskou prvovýrobu s možností podpory prostřednictvím snížení jistiny úvěru.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Podpůrný a garanční rolnický a lesnický fond, a.s.",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.pgrlf.cz/program-investicni-uvery-zemedelec/",
+      "languages": ["cs"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["NEW_ENTRANT", "GENERAL"],
+      "whatItOffers": "Program umožňuje financování investičního majetku v zemědělské prvovýrobě prostřednictvím úvěru, k němuž je poskytována podpora formou snížení jistiny.",
+      "sources": [
+        {
+          "url": "https://www.pgrlf.cz/program-investicni-uvery-zemedelec/",
+          "title": "Investiční úvěry Zemědělec",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "pořízení investičního majetku, zejména zemědělské techniky pro oblast prvovýroby",
+            "dotaci ve formě snížení jistiny poskytnutého úvěru",
+            "kategorie tzv. začínajícího podnikatele"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cz-agricultural-land-purchase-support",
+      "generatorId": "claude-cz-2026-12-22",
+      "name": "Podpora nákupu půdy",
+      "metaTitle": "Podpora nákupu zemědělské půdy – PGRLF",
+      "metaDescription": "Program podpory úroků z úvěrů určených na nákup zemědělské půdy, která není ve vlastnictví státu, pro zemědělské podniky.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Podpůrný a garanční rolnický a lesnický fond, a.s.",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.pgrlf.cz/program-podpora-nakupu-pudy/",
+      "languages": ["cs"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LAND_SEEKER", "GENERAL"],
+      "whatItOffers": "Podpora snižuje úrokové zatížení úvěrů na nákup zemědělské půdy, která nepatří státu. Program je určen malým a středním podnikům.",
+      "sources": [
+        {
+          "url": "https://www.pgrlf.cz/program-podpora-nakupu-pudy/",
+          "title": "Podpora nákupu půdy",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "snížení úrokového zatížení z úvěrů",
+            "zpřístupnění nákupu zemědělské půdy, která není ve vlastnictví státu",
+            "Program je určen pro malé a střední podniky."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cz-farmer-investment-interest-support",
+      "generatorId": "claude-cz-2026-12-22",
+      "name": "Zemědělec",
+      "metaTitle": "Zemědělec – podpora úroků z investičních úvěrů",
+      "metaDescription": "Program PGRLF zaměřený na snížení úrokového zatížení komerčních úvěrů na dlouhodobé investice v zemědělské prvovýrobě.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Podpůrný a garanční rolnický a lesnický fond, a.s.",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.pgrlf.cz/program-zemedelec/",
+      "languages": ["cs"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["NEW_ENTRANT", "GENERAL"],
+      "whatItOffers": "Program podporuje dlouhodobé investice zemědělských prvovýrobců snížením úrokového zatížení komerčních úvěrů. Pravidla rozlišují také kategorii začínajícího podnikatele.",
+      "sources": [
+        {
+          "url": "https://www.pgrlf.cz/program-zemedelec/",
+          "title": "Zemědělec",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "snížení úrokového zatížení z komerčních úvěrů",
+            "realizaci dlouhodobých investičních záměrů",
+            "kategorie začínajícího podnikatele"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cz-accredited-adviser-directory",
+      "generatorId": "claude-cz-2026-12-22",
+      "name": "Portál poradce – přehled poradců",
+      "metaTitle": "Přehled zemědělských poradců",
+      "metaDescription": "Vyhledávání odborných poradců podle územní působnosti, oblasti akreditace a jména, s přehledem kontaktních údajů.",
+      "kind": "ADVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Ústav zemědělské ekonomiky a informací",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://portalporadce.agronavigator.cz/prehled-poradcu",
+      "languages": ["cs"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["GENERAL"],
+      "whatItOffers": "Databáze odborných poradců umožňuje vyhledávat podle jména, územní působnosti a odborné akreditace. Jednotlivé záznamy obsahují kontaktní a profesní údaje.",
+      "sources": [
+        {
+          "url": "https://portalporadce.agronavigator.cz/prehled-poradcu",
+          "title": "Přehled poradců",
+          "consultedOn": "2026-12-22",
+          "quotes": ["Hledat podle jména/příjmení", "Podoblast akreditace", "oblast lesnictví a myslivost"],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cz-young-farmer-establishment-paying-agency",
+      "generatorId": "claude-cz-2026-12-22",
+      "name": "Zahájení činnosti mladého zemědělce – SZIF",
+      "metaTitle": "Zahájení činnosti mladého zemědělce – SZIF",
+      "metaDescription": "Informace Státního zemědělského intervenčního fondu o grantu pro mladé začínající zemědělce a dokumentaci dotační intervence.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Státní zemědělský intervenční fond",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://szif-novy.gov.cz/zahajeni-cinnosti-mladeho-zemedelce",
+      "languages": ["cs"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT"],
+      "whatItOffers": "Grant na realizaci podnikatelského plánu pro zahájení činnosti mladého zemědělce. Stránka je součástí nového webu SZIF, který je provozován ve zkušebním režimu.",
+      "sources": [
+        {
+          "url": "https://szif-novy.gov.cz/zahajeni-cinnosti-mladeho-zemedelce",
+          "title": "Zahájení činnosti mladého zemědělce",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "formou grantu na realizaci podnikatelského plánu k zahájení činnosti",
+            "zahajuje zemědělskou činnost poprvé jako vedoucí podniku",
+            "aktuálně spuštěn v ověřovacím provozu"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    }
+  ]
+}

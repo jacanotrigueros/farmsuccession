@@ -1,0 +1,562 @@
+{
+  "schemaVersion": "1.0.0",
+  "schemaId": "country-snapshot",
+  "edition": "2026",
+  "country": "FI",
+  "officialName": "Suomi",
+  "published": "2026-12-23",
+  "metaTitle": "Suomi – Maatilojen sukupolvenvaihdos ja uudet viljelijät",
+  "metaDescription": "Tietoa maatilan sukupolvenvaihdoksesta, aloitustuista, maatalousmaan vuokrauksesta, koulutuksesta ja neuvonnasta Suomessa.",
+  "summary": "Tälle sivulle on koottu Suomessa maatilan perustamiseen, jatkamiseen ja luovuttamiseen liittyviä viranomaisten ja muiden toimijoiden tietolähteitä. Euroopan unionin yhteiset tietolähteet esitetään erikseen.",
+  "news": [],
+  "limitations": [
+    "Tukimäärät, hakuajat ja koulutusten ajankohdat voivat muuttua. Tarkista ajantasaiset tiedot aina alkuperäisestä lähteestä.",
+    "Kaikkia alueellisia palveluja, maatalousmaan välityspalveluja ja Ahvenanmaan omia tukimuotoja ei ole vielä kartoitettu kattavasti."
+  ],
+  "countryContext": {
+    "consultedOn": "2026-12-22",
+    "land": {
+      "year": 2023,
+      "hectares": 2264330,
+      "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_lus?lang=en&time=2023&so_eur=TOTAL&crops=UAA&unit=HA&geo=FI",
+      "europe": {
+        "year": 2023,
+        "hectares": 156217050,
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_lus?lang=en&time=2023&so_eur=TOTAL&crops=UAA&unit=HA&geo=EU27_2020",
+        "flag": "IMPUTED"
+      }
+    },
+    "economy": {
+      "year": 2024,
+      "sectorValueAdded": 2117.0,
+      "gdp": 276317.0,
+      "sectorSourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a64?lang=en&time=2024&unit=CP_MEUR&nace_r2=A01&na_item=B1G&geo=FI",
+      "gdpSourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=en&time=2024&unit=CP_MEUR&na_item=B1GQ&geo=FI"
+    },
+    "succession": {
+      "year": 2023,
+      "holdings": 42270,
+      "under25": 180,
+      "from25To34": 2520,
+      "from35To39": 3050,
+      "atLeast65": 8940,
+      "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_agesex?lang=en&time=2023&so_eur=TOTAL&sex=T&unit=HLD&age=TOTAL&age=Y_LT25&age=Y25-34&age=Y35-39&age=Y_GE65&geo=FI",
+      "europe": {
+        "year": 2023,
+        "holdings": 8771680,
+        "under25": 49740,
+        "from25To34": 437990,
+        "from35To39": 446920,
+        "atLeast65": 3064730,
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_agesex?lang=en&time=2023&so_eur=TOTAL&sex=T&unit=HLD&age=TOTAL&age=Y_LT25&age=Y25-34&age=Y35-39&age=Y_GE65&geo=EU27_2020",
+        "flag": "IMPUTED"
+      }
+    }
+  },
+  "coverage": {
+    "status": "PARTIAL",
+    "note": "Tietolähteet kattavat sukupolvenvaihdoksen verotusta, tilanpidon aloittamisen tukia, neuvontaa, ammatillista koulutusta, tilusjärjestelyjä ja valtion luonnonsuojelualueiden vuokrausta. Alueellisten palvelujen kartoitus on kesken. Ruokaviraston vanhaksi merkitsemää tilan hallinnan siirtoa koskevaa opasversiota ei ole sisällytetty.",
+    "methods": [
+      {
+        "method": "KNOWN_SOURCE",
+        "detail": "Tarkistettiin Ruokaviraston, Verohallinnon, Maanmittauslaitoksen, Metsähallituksen, oppilaitosten, neuvontajärjestöjen ja säätiön ennalta valitut suomen- ja ruotsinkieliset sivut."
+      },
+      {
+        "method": "WEB_SEARCH",
+        "detail": "Hyödynnettiin aiemman aluekartoituksen hakuteemoja: maatilan sukupolvenvaihdos, maatalousmaan saatavuus, aloitus- ja investointituet sekä maatalousalan koulutus. Tässä vaiheessa tarkistettiin valitut sivut, ei tehty uutta kattavaa palveluhakua."
+      }
+    ]
+  },
+  "metadata": {
+    "language": "fi",
+    "sourcePolicy": "PUBLIC_SOURCES_ONLY",
+    "generatedBy": [
+      {
+        "id": "territory-preparation",
+        "tool": "OTHER",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      },
+      {
+        "id": "claude-fi-2026-12-22",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "id": "fi-finland-swedish-land-foundation",
+      "generatorId": "claude-fi-2026-12-22",
+      "name": "Stiftelsen Finlandssvenska Jordfonden – lainat ja avustukset",
+      "metaTitle": "Finlandssvenska Jordfonden – maatalouden rahoitus",
+      "metaDescription": "Ruotsinkielisten seutujen maataloutta edistävän säätiön lainat nuorille viljelijöille sukupolvenvaihdoksiin ja lisämaan hankintaan.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Stiftelsen Finlandssvenska Jordfonden",
+      "operatorType": "NONPROFIT",
+      "accessUrl": "https://jordfonden.fi/",
+      "languages": ["sv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "SUCCESSOR", "LAND_SEEKER"],
+      "whatItOffers": "Säätiö edistää maatalouden toimintaedellytyksiä Suomen ruotsinkielisillä seuduilla. Se myöntää tarkoitustaan edistäville hankkeille avustuksia sekä nuorille viljelijöille lainoja sukupolvenvaihdosten ja lisämaan hankinnan yhteydessä.",
+      "howToAccess": "Vapaamuotoisia hakemuksia voi toimittaa säätiön asiamiehelle ympäri vuoden. Suurempiin hankkeisiin liitetään kustannuslaskelma.",
+      "sources": [
+        {
+          "url": "https://jordfonden.fi/",
+          "title": "Stiftelsen Finlandssvenska Jordfonden",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "beviljar lån åt unga jordbrukare i samband med generationsväxlingar eller vid köp av tillskottsmark.",
+            "Ansökningar kan lämnas in fritt formulerade fortlöpande under hela året."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fi-agricultural-land-consolidation",
+      "generatorId": "claude-fi-2026-12-22",
+      "name": "Tilusjärjestely",
+      "metaTitle": "Maatalousmaan tilusjärjestely – Maanmittauslaitos",
+      "metaDescription": "Tietoa pirstoutuneen kiinteistörakenteen parantamisesta tilusjärjestelyllä sekä maanomistajille tarkoitetusta tilusjärjestelyselvityksestä.",
+      "kind": "OFFICIAL_PORTAL",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Maanmittauslaitos",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.maanmittauslaitos.fi/kiinteistot/kiinteistojen-yhteiset-asiat/tilusjarjestely",
+      "languages": ["fi"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LANDOWNER", "GENERAL"],
+      "whatItOffers": "Maanmittaustoimitus, jolla pyritään parantamaan pirstoutunutta pelto- tai metsätilusten rakennetta. Maanomistajille voidaan tehdä maksuton selvitys tilusjärjestelyn mahdollisuuksista.",
+      "howToAccess": "Tilusjärjestelystä kiinnostuneet maanomistajat voivat ottaa yhteyttä Maanmittauslaitoksen asiakaspalveluun.",
+      "sources": [
+        {
+          "url": "https://www.maanmittauslaitos.fi/kiinteistot/kiinteistojen-yhteiset-asiat/tilusjarjestely",
+          "title": "Tilusjärjestely",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Tilusjärjestelyllä parannetaan ja nykyaikaistetaan tilusrakennetta.",
+            "Selvitys on maanomistajille ilmainen.",
+            "Sinun ei tarvitse tietää tilusjärjestelyn muita osapuolia etukäteen."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fi-proagria-farm-ownership-transfer",
+      "generatorId": "claude-fi-2026-12-22",
+      "name": "ProAgria – maatilan omistajanvaihdospalvelut",
+      "metaTitle": "Maatilan omistajanvaihdos – ProAgria",
+      "metaDescription": "Asiantuntijapalvelu maatilan omistajanvaihdoksen suunnitteluun, omaisuuden arvon määrittelyyn, laskelmiin ja käytännön toteutukseen.",
+      "kind": "SUCCESSION_SERVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "ProAgria",
+      "operatorType": "UNKNOWN",
+      "accessUrl": "https://www.proagria.fi/palvelut/talous-ja-johtaminen/omistajanvaihdokset",
+      "languages": ["fi"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR", "TRANSFEROR"],
+      "whatItOffers": "Palvelu tukee maatilan omistajanvaihdoksen suunnittelua ja toteuttamista. Se sisältää omaisuuden arvon määrittelyä, kauppahintaa ja veroseuraamuksia koskevia laskelmia sekä apua sopimuksiin ja käytännön järjestelyihin.",
+      "howToAccess": "Palvelusta kiinnostunut voi jättää yhteydenottopyynnön sivulla olevalla lomakkeella.",
+      "sources": [
+        {
+          "url": "https://www.proagria.fi/palvelut/talous-ja-johtaminen/omistajanvaihdokset",
+          "title": "Omistajanvaihdokset",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Omaisuuden selvittäminen ja arvon määrittely:",
+            "Kauppahinnan ja veroseuraamusten laskelmat:",
+            "Toteutusvaiheen tuki: ohjaus käytännön järjestelyihin ja sopimuksiin."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fi-riveria-professional-farmer-training",
+      "generatorId": "claude-fi-2026-12-22",
+      "name": "AmmattilaisFarmari",
+      "metaTitle": "AmmattilaisFarmari – maatalousyrittäjän koulutus",
+      "metaDescription": "Riverian koulutus maatalousyrittäjän osaamisen ja maatilan johtamisen kehittämiseen sekä sukupolvenvaihdokseen valmistautumiseen.",
+      "kind": "TRAINING",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Riveria",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://riveria.fi/koulutus/ammattilaisfarmari/",
+      "languages": ["fi"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR", "YOUNG_FARMER", "GENERAL"],
+      "whatItOffers": "Koulutuksessa suoritetaan maatalousalan ammattitutkinnon osia ja kehitetään maatilan johtamisessa sekä valitulla tuotannon osa-alueella tarvittavaa osaamista. Opinnot voidaan toteuttaa joustavasti verkossa.",
+      "sources": [
+        {
+          "url": "https://riveria.fi/koulutus/ammattilaisfarmari/",
+          "title": "AmmattilaisFarmari",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "AmmattilaisFarmari -koulutuksessa otat haltuun maatilan kokonaisvaltaisen johtamisen",
+            "Opinnot voit suorittaa joustavasti verkossa ajasta ja paikasta riippumattomasti.",
+            "Haluat syventää tietojasi maatalousyrittämisestä tai tilalle on tekeillä tai suunnitteilla sukupolvenvaihdos."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fi-agricultural-investment-support",
+      "generatorId": "claude-fi-2026-12-22",
+      "name": "Maatalouden investointituet",
+      "metaTitle": "Maatalouden investointituet – Ruokavirasto",
+      "metaDescription": "Ruokaviraston tiedot maatilojen investointituista, tuettavista hankkeista, rahoituksen ehdoista ja tukihakemuksen tekemisestä.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Ruokavirasto",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.ruokavirasto.fi/tuet/maatalous/investoinnit/maatalouden-investointituet/",
+      "languages": ["fi"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT", "SUCCESSOR", "GENERAL"],
+      "whatItOffers": "Sivulla kuvataan maatalouden investointitukia esimerkiksi tuotantorakennusten rakentamiseen, ojitukseen ja maatilojen energiainvestointeihin. Siinä esitellään tukikohteet, hakijoita koskevat vaatimukset, rahoitusmuodot ja hakumenettely.",
+      "howToAccess": "Tukea haetaan Hyrrä-asiointipalvelussa. Sivulla luetellaan eri investointeihin liittyvät hakemuksen liitteet.",
+      "sources": [
+        {
+          "url": "https://www.ruokavirasto.fi/tuet/maatalous/investoinnit/maatalouden-investointituet/",
+          "title": "Maatalouden investointituet",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Maatalouden investointitukea voi hakea esimerkiksi navetan, sikalan tai kasvihuoneen rakentamiskustannuksiin",
+            "Maatilojen energiainvestoinnit",
+            "Hae investointitukea Hyrrä-asiointipalvelussa."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fi-supported-farm-advisory-services",
+      "generatorId": "claude-fi-2026-12-22",
+      "name": "Maatilojen tuettu neuvonta",
+      "metaTitle": "Maatilojen tuettu neuvonta – Ruokavirasto",
+      "metaDescription": "Tietoa tuetusta maatilaneuvonnasta, sukupolvenvaihdoksen suunnitteluun saatavasta avusta ja neuvojan löytämisestä neuvojarekisteristä.",
+      "kind": "ADVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Ruokavirasto",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.ruokavirasto.fi/tuet/maatalous/maatilojen-neuvonta/",
+      "languages": ["fi"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["NEW_ENTRANT", "YOUNG_FARMER", "SUCCESSOR", "TRANSFEROR", "GENERAL"],
+      "whatItOffers": "EU:n maaseuturahastosta tuettua neuvontaa viljelijöille ja maataloustoiminnan aloittamista suunnitteleville henkilöille. Neuvonnan aiheisiin kuuluvat muun muassa sukupolvenvaihdoksen suunnittelu, kannattavuuslaskelmat ja liiketoimintasuunnitelmat.",
+      "howToAccess": "Sopiva neuvoja etsitään Ruokaviraston neuvojarekisteristä, minkä jälkeen neuvojaan otetaan suoraan yhteyttä.",
+      "sources": [
+        {
+          "url": "https://www.ruokavirasto.fi/tuet/maatalous/maatilojen-neuvonta/",
+          "title": "Maatilojen neuvonta",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "EU:n maaseuturahastosta tuettua neuvontaa.",
+            "sukupolvenvaihdoksen suunnittelu",
+            "Valitse tilallesi sopiva neuvoja neuvojarekisteristä:"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fi-young-farmer-start-up-support",
+      "generatorId": "claude-fi-2026-12-22",
+      "name": "Nuoren viljelijän aloitustuki",
+      "metaTitle": "Nuoren viljelijän aloitustuki – Ruokavirasto",
+      "metaDescription": "Tietoa nuoren viljelijän aloitustuesta, tilanpidon aloittamisen rahoituksesta, tuen ehdoista ja hakemisesta Hyrrä-palvelussa.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Ruokavirasto",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.ruokavirasto.fi/tuet/maatalous/nuoren-viljelijan-tuet/nuoren-viljelijan-aloitustuki/",
+      "languages": ["fi"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT", "SUCCESSOR"],
+      "whatItOffers": "Tilanpidon aloittamista ja sukupolvenvaihdoksia edistävä tuki. Ruokaviraston sivulla kuvataan avustusta, korkotukilainaa ja muita rahoitukseen liittyviä etuuksia sekä hakijaa ja maatilan toimintaa koskevia vaatimuksia.",
+      "howToAccess": "Hakemus tehdään Hyrrä-asiointipalvelussa. Tukipäätöksen tekee elinvoimakeskus. Hakemusasiakirjat ja tuen ehdot on lueteltu sivulla.",
+      "sources": [
+        {
+          "url": "https://www.ruokavirasto.fi/tuet/maatalous/nuoren-viljelijan-tuet/nuoren-viljelijan-aloitustuki/",
+          "title": "Nuoren viljelijän aloitustuki",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Tuella helpotetaan sukupolvenvaihdoksia ja kannustetaan uusia viljelijöitä ryhtymään alalle.",
+            "Tee hakemus Hyrrä-asiointipalvelussa.",
+            "Tukipäätöksen tehnyt elinvoimakeskus opastaa tarvittaessa hakemuksen täyttämisessä.",
+            "Nuoren viljelijän aloitustuki"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-23",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "implements": [
+        {
+          "resourceId": "eu-cap-young-farmers",
+          "named": "Nuoren viljelijän aloitustuki",
+          "sourceUrl": "https://www.ruokavirasto.fi/tuet/maatalous/nuoren-viljelijan-tuet/nuoren-viljelijan-aloitustuki/"
+        }
+      ]
+    },
+    {
+      "id": "fi-slc-farm-succession-resources",
+      "generatorId": "claude-fi-2026-12-22",
+      "name": "SLC – sukupolvenvaihdoksen oppaat ja koulutusaineistot",
+      "metaTitle": "Sukupolvenvaihdoksen oppaat ja koulutukset – SLC",
+      "metaDescription": "Ruotsinkielisiä oppaita, esityksiä ja muuta aineistoa maatilan sukupolvenvaihdosta suunnitteleville jatkajille ja luopujille.",
+      "kind": "NETWORK",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Svenska lantbruksproducenternas centralförbund (SLC)",
+      "operatorType": "NONPROFIT",
+      "accessUrl": "https://www.slc.fi/medlem/unga/generationsvaxling",
+      "languages": ["sv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "SUCCESSOR", "TRANSFEROR"],
+      "whatItOffers": "Ruotsinkielinen tietosivu maatilan sukupolvenvaihdoksesta. Sivulla esitellään alueellisten tuottajajärjestöjen koulutuksia ja tarjotaan oppaita sekä muuta aineistoa sukupolvenvaihdoksen rahoitukseen, verotukseen ja suunnitteluun.",
+      "howToAccess": "Oppaat ja koulutusaineistot ovat saatavilla sivun kautta. Oppaassa on myös alueellisten neuvojien yhteystietoja.",
+      "sources": [
+        {
+          "url": "https://www.slc.fi/medlem/unga/generationsvaxling",
+          "title": "Generationsväxling",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "ordnar regelbundet generationsväxlingskurser på sina områden.",
+            "Guiden behandlar bl.a. finansieringsmöjligheter, beskattningsfrågor",
+            "material och information som stöd för unga och äldre jordbrukare"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fi-state-conservation-land-leasing",
+      "generatorId": "claude-fi-2026-12-22",
+      "name": "Laitumen tai pellon vuokraus valtion luonnonsuojelualueelta",
+      "metaTitle": "Valtion luonnonsuojelualueiden laidun- ja peltovuokraus",
+      "metaDescription": "Metsähallituksen palvelu luonnonsuojelualueiden laidun- ja peltoalueiden vuokraamiseen luonnonhoidon edellyttämillä sopimusehdoilla.",
+      "kind": "LAND_BANK",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Metsähallitus",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.suomi.fi/palvelut/laitumen-tai-pellon-vuokraus-valtion-luonnonsuojelualueelta-metsahallitus/adde0604-9f1c-418d-98da-b8f55f239710",
+      "languages": ["fi"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LAND_SEEKER", "GENERAL"],
+      "whatItOffers": "Metsähallitus vuokraa luonnonsuojelualueilla sijaitsevia perinnemaisemia karjan laitumiksi sekä peltoja luonnonhoidon tavoitteisiin soveltuvaan viljelyyn. Palvelu kattaa Suomen Ahvenanmaata lukuun ottamatta. Vuokraukseen liittyy aluekohtaisia hoitoehtoja.",
+      "howToAccess": "Suomi.fi-palvelukuvauksen kautta löytyvät lisätiedot ja yhteyshenkilöiden yhteystiedot.",
+      "sources": [
+        {
+          "url": "https://www.suomi.fi/palvelut/laitumen-tai-pellon-vuokraus-valtion-luonnonsuojelualueelta-metsahallitus/adde0604-9f1c-418d-98da-b8f55f239710",
+          "title": "Laitumen tai pellon vuokraus valtion luonnonsuojelualueelta",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Metsähallitus vuokraa luonnonsuojelualueilla sijaitsevia perinnemaisemakohteita karjanomistajille laitumiksi.",
+            "Vuokrausehdoista sovitaan tarkemmin sopimuksessa.",
+            "Koko maa poislukien Ahvenanmaa"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fi-farm-succession-detailed-tax-guidance",
+      "generatorId": "claude-fi-2026-12-22",
+      "name": "Maatilan sukupolvenvaihdos verotuksessa",
+      "metaTitle": "Maatilan sukupolvenvaihdos verotuksessa",
+      "metaDescription": "Verohallinnon syventävä ohje maatilan sukupolvenvaihdoksen tulo-, lahja-, varainsiirto- ja arvonlisäverotuksesta.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Verohallinto",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/48496/maatilan-sukupolvenvaihdos-verotuksessa5/",
+      "languages": ["fi"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR", "TRANSFEROR"],
+      "whatItOffers": "Syventävä vero-ohje maatilan myyntiin, lahjoittamiseen ja vaiheittain toteutettavaan sukupolvenvaihdokseen liittyvistä veroseuraamuksista. Ohje tarkastelee sekä tilan luopujan että toiminnan jatkajan verotusta eri verolajeissa.",
+      "sources": [
+        {
+          "url": "https://www.vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/48496/maatilan-sukupolvenvaihdos-verotuksessa5/",
+          "title": "Maatilan sukupolvenvaihdos verotuksessa",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "maatilan sukupolvenvaihdoksen tavallisimpia veroseuraamuksia tuloverotuksessa, lahjaverotuksessa, varainsiirtoverotuksessa sekä arvonlisäverotuksessa.",
+            "Maatila voidaan siirtää toiminnan jatkajalle kaupalla, vaihdolla, muulla vastikkeellisella luovutuksella tai lahjana.",
+            "Sukupolvenvaihdos voidaan toteuttaa myös vaiheittain"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fi-farm-succession-inheritance-tax-guidance",
+      "generatorId": "claude-fi-2026-12-22",
+      "name": "Sukupolvenvaihdos perintötilanteissa",
+      "metaTitle": "Maatilan sukupolvenvaihdos perintötilanteissa",
+      "metaDescription": "Verohallinnon syventävä ohje maatilan tai yrityksen sukupolvenvaihdoksen verotuksesta silloin, kun yrittäjä on kuollut.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Verohallinto",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/60537/sukupolvenvaihdos-perintotilanteissa2/",
+      "languages": ["fi"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR"],
+      "whatItOffers": "Ohje käsittelee maatilan ja yrityksen sukupolvenvaihdokseen liittyviä verokysymyksiä yrittäjän kuoleman jälkeen. Se täydentää elinaikana tehtävien sukupolvenvaihdosten vero-ohjeita ja tarkastelee kuolinpesään sekä perinnönjakoon liittyviä veroseuraamuksia.",
+      "sources": [
+        {
+          "url": "https://www.vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/60537/sukupolvenvaihdos-perintotilanteissa2/",
+          "title": "Sukupolvenvaihdos perintötilanteissa",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Tässä ohjeessa käsitellään maatilan ja yrityksen sukupolvenvaihdosten verotusta, kun sukupolvenvaihdos toteutetaan yrittäjän kuoleman jälkeen.",
+            "kuolinpesän toiminta pesänselvitys- ja -jakoprosessin aikana",
+            "perinnönjaosta sekä mahdollisesta osituksesta syntyvät veroseuraamukset."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fi-farm-succession-tax-overview",
+      "generatorId": "claude-fi-2026-12-22",
+      "name": "Maatilan sukupolvenvaihdoksen verotus",
+      "metaTitle": "Maatilan sukupolvenvaihdoksen verotus – perustiedot",
+      "metaDescription": "Verohallinnon perustiedot maatilan elinaikana tapahtuvasta luovutuksesta, mahdollisista veronhuojennuksista ja omaisuuden arvostamisesta.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Verohallinto",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/maatalousyrittaja/maatilan-sukupolvenvaihdos/",
+      "languages": ["fi"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR", "TRANSFEROR"],
+      "whatItOffers": "Sivulla esitellään maatilan omistajan elinaikana toteutettavan sukupolvenvaihdoksen luovutustapoja ja mahdollisia veronhuojennuksia. Siinä annetaan tietoa myös siirtyvän omaisuuden käyvän arvon määrittämisestä.",
+      "sources": [
+        {
+          "url": "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/maatalousyrittaja/maatilan-sukupolvenvaihdos/",
+          "title": "Maatilan sukupolvenvaihdos",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "sen osapuolet voivat saada veronhuojennuksia lahjaverotuksessa ja tuloverotuksessa.",
+            "Tässä ohjeessa käsitellään vain luovuttajan elinaikana tehtäviä luovutuksia.",
+            "Sukupolvenvaihdoksessa verotuksen lähtökohtana on omaisuuden käypä arvo."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fi-farm-successor-tax-registration",
+      "generatorId": "claude-fi-2026-12-22",
+      "name": "Maatilan jatkajan ilmoitusvelvollisuudet",
+      "metaTitle": "Maatilan jatkajan ilmoitusvelvollisuudet",
+      "metaDescription": "Verohallinnon ohje maatilan jatkajalle verotukseen liittyvistä ilmoituksista, rekisteröitymisestä ja kiinteistöjen lainhuudosta.",
+      "kind": "OFFICIAL_PORTAL",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Verohallinto",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/maatalousyrittaja/maatilan-sukupolvenvaihdos/maatilan-jatkaja-ilmoita-tiedot-verohallintoon/",
+      "languages": ["fi"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR"],
+      "whatItOffers": "Käytännön ohje maatilan jatkajalle sukupolvenvaihdokseen liittyvistä ilmoituksista ja verotuksesta. Sivulla käsitellään Verohallinnon rekistereihin ilmoittautumista, mahdollisia lahja- ja varainsiirtoveroja, ennakkoveroa sekä lainhuudon hakemista.",
+      "howToAccess": "Maatalouden harjoittamisen aloittamisesta ja Verohallinnon rekistereihin ilmoittautumisesta voi ilmoittaa OmaVerossa. Sivulla on linkkejä tarkempiin asiointiohjeisiin.",
+      "sources": [
+        {
+          "url": "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/maatalousyrittaja/maatilan-sukupolvenvaihdos/maatilan-jatkaja-ilmoita-tiedot-verohallintoon/",
+          "title": "Maatilan jatkaja – ilmoita tiedot Verohallintoon",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Maksa varainsiirtovero ja hae kiinteistöille lainhuuto",
+            "Voit aloittaa toiminnan maataloudenharjoittajana ja ilmoittautua Verohallinnon rekistereihin OmaVerossa.",
+            "Anna tarvittaessa lahjaveroilmoitus"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    }
+  ]
+}

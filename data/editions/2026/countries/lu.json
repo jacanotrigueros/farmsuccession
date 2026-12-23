@@ -4,14 +4,14 @@
   "edition": "2026",
   "country": "LU",
   "officialName": "Luxembourg",
-  "published": "2026-12-22",
+  "published": "2026-12-23",
   "metaTitle": "Luxembourg : reprise et installation agricole",
   "metaDescription": "Reprise d’une exploitation, accès aux terres, installation des jeunes agriculteurs et formation agricole au Luxembourg.",
   "summary": "Des informations pour s’installer, reprendre ou transmettre une exploitation et chercher des terres. Les sources de l’Union européenne sont présentées à part.",
   "news": [],
   "limitations": [
     "Les conditions et les dates changent : vérifiez la page officielle avant d’agir.",
-    "Les aides nationales à l’installation ne sont pas encore documentées."
+    "La prime d’installation n’est documentée que par le texte de la loi ; les démarches pour la demander ne le sont pas."
   ],
   "countryContext": {
     "consultedOn": "2026-12-22",
@@ -55,7 +55,7 @@
   },
   "coverage": {
     "status": "PARTIAL",
-    "note": "La transmission, les baux, le conseil, la formation et le réseau des jeunes agriculteurs sont documentés. Les aides et le financement n’ont pas été vérifiés.",
+    "note": "La transmission, les baux, le conseil, la formation, le réseau des jeunes agriculteurs et la loi sur leurs aides sont documentés. Le financement n’a pas été vérifié.",
     "methods": [
       {
         "method": "KNOWN_SOURCE",
@@ -336,6 +336,52 @@
           "quotes": ["se compose de sept groupes régionaux autonomes"],
           "verification": {
             "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lu-prime-installation-jeunes-agriculteurs",
+      "generatorId": "claude-lu-2026-12-22",
+      "name": "Prime d’installation des jeunes agriculteurs (loi agraire)",
+      "metaTitle": "Prime d’installation des jeunes agriculteurs",
+      "metaDescription": "La loi luxembourgeoise sur le développement durable des zones rurales : prime d’installation et aide au revenu pour les jeunes agriculteurs.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Grand-Duché de Luxembourg",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Texte consolidé de la loi qui fonde les aides aux jeunes agriculteurs : une prime d’installation, versée sur demande, et une aide complémentaire au revenu.",
+      "whoCanUseIt": "L’agriculteur actif âgé de moins de quarante ans, dans les conditions de la loi, avec un plan d’entreprise et une formation en gestion d’entreprise accomplie ou à accomplir.",
+      "accessUrl": "https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2023/08/02/a489/consolide/20261128/fr/html/eli-etat-leg-loi-2023-08-02-a489-consolide-20261128-fr-html.html",
+      "languages": ["fr"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT"],
+      "implements": [
+        {
+          "resourceId": "eu-cap-young-farmers",
+          "named": "prime d’installation",
+          "sourceUrl": "https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2023/08/02/a489/consolide/20261128/fr/html/eli-etat-leg-loi-2023-08-02-a489-consolide-20261128-fr-html.html"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2023/08/02/a489/consolide/20261128/fr/html/eli-etat-leg-loi-2023-08-02-a489-consolide-20261128-fr-html.html",
+          "title": "Loi du 2 août 2023 concernant le soutien au développement durable des zones rurales",
+          "consultedOn": "2026-12-23",
+          "quotes": [
+            "Les interventions financières prévues en faveur des jeunes agriculteurs sont accordées à l’agriculteur actif",
+            "âgé de moins de quarante ans",
+            "une prime d’installation dans les conditions fixées ci-après",
+            "une aide complémentaire au revenu pour les jeunes agriculteurs",
+            "présente un plan d’entreprise",
+            "accompli une formation en gestion d’entreprise"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-23",
             "method": "FETCH"
           }
         }

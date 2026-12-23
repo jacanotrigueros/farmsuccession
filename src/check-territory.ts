@@ -19,12 +19,13 @@
  * everything described is still operating, nor that a person has reviewed it.
  */
 import { briefOf, briefPathFor, instrumentCoverageProblems, loadBriefs, RESEARCH_DIR } from "./briefs.ts";
-import { checkSources } from "./check-sources.ts";
+import { checkSources, installedRenderer } from "./check-sources.ts";
 import { editionPathFor, EDITIONS_DIR } from "./editions.ts";
 import { layerFromSpec } from "./layers.ts";
 import { isEntryPoint, runMain } from "./paths.ts";
 import { type RunOptions, summarize } from "./sources/check.ts";
 import type { Fetcher } from "./sources/fetch.ts";
+import type { Renderer } from "./sources/second-route.ts";
 import { consoleOutput, type Output } from "./sources/report.ts";
 import { installIntermediates } from "./sources/tls.ts";
 import { loadTerritories, TERRITORIES_PATH } from "./territories.ts";
@@ -41,6 +42,7 @@ export type TerritoryCheckOptions = {
   fetcher?: Fetcher;
   run?: RunOptions;
   out?: Output;
+  render?: Renderer;
 };
 
 export type TerritoryCheckResult = { passed: boolean; problems: string[]; reviews: string[] };
@@ -92,6 +94,7 @@ export async function checkTerritory(options: TerritoryCheckOptions): Promise<Te
     reportsDir: options.reportsDir,
     fetcher: options.fetcher,
     run: options.run,
+    render: options.render,
     out,
   });
 
@@ -110,7 +113,7 @@ if (isEntryPoint(import.meta.url)) {
     for (const intermediate of installIntermediates()) {
       console.log(`trusting intermediate "${intermediate.subject}" for ${intermediate.servedIncompleteBy.join(", ")}`);
     }
-    const result = await checkTerritory({ edition, territory });
+    const result = await checkTerritory({ edition, territory, render: installedRenderer() });
     if (!result.passed) console.error("fix the problems above and run it again before committing this territory");
     return result.passed ? 0 : 1;
   });

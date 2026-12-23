@@ -40,6 +40,12 @@ export const SEARCH_SLUGS = {
   HU: "kereses",
   HR: "trazi",
   IE: "search",
+  CZ: "vyhledavani",
+  SE: "sok",
+  LV: "meklesana",
+  DK: "soeg",
+  FI: "haku",
+  EE: "otsing",
   MT: "search",
 };
 
@@ -68,6 +74,12 @@ export const REGION_SLUGS = {
   HU: "teruletek",
   HR: "podrucja",
   IE: "regions",
+  CZ: "regiony",
+  SE: "regioner",
+  LV: "regioni",
+  DK: "regioner",
+  FI: "alueet",
+  EE: "piirkonnad",
   MT: "regions",
 };
 
@@ -97,6 +109,12 @@ export const RECORD_SLUGS = {
   HU: "forrasok",
   HR: "resursi",
   IE: "resources",
+  CZ: "zdroje",
+  SE: "resurser",
+  LV: "resursi",
+  DK: "ressourcer",
+  FI: "resurssit",
+  EE: "ressursid",
   MT: "resources",
 };
 

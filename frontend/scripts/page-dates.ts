@@ -31,10 +31,7 @@ export function fingerprint(html: string): string {
 }
 
 /** The sections only a hand-written page has: the about page's, and the history page's. */
-const MARKS = [
-  ['id="costs"', 'id="licence"'],
-  ['id="partners"', 'id="current-site"'],
-];
+const MARKS = [['id="costs"', 'id="licence"'], ['id="partners"', 'id="current-site"'], ["data-handover-page"]];
 
 /** Every built about or history page that is its own original and may be indexed, with the fingerprint of its words. */
 export function writtenPages(dir: string = DIST): Map<string, string> {
