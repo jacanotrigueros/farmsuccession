@@ -20,8 +20,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # One publication at a time, and never cancel one that is already going out.
 concurrency:
@@ -31,23 +29,29 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       # A dispatch can be aimed at any branch, and the branch this publishes from is the one the
       # version was closed on. Nothing half-finished reaches a reader because somebody picked the
       # wrong entry in a dropdown.
       - name: Only what is closed gets published
         if: github.ref_name != 'master'
+        env:
+          REF_NAME: ${{ github.ref_name }}
         run: |
-          echo "This publishes master; this run asked for ${{ github.ref_name }}." >&2
+          echo "This publishes master; this run asked for $REF_NAME." >&2
           exit 1
 
       # The whole history, because a retired edition is rebuilt from the release tag that published it
       # (decisions/038), and a shallow checkout has no tags.
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 0
+          persist-credentials: false
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -75,23 +79,31 @@ jobs:
 
       - name: Name the domain, when there is one
         if: vars.SITE_DOMAIN != ''
-        run: echo "${{ vars.SITE_DOMAIN }}" > frontend/dist/CNAME
+        env:
+          SITE_DOMAIN: ${{ vars.SITE_DOMAIN }}
+        run: echo "$SITE_DOMAIN" > frontend/dist/CNAME
 
-      - uses: actions/configure-pages@v6
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
 
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: frontend/dist
+          # Without this the action leaves out /.well-known/, and security.txt with it.
+          include-hidden-files: true
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    # Only the job that publishes may write to Pages; the job that installs dependencies cannot.
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
 
   # Once the pages are live, tell the engines that take IndexNow which ones the publication declares, from
   # the sitemap that was just deployed. A failure here is shown and changes nothing already published.
@@ -101,9 +113,11 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc
 

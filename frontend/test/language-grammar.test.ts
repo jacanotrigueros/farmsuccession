@@ -187,3 +187,46 @@ test("the result range never puts a counted noun after a preposition that change
   assert.equal(range("pl"), "1–20 z 26 wyników", "Polish «z» takes the genitive plural for every total above one page");
   assert.equal(range("hr"), "Rezultati 1–20 od 26", "Croatian «od» takes the genitive: «od 21 rezultat» would be wrong");
 });
+
+test("a sentence that takes a count does not name the thing counted a second time", () => {
+  // The count arrives with its noun: «{count} Evropské unie» is filled with «8 zdrojů».
+  for (const language of [
+    "en",
+    "es",
+    "de",
+    "fr",
+    "it",
+    "pt",
+    "nl",
+    "ro",
+    "el",
+    "pl",
+    "hu",
+    "hr",
+    "et",
+    "fi",
+    "da",
+    "lv",
+    "sv",
+    "cs",
+    "sk",
+    "lt",
+    "sl",
+    "bg",
+  ]) {
+    const text = words(language);
+    const says = (name: string, templates: readonly string[], nouns: readonly string[]) => {
+      for (const template of templates)
+        for (const noun of nouns)
+          assert.doesNotMatch(
+            template,
+            new RegExp(String.raw`(?<!\p{L})${noun}(?!\p{L})`, "iu"),
+            `${language} ${name}: «${template}» already receives «${noun}» inside {count}`,
+          );
+    };
+    says("alsoApplies", text.alsoApplies, text.record);
+    says("euAppliesIn", text.euAppliesIn, text.record);
+    says("resultsFor", [text.resultsFor], text.result);
+    says("filteredResults", [text.filteredResults], text.result);
+  }
+});

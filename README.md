@@ -2,7 +2,21 @@
 
 A directory of official resources for taking over or starting a farm in Europe: land banks, succession and transfer services, establishment aid, training and advice. Every fact links to a public source and the date it was read. The site is [farmsuccession.eu](https://farmsuccession.eu).
 
-The 2026 edition covers the EU framework and national editions of EU member states, with the aim of covering all 27; the site lists the ones published. Coverage differs from one territory to another. It is a directory, not a replacement for the official services. [What the research found](research/findings-2026.md) gives the figures and gaps, [CITATION.md](CITATION.md) how to cite and verify the frozen edition, and [decisions](decisions/README.md) why each rule is the way it is.
+The 2026 edition covers the EU framework and national editions of all 27 EU member states. Coverage differs from one territory to another. It is a directory, not a replacement for the official services. [What the research found](research/findings-2026.md) gives the figures and gaps, [CITATION.md](CITATION.md) how to cite and verify the frozen edition, and [decisions](decisions/README.md) why each rule is the way it is.
+
+## Start here
+
+- [Every country](https://farmsuccession.eu/)
+- [Search across Europe](https://farmsuccession.eu/search/)
+- [Open data, one JSON file per country](https://farmsuccession.eu/data/)
+- [Spain](https://farmsuccession.eu/es/)
+- [France](https://farmsuccession.eu/fr/)
+- [Italy](https://farmsuccession.eu/it/)
+- [Germany](https://farmsuccession.eu/de/)
+- [Portugal](https://farmsuccession.eu/pt/)
+- [Ireland](https://farmsuccession.eu/ie/)
+
+Each country page is written in the language of the country.
 
 ## Develop
 

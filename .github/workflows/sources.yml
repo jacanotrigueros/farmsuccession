@@ -39,11 +39,11 @@ jobs:
     env:
       PHASE: ${{ inputs.phase || (github.event.schedule == '17 5 * * 1' && 'first' || 'report') }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -52,7 +52,7 @@ jobs:
       - run: npm ci
 
       - name: The first reading of this week, if there is one
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: reports/watch/first.json
           key: source-watch-input-${{ github.run_id }}
@@ -60,7 +60,7 @@ jobs:
 
       # What each page carried at the last report, to tell what is new.
       - name: The last report's reference
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: reports/watch/baseline.json
           key: watch-baseline-input-${{ github.run_id }}
@@ -85,7 +85,7 @@ jobs:
           echo "phase=${PHASE}" >> "$GITHUB_OUTPUT"
 
       - name: Keep the collected evidence and readings
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: ${{ steps.evidence.outputs.name }}
           path: |
@@ -101,16 +101,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
 
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           name: ${{ needs.watch.outputs.evidence }}
           path: reports/
@@ -128,20 +128,20 @@ jobs:
 
       - name: Keep the first reading for tomorrow
         if: needs.watch.outputs.phase == 'first'
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: reports/watch/first.json
           key: source-watch-${{ github.run_id }}
 
       - name: Keep the reference for next week
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: reports/watch/baseline.json
           key: watch-baseline-${{ github.run_id }}
 
       - name: Keep the report
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: source-watch-report-${{ github.run_id }}-${{ github.run_attempt }}
           path: reports/watch/*.md
@@ -156,11 +156,11 @@ jobs:
       issues: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
