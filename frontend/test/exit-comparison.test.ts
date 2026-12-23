@@ -110,6 +110,7 @@ for (const { data } of comparisons) {
     }
     for (const { id, url, updatedOn } of data.sources.filter(({ kind }) => kind === "CONSOLIDATED_LEGISLATION")) {
       if (NO_DATE_ON_PAGE.has(hostOf(url))) continue;
+      if (data.reviewState === "DRAFT" && DATE_NOT_YET_READ.has(hostOf(url))) continue;
       assert.ok(updatedOn, `${id}: a consolidated law keeps the date its text was last updated, which its terms of reuse require`);
     }
   });
@@ -124,6 +125,21 @@ const INFORMATIONAL: Record<string, RegExp> = {
   en: /administrative consolidation/iu,
   sv: /bara är till upplysning/u,
   lv: /tikai informācijai/u,
+  fr: /purement informative/u,
+  pt: /meramente informativo/u,
+  pl: /wyłącznie informacyjny/u,
+  cs: /pouze informativní/u,
+  sk: /iba informatívny/u,
+  hu: /kizárólag tájékoztató/u,
+  ro: /pur informativ/u,
+  bg: /само информативен/u,
+  el: /μόνο ενημερωτικό/u,
+  hr: /isključivo je informativan/u,
+  sl: /zgolj informativno/u,
+  da: /kun til orientering/u,
+  fi: /vain tiedoksi/u,
+  et: /üksnes teavitamiseks/u,
+  lt: /tik informacinio pobūdžio/u,
 };
 
 /**
@@ -132,6 +148,22 @@ const INFORMATIONAL: Record<string, RegExp> = {
  * has no `updatedOn` to keep. A host whose terms ask for the date is never listed here.
  */
 const NO_DATE_ON_PAGE = new Set(["gesetze-im-internet.de", "gazzettaufficiale.it", "riksdagen.se", "data.riksdagen.se", "likumi.lv"]);
+
+/**
+ * Hosts whose text was read for a first draft before anybody read whether the page dates it, or whether its
+ * terms ask for that date. A draft may wait for it; a comparison somebody marks as reviewed may not, so
+ * this list never lets one through.
+ */
+const DATE_NOT_YET_READ = new Set([
+  "codex.vlaanderen.be",
+  "diariodarepublica.pt",
+  "e-sbirka.gov.cz",
+  "justice.government.bg",
+  "legifrance.gouv.fr",
+  "legislatie.just.ro",
+  "njt.jog.gov.hu",
+  "pgdlisboa.pt",
+]);
 
 test("a language with no words for the section is refused, never shown in another", () => {
   assert.throws(() => exitWords("xx"), /has no words in "xx"/u);
