@@ -40,6 +40,7 @@ export const SEARCH_SLUGS = {
   HU: "kereses",
   HR: "trazi",
   IE: "search",
+  BE: "search",
   BG: "tarsene",
   LT: "paieska",
   SI: "iskanje",
@@ -52,6 +53,20 @@ export const SEARCH_SLUGS = {
   EE: "otsing",
   MT: "search",
 };
+
+/**
+ * A country written in more than one language has a search page per language, beside the one in
+ * `SEARCH_SLUGS`, so a reader who searches from a Flemish page is answered in Dutch.
+ *
+ * @type {Record<string, Record<string, string>>}
+ */
+export const LANGUAGE_SEARCH_SLUGS = {
+  BE: { nl: "zoeken", fr: "rechercher" },
+};
+
+/** @param {string} country @param {string} [language] */
+export const searchSlug = (country, language = "") =>
+  LANGUAGE_SEARCH_SLUGS[country]?.[language] ?? SEARCH_SLUGS[country] ?? SEARCH_SLUGS.EU;
 
 /**
  * The segment every territory inside a country sits under, in that country's language.
@@ -78,6 +93,7 @@ export const REGION_SLUGS = {
   HU: "teruletek",
   HR: "podrucja",
   IE: "regions",
+  BE: "regions",
   BG: "regioni",
   LT: "regionai",
   SI: "regije",
@@ -117,6 +133,7 @@ export const RECORD_SLUGS = {
   HU: "forrasok",
   HR: "resursi",
   IE: "resources",
+  BE: "resources",
   BG: "resursi",
   LT: "istekliai",
   SI: "viri",
@@ -143,9 +160,9 @@ export const FACETS = ["kind", "status", "openCalls", "scope", "profile", "terri
 export const facetsOf = (scopeCountry) => FACETS.filter((facet) => !(scopeCountry && facet === "country"));
 
 /** Where a scope lives. `root` is the site's base, which is "/" today and may not always be. */
-/** @param {string} root @param {string | null | undefined} country */
-export const searchPath = (root, country) =>
-  country ? `${root}${country.toLowerCase()}/${SEARCH_SLUGS[country] ?? SEARCH_SLUGS.EU}/` : `${root}${SEARCH_SLUGS.EU}/`;
+/** @param {string} root @param {string | null | undefined} country @param {string} [language] of the page linking */
+export const searchPath = (root, country, language) =>
+  country ? `${root}${country.toLowerCase()}/${searchSlug(country, language)}/` : `${root}${SEARCH_SLUGS.EU}/`;
 
 /** The scope a path names, or nothing when the path is not a search page. */
 /** @param {string} root @param {string} pathname @returns {{ country: string | null } | undefined} */
@@ -154,7 +171,9 @@ export function scopeFromPath(root, pathname) {
   const rest = pathname.slice(root.length);
   if (rest === `${SEARCH_SLUGS.EU}/`) return { country: null };
   for (const [code, slug] of Object.entries(SEARCH_SLUGS)) {
-    if (code !== "EU" && rest === `${code.toLowerCase()}/${slug}/`) return { country: code };
+    if (code === "EU") continue;
+    const slugs = [slug, ...Object.values(LANGUAGE_SEARCH_SLUGS[code] ?? {})];
+    if (slugs.some((each) => rest === `${code.toLowerCase()}/${each}/`)) return { country: code };
   }
   return undefined;
 }
@@ -197,9 +216,9 @@ export function effectiveFilters(selected, scopeCountry, inherits = []) {
   return filters;
 }
 
-/** @param {string} root @param {State & { country?: string | null }} where */
-export const searchUrl = (root, { country = null, q = "", selected = {} } = {}) =>
-  searchPath(root, country) + queryFromState({ q, selected }, country);
+/** @param {string} root @param {State & { country?: string | null, language?: string }} where */
+export const searchUrl = (root, { country = null, language = "", q = "", selected = {} } = {}) =>
+  searchPath(root, country, language) + queryFromState({ q, selected }, country);
 
 /** Where a territory sends a reader who wants to search: its own country, with itself already chosen. */
 /** @param {string} root @param {string} country @param {string} territory */

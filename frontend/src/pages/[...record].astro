@@ -58,6 +58,7 @@ import {
   recordById,
   type Resource,
   type Territory,
+  nameOn,
 } from "../lib/corpus.ts";
 import { goalOf, isAppliedFor, isPdf } from "../lib/goals.ts";
 import { guidesFor } from "../lib/guides/index.ts";
@@ -315,7 +316,7 @@ const facts: Array<{ label: string; value: string; icon: string; datetime?: stri
     : []),
   ...applies.map(({ resource: measure, territory: where }) => ({
     label: text.appliesRow,
-    value: (where.layer.level === "EU" ? euCardIn(measure.id, measure.whatItOffers, language)?.name : undefined) ?? measure.name,
+    value: (languageOf(where) !== language ? euCardIn(measure.id, measure.whatItOffers, language)?.name : undefined) ?? measure.name,
     icon: ICON.applies,
     href: recordHref(measure.id, where),
   })),
@@ -442,7 +443,7 @@ const trail = [
     .map((above) =>
       above.layer.level === "EU"
         ? { label: text.euName, href: EUROPE_PAGE }
-        : { label: above.data.officialName, href: pageOf(above.layer) },
+        : { label: nameOn(above, language), href: pageOf(above.layer) },
     ),
 ];
 
@@ -459,6 +460,7 @@ const citation = resource.sources.map(({ title, url }) => ({ title, url }));
 /** A way back into the same territorial catalogue after checking the evidence. */
 const browseHere = searchUrl("/", {
   country: country || null,
+  language,
   selected: belowCountry ? { territory: reaches } : {},
 });
 /** The pages that put this record as the answer to a question. */

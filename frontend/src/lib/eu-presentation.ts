@@ -894,11 +894,32 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
 };
 
 /**
+ * The same, for a national record whose country writes its regions in other languages than the national
+ * page: Belgium's one federal record is written in English and listed on pages in Dutch and French.
+ */
+export const NATIONAL_PRESENTATION: Readonly<Record<string, Presentation>> = {
+  "be-agricultural-holding-inheritance": {
+    translates:
+      "The Civil Code gives heirs in the direct descending line a right to take over an agricultural holding at an assessed value, subject to the rights of a surviving spouse or legal cohabitant. Whoever takes over must farm the immovable property within six months and for ten years, and may not sell it for ten years, save for serious reasons accepted by the family court.",
+    fr: {
+      name: "Code civil belge – succession des exploitations agricoles",
+      offers:
+        "Le Code civil accorde aux héritiers en ligne directe descendante un droit de reprise de l’exploitation agricole sur estimation, sous réserve des droits du conjoint survivant et du cohabitant légal survivant. Le repreneur doit exploiter les biens immobiliers dans les six mois et pendant dix ans, et ne peut pas les aliéner pendant dix ans, sauf motif grave admis par le tribunal de la famille.",
+    },
+    nl: {
+      name: "Belgisch Burgerlijk Wetboek – erfregeling landbouwbedrijven",
+      offers:
+        "Het Burgerlijk Wetboek geeft erfgenamen in de rechte neerdalende lijn het recht een landbouwbedrijf over te nemen naar schatting, onder voorbehoud van de rechten van de langstlevende echtgenoot of wettelijk samenwonende. De overnemer moet de onroerende goederen binnen zes maanden en gedurende tien jaar exploiteren en mag ze tien jaar niet vervreemden, behalve om een ernstige, door de familierechtbank erkende reden.",
+    },
+  },
+};
+
+/**
  * The card of a European record in a page's language, or nothing when the page is in English or the
  * translation no longer matches the record's English (the build test says which).
  */
 export const euCardIn = (id: string, whatItOffers: string, language: string): Card | undefined => {
-  const entry = EU_PRESENTATION[id];
+  const entry = EU_PRESENTATION[id] ?? NATIONAL_PRESENTATION[id];
   if (entry === undefined || entry.translates !== whatItOffers || language === "en") return undefined;
   return entry[language as Exclude<Language, "en">];
 };

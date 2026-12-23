@@ -5,14 +5,19 @@
   "country": "SE",
   "region": "vastmanlands-lan",
   "officialName": "Västmanlands län",
-  "published": "2026-12-22",
-  "metaTitle": "Västmanlands län: Sverige",
-  "metaDescription": "Information om startstöd, jordbruksarrenden, ägarskiften och myndighetsärenden för dig som vill starta, ta över eller överlåta ett lantbruk i Sverige.",
-  "summary": "Här finns dokumenterade resurser för dig som vill etablera dig inom lantbruket, ta över en gård eller överlåta din verksamhet i Sverige. Källor på EU-nivå presenteras separat.",
+  "published": "2026-12-23",
+  "metaTitle": "Betesförmedling i Västmanlands län",
+  "metaDescription": "Länsstyrelsens betesförmedling i Västmanland: kontakt mellan djurägare och markägare om betesmark och foder.",
+  "summary": "Här finns Länsstyrelsen Västmanlands betesförmedling för den som söker eller erbjuder betesmark eller foder.",
   "coverage": {
-    "status": "NOT_STARTED",
-    "note": "Länsindelningen är fastställd, men någon systematisk kartläggning av resurserna i detta län har ännu inte genomförts.",
-    "methods": []
+    "status": "PARTIAL",
+    "note": "Endast länsstyrelsens egna sidor i urvalet; länets övriga resurser har inte kartlagts.",
+    "methods": [
+      {
+        "method": "KNOWN_SOURCE",
+        "detail": "Länsstyrelsen Västmanlands sida om betesförmedling har lästs."
+      }
+    ]
   },
   "metadata": {
     "language": "sv",
@@ -23,10 +28,53 @@
         "tool": "OTHER",
         "promptVersion": "1.14.0",
         "processedAt": "2026-12-22"
+      },
+      {
+        "id": "claude-se-2026-12-23",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-23"
       }
     ]
   },
-  "resources": [],
+  "resources": [
+    {
+      "id": "se-vastmanland-pasture-matching",
+      "generatorId": "claude-se-2026-12-23",
+      "name": "Betesförmedling i Västmanland",
+      "metaTitle": "Betesförmedling i Västmanlands län",
+      "metaDescription": "Länsstyrelsen Västmanland förmedlar kontakt mellan djurägare och markägare om betesmark och foder.",
+      "kind": "LAND_BANK",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Länsstyrelsen Västmanland",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.lansstyrelsen.se/vastmanland/natur-och-landsbygd/mark-och-odling/betesformedling.html",
+      "languages": ["sv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LAND_SEEKER", "LANDOWNER"],
+      "whatItOffers": "Förmedling av kontakt mellan den som söker betesmark eller foder och den som erbjuder det. Parterna kommer själva överens om villkoren.",
+      "howToAccess": "Anmäl intresse genom Länsstyrelsens webbformulär.",
+      "sources": [
+        {
+          "url": "https://www.lansstyrelsen.se/vastmanland/natur-och-landsbygd/mark-och-odling/betesformedling.html",
+          "title": "Betesförmedling",
+          "consultedOn": "2026-12-23",
+          "quotes": [
+            "Söker du betesmark eller har du betesmark men saknar djur?",
+            "Länsstyrelsen förmedlar enbart kontakt mellan intresserade djur- och markägare."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-23",
+            "method": "FETCH"
+          }
+        }
+      ]
+    }
+  ],
   "news": [],
   "limitations": []
 }

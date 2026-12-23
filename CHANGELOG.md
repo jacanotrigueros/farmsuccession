@@ -10,6 +10,13 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.22.0 — 2026-12-23
+
+- Complete the decision facts in the Belgian records.
+- Use the css-select release that carries the patched domutils.
+- Add three Swedish county pages permitted one page at a time.
+- Add Belgium with 22 records and a language per region.
+
 ## 2.21.1 — 2026-12-23
 
 - Show a measure only where its source applies it, and correct what the second review found.

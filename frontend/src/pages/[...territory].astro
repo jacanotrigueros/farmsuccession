@@ -44,6 +44,7 @@ import {
   territories,
   type Territory,
   view,
+  nameOn,
 } from "../lib/corpus.ts";
 import { GOALS, isFirstEstablishmentAid } from "../lib/goals.ts";
 import { guideFor, pageHref } from "../lib/guides/index.ts";
@@ -158,7 +159,7 @@ const inheritedGroups = [...layers]
   .toReversed()
   .filter((layer) => layer !== territory)
   .map((layer) => ({
-    name: layer.layer.level === "EU" ? text.euName : layer.data.officialName,
+    name: layer.layer.level === "EU" ? text.euName : nameOn(layer, language),
     items: resources.filter(({ from }) => from === layer).map(({ resource }) => ({ resource, recordedIn: layer })),
   }))
   .filter(({ items }) => items.length > 0);
@@ -342,7 +343,8 @@ const scopedRegions =
 const pinned = scopedRegions.map((value) => ({ name: "territory", value }));
 const selected: Record<string, string[]> = scopedRegions.length > 0 ? { territory: scopedRegions } : {};
 const pinnedQuery = queryFromState({ selected }, country || undefined);
-const searchHere = (kinds: readonly string[]) => searchUrl("/", { country: country || null, selected: { ...selected, kind: [...kinds] } });
+const searchHere = (kinds: readonly string[]) =>
+  searchUrl("/", { country: country || null, language, selected: { ...selected, kind: [...kinds] } });
 
 /**
  * A region that recorded nothing of its own is left out of search engines' indexes, and stays a page.
@@ -362,7 +364,7 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
   description={metaDescription}
   language={language}
   current={pageOf(territory.layer)}
-  search={!isCountry && !isEurope ? searchPath("/", country || undefined) + pinnedQuery : undefined}
+  search={!isCountry && !isEurope ? searchPath("/", country || undefined, language) + pinnedQuery : undefined}
   noindex={!indexed}
 >
   <PageHeader
@@ -376,7 +378,7 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
             .map((above) =>
               above.layer.level === "EU"
                 ? { label: text.allCountries, href: "/" }
-                : { label: above.data.officialName, href: pageOf(above.layer) },
+                : { label: nameOn(above, language), href: pageOf(above.layer) },
             )
     }
     crumbsLabel={text.whereYouAre}
@@ -400,7 +402,7 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
     }
     <div class="mt-8">
       <SearchBox
-        action={searchPath("/", country || undefined)}
+        action={searchPath("/", country || undefined, language)}
         id="here"
         label={isEurope ? text.searchAcrossEurope : text.searchHereLabel.replace("{where}", name)}
         button={text.searchAction}
@@ -415,7 +417,7 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
       ) : (
         <p class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
           <a
-            href={searchPath("/", country || undefined) + pinnedQuery}
+            href={searchPath("/", country || undefined, language) + pinnedQuery}
             class="inline-flex min-h-(--spacing-target) items-center font-bold underline"
           >
             {text.browseAll.replace("{where}", name)}

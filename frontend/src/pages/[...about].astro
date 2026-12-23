@@ -11,18 +11,7 @@
 import OnThisPage from "../components/OnThisPage.astro";
 import PageHeader from "../components/PageHeader.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import {
-  countryTerritories,
-  currentEdition,
-  euTerritory,
-  href,
-  hubTerritories,
-  languageOf,
-  localeOf,
-  regionsOf,
-  type Territory,
-  view,
-} from "../lib/corpus.ts";
+import { currentEdition, href, hubTerritories, localeOf, regionsOf, view, utilityPages } from "../lib/corpus.ts";
 import { counted, editionNamed, words } from "../lib/words.ts";
 import { asLanguage, dateIn } from "../lib/language.ts";
 import { founderStory } from "../lib/founder-story.ts";
@@ -31,17 +20,13 @@ import { goatCounterEndpoint } from "../../goatcounter.config.mjs";
 import { reportEndpoint } from "../../reporting.config.mjs";
 
 export function getStaticPaths() {
-  const europe = euTerritory();
-  const everywhere: Territory[] = [...(europe ? [europe] : []), ...countryTerritories()];
-  return everywhere.map((territory) => {
-    const language = languageOf(territory);
-    const where = territory.layer.level === "EU" ? "" : `${territory.layer.country.toLowerCase()}/`;
-    return { params: { about: `${where}${words(language).aboutSlug}` }, props: { territory } };
-  });
+  return utilityPages().map(({ territory, language, where }) => ({
+    params: { about: `${where}${words(language).aboutSlug}` },
+    props: { territory, language },
+  }));
 }
 
-const { territory } = Astro.props;
-const language = languageOf(territory);
+const { territory, language } = Astro.props;
 const text = words(language);
 const privacyLinkClass = "inline-flex min-h-(--spacing-target) items-center underline";
 const story = founderStory[asLanguage(language)];
