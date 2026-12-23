@@ -10,6 +10,10 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## Unreleased
+
+- Name Italian, not English, as the language of the Italian services.
+
 ## 2.23.1 — 2026-12-23
 
 - Say that the agricultural advice of Namur and Hainaut serves its own province, not all of Wallonia.
