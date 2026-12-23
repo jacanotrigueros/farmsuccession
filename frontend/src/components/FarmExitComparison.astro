@@ -105,7 +105,11 @@ const KIND_TONE = {
                               <figure class="m-0">
                                 <figcaption class="meta flex flex-wrap items-center gap-x-3 gap-y-1">
                                   <span class="font-bold">{text.evidence}:</span>
-                                  <a href={evidence.url} rel="noopener" class="inline-flex items-center gap-1.5 [overflow-wrap:anywhere]">
+                                  <a
+                                    href={evidence.url}
+                                    rel="noopener"
+                                    class="inline-flex min-h-(--spacing-target) items-center gap-1.5 [overflow-wrap:anywhere]"
+                                  >
                                     {`${evidence.source.title}, ${evidence.locator}`}
                                     <Icon name={ICON.external} aria-hidden="true" class="size-4 shrink-0" />
                                     <span class="sr-only">
@@ -153,7 +157,7 @@ const KIND_TONE = {
             return (
               <figure class="m-0 mt-2">
                 <figcaption class="meta">
-                  <a href={evidence.url} rel="noopener" class="[overflow-wrap:anywhere]">
+                  <a href={evidence.url} rel="noopener" class="inline-flex min-h-(--spacing-target) items-center [overflow-wrap:anywhere]">
                     {`${source?.title ?? evidence.source}, ${evidence.locator}`}
                   </a>
                 </figcaption>
@@ -178,7 +182,7 @@ const KIND_TONE = {
     <ol class="mt-4 grid max-w-4xl gap-3">
       {comparison.sources.map((source) => (
         <li class="card p-3">
-          <a href={source.url} rel="noopener" class="font-bold [overflow-wrap:anywhere]">
+          <a href={source.url} rel="noopener" class="inline-flex min-h-(--spacing-target) items-center font-bold [overflow-wrap:anywhere]">
             {source.title}
           </a>
           <p class="meta mt-1">
@@ -199,7 +203,7 @@ const KIND_TONE = {
         {publishers.map((publisher, position) => (
           <>
             {position > 0 && (position === publishers.length - 1 ? " / " : ", ")}
-            <a href={publisher.home} rel="noopener">
+            <a href={publisher.home} rel="noopener" class="inline-flex min-h-(--spacing-target) items-center">
               {publisher.name}
             </a>
           </>
