@@ -89,13 +89,36 @@ test("a workflow says what it is allowed to touch", () => {
   }
 });
 
-test("a workflow names the version of everything it runs", () => {
+test("a workflow pins everything it runs to one commit and names its version", () => {
   for (const { name, text } of workflows) {
-    for (const [, action] of text.matchAll(/^\s*(?:- )?uses:\s*(\S+)/gmu)) {
-      const [, version] = /@(.+)$/u.exec(action ?? "") ?? [];
-      assert.ok(
-        version !== undefined && /^v\d/u.test(version),
-        `${name} runs ${action}: name a released version, because a branch is whatever somebody pushed to it this morning and these workflows build and publish the site`,
+    for (const [, action] of text.matchAll(/^\s*(?:- )?uses:\s*(.+)$/gmu)) {
+      assert.match(
+        action ?? "",
+        /^\S+@[0-9a-f]{40} # v\d+/u,
+        `${name} runs ${action}: a tag can be moved to other code after it was read, so pin the full commit and keep the version beside it`,
+      );
+    }
+  }
+});
+
+test("only the job that deploys can write to the site", () => {
+  for (const { name, text } of workflows.filter(publishes)) {
+    const top = text.slice(0, text.search(/^jobs:/mu));
+    assert.doesNotMatch(
+      top,
+      /pages:\s*write|id-token:\s*write/u,
+      `${name} gives every job the right to publish: the one that installs dependencies must not have it`,
+    );
+  }
+});
+
+test("a workflow never pastes an expression into a shell command", () => {
+  for (const { name, text } of workflows) {
+    for (const [, command] of text.matchAll(/^\s*(?:- )?run:\s*(\|[\s\S]*?(?=\n\s*\n|\n\s*- )|.+)$/gmu)) {
+      assert.doesNotMatch(
+        command ?? "",
+        /\$\{\{\s*(?:github\.(?:ref_name|head_ref|event\.)|inputs\.|vars\.)/u,
+        `${name}: a branch name or an input inside a command is run as part of it; pass it through env`,
       );
     }
   }
