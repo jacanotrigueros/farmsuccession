@@ -46,9 +46,11 @@ import {
   territories,
   type Territory,
   view,
+  nameOn,
 } from "../lib/corpus.ts";
 import { exitWords } from "../lib/exit-comparison.ts";
 import { GOALS, isFirstEstablishmentAid } from "../lib/goals.ts";
+import { guideFor, pageHref } from "../lib/guides/index.ts";
 import { flagOf, ICON } from "../lib/icons.ts";
 import { dateIn } from "../lib/language.ts";
 import { kindLabel } from "../lib/vocabulary.ts";
@@ -160,7 +162,7 @@ const inheritedGroups = [...layers]
   .toReversed()
   .filter((layer) => layer !== territory)
   .map((layer) => ({
-    name: layer.layer.level === "EU" ? text.euName : layer.data.officialName,
+    name: layer.layer.level === "EU" ? text.euName : nameOn(layer, language),
     items: resources.filter(({ from }) => from === layer).map(({ resource }) => ({ resource, recordedIn: layer })),
   }))
   .filter(({ items }) => items.length > 0);
@@ -196,6 +198,14 @@ const metaTitle = isEurope
   : territory.data.schemaId === "country-snapshot"
     ? (ownMetaTitle ?? text.countryMetaTitle.replace("{where}", name))
     : (ownMetaTitle ?? `${pageTitle} · ${text.siteName}`);
+const ownDescription = territory.data.schemaId === "eu-snapshot" ? undefined : territory.data.metaDescription;
+/** Many regions were written with their country's own description, and a result must tell them apart. */
+const repeatsCountry =
+  !isCountry &&
+  !isEurope &&
+  territory.data.schemaId !== "eu-snapshot" &&
+  territory.data.metaDescription !== undefined &&
+  layers.some(({ layer, data }) => layer.level === "COUNTRY" && data.schemaId !== "eu-snapshot" && data.metaDescription === ownDescription);
 /**
  * A territory's summary is written to be read on the page and ran to 456 characters as a description;
  * without a search description of its own, it is cut to what a result shows, as a record's is.
@@ -204,7 +214,9 @@ const metaDescription = isEurope
   ? text.euMetaDescription
   : territory.data.schemaId === "eu-snapshot"
     ? snippet(territory.data.summary)
-    : (territory.data.metaDescription ?? snippet(territory.data.summary, codesText ? `${name}${codesText} · ` : ""));
+    : territory.data.metaDescription !== undefined && !repeatsCountry
+      ? territory.data.metaDescription
+      : snippet(territory.data.metaDescription ?? territory.data.summary, repeatsCountry || codesText ? `${name}${codesText} · ` : "");
 /** A country inherits only from the European layer, so its heading can name it instead of "other scopes". */
 const inheritedForms = isCountry ? text.euAppliesIn : text.alsoApplies;
 // One name for the selector in every country, whatever its aid looks like. A
@@ -219,12 +231,23 @@ const territoriesTitle = hubEntry?.membersTitle ?? text.installTerritoriesTitle;
  */
 const exitComparison = isCountry ? exitComparisonOf(country) : undefined;
 
-/** The strip names the sections it leads to. Coverage closes the page and is not one of its answers. */
+/** A country may have pages on handing a farm over; only Spain has them so far. */
+const guide = isCountry ? guideFor(country) : undefined;
+
 /** The strip names the sections in the order the page shows them (see the sequence in the body). */
+const territoriesEntry =
+  children.length > 0 || groupings.length > 0 ? [{ id: "territories", label: guide?.words.regionsNav ?? territoriesTitle }] : [];
+const needsEntry = isCountry ? [{ id: "needs", label: text.navNeeds }] : [];
 const sections = [
-  ...(children.length > 0 || groupings.length > 0 ? [{ id: "territories", label: territoriesTitle }] : []),
-  ...(isCountry ? [{ id: "needs", label: text.navNeeds }] : []),
-  ...(showOwn ? [{ id: "own", label: isCountry ? text.wholeCountryTitle : isEurope ? text.euFrameworkTitle : text.navOwn }] : []),
+  ...(guide ? [...needsEntry, { id: "handover", label: guide.words.navLabel }, ...territoriesEntry] : [...territoriesEntry, ...needsEntry]),
+  ...(showOwn
+    ? [
+        {
+          id: "own",
+          label: guide ? guide.words.nationalNav : isCountry ? text.wholeCountryTitle : isEurope ? text.euFrameworkTitle : text.navOwn,
+        },
+      ]
+    : []),
   ...inheritedSection,
   ...(!isCountry && !isEurope ? [{ id: "needs", label: text.navNeeds }] : []),
   ...(isEurope ? [{ id: "countries", label: text.euCountriesTitle }] : []),
@@ -315,6 +338,7 @@ const inheritedProps = {
   language,
   locale,
   country: country || undefined,
+  at: territory.layer,
 };
 
 /**
@@ -330,7 +354,8 @@ const scopedRegions =
 const pinned = scopedRegions.map((value) => ({ name: "territory", value }));
 const selected: Record<string, string[]> = scopedRegions.length > 0 ? { territory: scopedRegions } : {};
 const pinnedQuery = queryFromState({ selected }, country || undefined);
-const searchHere = (kinds: readonly string[]) => searchUrl("/", { country: country || null, selected: { ...selected, kind: [...kinds] } });
+const searchHere = (kinds: readonly string[]) =>
+  searchUrl("/", { country: country || null, language, selected: { ...selected, kind: [...kinds] } });
 
 /**
  * A region that recorded nothing of its own is left out of search engines' indexes, and stays a page.
@@ -350,7 +375,7 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
   description={metaDescription}
   language={language}
   current={pageOf(territory.layer)}
-  search={!isCountry && !isEurope ? searchPath("/", country || undefined) + pinnedQuery : undefined}
+  search={!isCountry && !isEurope ? searchPath("/", country || undefined, language) + pinnedQuery : undefined}
   noindex={!indexed}
 >
   <PageHeader
@@ -364,7 +389,7 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
             .map((above) =>
               above.layer.level === "EU"
                 ? { label: text.allCountries, href: "/" }
-                : { label: above.data.officialName, href: pageOf(above.layer) },
+                : { label: nameOn(above, language), href: pageOf(above.layer) },
             )
     }
     crumbsLabel={text.whereYouAre}
@@ -388,7 +413,7 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
     }
     <div class="mt-8">
       <SearchBox
-        action={searchPath("/", country || undefined)}
+        action={searchPath("/", country || undefined, language)}
         id="here"
         label={isEurope ? text.searchAcrossEurope : text.searchHereLabel.replace("{where}", name)}
         button={text.searchAction}
@@ -403,7 +428,7 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
       ) : (
         <p class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
           <a
-            href={searchPath("/", country || undefined) + pinnedQuery}
+            href={searchPath("/", country || undefined, language) + pinnedQuery}
             class="inline-flex min-h-(--spacing-target) items-center font-bold underline"
           >
             {text.browseAll.replace("{where}", name)}
@@ -469,93 +494,129 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
     the others keep their place, so a country reads territories → needs → national → EU → figures, a
     territory reads own → wider layers → needs, and Europe reads its resources → countries → comparison.
   */}
-  {(children.length > 0 || groupings.length > 0) && (
-    <section class="band wrap border-t border-line py-12" aria-labelledby="territories">
-      <Fold>
-        <h2 slot="heading" id="territories" class="flex scroll-mt-6 items-center gap-3 text-2xl font-bold">
-          <Icon name={ICON.territory} aria-hidden="true" class="size-6 shrink-0 text-brand" />
-          {territoriesTitle}
-        </h2>
-        <p class="mt-2 max-w-5xl text-muted">{showsInstall ? text.installTerritoriesLead : text.territoriesLead}</p>
-        <div class="mt-6 grid gap-4">
-          {ungrouped.filter((child) => !foldsEmpty(child)).length > 0 && (
-            <ul class="territory-list grid grid-cols-1 gap-2 md:grid-cols-2">
-              {ungrouped
-                .filter((child) => !foldsEmpty(child))
-                .map((child) => (
-                  <TerritoryCard child={child} language={language} withRecords={isCountry} />
-                ))}
-            </ul>
-          )}
-          {groups.map(({ hub, members }) => {
-            const aid = hub.data.resources.filter(isFirstEstablishmentAid);
-            const rest = hub.data.resources.filter((resource) => !isFirstEstablishmentAid(resource));
-            const groupName = hub.data.officialName;
-            return (
-              <section class="card min-w-0 p-4">
-                <h3 class="text-lg font-bold">
-                  <a class="inline-flex min-h-(--spacing-target) items-center underline" href={href(hub.layer)}>
-                    {groupName}
-                  </a>
-                </h3>
-                {aid.length > 0 && (
-                  <>
-                    <p class="meta mb-2">{text.sharedAcross.replace("{where}", groupName)}</p>
-                    <RecordLinks place={hub} language={language} resources={aid} featured />
-                  </>
-                )}
-                {rest.length > 0 && <TerritoryDisclosure place={hub} language={language} resources={rest} />}
-                {members.filter((child) => !foldsEmpty(child)).length > 0 && (
-                  <ul class="territory-list mt-3 grid grid-cols-1 gap-2 md:grid-cols-2">
-                    {members
+  {/* A country with pages on handing over puts them before its regions: they are what somebody taking over came for. */}
+  {(guide ? ["needs", "handover", "territories"] : ["territories", "needs"]).map((part) =>
+    part === "territories"
+      ? (children.length > 0 || groupings.length > 0) && (
+          <section class="band wrap border-t border-line py-12" aria-labelledby="territories">
+            <Fold>
+              <h2 slot="heading" id="territories" class="flex scroll-mt-6 items-center gap-3 text-2xl font-bold">
+                <Icon name={ICON.territory} aria-hidden="true" class="size-6 shrink-0 text-brand" />
+                {territoriesTitle}
+              </h2>
+              <p class="mt-2 max-w-5xl text-muted">{showsInstall ? text.installTerritoriesLead : text.territoriesLead}</p>
+              <div class="mt-6 grid gap-4">
+                {ungrouped.filter((child) => !foldsEmpty(child)).length > 0 && (
+                  <ul class="territory-list grid grid-cols-1 gap-2 md:grid-cols-2">
+                    {ungrouped
                       .filter((child) => !foldsEmpty(child))
                       .map((child) => (
-                        <TerritoryCard child={child} language={language} withRecords={isCountry} grouping={groupName} />
+                        <TerritoryCard child={child} language={language} withRecords={isCountry} />
                       ))}
                   </ul>
                 )}
-              </section>
-            );
-          })}
-          {foldedTerritories.length > 0 && (
-            <details class="empty-territories">
-              <summary class="inline-flex min-h-(--spacing-target) cursor-pointer list-none items-center gap-2 rounded-md px-1 font-bold text-brand-strong hover:bg-brand-tint">
-                <Icon name={ICON.chevronDown} aria-hidden="true" class="group-chevron size-5 shrink-0" />
-                {text.emptyTerritoriesSummary.replace("{count}", String(foldedTerritories.length))}
-              </summary>
-              <ul class="territory-list mt-3 grid grid-cols-1 gap-2 md:grid-cols-2">
-                {foldedTerritories.map(({ child, grouping }) => (
-                  <TerritoryCard child={child} language={language} withRecords={isCountry} grouping={grouping} />
-                ))}
-              </ul>
-            </details>
-          )}
-        </div>
-      </Fold>
-    </section>
-  )}
-
-  {isCountry && (
-    <section class="band border-t border-line" aria-labelledby="needs">
-      <div class="wrap py-12">
-        <Fold>
-          <h2 slot="heading" id="needs" class="flex scroll-mt-6 items-center gap-3 text-2xl font-bold">
-            <Icon name={ICON.found} aria-hidden="true" class="size-6 shrink-0 text-brand" />
-            {text.whatDoYouNeed}
-          </h2>
-          <Needs
-            heading={false}
-            compact
-            showLead={!isCountry}
-            resources={everythingHere}
-            language={language}
-            hrefFor={(goal) => searchHere(GOALS.find(({ id }) => id === goal)?.kinds ?? [])}
-            hrefForKind={(kind) => searchHere([kind])}
-            kinds={false}
-          />
-        </Fold>
-      </div>
-    </section>
+                {groups.map(({ hub, members }) => {
+                  const aid = hub.data.resources.filter(isFirstEstablishmentAid);
+                  const rest = hub.data.resources.filter((resource) => !isFirstEstablishmentAid(resource));
+                  const groupName = hub.data.officialName;
+                  return (
+                    <section class="card min-w-0 p-4">
+                      <h3 class="text-lg font-bold">
+                        <a class="inline-flex min-h-(--spacing-target) items-center underline" href={href(hub.layer)}>
+                          {groupName}
+                        </a>
+                      </h3>
+                      {aid.length > 0 && (
+                        <>
+                          <p class="meta mb-2">{text.sharedAcross.replace("{where}", groupName)}</p>
+                          <RecordLinks place={hub} language={language} resources={aid} featured />
+                        </>
+                      )}
+                      {rest.length > 0 && <TerritoryDisclosure place={hub} language={language} resources={rest} />}
+                      {members.filter((child) => !foldsEmpty(child)).length > 0 && (
+                        <ul class="territory-list mt-3 grid grid-cols-1 gap-2 md:grid-cols-2">
+                          {members
+                            .filter((child) => !foldsEmpty(child))
+                            .map((child) => (
+                              <TerritoryCard child={child} language={language} withRecords={isCountry} grouping={groupName} />
+                            ))}
+                        </ul>
+                      )}
+                    </section>
+                  );
+                })}
+                {foldedTerritories.length > 0 && (
+                  <details class="empty-territories">
+                    <summary class="inline-flex min-h-(--spacing-target) cursor-pointer list-none items-center gap-2 rounded-md px-1 font-bold text-brand-strong hover:bg-brand-tint">
+                      <Icon name={ICON.chevronDown} aria-hidden="true" class="group-chevron size-5 shrink-0" />
+                      {text.emptyTerritoriesSummary.replace("{count}", String(foldedTerritories.length))}
+                    </summary>
+                    <ul class="territory-list mt-3 grid grid-cols-1 gap-2 md:grid-cols-2">
+                      {foldedTerritories.map(({ child, grouping }) => (
+                        <TerritoryCard child={child} language={language} withRecords={isCountry} grouping={grouping} />
+                      ))}
+                    </ul>
+                  </details>
+                )}
+              </div>
+            </Fold>
+          </section>
+        )
+      : part === "needs"
+        ? isCountry && (
+            <section class="band border-t border-line" aria-labelledby="needs">
+              <div class="wrap py-12">
+                <Fold>
+                  <h2 slot="heading" id="needs" class="flex scroll-mt-6 items-center gap-3 text-2xl font-bold">
+                    <Icon name={ICON.found} aria-hidden="true" class="size-6 shrink-0 text-brand" />
+                    {text.whatDoYouNeed}
+                  </h2>
+                  <Needs
+                    heading={false}
+                    compact
+                    showLead={!isCountry}
+                    resources={everythingHere}
+                    language={language}
+                    hrefFor={(goal) => searchHere(GOALS.find(({ id }) => id === goal)?.kinds ?? [])}
+                    hrefForKind={(kind) => searchHere([kind])}
+                    kinds={false}
+                  />
+                </Fold>
+              </div>
+            </section>
+          )
+        : guide && (
+            <section class="band wrap border-t border-line py-12" aria-labelledby="handover">
+              <Fold>
+                <h2 slot="heading" id="handover" class="scroll-mt-6 text-2xl font-bold">
+                  {guide.words.sectionTitle}
+                </h2>
+                <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {guide.pages.map((page) => (
+                    <li class="card card-link relative p-4">
+                      <h3 class="font-bold">
+                        <a href={pageHref(guide, page)} class="text-brand-strong underline underline-offset-3 after:absolute after:inset-0">
+                          {page.linkText}
+                        </a>
+                      </h3>
+                      <p class="mt-1">{page.hint}</p>
+                    </li>
+                  ))}
+                </ul>
+                {guide.help && (
+                  <p class="mt-6 max-w-5xl">
+                    {guide.words.askBefore} {guide.help}
+                    {guide.words.askAfter}{" "}
+                    <a class="underline" href="#own">
+                      {guide.words.askLink}
+                    </a>
+                    .
+                  </p>
+                )}
+                <p class="mt-6 max-w-5xl text-muted">{guide.words.notCovered}</p>
+              </Fold>
+            </section>
+          ),
   )}
 
   {showOwn && (

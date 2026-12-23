@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { decodeHTML } from "entities";
 
 import { published } from "./public-corpus.ts";
-import { ancestorLayers, layerKey, leafLayers, snapshotLayer } from "../../src/layers.ts";
+import { ancestorLayers, layerKey, leafLayers, snapshotLayer, excludedFrom } from "../../src/layers.ts";
 import { loadTerritories } from "../../src/territories.ts";
 import { recordSlug, regionSlug, searchPath } from "../public/search-scope.js";
 import { isAppliedFor, isFirstEstablishmentAid } from "../src/lib/goals.ts";
@@ -34,7 +34,11 @@ test("every regional and grouping page retains exactly its own and inherited res
     const route = `/${layer.country.toLowerCase()}/${regionSlug(layer.country)}/${slug}/`;
     const scopes = [...ancestorLayers(layer, catalogue), layer].flatMap((l) => byLayer.get(layerKey(l)) ?? []);
     const expected = scopes
-      .flatMap(({ data }) => data.resources.map((r) => resourceUrl(r.id, "country" in data ? data.country : undefined)))
+      .flatMap(({ data }) =>
+        data.resources
+          .filter((r) => !excludedFrom(r.scope.except, layer))
+          .map((r) => resourceUrl(r.id, "country" in data ? data.country : undefined)),
+      )
       .toSorted();
     const actual = links(htmlAt(route))
       .filter((url) => allRecords.has(url))
@@ -55,7 +59,7 @@ test("inherited-only pages put applicable resources before discovery controls an
     const nearestFirst = ancestorLayers(layer, catalogue)
       .toReversed()
       .flatMap((above) => byLayer.get(layerKey(above)) ?? [])
-      .filter(({ data }) => data.resources.length > 0);
+      .filter(({ data }) => data.resources.some((r) => !excludedFrom(r.scope.except, layer)));
     assert.doesNotMatch(
       html,
       /id="own"|href="#own"|id="only"|data-filter\b|aria-label="[^"]*"[^>]*data-figure/u,
@@ -76,7 +80,8 @@ test("inherited-only pages put applicable resources before discovery controls an
       !html.includes(`aria-label="${words(language).statsLabel}"`),
       `${route}: an inherited-only page needs no zero local statistic`,
     );
-    if (nearestFirst.length > 0) {
+    // One contributing layer is not grouped: the section heading is its fold.
+    if (nearestFirst.length > 1) {
       const inherited = html.indexOf('id="inherited"');
       assert.ok(inherited >= 0 && inherited < html.indexOf('id="needs"'), `${route}: the usable records precede topic shortcuts`);
       const layerNames = [...html.matchAll(/<h[23]\b[^>]*data-layer[^>]*>\s*([^<]+)/gu)].map(([, name]) => name!.trim());
@@ -90,6 +95,9 @@ test("inherited-only pages put applicable resources before discovery controls an
         nearestFirst.length,
         `${route}: readers should not have to disclose groups to see what applies`,
       );
+    }
+    if (nearestFirst.length === 1) {
+      assert.match(html, /<details\b[^>]*data-record-group[^>]*\bopen(?:\s|>)/u, `${route}: the single layer must be open`);
     }
     checked++;
   }
@@ -227,7 +235,7 @@ test("Spain points to its documented grants, puts loans inside the disclosure, a
   assert.match(aragon.slice(disclosure), /Préstamos garantizados IFGC para jóvenes agricultores/u);
   assert.match(html, /href="\/es\/regiones\/el-hierro\/"[^>]*>[\s\S]*?Recursos de Canarias y de otros ámbitos<\/span>\s*<\/a>/u);
   assert.match(html, /href="\/es\/regiones\/formentera\/"[^>]*>[\s\S]*?Recursos de Illes Balears y de otros ámbitos<\/span>\s*<\/a>/u);
-  assert.match(html, /Convocatoria 2024<\/span> · Cerrada · [^<]*<time datetime="2026-10-13"/u);
+  assert.match(html, /Convocatoria 2024<\/span> · Cerrada · [^<]*<time datetime="2026-12-22"/u);
 });
 
 test("country search metadata uses the optional title and description from data", () => {
@@ -285,7 +293,7 @@ test("country context gives each observation its year and source after the resou
         `${route}: no readable table for ${table}`,
       );
     }
-    if (succession.europe) assert.match(block, /UE-27|EU-27|ΕΕ-27/u, `${route}: the age bars have no EU-27 reference`);
+    if (succession.europe) assert.match(block, /(?:UE|EU|EÚ|EL|ES|ΕΕ|ЕС)-27/u, `${route}: the age bars have no EU-27 reference`);
     assert.ok(block.includes(`<time datetime="${consultedOn}"`));
   }
 });
@@ -478,7 +486,9 @@ test("header actions sit in one wrapping row with a gap, so buttons never touch"
 });
 
 const sectionOrder = (html: string): string[] =>
-  [...html.matchAll(/<(?:section|div)\b[^>]*aria-labelledby="(territories|needs|own|inherited|countries)"/gu)].map((match) => match[1]!);
+  [...html.matchAll(/<(?:section|div)\b[^>]*aria-labelledby="(territories|needs|handover|own|inherited|countries)"/gu)].map(
+    (match) => match[1]!,
+  );
 
 test("every kind of page shows its sections in one order, the same in every country", () => {
   const expected: Record<string, string[]> = {
@@ -496,7 +506,9 @@ test("every kind of page shows its sections in one order, the same in every coun
           ? layer.country.toLowerCase()
           : `/${layer.country.toLowerCase()}/${regionSlug(layer.country)}/${layer.level === "REGION" ? layer.region : layer.hub}/`;
     const seen = sectionOrder(htmlAt(route));
-    const order = expected[layer.level]!.filter((id) => seen.includes(id));
+    // Where a country has pages on handing over, what somebody taking over came for is not put under its regions.
+    const levelOrder = seen.includes("handover") ? ["needs", "handover", "territories", "own", "inherited"] : expected[layer.level]!;
+    const order = levelOrder.filter((id) => seen.includes(id));
     assert.deepEqual(seen, order, `${route}: sections out of the shared order (the order is the key)`);
     checked++;
   }

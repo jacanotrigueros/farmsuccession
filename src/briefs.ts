@@ -16,7 +16,7 @@ import { listJsonFiles, readJson } from "./json-files.ts";
 import { type Layer, layerCountry, layerHub, layerKey, layerRegion, snapshotLayer, viewLayers } from "./layers.ts";
 import { ROOT } from "./paths.ts";
 import { compileSchema } from "./schema.ts";
-import { jurisdiction } from "./territories.ts";
+import { jurisdiction, languageOfTerritory } from "./territories.ts";
 import { textProblems } from "./text-hygiene.ts";
 import type { ResearchBrief } from "./types/research-brief.ts";
 import type { Territories } from "./types/territories.ts";
@@ -126,7 +126,8 @@ export function checkBrief(
     else if (hubEntry && hubEntry.members.length < 2) {
       problems.push(`hub "${hub}" groups a single region; use the brief of "${hubEntry.members[0]}"`);
     }
-    if (brief.language !== entry.lang) problems.push(`language "${brief.language}" must be "${entry.lang}" for this territory`);
+    const language = languageOfTerritory(entry, region ?? hub);
+    if (brief.language !== language) problems.push(`language "${brief.language}" must be "${language}" for this territory`);
   } catch (error) {
     problems.push(errorMessage(error));
   }

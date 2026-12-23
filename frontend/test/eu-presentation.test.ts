@@ -12,7 +12,7 @@ import path from "node:path";
 import test from "node:test";
 import { readCurrentEdition } from "../../src/current-edition.ts";
 import { LANGUAGES } from "../src/lib/language.ts";
-import { EU_PRESENTATION } from "../src/lib/eu-presentation.ts";
+import { EU_PRESENTATION, NATIONAL_PRESENTATION } from "../src/lib/eu-presentation.ts";
 
 const REPOSITORY = path.resolve(import.meta.dirname, "..", "..");
 const edition = readCurrentEdition();
@@ -36,4 +36,18 @@ test("every European record has a card in every other language, translating its 
 test("no translated card is left for a record Europe no longer publishes", () => {
   const ids = new Set(europe.resources.map(({ id }) => id));
   for (const id of Object.keys(EU_PRESENTATION)) assert.ok(ids.has(id), `${id}: translated card for a record that no longer exists`);
+});
+
+test("a national record listed on pages in another language has a card for each, translating its current English", () => {
+  const belgium = JSON.parse(
+    readFileSync(path.join(REPOSITORY, "data", "editions", edition, "countries", "be.json"), "utf8"),
+  ) as typeof europe;
+  for (const { id, whatItOffers } of belgium.resources) {
+    const entry = NATIONAL_PRESENTATION[id];
+    assert.ok(entry, `${id}: Belgium's regions write Dutch and French; add its card to eu-presentation.ts`);
+    assert.equal(entry.translates, whatItOffers, `${id}: the record's English changed; translate the new text in eu-presentation.ts`);
+    for (const language of ["fr", "nl"] as const) assert.ok(entry[language]?.name && entry[language]?.offers, `${id}: no ${language} card`);
+  }
+  const ids = new Set(belgium.resources.map(({ id }) => id));
+  for (const id of Object.keys(NATIONAL_PRESENTATION)) assert.ok(ids.has(id), `${id}: translated card for a record that no longer exists`);
 });

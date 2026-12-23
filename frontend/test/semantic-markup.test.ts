@@ -9,6 +9,7 @@ import { decodeHTML } from "entities";
 import { dateIn } from "../src/lib/language.ts";
 import { words } from "../src/lib/words.ts";
 import territories from "../../data/territories.json" with { type: "json" };
+import { siteLanguages } from "./site-languages.ts";
 
 const DIST = path.join(import.meta.dirname, "..", "dist");
 function files(dir: string, suffix: string): string[] {
@@ -67,11 +68,7 @@ test("the actual Pagefind fragments carry each record's language for live result
       `${fragment.url}: the result needs its record language; the search page's language describes its controls, not its multilingual results`,
     );
   }
-  assert.equal(
-    checked.size,
-    12,
-    "not every language bundle's delivered metadata was checked (twelve since Hungarian and Croatian records were published)",
-  );
+  assert.equal(checked.size, siteLanguages, "not every language bundle's delivered metadata was checked");
 });
 
 test("the date that qualifies an application answer is a time element, not only formatted prose", () => {

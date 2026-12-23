@@ -172,3 +172,19 @@ test("an address that is gone fails the link check", async () => {
     ["https://example.test/land-bank"],
   );
 });
+
+const rewritten = (url: string) => Promise.resolve(page(url, OTHER_BODY));
+
+test("a quote the page only shows once a script has run is found by drawing the page", async () => {
+  const { editionsDir, reportsDir } = repository(
+    fakeEdition({ resources: [fakeResource({ sources: [fakeSource({ quotes: [QUOTE] })] })] }),
+  );
+  const run = { sleep: async () => {}, perHostDelayMs: 0 };
+  const common = { editionsDir, reportsDir, fetcher: rewritten, run, out: recorder().out };
+
+  const unread = await checkSources(common);
+  const drawn = await checkSources({ ...common, render: () => Promise.resolve(`<p>${BODY}</p>`) });
+
+  assert.equal(unread.reports[0]?.status, "FAIL");
+  assert.equal(drawn.reports[0]?.status, "PASS");
+});

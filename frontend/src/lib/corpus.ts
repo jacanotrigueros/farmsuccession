@@ -38,6 +38,7 @@ const { readCurrentEdition } = await fromRepository<typeof import("../../../src/
 const { loadTerritories } = await fromRepository<typeof import("../../../src/territories.ts")>("src/territories.ts");
 const {
   ancestorLayers,
+  excludedFrom,
   layerKey,
   leafLayers: catalogueLeaves,
   snapshotLayer,
@@ -91,6 +92,8 @@ export const regionsOf = (iso: string, edition = currentEdition): Territory[] =>
 
 const publicCountries = new Set(countryTerritories().flatMap(({ layer }) => (layer.level === "COUNTRY" ? [layer.country] : [])));
 
+export { excludedFrom };
+
 /** The search only offers leaves of countries present on the public site. */
 export function leafLayers(layer: Layer): Layer[] {
   return catalogueLeaves(layer, territories).filter((leaf) => leaf.level === "REGION" && publicCountries.has(leaf.country));
@@ -125,7 +128,11 @@ export function view(territory: Territory): { layers: Territory[]; resources: Vi
   const layers = [...inherited, territory];
   return {
     layers,
-    resources: layers.flatMap((from) => from.data.resources.map((resource) => ({ resource, from, inherited: from !== territory }))),
+    resources: layers.flatMap((from) =>
+      from.data.resources
+        .filter((resource) => !excludedFrom(resource.scope.except, territory.layer))
+        .map((resource) => ({ resource, from, inherited: from !== territory })),
+    ),
   };
 }
 
@@ -170,6 +177,15 @@ export function placeOf(territory: Territory, europe: string, language: string):
   return territory.layer.level === "COUNTRY" ? name : `${name} · ${territory.data.officialName}`;
 }
 
+/**
+ * A territory's name on a page in `language`: its own, except a country written in another language than the
+ * page, which the reader knows by their own word for it ("België" on a Flemish page, not "Belgium").
+ */
+export const nameOn = (territory: Territory, language: string): string =>
+  territory.layer.level === "COUNTRY" && languageOf(territory) !== language
+    ? countryNameIn(territory.layer.country, language)
+    : territory.data.officialName;
+
 /** The official subdivisions of a region whose readers name places by code, as the catalogue gives them. */
 export function subdivisionsOf(territory: Territory): { name: string; code: string }[] {
   const { data } = territory;
@@ -180,6 +196,21 @@ export function subdivisionsOf(territory: Territory): { name: string; code: stri
 
 /** The language a territory's text is written in, which is the language the page is in. */
 export const languageOf = (territory: Territory): string => territory.data.metadata.language;
+
+/**
+ * The pages each country and Europe have of their own (contact, project, history), one per language their
+ * territories are written in: every page links them in its own language, and Belgium writes three.
+ */
+export function utilityPages(): { territory: Territory; language: string; where: string }[] {
+  const europe = euTerritory();
+  return [...(europe ? [europe] : []), ...countryTerritories()].flatMap((territory) => {
+    const { layer } = territory;
+    const where = layer.level === "EU" ? "" : `${layer.country.toLowerCase()}/`;
+    const inside =
+      layer.level === "EU" ? [] : territoriesOf().filter((other) => other.layer.level !== "EU" && other.layer.country === layer.country);
+    return [...new Set([territory, ...inside].map(languageOf))].map((language) => ({ territory, language, where }));
+  });
+}
 
 /**
  * How a territory's dates, numbers and money are written: its jurisdiction's `locale` when the catalogue

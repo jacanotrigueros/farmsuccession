@@ -51,6 +51,14 @@ test("every scope has a search page, at the word its own language uses", () => {
   }
 });
 
+test("a country written in more than one language is searched in the language of the page", () => {
+  for (const language of ["nl", "fr", "en"]) {
+    const route = searchPath("/", "BE", language);
+    assert.equal(scopeFromPath("/", route)?.country, "BE", `${route} does not read back as Belgium`);
+    assert.match(page(route), new RegExp(`<html[^>]* lang="${language}"`, "u"), `${route} is not written in ${language}`);
+  }
+});
+
 test("a national search is fixed to its country, and a European one is not", () => {
   for (const country of countries) {
     const html = page(searchPath("/", country));
@@ -85,7 +93,10 @@ test("a territory sends a reader to its own country's search, with itself alread
       html.includes(`value="${iso}/${snapshot.region}"`),
       `${snapshot.region} does not pin itself when it sends a reader to search, so the search would answer for the whole country`,
     );
-    assert.ok(html.includes(`action="${searchPath("/", iso)}"`), `${snapshot.region} sends a reader somewhere other than its own country`);
+    assert.ok(
+      html.includes(`action="${searchPath("/", iso, snapshot.metadata.language)}"`),
+      `${snapshot.region} sends a reader somewhere other than its own country`,
+    );
   }
 });
 
@@ -106,6 +117,7 @@ test("a search page is complete before any search runs", () => {
     const inside = all.filter((snapshot) => snapshot.country === country || snapshot.schemaId === "eu-snapshot");
     for (const snapshot of inside) {
       for (const resource of snapshot.resources) {
+        if (resource.scope.except?.includes(country!)) continue;
         assert.ok(
           html.includes(recordHref(resource, snapshot)),
           `the ${country} search page does not list ${resource.id}. Without the index this list is the whole answer.`,

@@ -1,0 +1,564 @@
+{
+  "schemaVersion": "1.0.0",
+  "schemaId": "country-snapshot",
+  "edition": "2026",
+  "country": "SE",
+  "officialName": "Sverige",
+  "published": "2026-12-23",
+  "metaTitle": "Generationsskifte och nya lantbrukare i Sverige",
+  "metaDescription": "Information om startstöd, jordbruksarrenden, ägarskiften och myndighetsärenden för dig som vill starta, ta över eller överlåta ett lantbruk i Sverige.",
+  "summary": "Här finns dokumenterade resurser för dig som vill etablera dig inom lantbruket, ta över en gård eller överlåta din verksamhet i Sverige. Källor på EU-nivå presenteras separat.",
+  "news": [],
+  "limitations": [
+    "Stödbelopp, ansökningsperioder och villkor kan ändras. Kontrollera alltid den aktuella informationen hos ansvarig myndighet eller organisation.",
+    "Samtliga regionala stöd, utbildningar, rådgivningstjänster och möjligheter till jordbruksarrende har ännu inte kartlagts.",
+    "Uppgifter om lediga arrenden innebär inte att objekten fortfarande är tillgängliga."
+  ],
+  "countryContext": {
+    "consultedOn": "2026-12-22",
+    "land": {
+      "year": 2023,
+      "hectares": 2976990,
+      "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_lus?lang=en&time=2023&so_eur=TOTAL&crops=UAA&unit=HA&geo=SE",
+      "europe": {
+        "year": 2023,
+        "hectares": 156217050,
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_lus?lang=en&time=2023&so_eur=TOTAL&crops=UAA&unit=HA&geo=EU27_2020",
+        "flag": "IMPUTED"
+      }
+    },
+    "economy": {
+      "year": 2024,
+      "sectorValueAdded": 3973.6,
+      "gdp": 563572.2,
+      "sectorSourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a64?lang=en&time=2024&unit=CP_MEUR&nace_r2=A01&na_item=B1G&geo=SE",
+      "gdpSourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=en&time=2024&unit=CP_MEUR&na_item=B1GQ&geo=SE"
+    },
+    "succession": {
+      "year": 2023,
+      "holdings": 56170,
+      "under25": 320,
+      "from25To34": 3130,
+      "from35To39": 3180,
+      "atLeast65": 20080,
+      "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_agesex?lang=en&time=2023&so_eur=TOTAL&sex=T&unit=HLD&age=TOTAL&age=Y_LT25&age=Y25-34&age=Y35-39&age=Y_GE65&geo=SE",
+      "europe": {
+        "year": 2023,
+        "holdings": 8771680,
+        "under25": 49740,
+        "from25To34": 437990,
+        "from35To39": 446920,
+        "atLeast65": 3064730,
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_agesex?lang=en&time=2023&so_eur=TOTAL&sex=T&unit=HLD&age=TOTAL&age=Y_LT25&age=Y25-34&age=Y35-39&age=Y_GE65&geo=EU27_2020",
+        "flag": "IMPUTED"
+      }
+    }
+  },
+  "coverage": {
+    "status": "PARTIAL",
+    "note": "Sammanställningen omfattar nationella stödformer, överlåtelse av jordbrukarstöd, fastighetsförvärv, lagfart, beskattning vid försäljning, matchning vid ägarskiften samt ett urval av arrendesidor. Någon heltäckande granskning av länens resurser eller utbildningsutbudet har inte genomförts.",
+    "methods": [
+      {
+        "method": "KNOWN_SOURCE",
+        "detail": "De angivna sidorna hos Sveriges Domstolar, Jordbruksverket, Lantmäteriet, Sveriges riksdag, Statens fastighetsverk, Skatteverket, Skifta Rikt och Svenska kyrkan har öppnats och granskats. Länsindelningen har kontrollerats hos Statistiska centralbyrån."
+      },
+      {
+        "method": "WEB_SEARCH",
+        "detail": "Kompletterande webbsökningar med svenska sökord om generationsskifte, ägarskifte, jordbruksmark, arrende, förvärvstillstånd, startstöd, unga jordbrukare och kompetensutveckling har genomförts. Sammanställningen är begränsad till de angivna resurserna."
+      }
+    ]
+  },
+  "metadata": {
+    "language": "sv",
+    "sourcePolicy": "PUBLIC_SOURCES_ONLY",
+    "generatedBy": [
+      {
+        "id": "territory-preparation",
+        "tool": "OTHER",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      },
+      {
+        "id": "claude-se-2026-12-22",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "id": "se-agricultural-lease-agreements",
+      "generatorId": "claude-se-2026-12-22",
+      "name": "Avtal, tid och avgift vid jordbruksarrende",
+      "metaTitle": "Avtal och villkor för jordbruksarrende",
+      "metaDescription": "Sveriges Domstolars information om skriftliga jordbruksarrendeavtal, arrendetider, arrendeavgifter och möjligheten att ansöka om dispens.",
+      "kind": "OFFICIAL_PORTAL",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Sveriges Domstolar",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.domstol.se/amnen/hyra-bostadsratt-och-arrende/arrende/jordbruksarrende/avtal-tid-och-avgift-vid-jordbruksarrende/",
+      "languages": ["sv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LANDOWNER", "LAND_SEEKER", "NEW_ENTRANT", "SUCCESSOR"],
+      "whatItOffers": "Information om hur jordbruksarrenden regleras, vilka uppgifter ett arrendeavtal kan innehålla samt vilka bestämmelser som gäller för avtalstid och avgift. Sidan behandlar även dispens från vissa tvingande bestämmelser.",
+      "sources": [
+        {
+          "url": "https://www.domstol.se/amnen/hyra-bostadsratt-och-arrende/arrende/jordbruksarrende/avtal-tid-och-avgift-vid-jordbruksarrende/",
+          "title": "Avtal, tid och avgift vid jordbruksarrende",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Vid jordbruksarrende måste du ha ett skriftligt avtal.",
+            "I avtalet ska det stå hur lång tid marken ska arrenderas.",
+            "Du som är jordägare ska ha ersättning i form av pengar från arrendatorn."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "se-young-farmer-start-up-support",
+      "generatorId": "claude-se-2026-12-22",
+      "name": "Startstöd",
+      "metaTitle": "Startstöd för unga lantbrukare",
+      "metaDescription": "Jordbruksverkets information om startstöd för unga som etablerar, tar över eller utvecklar ett jordbruks-, trädgårds- eller rennäringsföretag.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Jordbruksverket",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://jordbruksverket.se/stod/jordbruk-tradgard-och-rennaring/nystartade-foretag-och-unga-jordbrukare/startstod",
+      "languages": ["sv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT", "SUCCESSOR"],
+      "whatItOffers": "Ekonomiskt stöd som syftar till att underlätta för unga företagare att starta eller ta över verksamhet inom jordbruk, trädgård eller rennäring. Sidan beskriver även villkoren vid uppskalning av en tidigare mindre verksamhet.",
+      "howToAccess": "Ansökan lämnas via Jordbruksverkets e-tjänst. Ansökan handläggs av länsstyrelsen eller Sametinget.",
+      "sources": [
+        {
+          "url": "https://jordbruksverket.se/stod/jordbruk-tradgard-och-rennaring/nystartade-foretag-och-unga-jordbrukare/startstod",
+          "title": "Startstöd",
+          "consultedOn": "2026-12-23",
+          "quotes": [
+            "göra det lättare för unga att starta eller ta över en jordbruks­verksamhet.",
+            "Du söker stödet i vår e-tjänst.",
+            "Stödet handläggs av länsstyrelsen eller Sametinget.",
+            "Du kan få startstöd om du är 40 år eller yngre"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-23",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "implements": [
+        {
+          "resourceId": "eu-cap-young-farmers",
+          "named": "startstöd",
+          "sourceUrl": "https://jordbruksverket.se/stod/jordbruk-tradgard-och-rennaring/nystartade-foretag-och-unga-jordbrukare/startstod"
+        }
+      ]
+    },
+    {
+      "id": "se-young-farmer-area-support",
+      "generatorId": "claude-se-2026-12-22",
+      "name": "Stöd till unga jordbrukare",
+      "metaTitle": "Arealbaserat stöd till unga jordbrukare",
+      "metaDescription": "Information om Jordbruksverkets arealbaserade stöd för unga jordbrukare som etablerar sin första jordbruksverksamhet samt hur stödet söks.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Jordbruksverket",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://jordbruksverket.se/stod/jordbruk-tradgard-och-rennaring/nystartade-foretag-och-unga-jordbrukare/stod-till-unga-jordbrukare",
+      "languages": ["sv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT"],
+      "whatItOffers": "Ett arealbaserat stöd för unga jordbrukare som etablerar sin första jordbruksverksamhet. Stödet är kopplat till jordbruksmark som även berättigar till gårdsstöd och omfattas av särskilda stödvillkor.",
+      "howToAccess": "Ansökan görs via e-tjänsten SAM Internet. Den som söker jordbrukarstöd för första gången behöver kontakta länsstyrelsen för att få ett kundnummer.",
+      "sources": [
+        {
+          "url": "https://jordbruksverket.se/stod/jordbruk-tradgard-och-rennaring/nystartade-foretag-och-unga-jordbrukare/stod-till-unga-jordbrukare",
+          "title": "Stöd till unga jordbrukare 2026",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Stöd till unga jordbrukare 2026",
+            "ett stödbelopp för varje hektar jordbruksmark som du också får gårdsstöd för.",
+            "Du söker stödet i e‑tjänsten SAM Internet."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-23",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "implements": [
+        {
+          "resourceId": "eu-cap-young-farmers",
+          "named": "Stöd till unga jordbrukare",
+          "sourceUrl": "https://jordbruksverket.se/stod/jordbruk-tradgard-och-rennaring/nystartade-foretag-och-unga-jordbrukare/stod-till-unga-jordbrukare"
+        }
+      ]
+    },
+    {
+      "id": "se-transfer-agricultural-support-commitments",
+      "generatorId": "claude-se-2026-12-22",
+      "name": "Överlåta eller ta över mark, djur eller åtagande",
+      "metaTitle": "Överlåtelse av mark, djur och jordbrukarstöd",
+      "metaDescription": "Jordbruksverkets vägledning för överlåtare och övertagare om SAM-ansökan, stöd och åtaganden när mark eller djur överlåts.",
+      "kind": "OFFICIAL_PORTAL",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Jordbruksverket",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://jordbruksverket.se/stod/jordbruk-tradgard-och-rennaring/sam-ansokan-och-allmant-om-jordbrukarstoden/overlata-eller-ta-over-mark-djur-eller-atagande",
+      "languages": ["sv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR", "TRANSFEROR", "LANDOWNER"],
+      "whatItOffers": "Vägledning om hur jordbrukarstöd och åtaganden hanteras när mark, djur eller en hel jordbruksverksamhet överlåts. Förfarandet beror bland annat på när överlåtelsen sker i förhållande till SAM-ansökningsperioden och vad som överlåts.",
+      "howToAccess": "Sidan innehåller anvisningar om ändringar i SAM-ansökan och länkar till blanketter för övertagande som lämnas till länsstyrelsen när förfarandet kräver det.",
+      "sources": [
+        {
+          "url": "https://jordbruksverket.se/stod/jordbruk-tradgard-och-rennaring/sam-ansokan-och-allmant-om-jordbrukarstoden/overlata-eller-ta-over-mark-djur-eller-atagande",
+          "title": "Överlåta eller ta över mark, djur eller åtagande",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "beror det på när under året överlåtelsen sker",
+            "Både överlåtare och övertagare ska skriva under blanketten.",
+            "Blankett: Övertagande av hela SAM‑ansökan"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "se-agricultural-property-acquisition-permit",
+      "generatorId": "claude-se-2026-12-22",
+      "name": "Förvärvstillstånd för lantbruksfastighet",
+      "metaTitle": "Förvärvstillstånd för lantbruksfastighet",
+      "metaDescription": "Information om när förvärvstillstånd kan behövas vid förvärv av lantbruksfastighet och hur ansökan görs hos länsstyrelsen.",
+      "kind": "OFFICIAL_PORTAL",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Jordbruksverket",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://jordbruksverket.se/utveckla-foretagande-pa-landsbygden/forvarvstillstand",
+      "languages": ["sv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR", "NEW_ENTRANT", "LAND_SEEKER"],
+      "whatItOffers": "Information om när tillstånd kan krävas vid förvärv av en lantbruksfastighet. Sidan beskriver ansökningsförfarandet och skiljer mellan de regler som gäller för fysiska respektive juridiska personer.",
+      "howToAccess": "Ansökningsblanketten hämtas hos Jordbruksverket och lämnas till länsstyrelsen i det län där fastigheten ligger. Sidan beskriver även vilka handlingar och avgifter som kan krävas.",
+      "sources": [
+        {
+          "url": "https://jordbruksverket.se/utveckla-foretagande-pa-landsbygden/forvarvstillstand",
+          "title": "Förvärvstillstånd",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Du ansöker om förvärvstillstånd hos länsstyrelsen i det län där fastigheten ligger.",
+            "Tillståndet behövs bara i vissa fall",
+            "olika för fysiska personer"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "se-property-registration-after-inheritance",
+      "generatorId": "claude-se-2026-12-22",
+      "name": "Ansökan vid arv",
+      "metaTitle": "Lagfart vid arv av fastighet",
+      "metaDescription": "Lantmäteriets information om lagfart efter arv eller testamente, vilka handlingar som behövs och hur ansökan lämnas in.",
+      "kind": "OFFICIAL_PORTAL",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Lantmäteriet",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.lantmateriet.se/ansokanarv",
+      "languages": ["sv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR", "LANDOWNER"],
+      "whatItOffers": "Vägledning om registrering av äganderätten till en ärvd fastighet eller inskrivning av ett ärvt tomträttsinnehav. De handlingar som behövs beskrivs utifrån bland annat dödsbodelägarnas situation och hur arvet har fördelats.",
+      "howToAccess": "Ansökan kan göras via Lantmäteriets e-tjänst eller skickas in per post med de handlingar som krävs för det aktuella ärendet.",
+      "sources": [
+        {
+          "url": "https://www.lantmateriet.se/ansokanarv",
+          "title": "Ansökan vid arv",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Ansök via e-tjänst eller per post",
+            "Om du har ärvt en fastighet eller tomträtt ska du ansöka om lagfart eller inskrivning av tomträttsinnehav i ditt namn."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "se-land-ownership-registration",
+      "generatorId": "claude-se-2026-12-22",
+      "name": "Ansök om lagfart",
+      "metaTitle": "Ansökan om lagfart vid fastighetsförvärv",
+      "metaDescription": "Lantmäteriets vägledning om ansökan om lagfart och inskrivning av tomträttsinnehav efter köp, gåva, arv eller andra fastighetsförvärv.",
+      "kind": "OFFICIAL_PORTAL",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Lantmäteriet",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.lantmateriet.se/sv/fastighet-och-mark/kopa-aga-salja-eller-ge-bort/ansok-om-lagfart",
+      "languages": ["sv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["NEW_ENTRANT", "SUCCESSOR", "LAND_SEEKER", "LANDOWNER"],
+      "whatItOffers": "Information om hur en ny ägare registrerar sitt fastighetsförvärv genom att ansöka om lagfart eller inskrivning av tomträttsinnehav. Sidan beskriver också handlingar som kan behövas vid förvärv av lantbruksenheter.",
+      "howToAccess": "Ansökan kan göras via e-tjänst eller med en blankett som skickas per post. Vilka handlingar som ska bifogas beror på hur fastigheten har förvärvats.",
+      "sources": [
+        {
+          "url": "https://www.lantmateriet.se/sv/fastighet-och-mark/kopa-aga-salja-eller-ge-bort/ansok-om-lagfart",
+          "title": "Ansök om lagfart",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Ansökan om lagfart eller inskrivning av tomträttsinnehav gör du för att registrera att du är ägare.",
+            "ansöka via blankett som du skickar in per post."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "se-agricultural-land-acquisition-act",
+      "generatorId": "claude-se-2026-12-22",
+      "name": "Jordförvärvslagen",
+      "metaTitle": "Jordförvärvslagen och förvärvstillstånd",
+      "metaDescription": "Den svenska jordförvärvslagen med bestämmelser om förvärv av lantbruksegendom, förvärvstillstånd, geografiska områden och undantag.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Sveriges riksdag",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/jordforvarvslag-1979230_sfs-1979-230/",
+      "languages": ["sv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR", "NEW_ENTRANT", "LANDOWNER", "LAND_SEEKER"],
+      "whatItOffers": "Officiell lagtext som reglerar förvärv av lantbruksegendom och när förvärvstillstånd krävs. Sidan innehåller även bestämmelser om glesbygd, omarronderingsområden och undantag från lagens tillämpning. Ändringar som ännu inte har trätt i kraft är särskilt markerade.",
+      "sources": [
+        {
+          "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/jordforvarvslag-1979230_sfs-1979-230/",
+          "title": "Jordförvärvslag (1979:230)",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Jordförvärvslag (1979:230)",
+            "Tillstånd enligt denna lag krävs för förvärv av lantbruksegendom",
+            "Regeringen bestämmer vilka kommuner eller delar av kommuner som ska vara glesbygd och omarronderingsområden."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "se-state-agricultural-property-leases",
+      "generatorId": "claude-se-2026-12-22",
+      "name": "Gårdsarrenden hos Statens fastighetsverk",
+      "metaTitle": "Gårdsarrenden hos Statens fastighetsverk",
+      "metaDescription": "Statens fastighetsverks sida för bland annat lediga gårdsarrenden, med information om hur intresse för ett ledigt objekt anmäls.",
+      "kind": "LAND_BANK",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Statens fastighetsverk",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.sfv.se/uppdraget/uthyres-och-till-salu/hyra-arrendera-eller-nyttjanderatt",
+      "languages": ["sv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LAND_SEEKER", "NEW_ENTRANT", "SUCCESSOR"],
+      "whatItOffers": "En sida där Statens fastighetsverk annonserar gårdsarrenden när de blir lediga. Sidan omfattar även andra typer av upplåtelser och är inte begränsad till jordbruksfastigheter.",
+      "howToAccess": "Intresse anmäls när ett lämpligt ledigt objekt finns. Statens fastighetsverk anger att det inte finns något kösystem.",
+      "sources": [
+        {
+          "url": "https://www.sfv.se/uppdraget/uthyres-och-till-salu/hyra-arrendera-eller-nyttjanderatt",
+          "title": "Hyra, arrendera eller nyttjanderätt?",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "De gårdsarrenden som blir lediga annonseras ut på den här sidan.",
+            "Vi har inget kösystem utan du anmäler ditt intresse när du hittar ett ledigt objekt."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "se-state-agricultural-lease-terms",
+      "generatorId": "claude-se-2026-12-22",
+      "name": "Upplåtelseformer hos Statens fastighetsverk",
+      "metaTitle": "Jordbruksarrenden och upplåtelseformer hos SFV",
+      "metaDescription": "Information om Statens fastighetsverks upplåtelseformer, jordbruksarrenden och hur lediga arrenden annonseras och prissätts.",
+      "kind": "OFFICIAL_PORTAL",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Statens fastighetsverk",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.sfv.se/uppdraget/uthyres-och-till-salu/vara-upplatelse-former",
+      "languages": ["sv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LAND_SEEKER", "NEW_ENTRANT", "SUCCESSOR"],
+      "whatItOffers": "En beskrivning av Statens fastighetsverks upplåtelseformer, däribland jordbruksarrenden för brukande av jord eller betesmark. Lediga arrenden annonseras och prissättningen sker genom ett anbudsförfarande med fri prövningsrätt.",
+      "sources": [
+        {
+          "url": "https://www.sfv.se/uppdraget/uthyres-och-till-salu/vara-upplatelse-former",
+          "title": "Våra upplåtelse­former",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Ett arrende innebär upplåtelse av jord mot ersättning.",
+            "Jordbruksarrende: Skriftligt avtal om brukande av jord eller betesmark.",
+            "Lediga arrenden annonseras och prissätts genom anbudsförfarande med fri prövningsrätt."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "se-business-property-sale-taxation",
+      "generatorId": "claude-se-2026-12-22",
+      "name": "Försäljning av näringsfastighet",
+      "metaTitle": "Beskattning vid försäljning av näringsfastighet",
+      "metaDescription": "Skatteverkets information om beskattning, vinstberäkning och deklaration när en näringsfastighet eller lantbruksenhet säljs.",
+      "kind": "OFFICIAL_PORTAL",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Skatteverket",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.skatteverket.se/foretag/drivaforetag/foretagsformer/enskildnaringsverksamhet/naringsfastigheter/forsaljningavnaringsfastighet.4.569165a01749e7ae78911c.html",
+      "languages": ["sv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["TRANSFEROR", "LANDOWNER"],
+      "whatItOffers": "Vägledning om beskattning och deklaration vid försäljning av näringsfastighet inom enskild näringsverksamhet. Sidan innehåller information om lantbruksenheter som omfattar både näringsfastighet och privatbostadsfastighet samt om beräkning av vinst eller förlust.",
+      "sources": [
+        {
+          "url": "https://www.skatteverket.se/foretag/drivaforetag/foretagsformer/enskildnaringsverksamhet/naringsfastigheter/forsaljningavnaringsfastighet.4.569165a01749e7ae78911c.html",
+          "title": "Försäljning av näringsfastighet",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "En fastighet kan omfatta både näringsfastighet och privatbostadsfastighet.",
+            "Den kallas i så fall lantbruksenhet.",
+            "Vid en försäljning skiljer sig beskattningen"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "se-bondmatch-farm-succession-matching",
+      "generatorId": "claude-se-2026-12-22",
+      "name": "BondMatch",
+      "metaTitle": "BondMatch – matchning vid ägarskifte",
+      "metaDescription": "En digital tjänst från Skifta Rikt som sammanför gårdsägare som vill överlåta sin verksamhet med personer som vill ta över en gård.",
+      "kind": "SUCCESSION_SERVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Skifta Rikt",
+      "operatorType": "PRIVATE",
+      "accessUrl": "https://www.skiftarikt.se/bondmatch",
+      "languages": ["sv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["TRANSFEROR", "SUCCESSOR", "NEW_ENTRANT", "LANDOWNER", "LAND_SEEKER"],
+      "whatItOffers": "En digital matchningstjänst som hjälper gårdsägare och möjliga övertagare att hitta varandra och undersöka förutsättningarna för ett framtida ägarskifte. Tjänsten är inte en mäklartjänst.",
+      "howToAccess": "Skapa en överlåtarprofil eller övertagarprofil på BondMatch. Inloggning används för att se ytterligare uppgifter om profilerna.",
+      "sources": [
+        {
+          "url": "https://www.skiftarikt.se/bondmatch",
+          "title": "Matchningsfunktionen BondMatch",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "BondMatch är en digital matchningsfunktion som gör det enklare för övertagare och överlåtare.",
+            "BondMatch är inte mäklartjänst",
+            "Skapa en övertagarprofil på BondMatch"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "se-vaxjo-diocese-agricultural-leases",
+      "generatorId": "claude-se-2026-12-22",
+      "name": "Lediga arrenden hos Växjö stift",
+      "metaTitle": "Lediga jordbruksarrenden hos Växjö stift",
+      "metaDescription": "Växjö stifts sida för annonsering av lediga arrenden, med aktuellt besked om tillgängliga objekt och kontakt till jordbruksförvaltaren.",
+      "kind": "LAND_BANK",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Svenska kyrkan, Växjö stift",
+      "operatorType": "NONPROFIT",
+      "accessUrl": "https://www.svenskakyrkan.se/vaxjostift/lediga-arrenden",
+      "languages": ["sv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LAND_SEEKER", "NEW_ENTRANT", "SUCCESSOR"],
+      "whatItOffers": "En sida för Växjö stifts lediga arrenden med kontaktuppgifter till jordbruksförvaltaren. Vid granskningen angav sidan att det inte fanns några lediga arrenden.",
+      "howToAccess": "Kontrollera sidan för aktuella annonser. Vid frågor hänvisar stiftet till den angivna jordbruksförvaltaren.",
+      "sources": [
+        {
+          "url": "https://www.svenskakyrkan.se/vaxjostift/lediga-arrenden",
+          "title": "Lediga arrenden",
+          "consultedOn": "2026-12-22",
+          "quotes": ["Här hittar du aktuella lediga arrenden.", "Just nu har vi inga lediga arrenden.", "Jordbruksförvaltare, Växjö stift"],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    }
+  ]
+}

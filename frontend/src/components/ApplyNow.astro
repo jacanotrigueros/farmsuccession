@@ -111,6 +111,15 @@ const many = entries.filter(({ key, answer, call }) => key && answer && call).le
                   {call ? text.datesTitle : text.availabilityTitle}
                 </h2>
               )}
+              {/* One period: its name comes before the answer, as it does for several, so that the answer is
+                  read as being about that period. A call can be for a different applicant than the resource's
+                  readers (an advisory body, not the farmer), and "No: the call is closed" alone says nothing
+                  about who can no longer apply. */}
+              {call && !many && (
+                <p id={nameId} class="mt-2 font-bold">
+                  {call.name}
+                </p>
+              )}
               <p class="mt-2 flex items-start gap-2 text-xl font-bold text-ink">
                 <svg
                   viewBox="0 0 24 24"
@@ -166,11 +175,6 @@ const many = entries.filter(({ key, answer, call }) => key && answer && call).le
               <p class="mt-2" data-apply-detail hidden={!("detail" in answer)}>
                 {"detail" in answer ? answer.detail : ""}
               </p>
-              {call && !many && (
-                <p id={nameId} class="meta mt-3">
-                  {call.name}
-                </p>
-              )}
               {call && (call.opens || call.closes) && (
                 <dl class="mt-2 flex flex-wrap gap-x-8 gap-y-2">
                   {call.opens && (

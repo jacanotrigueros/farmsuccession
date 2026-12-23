@@ -58,7 +58,11 @@ test("an edition nobody has written fails loudly instead of reporting no problem
 
 test("a resource may only be as wide as the file it sits in", () => {
   assert.deepEqual(SCOPE_LEVELS_BY_SNAPSHOT["eu-snapshot"], ["EU"]);
-  assert.deepEqual(SCOPE_LEVELS_BY_SNAPSHOT["country-snapshot"], ["NATIONAL"]);
+  assert.deepEqual(
+    SCOPE_LEVELS_BY_SNAPSHOT["country-snapshot"],
+    ["NATIONAL", "SUBREGIONAL"],
+    "a country file may hold a service its provider runs for one part of the country only",
+  );
   assert.deepEqual(
     SCOPE_LEVELS_BY_SNAPSHOT["hub-snapshot"],
     ["REGIONAL"],

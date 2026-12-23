@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0.0",
+  "schemaId": "regional-snapshot",
+  "edition": "2026",
+  "country": "SE",
+  "region": "ostergotlands-lan",
+  "officialName": "Östergötlands län",
+  "published": "2026-12-22",
+  "metaTitle": "Östergötlands län: Sverige",
+  "metaDescription": "Information om startstöd, jordbruksarrenden, ägarskiften och myndighetsärenden för dig som vill starta, ta över eller överlåta ett lantbruk i Sverige.",
+  "summary": "Här finns dokumenterade resurser för dig som vill etablera dig inom lantbruket, ta över en gård eller överlåta din verksamhet i Sverige. Källor på EU-nivå presenteras separat.",
+  "coverage": {
+    "status": "PARTIAL",
+    "note": "Sammanställningen omfattar nationella stödformer, överlåtelse av jordbrukarstöd, fastighetsförvärv, lagfart, beskattning vid försäljning, matchning vid ägarskiften samt ett urval av arrendesidor. Någon heltäckande granskning av länens resurser eller utbildningsutbudet har inte genomförts.",
+    "methods": [
+      {
+        "method": "KNOWN_SOURCE",
+        "detail": "De angivna sidorna hos Sveriges Domstolar, Jordbruksverket, Lantmäteriet, Sveriges riksdag, Statens fastighetsverk, Skatteverket, Skifta Rikt och Svenska kyrkan har öppnats och granskats. Länsindelningen har kontrollerats hos Statistiska centralbyrån."
+      }
+    ]
+  },
+  "metadata": {
+    "language": "sv",
+    "sourcePolicy": "PUBLIC_SOURCES_ONLY",
+    "generatedBy": [
+      {
+        "id": "territory-preparation",
+        "tool": "OTHER",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      },
+      {
+        "id": "claude-se-2026-12-22",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "id": "se-linkoping-diocese-agricultural-leases",
+      "generatorId": "claude-se-2026-12-22",
+      "name": "Arrenden och fastigheter hos Linköpings stift",
+      "metaTitle": "Jordbruksarrenden hos Linköpings stift",
+      "metaDescription": "Linköpings stifts sida med annonser om lediga arrenden och fastigheter till salu samt handlingar för annonserade jordbruksarrenden.",
+      "kind": "LAND_BANK",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Svenska kyrkan, Linköpings stift",
+      "operatorType": "NONPROFIT",
+      "accessUrl": "https://www.svenskakyrkan.se/linkopings-stift/arrenden-och-fastigheter",
+      "languages": ["sv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LAND_SEEKER", "NEW_ENTRANT", "SUCCESSOR"],
+      "whatItOffers": "En sida där Linköpings stift presenterar lediga arrenden och fastigheter som är till salu. Annonser om jordbruksarrenden kan innehålla uppgifter om marken, arrendevillkoren och tillhörande handlingar.",
+      "howToAccess": "Läs annonserna och de handlingar som länkas från respektive arrende. Sidan innehåller även kontaktuppgifter till stiftet.",
+      "sources": [
+        {
+          "url": "https://www.svenskakyrkan.se/linkopings-stift/arrenden-och-fastigheter",
+          "title": "Arrenden och fastigheter",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Här hittar du våra lediga arrenden och fastigheter som är till salu.",
+            "Ledigt sidoarrende i Hjälmseryd och Asby",
+            "PM om arrendet"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    }
+  ],
+  "news": [],
+  "limitations": []
+}

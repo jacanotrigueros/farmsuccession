@@ -25,7 +25,7 @@ import { ancestorLayers, type Layer, layerCountry, layerFromSpec, layerHub, laye
 import { isEntryPoint, ROOT, runMain } from "./paths.ts";
 import { currentPromptVersion } from "./prompt-version.ts";
 import { compileSchema } from "./schema.ts";
-import { jurisdiction, loadTerritories } from "./territories.ts";
+import { jurisdiction, languageOfTerritory, loadTerritories } from "./territories.ts";
 import type { EditionSnapshot, Resource } from "./types/edition.ts";
 import type { Territories } from "./types/territories.ts";
 
@@ -248,7 +248,7 @@ export function buildPrompt(
     territoryLabel: label,
     edition: request.edition,
     today: request.today,
-    language: jurisdiction(territories, layerCountry(layer) ?? "EU").lang,
+    language: languageOfTerritory(jurisdiction(territories, layerCountry(layer) ?? "EU"), layerRegion(layer) ?? layerHub(layer)),
     editionPath: editionPathFor(layer),
     briefPath: briefPathFor(layer),
     territorySpec: request.territory.toLowerCase(),

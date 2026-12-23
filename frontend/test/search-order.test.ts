@@ -78,7 +78,8 @@ test("an empty national search opens on the country's own records, in its langua
       );
     }
     const languages = JSON.parse(decodeHTML(/data-languages="([^"]*)"/u.exec(html)?.[1] ?? "[]")) as string[];
-    if (languages.length > 1) assert.notEqual(languages[0], "en", `${route}: the country's bundle loads and lists first`);
+    // Belgium's national page is in English: its regions write Dutch and French.
+    if (languages.length > 1 && iso !== "BE") assert.notEqual(languages[0], "en", `${route}: the country's bundle loads and lists first`);
   }
   assert.ok(checked >= 10, `only ${checked} national search pages were built`);
 });

@@ -32,9 +32,10 @@ export function loadSourceTerms(registerPath = SOURCE_TERMS_PATH): SourceTerms {
     throw new Error(`${path.relative(ROOT, registerPath)} is not a source-terms register: ${schema.errors(data).join("; ")}`);
   }
   const seen = new Set<string>();
-  for (const { host } of data.sources) {
-    if (seen.has(host)) throw new Error(`${host} is read twice in config/source-terms.json; one host, one reading`);
-    seen.add(host);
+  for (const { host, path: page } of data.sources) {
+    const key = `${host}${page ?? ""}`;
+    if (seen.has(key)) throw new Error(`${key} is read twice in config/source-terms.json; one host or page, one reading`);
+    seen.add(key);
   }
   return data;
 }
@@ -83,6 +84,8 @@ export function hostOf(url: string): string | null {
  * A reading of `example.org` is a reading of what that organisation published about its own site,
  * so `terms.example.org` is covered by it. The reverse is not true: a permission read on one
  * subdomain says nothing about the parent, which is why only the suffix direction is walked.
+ *
+ * An entry with a `path` answers for that one page only and wins over its host's entry.
  */
 export function refuses(register: SourceTerms, url: string): Reading | null {
   const host = hostOf(url);
@@ -90,9 +93,11 @@ export function refuses(register: SourceTerms, url: string): Reading | null {
   // The most specific reading wins. A subdomain somebody read for itself is not governed by what the
   // parent published, because the parent's notice was not written about it; with nothing read for the
   // subdomain, the parent's reading is the only one there is.
+  const { pathname } = new URL(url);
   const reading = register.sources
     .filter((entry) => host === entry.host || host.endsWith(`.${entry.host}`))
-    .toSorted((a, b) => b.host.length - a.host.length)[0];
+    .filter((entry) => entry.path === undefined || entry.path === pathname)
+    .toSorted((a, b) => b.host.length - a.host.length || Number(b.path !== undefined) - Number(a.path !== undefined))[0];
   if (reading === undefined) return null;
   // A notice that reserves nothing lets a record quote briefly and link (decision 052); the shape keeps
   // both uses UNKNOWN there, so nothing below has to be read for it.

@@ -10,6 +10,58 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.22.1 — 2026-12-23
+
+- State the Belgian takeover duties in full and file the test space as advice.
+
+## 2.22.0 — 2026-12-23
+
+- Complete the decision facts in the Belgian records.
+- Use the css-select release that carries the patched domutils.
+- Add three Swedish county pages permitted one page at a time.
+- Add Belgium with 22 records and a language per region.
+
+## 2.21.1 — 2026-12-23
+
+- Show a measure only where its source applies it, and correct what the second review found.
+- Word empty need tiles precisely and name regions in their descriptions.
+
+## 2.21.0 — 2026-12-23
+
+- Link the Bulgarian young farmer support to the European measure.
+- Add Bulgaria with 7 records.
+- State the census exemption for identified animals and quote the whole Swedish age limit.
+- Add the site in Bulgarian.
+- Link the Slovenian and Lithuanian records to the European measures.
+- Add Lithuania with 8 records.
+- Add Slovenia with 13 records.
+- Add the site in Lithuanian and Slovenian.
+- Link the Slovak young farmer payment to the European measure.
+- Add Slovakia with 13 records.
+
+## 2.20.0 — 2026-12-23
+
+- Add the young farmer measures of Luxembourg and Malta.
+- Keep the search example readable on the results page.
+- Handover pages, who-can-apply answers and re-read Spanish citations.
+- Link the new aid records to the European measures they apply.
+- Add Czechia with 23 records.
+- Add Sweden with 15 records.
+- End the Swedish licence line with the licence name.
+- Add Latvia with 22 records.
+- Add Denmark with 20 records.
+- Add Finland with 18 records.
+- Add Estonia with 14 records.
+
+## 2.19.0 — 2026-12-23
+
+- Keep hidden search words out of result excerpts.
+- Write the site in Estonian, Finnish, Danish, Latvian, Swedish, Czech and Slovak.
+- Name a call before its answer and link the open data from every page.
+- Add Luxembourg with eight records and two ASTA service areas.
+- Add Malta with four records and two island areas.
+- Add Cyprus with eleven records in six district office areas.
+
 ## 2.18.0 — 2026-12-22
 
 - Refresh the freshness paragraph of the source ledger.

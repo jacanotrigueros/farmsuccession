@@ -69,7 +69,8 @@ export function matchQuote(document: NormalizedDocument, quote: string): QuoteMa
 }
 
 const CHALLENGE_HOST = /(?:^|\.)(?:perfdrive\.com|radware\.com)$/iu;
-const CHALLENGE_MARKER = /cf-chl-|challenge-platform|verify you are human|checking your browser before|radware bot manager/iu;
+const CHALLENGE_MARKER =
+  /cf-chl-|challenge-platform|verify you are human|checking your browser before|radware bot manager|testing whether you are a human visitor/iu;
 /** Enough of the body to carry a challenge script, without scanning a whole gazette for it. */
 const CHALLENGE_SCAN_CHARS = 20_000;
 

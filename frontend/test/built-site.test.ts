@@ -8,10 +8,11 @@ import { decodeHTML } from "entities";
 import { readCurrentEdition } from "../../src/current-edition.ts";
 import { reportEndpoint } from "../reporting.config.mjs";
 import { goatCounterEndpoint } from "../goatcounter.config.mjs";
-import { recordSlug, regionSlug, searchPath, SEARCH_SLUGS } from "../public/search-scope.js";
+import { recordSlug, regionSlug, searchPath, searchSlug } from "../public/search-scope.js";
 import { publicCountryCodes, publicJurisdictions } from "./public-corpus.ts";
-import { countryNameIn } from "../src/lib/language.ts";
+import { countryNameIn, LANGUAGES } from "../src/lib/language.ts";
 import { words } from "../src/lib/words.ts";
+import { siteLanguages } from "./site-languages.ts";
 
 /**
  * What the built pages may and may not contain. These are the promises the site makes to a reader on a
@@ -385,6 +386,20 @@ test("a record says when each source was verified, and never that it awaits revi
   assert.ok(page.html.includes(words("de").sourceCheckedOn), "the verification date is not labelled as a check");
 });
 
+/** Listed by hand: a new page under a country is added here, on purpose. */
+const HANDOVER_SLUGS: Record<string, string[]> = {
+  ES: [
+    "heredar-tierras-arrendadas",
+    "cambio-titular-explotacion-ganadera",
+    "traspasar-explotacion-apicola",
+    "herencia-derechos-pac",
+    "cambio-titular-concesion-riego",
+    "ayudas-jovenes-agricultores",
+    "jubilacion-agricultor",
+    "titularidad-compartida",
+  ],
+};
+
 /**
  * Two namespaces that must not become one.
  *
@@ -400,7 +415,19 @@ test("a territory never shares a namespace with a page of the site", () => {
 
   for (const [iso, { lang }] of countries) {
     const text = words(lang);
-    const own = new Set([text.aboutSlug, text.historySlug, text.reportSlug, SEARCH_SLUGS[iso] ?? "", regionSlug(iso), recordSlug(iso)]);
+    const written = HANDOVER_SLUGS[iso] ?? [];
+    // Belgium's regions write other languages than its national page, and link these pages in their own.
+    const languages = [lang, ...catalogueJurisdictions[iso]!.regions.flatMap((region) => region.lang ?? [])];
+    const own = new Set([
+      ...languages.flatMap((language) => {
+        const { aboutSlug, historySlug, reportSlug } = words(language);
+        return [aboutSlug, historySlug, reportSlug];
+      }),
+      ...languages.map((language) => searchSlug(iso, language)),
+      regionSlug(iso),
+      recordSlug(iso),
+      ...written,
+    ]);
     const published = new Set(
       pages
         .map(({ file }) => file.split(path.sep))
@@ -775,6 +802,15 @@ test("a European record can be searched for in every language, through the site'
   }
 });
 
+test("the words a record is findable by close its indexed text, so an excerpt does not open on them", () => {
+  const records = pages.filter(({ html }) => html.includes('data-pagefind-index-attrs="data-terms"'));
+  assert.ok(records.length > 0, "no record page was checked");
+  for (const { file, html } of records) {
+    const afterTerms = html.slice(html.indexOf('data-pagefind-index-attrs="data-terms"'));
+    assert.match(afterTerms, /^[^>]*><\/span>\s*<\/div>/u, `${file}: text after the search words puts them inside ordinary excerpts`);
+  }
+});
+
 test("a search box shows what kind of word goes in it, in the page's language", () => {
   const boxes = pages.filter(({ html }) => html.includes('type="search"'));
   assert.ok(boxes.length > 0, "no page offers a search box: this check would pass without checking anything");
@@ -1075,11 +1111,7 @@ test("every record prioritises actionable feedback with its context and retains 
     }
   }
   assert.ok(checked > 100, `only ${checked} records asked the question; every record page should`);
-  assert.equal(
-    byLanguage.size,
-    12,
-    "the question was not checked in all twelve languages: Hungarian and Croatian records joined the ten after 2.5.0",
-  );
+  assert.equal(byLanguage.size, siteLanguages, "the question was not checked in every language the site publishes");
 });
 
 test("every page links its scoped licence notice and every evidence block warns about third-party rights", () => {
@@ -1244,4 +1276,14 @@ test("a territory list sizes each row to its own cards", () => {
     .filter(({ html }) => /<ul\b[^>]*class="[^"]*\bterritory-list\b[^"]*\bauto-rows-fr\b/u.test(html))
     .map(({ file }) => file);
   assert.deepEqual(offenders, [], "pages whose territory list gives every row the tallest card's height");
+});
+
+test("the search example is short enough to be read in the narrowest search box", () => {
+  for (const language of LANGUAGES) {
+    const example = words(language).searchExamples;
+    assert.ok(
+      example.length <= 16,
+      `${language}: "${example}" is cut off on the results page at 320 px, where the box holds about 16 characters`,
+    );
+  }
 });

@@ -98,6 +98,10 @@ export interface Hub {
    */
   name: string;
   /**
+   * ISO 639-1 language of this territory's own edition and brief files, where it differs from the jurisdiction's: a Belgian region writes its own language.
+   */
+  lang?: string;
+  /**
    * The heading a hub's own page gives the list of its members, in the jurisdiction's language, where the national heading would name the wrong level (Canarias lists islands, not autonomous communities).
    */
   membersTitle?: string;
@@ -124,6 +128,10 @@ export interface Region {
    * The region's name in the jurisdiction's language, as readers see it.
    */
   name: string;
+  /**
+   * ISO 639-1 language of this territory's own edition and brief files, where it differs from the jurisdiction's: a Belgian region writes its own language.
+   */
+  lang?: string;
   /**
    * The region's name as it reads inside a sentence in its own language, where that differs from the bare name.
    */

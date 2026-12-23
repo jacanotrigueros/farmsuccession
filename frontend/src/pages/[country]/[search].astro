@@ -13,21 +13,31 @@
  */
 import SearchView from "../../components/SearchView.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { countryTerritories, euTerritory, hubTerritories, languageOf, regionsOf, view, type Territory } from "../../lib/corpus.ts";
+import {
+  excludedFrom,
+  euTerritory,
+  hubTerritories,
+  languageOf,
+  nameOn,
+  regionsOf,
+  utilityPages,
+  view,
+  type Territory,
+} from "../../lib/corpus.ts";
 import { facetsFor, type Listed } from "../../lib/facets.ts";
 import { bundleLanguages } from "../../lib/catalogue-order.ts";
 import { words } from "../../lib/words.ts";
-import { SEARCH_SLUGS } from "../../../public/search-scope.js";
+import { searchSlug } from "../../../public/search-scope.js";
 
 export function getStaticPaths() {
-  return countryTerritories().map((territory: Territory) => {
-    const iso = territory.layer.level === "EU" ? "" : territory.layer.country;
-    return { params: { country: iso.toLowerCase(), search: SEARCH_SLUGS[iso] ?? SEARCH_SLUGS.EU }, props: { territory } };
+  return utilityPages().flatMap(({ territory, language }) => {
+    if (territory.layer.level === "EU") return [];
+    const iso = territory.layer.country;
+    return [{ params: { country: iso.toLowerCase(), search: searchSlug(iso, language) }, props: { territory, language } }];
   });
 }
 
-const { territory } = Astro.props;
-const language = languageOf(territory);
+const { territory, language } = Astro.props;
 const text = words(language);
 const iso = territory.layer.level === "EU" ? "" : territory.layer.country;
 
@@ -39,7 +49,9 @@ const inside = [
   ...(europe ? [europe] : []),
 ];
 const listed: Listed[] = inside.flatMap((from) =>
-  from.data.resources.map((resource) => ({ resource, from, inherited: from !== territory })),
+  from.data.resources
+    .filter((resource) => !excludedFrom(resource.scope.except, territory.layer))
+    .map((resource) => ({ resource, from, inherited: from !== territory })),
 );
 
 const languages = bundleLanguages(inside, languageOf);
@@ -59,7 +71,7 @@ const hubs = hubTerritories()
       .flatMap(({ layer }) => (layer.level === "REGION" ? [`${iso}/${layer.region}`] : [])),
   }))
   .filter(({ regions }) => regions.length > 1);
-const name = territory.data.officialName;
+const name = nameOn(territory, language);
 const title = text.searchHere.replace("{where}", name);
 ---
 

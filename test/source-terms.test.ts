@@ -209,3 +209,32 @@ test("a host whose notice reserves nothing lets a record through, and cannot be 
     "a notice read as reserving nothing was recorded as refusing quotes, and the register accepted it",
   );
 });
+
+test("a permission for one page opens that page and nothing else on its host", () => {
+  const host = {
+    host: "example.org",
+    ground: "NO_PERMISSION",
+    finding: "Kept out for want of a permission.",
+    readOn: "2026-12-23",
+  } as const;
+  const pretend: SourceTerms = {
+    purpose: register.purpose,
+    sources: [
+      {
+        ...host,
+        path: "/granted/page.html",
+        ground: "PERMISSION_GRANTED",
+        uses: { quote: "PERMITTED", link: "PERMITTED", extract: "UNKNOWN" },
+      },
+      { ...host, uses: { quote: "NOT_PERMITTED", link: "UNKNOWN", extract: "UNKNOWN" } },
+    ],
+  };
+  assert.equal(refuses(pretend, "https://www.example.org/granted/page.html"), null);
+  for (const url of [
+    "https://www.example.org/granted/other.html",
+    "https://www.example.org/granted/page.html/more",
+    "https://example.org/",
+  ]) {
+    assert.equal(refuses(pretend, url)?.ground, "NO_PERMISSION", url);
+  }
+});

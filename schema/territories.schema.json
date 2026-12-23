@@ -155,6 +155,11 @@
           "minLength": 2,
           "maxLength": 300
         },
+        "lang": {
+          "description": "ISO 639-1 language of this territory's own edition and brief files, where it differs from the jurisdiction's: a Belgian region writes its own language.",
+          "type": "string",
+          "pattern": "^[a-z]{2}$"
+        },
         "membersTitle": {
           "description": "The heading a hub's own page gives the list of its members, in the jurisdiction's language, where the national heading would name the wrong level (Canarias lists islands, not autonomous communities).",
           "type": "string",
@@ -193,6 +198,11 @@
           "type": "string",
           "minLength": 2,
           "maxLength": 300
+        },
+        "lang": {
+          "description": "ISO 639-1 language of this territory's own edition and brief files, where it differs from the jurisdiction's: a Belgian region writes its own language.",
+          "type": "string",
+          "pattern": "^[a-z]{2}$"
         },
         "inPhrase": {
           "description": "The region's name as it reads inside a sentence in its own language, where that differs from the bare name.",

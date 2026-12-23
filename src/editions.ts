@@ -146,7 +146,8 @@ export function snapshotHub(snapshot: EditionSnapshot): string | undefined {
  */
 export const SCOPE_LEVELS_BY_SNAPSHOT: Record<SchemaId, readonly string[]> = {
   "eu-snapshot": ["EU"],
-  "country-snapshot": ["NATIONAL"],
+  // A country file also holds a service its provider runs for one part of the country only.
+  "country-snapshot": ["NATIONAL", "SUBREGIONAL"],
   "hub-snapshot": ["REGIONAL"],
   "regional-snapshot": ["REGIONAL", "SUBREGIONAL", "LOCAL"],
 };

@@ -17,6 +17,7 @@
  * record links here rather than carrying a copy of the evidence at an address of its own.
  */
 import { resourcePlaceParts } from "../../public/resource-place.js";
+import { TERM_SEPARATOR } from "../../public/result-description.js";
 import { countryFilters, searchUrl } from "../../public/search-scope.js";
 import { Icon } from "astro-icon/components";
 import { LANGUAGES } from "../lib/language.ts";
@@ -50,14 +51,17 @@ import {
   territories,
   countryTerritories,
   view,
+  excludedFrom,
   leafLayers,
   type RecordedResource,
   implementationsOf,
   recordById,
   type Resource,
   type Territory,
+  nameOn,
 } from "../lib/corpus.ts";
 import { goalOf, isAppliedFor, isPdf } from "../lib/goals.ts";
+import { guidesFor } from "../lib/guides/index.ts";
 import { namesPlace, shortTitleTail } from "../lib/place-name.ts";
 import { snippet } from "../lib/snippet.ts";
 import { codesInBrackets, recordSubdivisions, titleWithCodes } from "../lib/subdivision.ts";
@@ -312,7 +316,7 @@ const facts: Array<{ label: string; value: string; icon: string; datetime?: stri
     : []),
   ...applies.map(({ resource: measure, territory: where }) => ({
     label: text.appliesRow,
-    value: (where.layer.level === "EU" ? euCardIn(measure.id, measure.whatItOffers, language)?.name : undefined) ?? measure.name,
+    value: (languageOf(where) !== language ? euCardIn(measure.id, measure.whatItOffers, language)?.name : undefined) ?? measure.name,
     icon: ICON.applies,
     href: recordHref(measure.id, where),
   })),
@@ -425,13 +429,13 @@ const searchTerms = isEuropean
           words(other).euName,
         ]),
       ),
-    ].join(" · ")
+    ].join(TERM_SEPARATOR)
   : [
       ...new Set([
         ...searchLanguages.map((other) => countryNameIn("country" in territory.layer ? territory.layer.country : "", other)),
         ...territorySearchNames(territory.layer, territories),
       ]),
-    ].join(" · ");
+    ].join(TERM_SEPARATOR);
 const trail = [
   { label: text.allCountries, href: "/" },
   ...view(territory)
@@ -439,13 +443,14 @@ const trail = [
     .map((above) =>
       above.layer.level === "EU"
         ? { label: text.euName, href: EUROPE_PAGE }
-        : { label: above.data.officialName, href: pageOf(above.layer) },
+        : { label: nameOn(above, language), href: pageOf(above.layer) },
     ),
 ];
 
 /** The country the record belongs to, and every region it reaches — the two things a search filters by. */
 const country = territory.layer.level === "EU" ? "" : territory.layer.country;
 const reaches = leafLayers(territory.layer)
+  .filter((leaf) => !excludedFrom(resource.scope.except, leaf))
   .map((leaf) => (leaf.level === "REGION" ? `${leaf.country}/${leaf.region}` : ""))
   .filter(Boolean);
 
@@ -455,8 +460,11 @@ const citation = resource.sources.map(({ title, url }) => ({ title, url }));
 /** A way back into the same territorial catalogue after checking the evidence. */
 const browseHere = searchUrl("/", {
   country: country || null,
+  language,
   selected: belowCountry ? { territory: reaches } : {},
 });
+/** The pages that put this record as the answer to a question. */
+const guides = guidesFor(resource.id);
 ---
 
 <SiteLayout title={pageTitle} description={pageDescription} language={language} current={pageOf(territory.layer)} citation={citation}>
@@ -478,7 +486,6 @@ const browseHere = searchUrl("/", {
     {countryFilters(country || "EU", reaches).map((code) => (
       <span hidden data-pagefind-filter={`country:${code}`}></span>
     ))}
-    {searchTerms && <span hidden data-pagefind-index-attrs="data-terms" data-terms={searchTerms}></span>}
     {/* The search title is the name readers type ("Niederlassungsprämie"), and the official name often is
         not. It is given to the index as an attribute, so the site's own search finds the record by it while
         the page shows only the official name (decisions/042). */}
@@ -851,6 +858,23 @@ const browseHere = searchUrl("/", {
       </div>
     </section>
 
+    {guides && (
+      <nav class="wrap pt-8" aria-labelledby="guides" data-pagefind-ignore>
+        <h2 id="guides" class="text-xl font-bold">
+          {guides.title}
+        </h2>
+        <ul class="mt-2">
+          {guides.links.map(({ href, linkText }) => (
+            <li>
+              <a class="inline-flex min-h-(--spacing-target) items-center underline" href={href}>
+                {linkText}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
     <section class="wrap py-8" aria-labelledby="helpful" data-pagefind-ignore>
       <p class="mb-6">
         <a href={isEuropean ? `${EUROPE_PAGE}#own` : browseHere} class="btn btn-quiet">
@@ -876,6 +900,9 @@ const browseHere = searchUrl("/", {
         </a>
       </p>
     </section>
+    {/* Last in the indexed block: an excerpt is a window of the block's text, and at the top these words
+      opened the excerpts of ordinary matches. */}
+    {searchTerms && <span hidden data-pagefind-index-attrs="data-terms" data-terms={searchTerms}></span>}
   </div>
   <script is:inline type="module" src="/fold.js" defer></script>
 </SiteLayout>

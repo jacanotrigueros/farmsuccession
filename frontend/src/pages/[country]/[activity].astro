@@ -1,0 +1,97 @@
+---
+/** One activity somebody leaves or takes over, as short questions (lib/handover.ts and lib/guides/). */
+import PageHeader from "../../components/PageHeader.astro";
+import PageIndex from "../../components/PageIndex.astro";
+import Questions from "../../components/Questions.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { GUIDES, pageHref } from "../../lib/guides/index.ts";
+import { citations, indexOf, itemsOf, type Guide, type Page } from "../../lib/handover.ts";
+import { words } from "../../lib/words.ts";
+
+export function getStaticPaths() {
+  return GUIDES.flatMap((guide) =>
+    guide.pages.map((page) => ({ params: { country: guide.country.toLowerCase(), activity: page.slug }, props: { guide, page } })),
+  );
+}
+
+type Props = { guide: Guide; page: Page };
+const { guide, page } = Astro.props;
+const { language } = guide;
+const text = words(language);
+const home = `/${guide.country.toLowerCase()}/`;
+const sections = indexOf(page.groups);
+const related = page.related.map((slug) => {
+  const found = guide.pages.find((other) => other.slug === slug);
+  if (!found) throw new Error(`${page.slug}: no page is called ${slug}`);
+  return { href: pageHref(guide, found), linkText: found.linkText };
+});
+---
+
+<SiteLayout
+  title={page.metaTitle}
+  description={page.description}
+  language={language}
+  current={home}
+  citation={citations(itemsOf(page.groups))}
+>
+  <PageHeader crumbs={[{ label: guide.officialName, href: home }]} crumbsLabel={text.whereYouAre} title={page.title} lead={page.lead}>
+    <p class="mt-3 max-w-5xl font-bold">{text.notOfficial}</p>
+    <p class="mt-2 max-w-5xl">{guide.words.openLine}</p>
+  </PageHeader>
+
+  {sections.length > 0 && <PageIndex sections={sections} language={language} />}
+
+  <div class="wrap grid gap-8 py-10" data-handover-page>
+    {page.groups.map(({ id, title, items, byRegion }) =>
+      title ? (
+        <section aria-labelledby={id}>
+          <h2 id={id} class="scroll-mt-6 text-2xl font-bold">
+            {title}
+          </h2>
+          <Questions items={items} byRegion={byRegion} guide={guide} />
+        </section>
+      ) : (
+        <Questions items={items} byRegion={byRegion} level="h2" guide={guide} />
+      ),
+    )}
+    {page.uncovered && (
+      <section aria-labelledby="sin-cubrir">
+        <h2 id="sin-cubrir" class="scroll-mt-6 text-2xl font-bold">
+          {guide.words.uncoveredTitle}
+        </h2>
+        <p class="mt-3 max-w-5xl">{page.uncovered}</p>
+      </section>
+    )}
+    <div class="max-w-5xl">
+      {page.missing && <p>{page.missing}</p>}
+      {page.pending.length > 0 && (
+        <details class="mt-2">
+          <summary class="cursor-pointer py-2.5 underline">
+            {guide.words.pendingSummary}: {page.pending.length}
+          </summary>
+          <p class="meta">{page.pending.join(", ")}.</p>
+          <p class="meta mt-1">{guide.words.pendingNote}</p>
+        </details>
+      )}
+    </div>
+    <nav aria-labelledby="otras" class="max-w-5xl">
+      <h2 id="otras" class="text-xl font-bold">
+        {guide.words.related}
+      </h2>
+      <ul class="mt-2 grid gap-x-5 sm:grid-cols-2">
+        {related.map(({ href, linkText }) => (
+          <li>
+            <a class="inline-flex min-h-(--spacing-target) items-center underline" href={href}>
+              {linkText}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a class="inline-flex min-h-(--spacing-target) items-center underline" href={`${home}#handover`}>
+            {guide.words.everything}
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</SiteLayout>

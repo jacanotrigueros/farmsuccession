@@ -6,6 +6,10 @@ export type Reading = {
    */
   host: string;
   /**
+   * The one page the reading covers, as the path of its address, matched exactly. Only for a permission somebody gave for that page, where the rest of the host stays as its host entry says.
+   */
+  path?: string;
+  /**
    * A notice answers one use at a time, and a single verdict for a host says more than any notice says. A record makes exactly two uses of a source: it quotes words from the page, and it sends the reader to it. Both have to be permitted for a record to stand, so either one refused stops a build. A use nobody read is UNKNOWN, which is not permission.
    */
   uses: {
@@ -57,7 +61,7 @@ export interface SourceTerms {
    */
   purpose: string;
   /**
-   * One entry per host. A host, not a page: terms govern a site, and an organisation this project cannot quote is not quotable one address at a time.
+   * One entry per host, because terms govern a site. The exception is a permission that names single pages of a host that otherwise stays out: each such page is its own entry, with its `path`.
    */
   sources: Reading[];
 }

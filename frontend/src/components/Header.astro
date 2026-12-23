@@ -58,7 +58,7 @@ const places: { href: string; label: string; own?: string; ownLanguage?: string;
 const here = places.filter((place) => current.startsWith(place.href)).toSorted((a, b) => b.href.length - a.href.length)[0];
 // A territory's page passes its own scope, so «Search» keeps the territory the reader is in instead of
 // widening to the whole country.
-const searchHref = search ?? searchPath("/", countryOf(here?.href ?? "/"));
+const searchHref = search ?? searchPath("/", countryOf(here?.href ?? "/"), language);
 ---
 
 <header id="top" class="border-b border-line bg-card">
