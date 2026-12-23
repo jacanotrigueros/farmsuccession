@@ -4,7 +4,7 @@
   "edition": "2026",
   "country": "ES",
   "officialName": "España",
-  "published": "2026-12-15",
+  "published": "2026-12-22",
   "summary": "Si quieres empezar en el campo, consulta las ayudas de primera instalación de tu comunidad autónoma. También puedes buscar tierra, formación y asesoramiento, o encontrar recursos para traspasar tu explotación.",
   "metaDescription": "Consulta ayudas de primera instalación por comunidad autónoma, bancos de tierras y recursos para traspasar una explotación agraria en España.",
   "countryContext": {
@@ -127,6 +127,13 @@
         "model": "gpt-6.2-sol",
         "promptVersion": "1.13.0",
         "processedAt": "2026-12-15"
+      },
+      {
+        "id": "claude-2026-12-22",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "processedAt": "2026-12-22",
+        "promptVersion": "1.14.0"
       }
     ]
   },
@@ -847,6 +854,735 @@
       "generatorId": "chatgpt-4",
       "metaDescription": "Plazo máximo de un mes para comunicar los cambios en los datos de una explotación ganadera inscrita en el REGA, según el Real Decreto 479/2004.",
       "notes": "El artículo 4 no describe cómo se tramita un cambio de titular en cada comunidad autónoma. Esta ficha no lo recoge."
+    },
+    {
+      "id": "es-arrendamiento-venta-finca",
+      "generatorId": "claude-2026-12-22",
+      "name": "Venta o donación de una finca arrendada",
+      "metaTitle": "Vender o heredar una finca rústica que está arrendada",
+      "metaDescription": "Qué pasa con el arrendamiento cuando cambia el dueño de la finca y cuándo el arrendatario puede comprarla antes.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Quien adquiere una finca arrendada queda subrogado en los derechos y obligaciones del arrendador. Debe respetar la duración total pactada o, si la ley le protege como tercero hipotecario, lo que reste de la duración mínima del contrato o de la prórroga en curso.",
+      "howToAccess": "En las transmisiones en vida, también la donación, el arrendatario que sea agricultor profesional, o una de las entidades que la ley equipara, tiene tanteo y retracto: se le notifica antes y dispone de 60 días hábiles para quedarse la finca en las mismas condiciones. Si no se le notifica, conserva el retracto durante 60 días hábiles desde que conoce la transmisión, y también lo tiene si las condiciones finales no coinciden con las notificadas, en 60 días hábiles desde que se le notifica la escritura.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21616",
+      "notes": "No hay tanteo ni retracto si la finca se transmite gratis a un descendiente, ascendiente, cónyuge o pariente hasta el segundo grado, ni en las permutas para agregar fincas de menos de 10 hectáreas de secano, o una de regadío.",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21616",
+          "title": "Ley 49/2003, de Arrendamientos Rústicos",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "El adquirente de la finca, aun cuando estuviese amparado por el artículo 34 de la Ley Hipotecaria, quedará subrogado en todos los derechos y obligaciones del arrendador",
+            "mientras que en los demás casos deberá respetar la duración total pactada.",
+            "el arrendatario que sea agricultor profesional o sea alguna de las entidades a que se refiere el artículo 9.2, tendrá derecho de tanteo y retracto.",
+            "El arrendatario tendrá un plazo de 60 días hábiles desde que hubiera recibido la notificación para ejercitar su derecho",
+            "En las transmisiones a título gratuito cuando el adquirente sea descendiente o ascendiente del transmitente, pariente hasta el segundo grado de consanguinidad o afinidad o su cónyuge.",
+            "En toda transmisión ínter vivos de fincas rústicas arrendadas, incluida la donación",
+            "A falta de notificación del arrendador, el arrendatario tendrá derecho de retracto durante 60 días hábiles a partir de la fecha en que, por cualquier medio, haya tenido conocimiento de la transmisión.",
+            "siempre que sean inferiores a 10 hectáreas de secano, o una de regadío, los predios que se permutan.",
+            "no correspondieran de un modo exacto a las contenidas en la notificación previa.",
+            "durante el plazo de 60 días hábiles a partir de la notificación."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-rega-inactividad-baja",
+      "generatorId": "claude-2026-12-22",
+      "name": "Explotación ganadera sin actividad: baja del registro",
+      "metaTitle": "Explotación ganadera inactiva: cuándo se da de baja",
+      "metaDescription": "Cuándo una explotación ganadera sin animales ni actividad se considera inactiva y cuándo se le da de baja del registro.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Comunidad autónoma",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Cuando la actividad se interrumpe durante un año, la explotación pasa a considerarse inactiva. Se le tramita la baja en el registro cuando transcurren más de dos años desde entonces sin reanudarla.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-6426",
+      "notes": "La baja no se aplica en caso de fuerza mayor y exige un procedimiento en el que se oye a la persona interesada.",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-6426",
+          "title": "Real Decreto 479/2004, registro general de explotaciones ganaderas",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "En aquellos casos en que se interrumpa la actividad de las explotaciones durante un período de un año, se procederá a considerar a la explotación como inactiva.",
+            "se procederá a darle de baja en el registro correspondiente, salvo causa de fuerza mayor, previo el correspondiente procedimiento en el que se dará audiencia al interesado."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-rega-censo-anual",
+      "generatorId": "claude-2026-12-22",
+      "name": "Declaración anual del censo ganadero",
+      "metaTitle": "Censo ganadero: plazo para declararlo cada año",
+      "metaDescription": "Fecha límite para que el titular de una explotación ganadera comunique cada año el censo de sus animales.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Comunidad autónoma",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "El censo de animales se comunica al menos una vez al año, antes del 1 de marzo, con los datos a 1 de enero o los que fije la norma de cada sector.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-6426",
+      "notes": "No se aplica a las explotaciones equinas que sean centros de concentración o mataderos, ni a las que no alojan animales de forma permanente; las ovejas y cabras se declaran por categorías.",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-6426",
+          "title": "Real Decreto 479/2004, registro general de explotaciones ganaderas",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "el censo se comunicará antes del 1 de marzo de cada año, indicándose el censo a 1 de enero o el censo que se establezca en las disposiciones normativas específicas de cada sector",
+            "Lo dispuesto en el apartado anterior no será aplicable a las explotaciones equinas que sean centros de concentración, mataderos y todas aquellas que no alojen o alberguen animales de forma permanente.",
+            "La comunicación de censos para los animales de las especies ovina y caprina se hará de acuerdo con las siguientes categorías de animales:"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-apicultura-registro",
+      "generatorId": "claude-2026-12-22",
+      "name": "Registro de una explotación apícola",
+      "metaTitle": "Registro de colmenas: dónde se inscribe la explotación",
+      "metaDescription": "En qué comunidad autónoma se inscribe una explotación apícola y cómo se integra en el registro ganadero.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Comunidad autónoma",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "La explotación apícola se inscribe en la comunidad autónoma del domicilio fiscal del titular, dentro del registro general de explotaciones ganaderas (REGA). En las explotaciones estantes, quien pide la inscripción lo hace en la comunidad donde están las colmenas, que pueden situarse en una o varias.",
+      "whoCanUseIt": "Los titulares de explotaciones apícolas.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-5016",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-5016",
+          "title": "Real Decreto 209/2002, ordenación de las explotaciones apícolas",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "El registro de las explotaciones apícolas corresponderá a la autoridad competente de la comunidad autónoma en la que radique el domicilio fiscal del titular.",
+            "los titulares de explotaciones estantes cuyas colmenas se sitúen en el ámbito de una o varias comunidades autónomas, que soliciten la correspondiente inscripción en el registro, deberán hacerlo ante la autoridad competente de la comunidad autónoma donde se ubiquen las colmenas",
+            "El Registro general de las explotaciones apícolas queda integrado en el Registro general de explotaciones ganaderas (REGA)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-apicultura-cambios",
+      "generatorId": "claude-2026-12-22",
+      "name": "Comunicar cambios de una explotación apícola",
+      "metaTitle": "Cambio de titular de colmenas: plazo para comunicarlo",
+      "metaDescription": "Plazo para comunicar los cambios de los datos registrados de una explotación apícola.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Comunidad autónoma",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Los cambios en los datos registrados de la explotación apícola se comunican en el plazo que fije la comunidad autónoma, que no puede pasar de un mes desde que se producen.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-5016",
+      "notes": "El decreto apícola leído no describe cómo cambian de titular las colmenas.",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-5016",
+          "title": "Real Decreto 209/2002, ordenación de las explotaciones apícolas",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "El titular de explotación deberá comunicar los cambios en los datos consignados en el registro a la autoridad competente en el plazo que ésta determine, que no podrá exceder de un mes desde que se produzcan."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-apicultura-libro-censo",
+      "generatorId": "claude-2026-12-22",
+      "name": "Libro de registro y censo de colmenas",
+      "metaTitle": "Libro de explotación apícola y censo de colmenas",
+      "metaDescription": "Qué documento debe tener cada apicultor y cuándo se declara cada año el número de colmenas.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Comunidad autónoma",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Cada titular tiene un libro de registro de la explotación apícola, que facilita la comunidad autónoma, y lo mantiene al día. Antes del 1 de marzo de cada año comunica el censo de colmenas e indica cuántas tiene preparadas para la invernada, que son las que había a 31 de diciembre del año anterior.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-5016",
+      "notes": "El libro de registro es indispensable para cualquier traslado de las colmenas.",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-5016",
+          "title": "Real Decreto 209/2002, ordenación de las explotaciones apícolas",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "todo titular de una explotación apícola deberá estar en posesión de un libro de registro de la explotación apícola",
+            "facilitado a los apicultores por la autoridad competente del registro",
+            "Los titulares de las explotaciones apícolas deberán actualizar en cada momento los datos contenidos en dicho libro de registro.",
+            "comunicarán, ante la autoridad competente responsable del registro, antes del 1 de marzo de cada año, el censo de sus colmenas",
+            "entendiéndose como tal el número de colmenas a fecha de 31 de diciembre del año anterior.",
+            "El libro de registro regulado en este artículo constituye un requisito indispensable para cualquier traslado de las colmenas",
+            "e indicarán el número de colmenas preparadas para la invernada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-apicultura-trashumancia",
+      "generatorId": "claude-2026-12-22",
+      "name": "Trashumancia de colmenas a otra comunidad",
+      "metaTitle": "Trasladar colmenas a otra comunidad: qué avisar",
+      "metaDescription": "Antelación y datos para llevar colmenas en trashumancia fuera de la comunidad autónoma donde están registradas.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Comunidad autónoma",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Quien hace trashumancia fuera de la comunidad donde está registrada la explotación comunica a esa comunidad, al menos una semana antes del primer movimiento, el programa de traslados de los tres meses siguientes. La comunicación visada va con el libro de registro y acompaña a las colmenas. Una explotación estante que necesite desplazar colmenas pide antes un certificado sanitario.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-5016",
+      "notes": "Solo pueden trashumar las explotaciones inscritas como trashumantes, y un cambio de comunidad de destino se comunica a la autoridad de origen inmediatamente o, como máximo, 48 horas después de producirse.",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-5016",
+          "title": "Real Decreto 209/2002, ordenación de las explotaciones apícolas",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "comunicando a la autoridad competente de la comunidad autónoma donde radique el registro de su explotación, con una antelación mínima de una semana sobre la fecha de comienzo del primer movimiento de colmenas, el programa de traslados previsto para los tres meses siguientes",
+            "aquellos apicultores cuya explotación haya sido inscrita como trashumante",
+            "comunicada por el apicultor, asimismo, a la autoridad competente de origen, inmediatamente o, como máximo, 48 horas después",
+            "deberá adjuntarse al libro de registro de explotación apícola y acompañar a las colmenas en sus desplazamientos.",
+            "si un apicultor titular de una explotación estante tuviera la necesidad de desplazar colmenas o enjambres, deberá para ello solicitar a la autoridad competente, con carácter previo, la emisión del correspondiente certificado sanitario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-derechos-pac-herencia",
+      "generatorId": "claude-2026-12-22",
+      "name": "Derechos de la PAC en una herencia o sucesión",
+      "metaTitle": "Heredar derechos de la PAC: plazo y comunicación",
+      "metaDescription": "Cómo pasan los derechos de ayuda básica de la PAC por herencia o sucesión y hasta cuándo se comunica el cambio.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Comunidad autónoma",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Los derechos de ayuda básica a la renta pueden pasar por sucesión, en vida o por fallecimiento, aunque quien los recibe no sea agricultor activo. Solo se ceden dentro de la misma región de ayuda básica a la renta. Con carácter general, quien cede comunica el cambio a la autoridad ante la que presentó su última solicitud única, antes de que termine el plazo anual.",
+      "howToAccess": "El plazo de comunicación va del 1 de noviembre al fin del plazo de modificación de la solicitud única del año siguiente, y cada comunidad puede retrasar su inicio, como mucho hasta que empiece el plazo de la solicitud única. Con la comunicación van los documentos que la acreditan: en una cesión con tierras, si faltan los de las superficies se trata como cesión sin tierras. Las herencias, jubilaciones e incapacidades permanentes a favor de un familiar hasta tercer grado se notifican antes de esa fecha límite.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-23045",
+      "notes": "Cobrar las ayudas exige aparte ser agricultor activo, salvo las excepciones de la norma.",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-23045",
+          "title": "Real Decreto 1045/2022, derechos de ayuda básica a la renta",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Excepto en el caso de cesión por sucesión inter vivos o mortis causa, conforme se regula en este real decreto. los derechos de ayuda sólo podrán cederse a un agricultor considerado activo",
+            "Todos los cambios de titularidad por motivo de herencias, jubilaciones o incapacidad laboral permanente en los que el cesionario de los derechos sea un familiar de hasta tercer grado del cedente",
+            "El período de comunicación se iniciará el 1 de noviembre y finalizará a fecha fin de plazo de modificación de la solicitud única del siguiente año, aunque cada comunidad autónoma podrá retrasar el inicio",
+            "dentro de la misma región de ayuda básica a la renta",
+            "El cedente comunicará la cesión de los derechos de ayuda a la autoridad competente ante la que haya presentado su última solicitud única",
+            "a una fecha no posterior a la de inicio del plazo de presentación de la solicitud única.",
+            "la ausencia de la documentación acreditativa de las superficies llevará a asimilarlas a cesiones sin tierras."
+          ]
+        },
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-23048",
+          "title": "Real Decreto 1048/2022, intervenciones de pagos directos de la PAC",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "El beneficiario que no cumpla las condiciones anteriores no será considerado agricultor activo, por lo que perderá el derecho al cobro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-derechos-pac-retencion",
+      "generatorId": "claude-2026-12-22",
+      "name": "Retención en las cesiones de derechos de la PAC",
+      "metaTitle": "Derechos PAC: cuándo se aplica el peaje del 30 %",
+      "metaDescription": "En qué cambios de derechos de la PAC no hay retención y cuándo se queda la reserva nacional el 30 % del valor.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Comunidad autónoma",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "No hay retención cuando la herencia, jubilación o incapacidad permanente favorece a un familiar hasta tercer grado, ni en las ventas o arrendamientos de derechos con tierras de la misma región de ayuda, acreditados como exige la norma. Si los derechos se venden o arriendan sin tierras, el 30 % de su valor vuelve a la reserva nacional, con excepciones.",
+      "howToAccess": "Entre las excepciones sin tierras están la venta definitiva a un nuevo agricultor o a una explotación de titularidad compartida, la venta de todos los derechos de quien tiene menos de 300 euros en ellos, la cesión a un joven agricultor mientras pueda cobrar el complemento para jóvenes y ciertos casos de expropiación o concentración parcelaria.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-23045",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-23045",
+          "title": "Real Decreto 1045/2022, derechos de ayuda básica a la renta",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "No se aplicará tampoco ninguna retención en los casos de substitución del titular con motivo de herencias, jubilaciones o incapacidad laboral permanente en los que el cesionario de los derechos sea un familiar hasta tercer grado del cedente",
+            "En el caso de la cesión definitiva (venta) o cesión temporal (arrendamiento) de derechos de ayuda con tierras no se aplicará retención alguna.",
+            "En el caso de la venta o arrendamiento de derechos de ayuda sin tierras se restituirá́ a la reserva nacional el 30 % del valor de cada derecho.",
+            "En el caso de cesión definitiva de los derechos de ayuda sin tierras a un nuevo agricultor",
+            "En el caso de cesión definitiva o temporal de los derechos de ayuda sin tierras a agricultores jóvenes mientras sean elegibles para percibir el complemento a jóvenes agricultores",
+            "cuyo importe total de derechos de ayuda sea inferior a los 300 €",
+            "a explotaciones catalogadas como titularidad compartida",
+            "como consecuencia de la intervención pública vinculada a un proceso de expropiación forzosa o un programa público de concentración parcelaria",
+            "Las hectáreas subvencionables que acompañan a los derechos deben pertenecer a la misma región de ayuda básica a la renta."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-pac-cambio-titular-solicitud-unica",
+      "generatorId": "claude-2026-12-22",
+      "name": "Cambiar de titular con la solicitud única presentada",
+      "metaTitle": "Cambio de titular con la PAC ya solicitada",
+      "metaDescription": "Quién cobra la PAC si la explotación se cede después de presentar la solicitud única, y en qué plazo se avisa.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Comunidad autónoma",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Si la explotación entera se cede después de presentar la solicitud única y antes de que cierre su plazo de modificación, quien la cede no cobra por ella. Cobra quien la recibe si informa de la cesión y pide el pago en diez días hábiles, presenta las pruebas, entre ellas el cambio inscrito en el registro ganadero o agrícola, y se cumplen las condiciones de la ayuda. Si solo se cede una parte, quien cede conserva la ayuda por lo que sigue siendo suyo.",
+      "howToAccess": "Entre las pruebas está la inscripción del cambio en el registro ganadero o en el de explotaciones agrícolas.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-23048",
+      "notes": "La norma habla de venta, arrendamiento o transacción similar y no menciona la herencia.",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-23048",
+          "title": "Real Decreto 1048/2022, intervenciones de pagos directos de la PAC",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "«cesión de una explotación»: la venta, arrendamiento o cualquier tipo de transacción similar de las unidades de producción de que se trate;",
+            "no se concederá al cedente ayuda alguna en relación con la explotación cedida.",
+            "en un plazo de diez días hábiles, el cesionario informe a la autoridad competente de la cesión y solicite el pago de la ayuda;",
+            "el cambio en las unidades de producción ganadera deberá haberse inscrito en el Registro general de explotaciones ganaderas",
+            "se cumplan todas las condiciones para la concesión de la ayuda respecto de la explotación cedida.",
+            "Cuando no se transfiera toda la explotación, el cedente mantendrá el derecho a la ayuda por las unidades de producción de las que siga siendo titular.",
+            "el cesionario presente todas las pruebas exigidas por la autoridad competente."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-pac-agricultor-activo",
+      "generatorId": "claude-2026-12-22",
+      "name": "Agricultor activo tras recibir una explotación",
+      "metaTitle": "Agricultor activo al heredar una explotación",
+      "metaDescription": "Qué hay que cumplir para cobrar ayudas directas de la PAC y la excepción al heredar una explotación pequeña.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Comunidad autónoma",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Para cobrar ayudas directas de la PAC hay que ser agricultor activo: titular de una explotación que ejerce la actividad y asume su riesgo, y, si es una persona física, estar de alta como autónomo (RETA) por la actividad agraria o tener ingresos agrarios de al menos el 25 % del total (5 % en Canarias). Las sociedades tienen reglas propias.",
+      "howToAccess": "El requisito se entiende cumplido cuando el año anterior se cobraron menos de 5.000 euros en pagos directos, antes de penalizaciones. También puede acogerse quien no cobró ese año y recibe una explotación que cumpla esa cifra, por cesión o, entre otros casos, por herencia, jubilación o incapacidad permanente de un familiar hasta tercer grado, entre el cierre de modificación de la solicitud única de la campaña anterior y el de la campaña en curso. Quien se acoge no puede ceder a continuación la explotación, y si recibe varias se suman sus pagos.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-23048",
+      "notes": "Quien tiene como actividad principal una de las que la norma excluye puede ser agricultor activo si prueba que al menos el 25 % de sus ingresos totales son agrarios. Quien se incorpora sin acogerse al alta debe llegar, con carácter general, a ese 25 % (5 % en Canarias) en el segundo periodo impositivo siguiente al de la solicitud, y no puede ceder derechos hasta justificarlo. En esos periodos no puede usar la excepción de los 5.000 euros ni acreditarse con el alta como autónomo.",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-23048",
+          "title": "Real Decreto 1048/2022, intervenciones de pagos directos de la PAC",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "es titular de una explotación agraria situada en España, y que ejerce una actividad agraria y asume el riesgo empresarial",
+            "Cuando figure en alta en el Régimen Especial de la Seguridad Social de los Trabajadores por Cuenta Propia o Autónomos (RETA) por el ejercicio de la actividad agraria",
+            "cuando el 25 % o más de sus ingresos totales son ingresos agrarios en el periodo impositivo disponible más reciente.",
+            "dicho porcentaje mínimo de ingresos del agricultor procedente de la actividad agraria será de un 5 %",
+            "No ejerza, como actividad principal, ninguna de las recogidas en la lista de actividades excluidas",
+            "han percibido menos de 5.000 euros en pagos directos",
+            "Un cambio de titularidad por motivo de herencias, jubilaciones o incapacidad laboral permanente en los que el cesionario sea un familiar de hasta tercer grado del cedente",
+            "será aplicable únicamente para agricultores que sean personas físicas",
+            "el requisito correspondiente a la proporción de ingresos agrarios sobre el total de ingresos deberá cumplirse, a más tardar, en el segundo periodo impositivo siguiente al de solicitud",
+            "Los agricultores que se incorporen a la actividad agraria no podrán ceder sus derechos hasta la campaña en la que hayan justificado el cumplimiento del requisito de agricultor activo.",
+            "pueden cumplir el requisito de agricultor activo si aportan pruebas verificables que demuestren que el 25 % o más de sus ingresos totales son ingresos agrarios",
+            "antes de la aplicación de las penalizaciones administrativas",
+            "desde la fecha final de modificación de solicitud única de la campaña anterior hasta la fecha final de modificación de solicitud única de la campaña en curso.",
+            "no podrá cederla a continuación",
+            "para aplicar la excepción se deberá tener en cuenta el cómputo total de la suma de pagos de todos los cedentes.",
+            "no podrá acogerse a la excepción establecida por el artículo 7 de este real decreto, ni podrá demostrar el requisito de agricultor activo mediante el alta en el RETA o SETA."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-concesion-riego-tierras",
+      "generatorId": "claude-2026-12-22",
+      "name": "La concesión de riego y la propiedad de las tierras",
+      "metaTitle": "Concesión de riego y propiedad de las tierras",
+      "metaDescription": "Si el titular de una concesión de agua para riego tiene que ser también el de las tierras que se riegan.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Organismo de cuenca",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "En una concesión para riego, el titular de la concesión tiene que serlo también de las tierras a las que va el agua.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2001-14276",
+      "notes": "Quedan aparte las concesiones a comunidades de usuarios y las de riego como servicio público, que pueden darse a quien no es dueño de las tierras si tiene la conformidad de los titulares de la mitad de la superficie.",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2001-14276",
+          "title": "Ley de Aguas, texto refundido (Real Decreto Legislativo 1/2001)",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Cuando el destino de las aguas fuese el riego, el titular de la concesión deberá serlo también de las tierras a las que el agua vaya destinada, sin perjuicio de las concesiones otorgadas a las comunidades de usuarios y de lo que se establece en el artículo siguiente.",
+            "aunque no ostenten la titularidad de las tierras eventualmente beneficiarias del riego, siempre que el peticionario acredite previamente que cuenta con la conformidad de los titulares que reunieran la mitad de la superficie de dichas tierras."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-comunidad-regantes-cambio-titular",
+      "generatorId": "claude-2026-12-22",
+      "name": "Comunidad de regantes al cambiar de titular",
+      "metaTitle": "Comunidad de regantes: qué pasa al cambiar el dueño",
+      "metaDescription": "Cómo participa el nuevo titular en la comunidad de regantes y dónde mirar el trámite y los plazos.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Organismo de cuenca",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Quienes usan agua de una misma toma o concesión forman una comunidad de usuarios, llamada de regantes si es para riego. Sus estatutos regulan la participación obligatoria de los titulares actuales y sucesivos, y obligan a todos a contribuir a los gastos comunes.",
+      "howToAccess": "Las normas leídas no fijan un plazo ni un trámite común para avisar del cambio de titular: lo dicen los estatutos u ordenanzas de cada comunidad.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2001-14276",
+      "notes": "Las deudas con la comunidad por gastos y por la administración del agua gravan la finca: la comunidad puede prohibir usar el agua mientras no se paguen, aunque la finca haya cambiado de dueño.",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2001-14276",
+          "title": "Ley de Aguas, texto refundido (Real Decreto Legislativo 1/2001)",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Los usuarios del agua y otros bienes del dominio público hidráulico de una misma toma o concesión deberán constituirse en comunidades de usuarios.",
+            "regularán la participación y representación obligatoria, en relación con sus respectivos intereses, de los titulares actuales y sucesivos de bienes y servicios y de los participantes en el uso del agua",
+            "obligarán a que todos los titulares contribuyan a satisfacer en equitativa proporción los gastos comunes",
+            "gravarán la finca o industria en cuyo favor se realizaron, pudiendo la comunidad de usuarios exigir su importe por la vía administrativa de apremio, y prohibir el uso del agua mientras no se satisfagan, aun cuando la finca o industria hubiese cambiado de dueño."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-joven-agricultor-definicion",
+      "generatorId": "claude-2026-12-22",
+      "name": "Quién es joven agricultor",
+      "metaTitle": "Joven agricultor: edad y formación exigidas",
+      "metaDescription": "Edad y formación para ser joven agricultor en las ayudas directas de la PAC y en la ley de explotaciones agrarias.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Ministerio de Agricultura, Pesca y Alimentación",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Para las ayudas directas de la PAC, una persona física es joven agricultor si no cumple más de 40 años en el año de su primera solicitud de ayuda subvencionable, se ha incorporado como responsable de la explotación y acredita formación o capacitación agraria, con un mínimo de 150 horas lectivas.",
+      "howToAccess": "La formación se acredita con cursos o titulaciones reconocidos, con la concesión de la ayuda de instalación (con el plazo para completarla que fije la convocatoria, de treinta y seis meses como máximo), instalándose en una explotación prioritaria certificada o con experiencia como responsable, que la comunidad convierte en horas.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-23048",
+      "notes": "La ley de modernización de las explotaciones agrarias usa otra definición: de dieciocho años cumplidos a menos de cuarenta.",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-23048",
+          "title": "Real Decreto 1048/2022, intervenciones de pagos directos de la PAC",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "es el agricultor que no ha cumplido más de 40 años en el año natural de su primera solicitud subvencionable de ayuda",
+            "Se ha incorporado como responsable de explotación",
+            "con un mínimo de 150 horas lectivas",
+            "que sean acordes a los exigidos por la autoridad competente para la ayuda al establecimiento de jóvenes agricultores",
+            "la resolución favorable conlleva el compromiso de adquirir la formación y capacitación, en un plazo que no podrá superar los treinta y seis meses",
+            "Realiza su instalación en una explotación prioritaria",
+            "Experiencia previa acreditada como responsable de explotación.",
+            "así como titulaciones oficiales equivalentes, reconocidas por la autoridad competente.",
+            "con la correspondiente certificación de los registros existentes",
+            "la autoridad regional de gestión reconocerá un número equivalente de horas de formación"
+          ]
+        },
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-16257",
+          "title": "Ley 19/1995, de modernización de las explotaciones agrarias",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Agricultor joven, la persona que haya cumplido los dieciocho años y no haya cumplido cuarenta años y ejerza o pretenda ejercer la actividad agraria."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-jubilacion-ingresos-por-cuenta-propia",
+      "generatorId": "claude-2026-12-22",
+      "name": "Cobrar la pensión y seguir trabajando por cuenta propia",
+      "metaTitle": "Jubilado y agricultor: límite de ingresos",
+      "metaDescription": "Cuándo se puede cobrar la pensión de jubilación y seguir trabajando por cuenta propia sin cotizar.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Tesorería General de la Seguridad Social",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "La pensión de jubilación es compatible con trabajar por cuenta propia si los ingresos anuales totales no superan el salario mínimo interprofesional. Por esa actividad no se cotiza ni se generan nuevos derechos.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+      "notes": "Es una regla general de la Seguridad Social, no específica del campo.",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+          "title": "Ley General de la Seguridad Social, texto refundido (Real Decreto Legislativo 8/2015)",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "El percibo de la pensión de jubilación será compatible con la realización de trabajos por cuenta propia cuyos ingresos anuales totales no superen el salario mínimo interprofesional, en cómputo anual.",
+            "no generarán nuevos derechos sobre las prestaciones de la Seguridad Social."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-jubilacion-activa",
+      "generatorId": "claude-2026-12-22",
+      "name": "Jubilación activa: cobrar parte de la pensión y seguir",
+      "metaTitle": "Jubilación activa de un agricultor autónomo",
+      "metaDescription": "Requisitos y porcentajes para cobrar parte de la pensión de jubilación y seguir trabajando por cuenta propia.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Tesorería General de la Seguridad Social",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Se puede cobrar parte de la pensión y seguir trabajando si se reúne la cotización mínima, al cumplir la edad ordinaria o más tarde, y la jubilación se retrasa al menos un año desde entonces. Se cobra desde el 45 % de la pensión, con un año de retraso, hasta el 100 %, con cinco o más, y sube 5 puntos por cada 12 meses seguidos en esta situación, sin pasar del 100 %. Puede cobrar el 75 % con un retraso de entre un año y tres el autónomo que, para su propia actividad, tiene al menos un trabajador indefinido con 18 meses de antigüedad, o contrata de forma indefinida a alguien que no haya trabajado para él en los dos años anteriores al inicio de la jubilación activa.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+      "notes": "No cuentan las jubilaciones anticipadas ni las bonificadas en edad.",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+          "title": "Ley General de la Seguridad Social, texto refundido (Real Decreto Legislativo 8/2015)",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "entre dicha fecha y la del hecho causante de la pensión de jubilación haya transcurrido al menos un año",
+            "Si se demora un año el acceso a la pensión de jubilación de acuerdo con lo establecido en el apartado 1.a), el porcentaje será del 45 por ciento de la pensión.",
+            "Si se demora cinco años o más el acceso a la pensión de jubilación, el porcentaje será del 100 por ciento de la pensión.",
+            "A efectos del cómputo de la edad, no serán admisibles jubilaciones acogidas a bonificaciones o anticipaciones.",
+            "la cuantía de la pensión compatible con el trabajo alcanzará el 75 por ciento, cuando la demora en el acceso a la pensión de jubilación haya sido entre uno y tres años",
+            "se incrementará 5 puntos porcentuales por cada 12 meses ininterrumpidos",
+            "al menos, a un trabajador por cuenta ajena con carácter indefinido con una antigüedad mínima de 18 meses",
+            "Si el periodo mínimo de cotización se reuniera en una fecha posterior a la del cumplimiento de la edad ordinaria de jubilación",
+            "que no haya tenido vínculo laboral con el trabajador autónomo en los dos años anteriores al inicio de la jubilación activa",
+            "para la realización de la propia actividad"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-baja-autonomo-agrario",
+      "generatorId": "claude-2026-12-22",
+      "name": "Baja en la Seguridad Social al dejar la explotación",
+      "metaTitle": "Darse de baja como autónomo agrario: plazos",
+      "metaDescription": "Plazos para comunicar la baja o los cambios como autónomo agrario al dejar o transmitir la explotación.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Tesorería General de la Seguridad Social",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "La baja por cese de la actividad y los cambios de datos se comunican dentro de los seis días naturales siguientes.",
+      "howToAccess": "Quien sigue como autónomo pero deja de cumplir los requisitos del sistema especial agrario pide la exclusión dentro del mes siguiente.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-4447",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-4447",
+          "title": "Real Decreto 84/1996, inscripción, afiliación, altas y bajas en la Seguridad Social",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Las solicitudes de baja y de variaciones de datos de los trabajadores deberán presentarse dentro del plazo de los seis días naturales siguientes al del cese en el trabajo o a aquel en el que la variación se produzca.",
+            "la iniciación o el cese en la actividad desarrollada por los trabajadores por cuenta propia",
+            "la solicitud de exclusión se presentará dentro del mes siguiente a aquel en que se hubieran dejado de reunir los requisitos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-cese-actividad-agrario",
+      "generatorId": "claude-2026-12-22",
+      "name": "Prestación por cese de actividad del autónomo agrario",
+      "metaTitle": "Cese de actividad de un agricultor autónomo",
+      "metaDescription": "Cuándo un autónomo agrario puede cobrar la prestación por cese de actividad y qué requisitos pide la ley.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Tesorería General de la Seguridad Social",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "En el sistema especial agrario, la protección por cese de actividad es voluntaria: solo la tiene quien se acogió a ella, salvo que tenga además otra actividad de autónomo, que la hace obligatoria. Cesar por voluntad propia no da derecho; hace falta una causa legal, como pérdidas que hacen inviable la actividad, fuerza mayor o pérdida de una licencia necesaria para la actividad que no se deba a infracciones penales.",
+      "howToAccess": "Exige estar de alta, haber cotizado el mínimo por cese (al menos doce meses en los veinticuatro anteriores), firmar el acuerdo de actividad, estar disponible para volver a trabajar y, si el cese es definitivo, no tener la edad de jubilación, salvo que falte cotización para la pensión. Las cuotas atrasadas pueden pagarse en los treinta días siguientes al aviso, y con trabajadores a cargo hay que cumplir antes las obligaciones laborales.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-4447",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-4447",
+          "title": "Real Decreto 84/1996, inscripción, afiliación, altas y bajas en la Seguridad Social",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Los trabajadores incluidos en este sistema especial podrán acogerse voluntariamente a la cobertura de la prestación económica por incapacidad temporal y de la prestación por cese de actividad.",
+            "quedando obligado a proteger las prestaciones por incapacidad temporal y por cese de actividad"
+          ]
+        },
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+          "title": "Ley General de la Seguridad Social, texto refundido (Real Decreto Legislativo 8/2015)",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "A aquellos que cesen o interrumpan voluntariamente su actividad, salvo en el supuesto previsto en el artículo 333.1.b).",
+            "Por la concurrencia de motivos económicos, técnicos, productivos u organizativos determinantes de la inviabilidad de proseguir la actividad económica o profesional.",
+            "Por fuerza mayor, determinante del cese temporal o definitivo de la actividad económica o profesional.",
+            "Por pérdida de la licencia administrativa",
+            "Tener cubierto el período mínimo de cotización por cese de actividad",
+            "Hallarse al corriente en el pago de las cuotas a la Seguridad Social.",
+            "no haber cumplido la edad ordinaria para causar derecho a la pensión contributiva de jubilación, salvo que el trabajador autónomo no tuviera acreditado el período de cotización requerido para ello.",
+            "suscribir el acuerdo de actividad al que se refiere el artículo 3 de la Ley 3/2023",
+            "al menos, doce meses deben estar comprendidos en los veinticuatro meses inmediatamente anteriores",
+            "para que en el plazo improrrogable de treinta días naturales ingrese las cuotas debidas.",
+            "será requisito previo al cese de actividad el cumplimiento de las garantías, obligaciones y procedimientos regulados en la legislación laboral.",
+            "siempre que la misma constituya un requisito para el ejercicio de la actividad económica o profesional y no venga motivada por la comisión de infracciones penales."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-titularidad-compartida-requisitos",
+      "generatorId": "claude-2026-12-22",
+      "name": "Constituir una explotación de titularidad compartida",
+      "metaTitle": "Titularidad compartida: requisitos y registro",
+      "metaDescription": "Quién puede constituir una explotación agraria de titularidad compartida y cómo se inscribe en el registro.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Comunidad autónoma",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Un matrimonio o una pareja unida por análoga relación de afectividad puede gestionar juntos la explotación como titularidad compartida, y los dos responden de sus obligaciones de forma directa, personal, solidaria e ilimitada. Los dos deben estar de alta en la Seguridad Social, trabajar en la explotación de forma directa y personal y residir en el ámbito rural donde está.",
+      "howToAccess": "Se inscribe en el registro de la comunidad autónoma con una declaración conjunta, que identifica a la pareja, la explotación, sus bienes, el NIF y la cuenta bancaria, y acredita la relación. El registro tiene tres meses y, si no contesta en contra, se entiende inscrita. Sin inscripción no produce todos sus efectos.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-15625",
+      "notes": "No cambia por sí sola a quién pertenecen los bienes ni las reglas de la herencia, sin perjuicio de lo que dispone el capítulo IV de la ley.",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-15625",
+          "title": "Ley 35/2011, sobre titularidad compartida de las explotaciones agrarias",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "que se constituye por un matrimonio o pareja unida por análoga relación de afectividad, para la gestión conjunta de la explotación agraria.",
+            "Estar dadas de alta en la Seguridad Social.",
+            "Ejercer la actividad agraria y trabajar en la misma de modo directo y personal",
+            "Residir en el ámbito territorial rural en que radique la explotación.",
+            "La inscripción en el Registro a que se refiere el apartado anterior tendrá carácter constitutivo y se realizará mediante la presentación de una declaración conjunta",
+            "En el plazo de tres meses se efectuarán, por el Registro correspondiente, las comprobaciones que fueren pertinentes",
+            "Transcurrido dicho plazo sin contestación denegatoria por parte del Registro se entenderá efectuada la inscripción por silencio administrativo.",
+            "no alterará el régimen jurídico de los bienes y derechos que la conformen ni el régimen jurídico matrimonial",
+            "La responsabilidad será directa, personal, solidaria e ilimitada de las dos personas titulares.",
+            "Datos de los bienes y derechos que conforman la explotación agraria de titularidad compartida."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-titularidad-compartida-ayudas",
+      "generatorId": "claude-2026-12-22",
+      "name": "Ayudas y reparto en la titularidad compartida",
+      "metaTitle": "Titularidad compartida: cómo se cobran las ayudas",
+      "metaDescription": "Cómo se piden y se reparten las ayudas y los rendimientos en una explotación de titularidad compartida.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Comunidad autónoma",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Las ayudas de la explotación corresponden por mitades a cada titular, se piden a nombre de la titularidad compartida y se pagan en su cuenta. Los rendimientos se reparten al 50 %.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-15625",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-15625",
+          "title": "Ley 35/2011, sobre titularidad compartida de las explotaciones agrarias",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "corresponderán por mitades iguales a favor de cada uno de los cónyuges o miembros de la pareja de hecho titulares",
+            "la solicitud de las citadas ayudas se realizará a nombre de la entidad de titularidad compartida",
+            "efectuándose el pago correspondiente en la cuenta bancaria asociada a la titularidad compartida.",
+            "Los rendimientos generados por la explotación se repartirán al 50 por ciento entre ambas personas titulares"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-titularidad-compartida-extincion",
+      "generatorId": "claude-2026-12-22",
+      "name": "Cuándo termina la titularidad compartida",
+      "metaTitle": "Titularidad compartida: cuándo se extingue",
+      "metaDescription": "Causas por las que termina una explotación de titularidad compartida y quién lo comunica al registro.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Comunidad autónoma",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Termina por nulidad, separación o disolución del matrimonio; por ruptura de la pareja, muerte o declaración de fallecimiento de uno de sus miembros; por pérdida de la titularidad de la explotación o su transmisión a terceros; por dejar de cumplir los requisitos, o por acuerdo entre los dos ante el registro.",
+      "howToAccess": "Si no es por acuerdo, la causa la comunica al registro la persona interesada o, en su defecto, la otra persona titular o sus herederos.",
+      "accessUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-15625",
+      "languages": ["es"],
+      "sources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-15625",
+          "title": "Ley 35/2011, sobre titularidad compartida de las explotaciones agrarias",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Por nulidad, separación o disolución del matrimonio.",
+            "Por ruptura de la pareja de hecho, o por la muerte o la declaración de fallecimiento de uno de sus miembros.",
+            "Por transmisión de la titularidad de la explotación a terceros.",
+            "será comunicada por la persona interesada y en su defecto por la otra persona titular o por sus herederos, al registro de titularidad compartida"
+          ]
+        }
+      ]
     }
   ],
   "news": [

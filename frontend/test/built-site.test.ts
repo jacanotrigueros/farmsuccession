@@ -386,6 +386,20 @@ test("a record says when each source was verified, and never that it awaits revi
   assert.ok(page.html.includes(words("de").sourceCheckedOn), "the verification date is not labelled as a check");
 });
 
+/** Listed by hand: a new page under a country is added here, on purpose. */
+const HANDOVER_SLUGS: Record<string, string[]> = {
+  ES: [
+    "heredar-tierras-arrendadas",
+    "cambio-titular-explotacion-ganadera",
+    "traspasar-explotacion-apicola",
+    "herencia-derechos-pac",
+    "cambio-titular-concesion-riego",
+    "ayudas-jovenes-agricultores",
+    "jubilacion-agricultor",
+    "titularidad-compartida",
+  ],
+};
+
 /**
  * Two namespaces that must not become one.
  *
@@ -401,7 +415,16 @@ test("a territory never shares a namespace with a page of the site", () => {
 
   for (const [iso, { lang }] of countries) {
     const text = words(lang);
-    const own = new Set([text.aboutSlug, text.historySlug, text.reportSlug, SEARCH_SLUGS[iso] ?? "", regionSlug(iso), recordSlug(iso)]);
+    const written = HANDOVER_SLUGS[iso] ?? [];
+    const own = new Set([
+      text.aboutSlug,
+      text.historySlug,
+      text.reportSlug,
+      SEARCH_SLUGS[iso] ?? "",
+      regionSlug(iso),
+      recordSlug(iso),
+      ...written,
+    ]);
     const published = new Set(
       pages
         .map(({ file }) => file.split(path.sep))

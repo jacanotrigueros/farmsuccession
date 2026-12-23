@@ -1,0 +1,54 @@
+---
+/**
+ * Questions, each answered by a record in as few words as it takes: what it offers, the one condition not to
+ * miss, and where that was read. The conditions, the steps and the quoted words are on the record's own page.
+ */
+import StatusTag from "./StatusTag.astro";
+import { placeOf, recordHref } from "../lib/corpus.ts";
+import type { Guide, Item } from "../lib/handover.ts";
+import { dateIn } from "../lib/language.ts";
+import { words } from "../lib/words.ts";
+
+type Props = { items: readonly Item[]; guide: Guide; byRegion?: boolean; level?: "h2" | "h3" };
+const { items, guide, byRegion = false, level = "h3" } = Astro.props;
+const Heading = level;
+const { language } = guide;
+const text = words(language);
+/** The name a reader knows a norm or a page by: its title up to the first comma or colon. */
+const short = (title: string) => title.split(/[,:]/u)[0];
+---
+
+<ul data-records class="mt-4 grid max-w-5xl gap-3">
+  {items.map(({ question, resource, recordedIn, answer, warning }) => (
+    <li class="card card-link relative min-w-0 p-4 [overflow-wrap:anywhere] sm:p-5" data-kind={resource.kind} data-status={resource.status}>
+      {byRegion && <p class="meta font-bold">{placeOf(recordedIn, text.euName, language)}</p>}
+      <Heading data-record class="text-lg leading-snug font-bold">
+        <a
+          href={recordHref(resource.id, recordedIn)}
+          class="text-brand-strong underline decoration-1 underline-offset-3 after:absolute after:inset-0 hover:decoration-2"
+        >
+          {question}
+        </a>
+      </Heading>
+      <p class="mt-2">{answer}</p>
+      {warning && <p class="mt-2 border-s-3 border-accent-line ps-3">{warning}</p>}
+      {!(resource.kind === "POLICY" && resource.status === "ACTIVE") && (
+        <p class="meta mt-2">
+          <StatusTag status={resource.status} language={language} />
+        </p>
+      )}
+      <p class="relative z-10 mt-2 text-muted">
+        {guide.words.source}:{" "}
+        {resource.sources.map((source, index) => (
+          <>
+            {index > 0 && "; "}
+            <a href={source.url} rel="noopener" class="underline">
+              {short(source.title)}
+            </a>
+          </>
+        ))}
+        . {guide.words.readOn} {dateIn(resource.sources.map(({ consultedOn }) => consultedOn).toSorted()[0] ?? "", language)}.
+      </p>
+    </li>
+  ))}
+</ul>
