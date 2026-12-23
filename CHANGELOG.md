@@ -10,6 +10,15 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.23.1 — 2026-12-23
+
+- Say that the agricultural advice of Namur and Hainaut serves its own province, not all of Wallonia.
+- Reopen the young farmers' aid of Friuli-Venezia Giulia: the region extended the deadline twice, to 11 February 2027.
+- Give one answer about each period: the state read on the day no longer stays as "Open" under a deadline that has passed.
+- State a documented application deadline as a deadline, without answering "yes, open".
+- Say "active, no known open call" when every documented period of a resource has ended.
+- Show amounts and dates for each regional aid in the Spanish guide for young farmers.
+
 ## 2.23.0 — 2026-12-23
 
 - Record the Czech state land lease application and the priority of young farmers on it, the Portuguese statute of Jovem Empresário Rural and the
