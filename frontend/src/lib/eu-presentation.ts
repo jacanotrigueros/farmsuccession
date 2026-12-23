@@ -900,16 +900,16 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
 export const NATIONAL_PRESENTATION: Readonly<Record<string, Presentation>> = {
   "be-agricultural-holding-inheritance": {
     translates:
-      "The Civil Code gives heirs in the direct descending line a right to take over an agricultural holding at an assessed value, subject to the rights of a surviving spouse or legal cohabitant. Whoever takes over must farm the immovable property within six months and for ten years, and may not sell it for ten years, save for serious reasons accepted by the family court.",
+      "The Civil Code gives heirs in the direct descending line a right to take over an agricultural holding at an assessed value, subject to the rights of a surviving spouse or legal cohabitant. Within six months of the takeover deed and for ten years, whoever takes over must farm the immovable property, personally or through a spouse, descendants, adopted children or their spouses. For ten years it also may not be sold, given away or otherwise disposed of. The family court may release either duty for a serious reason.",
     fr: {
       name: "Code civil belge – succession des exploitations agricoles",
       offers:
-        "Le Code civil accorde aux héritiers en ligne directe descendante un droit de reprise de l’exploitation agricole sur estimation, sous réserve des droits du conjoint survivant et du cohabitant légal survivant. Le repreneur doit exploiter les biens immobiliers dans les six mois et pendant dix ans, et ne peut pas les aliéner pendant dix ans, sauf motif grave admis par le tribunal de la famille.",
+        "Le Code civil accorde aux héritiers en ligne directe descendante un droit de reprise de l’exploitation agricole sur estimation, sous réserve des droits du conjoint survivant et du cohabitant légal survivant. Dans les six mois suivant l’acte de reprise et pendant dix ans, le repreneur doit exploiter les biens immobiliers, lui-même ou par son conjoint, ses descendants, ses enfants adoptifs ou leurs conjoints. Pendant dix ans, ces biens ne peuvent pas non plus être vendus, donnés ou autrement aliénés. Le tribunal de la famille peut dispenser de l’une ou l’autre obligation pour un motif grave.",
     },
     nl: {
       name: "Belgisch Burgerlijk Wetboek – erfregeling landbouwbedrijven",
       offers:
-        "Het Burgerlijk Wetboek geeft erfgenamen in de rechte neerdalende lijn het recht een landbouwbedrijf over te nemen naar schatting, onder voorbehoud van de rechten van de langstlevende echtgenoot of wettelijk samenwonende. De overnemer moet de onroerende goederen binnen zes maanden en gedurende tien jaar exploiteren en mag ze tien jaar niet vervreemden, behalve om een ernstige, door de familierechtbank erkende reden.",
+        "Het Burgerlijk Wetboek geeft erfgenamen in de rechte neerdalende lijn het recht een landbouwbedrijf over te nemen naar schatting, onder voorbehoud van de rechten van de langstlevende echtgenoot of wettelijk samenwonende. Binnen zes maanden na de akte van overname en gedurende tien jaar moet de overnemer de onroerende goederen exploiteren, zelf of via zijn echtgenoot, afstammelingen, geadopteerde kinderen of hun echtgenoten. Tien jaar lang mogen ze ook niet worden verkocht, geschonken of anderszins vervreemd. De familierechtbank kan om een ernstige reden van een van beide verplichtingen ontheffen.",
     },
   },
 };
