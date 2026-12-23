@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0.0",
+  "schemaId": "regional-snapshot",
+  "edition": "2026",
+  "country": "CZ",
+  "region": "kralovehradecky-kraj",
+  "officialName": "Královéhradecký kraj",
+  "published": "2026-12-22",
+  "metaTitle": "Královéhradecký kraj: Česko",
+  "metaDescription": "Přehled zdrojů o podpoře začínajících zemědělců, financování nákupu půdy, odborném vzdělávání a zemědělském poradenství v Česku.",
+  "summary": "Přehled dokumentovaných zdrojů pro zahájení zemědělského podnikání, financování, odborné vzdělávání a hledání zemědělského poradenství v Česku. Zdroje na úrovni Evropské unie jsou uvedeny samostatně.",
+  "coverage": {
+    "status": "PARTIAL",
+    "note": "Přehled zahrnuje celostátní dotační a úvěrové programy, evidenci podnikatelů, odbornou kvalifikaci a vybrané regionální poradenské služby. Úplnost regionálních zdrojů ani existence samostatných krajských programů nebyly ověřeny.",
+    "methods": [
+      {
+        "method": "KNOWN_SOURCE",
+        "detail": "Kontrola stránek Ministerstva zemědělství, Státního zemědělského intervenčního fondu, PGRLF, ÚZEI, agrárních komor a krajských informačních středisek."
+      }
+    ]
+  },
+  "metadata": {
+    "language": "cs",
+    "sourcePolicy": "PUBLIC_SOURCES_ONLY",
+    "generatedBy": [
+      {
+        "id": "territory-preparation",
+        "tool": "OTHER",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      },
+      {
+        "id": "claude-cz-2026-12-22",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "id": "cz-hradec-kralove-agricultural-information-centre",
+      "generatorId": "claude-cz-2026-12-22",
+      "name": "Regionální informační středisko Královéhradeckého kraje",
+      "metaTitle": "Informační středisko Královéhradeckého kraje",
+      "metaDescription": "Regionální informační služba agrární komory poskytující zemědělské informace a konzultace také zájemcům mimo členskou základnu.",
+      "kind": "ADVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Regionální agrární komora Královéhradeckého kraje",
+      "operatorType": "NONPROFIT",
+      "accessUrl": "https://rakkhk.cz/",
+      "languages": ["cs"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["GENERAL"],
+      "whatItOffers": "Regionální informační středisko zajišťuje přenos informací o zemědělství a poskytuje konzultace zájemcům bez ohledu na členství v nevládních organizacích nebo odborných svazech.",
+      "sources": [
+        {
+          "url": "https://rakkhk.cz/",
+          "title": "Regionální agrární komora KHK kraje",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "regionální přenos informací zaměřený na podporu v zemědělství",
+            "poskytuje informace a konzultace všem zájemcům, bez ohledu na to, zda jsou členy některé nevládní organizace nebo odborného svazu."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cz-hradec-kralove-agrarian-chamber-services",
+      "generatorId": "claude-cz-2026-12-22",
+      "name": "Poradenské služby Regionální agrární komory Královéhradeckého kraje",
+      "metaTitle": "Agrární komora – Královéhradecký kraj",
+      "metaDescription": "Nabídka pomoci s investičními dotačními žádostmi, konzultací a školení k povinnostem a evidenci zemědělských podnikatelů.",
+      "kind": "ADVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Regionální agrární komora Královéhradeckého kraje",
+      "operatorType": "NONPROFIT",
+      "accessUrl": "https://rakkhk.cz/category/sluzby/",
+      "languages": ["cs"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["NEW_ENTRANT", "GENERAL"],
+      "whatItOffers": "Komora zveřejňuje nabídku zpracování žádostí o investiční dotace a konzultací a školení k pravidlům podpor a povinným evidencím zemědělských podnikatelů.",
+      "sources": [
+        {
+          "url": "https://rakkhk.cz/category/sluzby/",
+          "title": "SLUŽBY",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Nabízíme zpracování žádostí o investiční dotace z PRV",
+            "Nabízíme konzultace a školení k povinnostem zemědělských podnikatelů, pravidlům dotací a vedení povinných evidencí"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    }
+  ],
+  "news": [],
+  "limitations": []
+}

@@ -4772,6 +4772,138 @@
           "parentHub": "se"
         }
       ]
+    },
+    "CZ": {
+      "name": "Česko",
+      "lang": "cs",
+      "locale": "cs-CZ",
+      "hubLabel": "Stát",
+      "leafLevel": "region",
+      "leafLabel": "Regiony",
+      "sources": [
+        {
+          "url": "https://apl2.czso.cz/iSMS/cisinfo_prn.jsp?kodcis=100",
+          "authority": "Český statistický úřad",
+          "purpose": "Vymezení krajů jako územních statistických jednotek."
+        },
+        {
+          "url": "https://spu.gov.cz/kontakty",
+          "authority": "Státní pozemkový úřad",
+          "purpose": "Kontakty a mapa územní působnosti pracovišť."
+        },
+        {
+          "url": "https://spu.gov.cz/api/v1/articles/828/media/9737?language=cs#page=38",
+          "authority": "Státní pozemkový úřad",
+          "purpose": "Dokumentace společného pozemkového úřadu pro Středočeský kraj a hlavní město Praha."
+        },
+        {
+          "url": "https://spu.gov.cz/kontakty/souhrn-kontaktu-na-kpu-a-pobocky",
+          "authority": "Státní pozemkový úřad",
+          "purpose": "Kontrola aktuální organizační struktury. Adresář uvádí také společná pracoviště pro Jihomoravský kraj a Kraj Vysočina, Královéhradecký, Pardubický a Liberecký kraj, Olomoucký a Zlínský kraj a Ústecký a Karlovarský kraj."
+        }
+      ],
+      "rationale": "Členění vychází z dodaného návrhu s Prahou a Středočeským krajem ve společném regionu. Aktuální adresář SPÚ však uvádí i další společné krajské úřady. Před zveřejněním je nutné ověřit hranice jejich působnosti; navržené regiony nejsou přesnou mapou současných KPÚ.",
+      "hubs": [
+        {
+          "slug": "cesko",
+          "name": "Česko",
+          "members": [
+            "stredocesky-kraj-a-hlavni-mesto-praha",
+            "jihocesky-kraj",
+            "plzensky-kraj",
+            "karlovarsky-kraj",
+            "ustecky-kraj",
+            "liberecky-kraj",
+            "kralovehradecky-kraj",
+            "pardubicky-kraj",
+            "kraj-vysocina",
+            "jihomoravsky-kraj",
+            "olomoucky-kraj",
+            "zlinsky-kraj",
+            "moravskoslezsky-kraj"
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "slug": "stredocesky-kraj-a-hlavni-mesto-praha",
+          "name": "Středočeský kraj a hlavní město Praha",
+          "inPhrase": "ve Středočeském kraji a v hlavním městě Praze",
+          "parentHub": "cesko"
+        },
+        {
+          "slug": "jihocesky-kraj",
+          "name": "Jihočeský kraj",
+          "inPhrase": "v Jihočeském kraji",
+          "parentHub": "cesko"
+        },
+        {
+          "slug": "plzensky-kraj",
+          "name": "Plzeňský kraj",
+          "inPhrase": "v Plzeňském kraji",
+          "parentHub": "cesko"
+        },
+        {
+          "slug": "karlovarsky-kraj",
+          "name": "Karlovarský kraj",
+          "inPhrase": "v Karlovarském kraji",
+          "parentHub": "cesko"
+        },
+        {
+          "slug": "ustecky-kraj",
+          "name": "Ústecký kraj",
+          "inPhrase": "v Ústeckém kraji",
+          "parentHub": "cesko"
+        },
+        {
+          "slug": "liberecky-kraj",
+          "name": "Liberecký kraj",
+          "inPhrase": "v Libereckém kraji",
+          "parentHub": "cesko"
+        },
+        {
+          "slug": "kralovehradecky-kraj",
+          "name": "Královéhradecký kraj",
+          "inPhrase": "v Královéhradeckém kraji",
+          "parentHub": "cesko"
+        },
+        {
+          "slug": "pardubicky-kraj",
+          "name": "Pardubický kraj",
+          "inPhrase": "v Pardubickém kraji",
+          "parentHub": "cesko"
+        },
+        {
+          "slug": "kraj-vysocina",
+          "name": "Kraj Vysočina",
+          "inPhrase": "v Kraji Vysočina",
+          "parentHub": "cesko"
+        },
+        {
+          "slug": "jihomoravsky-kraj",
+          "name": "Jihomoravský kraj",
+          "inPhrase": "v Jihomoravském kraji",
+          "parentHub": "cesko"
+        },
+        {
+          "slug": "olomoucky-kraj",
+          "name": "Olomoucký kraj",
+          "inPhrase": "v Olomouckém kraji",
+          "parentHub": "cesko"
+        },
+        {
+          "slug": "zlinsky-kraj",
+          "name": "Zlínský kraj",
+          "inPhrase": "ve Zlínském kraji",
+          "parentHub": "cesko"
+        },
+        {
+          "slug": "moravskoslezsky-kraj",
+          "name": "Moravskoslezský kraj",
+          "inPhrase": "v Moravskoslezském kraji",
+          "parentHub": "cesko"
+        }
+      ]
     }
   }
 }
