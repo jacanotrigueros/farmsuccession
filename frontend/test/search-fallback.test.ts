@@ -48,3 +48,15 @@ for (const country of ["EU", ...publicCountryCodes]) {
     assert.ok(everything?.includes("data-record"), `${route}: the warning must keep the complete scoped catalogue available`);
   });
 }
+
+test("the site's own words about sources stay out of the search index", () => {
+  const evidence = readFileSync(path.join(import.meta.dirname, "../src/components/Evidence.astro"), "utf8");
+  for (const phrase of ["{text.quotesExplained}", "{text.sourceRights}"]) {
+    const opening = evidence.slice(0, evidence.indexOf(phrase)).split("<p").at(-1);
+    assert.match(
+      opening ?? "",
+      /data-pagefind-ignore/u,
+      `${phrase} is on every record: indexed, it makes a search for one of its words return them all`,
+    );
+  }
+});

@@ -36,8 +36,14 @@ const hostOf = (url: string): string => {
 };
 ---
 
-<p class="text-lg text-muted">{text.quotesExplained}</p>
-<p class="meta mt-3">{text.sourceRights}</p>
+{/* The site's own words and each source's host and date stay out of the search index: they made excerpts of
+  boilerplate. The titles and quotes stay searchable, a space apart so two never read as one word. */}
+<p class="text-lg text-muted" data-pagefind-ignore>
+  {text.quotesExplained}
+</p>
+<p class="meta mt-3" data-pagefind-ignore>
+  {text.sourceRights}
+</p>
 
 <ol class="mt-8 grid gap-8">
   {sources.map((source, index) => (
@@ -55,7 +61,7 @@ const hostOf = (url: string): string => {
             {source.title}
           </a>
         </h3>
-        <p class="meta mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+        <p class="meta mt-1 flex flex-wrap items-center gap-x-4 gap-y-1" data-pagefind-ignore>
           <span class="inline-flex min-w-0 items-center gap-1.5">
             <Icon name={ICON.external} aria-hidden="true" class="size-4 shrink-0" />
             <span class="[overflow-wrap:anywhere]">{hostOf(source.url)}</span>
@@ -84,7 +90,7 @@ const hostOf = (url: string): string => {
             cite={source.url}
             class="mt-3 max-w-3xl border-s-3 border-accent-line ps-4 font-serif text-lg leading-relaxed text-ink"
           >
-            {quote}
+            {quote}{" "}
           </blockquote>
         ))}
       </div>
