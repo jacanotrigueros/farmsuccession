@@ -19,6 +19,8 @@ after the version was closed and is not a part of it.
 - File six pages that offer public farmland as land banks and two legal pages as rules.
 - Describe the Dutch provinces by what they hold instead of as being prepared.
 - Keep the site's own words about sources out of search, which made one word match every record.
+- Stop naming a resource twice in headings and search results in Bulgarian, Czech, Estonian, Finnish, Latvian,
+  Lithuanian, Slovak and Slovenian.
 - Pin every workflow action to a commit and let only the deploy job publish the site.
 - Escape structured data in breadcrumbs so that a name can never close its script.
 - Publish `/.well-known/security.txt` with the private channel for reporting a vulnerability.
