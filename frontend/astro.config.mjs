@@ -5,6 +5,7 @@ import tailwind from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import icon from "astro-icon";
 
+import { draftsOnlyInDevelopment } from "./drafts.config.mjs";
 import { reportEndpoint } from "./reporting.config.mjs";
 import { goatCounterEndpoint } from "./goatcounter.config.mjs";
 
@@ -75,7 +76,7 @@ export default defineConfig({
    */
   image: { domains: [], remotePatterns: [] },
   vite: {
-    plugins: [tailwind()],
+    plugins: [tailwind(), draftsOnlyInDevelopment()],
     server: { fs: { allow: [".."] } },
     define: { __REPOSITORY_ROOT__: JSON.stringify(repositoryRoot) },
   },

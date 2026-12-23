@@ -309,7 +309,7 @@ if (loadedComparisons.problems.length > 0) {
  * True only in the development server. Vite sets it and a build never does, which is the whole point: it is
  * read through a cast because this file is also type-checked outside Astro, where `import.meta.env` has no type.
  */
-const developing = (import.meta as { env?: { DEV?: boolean } }).env?.DEV === true;
+const developing = typeof __SHOW_DRAFTS__ !== "undefined" && __SHOW_DRAFTS__;
 
 /**
  * The comparison of two ways of leaving a farm that a country's page shows, with whether it is a draft.
