@@ -10,6 +10,23 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## Unreleased
+
+- Record the Czech state land lease application and the priority of young farmers on it, the Portuguese statute of Jovem Empresário Rural and the
+  Irish report on generational renewal.
+- State the age limit of the person who takes over the holding in the Galician succession aid.
+- Close the calls that ended in Madeira, Sardinia, Campania, Marche, the Balearic Islands and Catalonia, and
+  record the Madeira extensions.
+- File six pages that offer public farmland as land banks and two legal pages as rules.
+- Describe the Dutch provinces by what they hold instead of as being prepared.
+- Keep the site's own words about sources out of search, which made one word match every record.
+- Stop naming a resource twice in headings and search results in Bulgarian, Czech, Estonian, Finnish, Latvian,
+  Lithuanian, Slovak and Slovenian.
+- Say in the README that the edition covers the 27 member states and link its main pages.
+- Pin every workflow action to a commit and let only the deploy job publish the site.
+- Escape structured data in breadcrumbs so that a name can never close its script.
+- Publish `/.well-known/security.txt` with the private channel for reporting a vulnerability.
+
 ## 2.22.1 — 2026-12-23
 
 - State the Belgian takeover duties in full and file the test space as advice.

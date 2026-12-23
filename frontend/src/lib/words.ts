@@ -5381,8 +5381,8 @@ const ET = {
     "Piirkonna ressursside vaatamiseks avage selle leht. Kogu riiki ja Euroopat hõlmavad ressursid on loetletud eespool.",
   wholeCountryLead: "Riigi tasandil dokumenteeritud programmid ja ressursid. Vaadake iga kirje juurest, kus seda pakutakse.",
   alsoApplies: [
-    "{count} laiemat ala hõlmav ressurss, mis kehtib ka piirkonnas {where}",
-    "{count} laiemat ala hõlmavat ressurssi, mis kehtivad ka piirkonnas {where}",
+    "{count} laiemalt alalt, mis kehtib ka piirkonnas {where}",
+    "{count} laiematelt aladelt, mis kehtivad ka piirkonnas {where}",
   ],
   alsoAppliesNav: "Kehtib ka siin",
   navNeeds: "Milleks abi vajate",
@@ -5429,10 +5429,7 @@ const ET = {
   euMetaTitle: "Põlvkonnavahetus ELis: põllumajandusettevõtete üleandmine ja noored põllumajandustootjad",
   euMetaDescription:
     "ELi põlvkonnavahetuse strateegia, ÜPP toetused noortele põllumajandustootjatele ning iga riigi ÜPP strateegiakava koos riigis dokumenteeritud toetustega.",
-  euAppliesIn: [
-    "{count} Euroopa Liidu ressurss, mis kehtib piirkonnas {where}",
-    "{count} Euroopa Liidu ressurssi, mis kehtivad piirkonnas {where}",
-  ],
+  euAppliesIn: ["{count} Euroopa Liidult, mis kehtib piirkonnas {where}", "{count} Euroopa Liidult, mis kehtivad piirkonnas {where}"],
   euAppliesLead: "Euroopa Liidu meetmed, mis hõlmavad ka seda riiki. Iga meede on dokumenteeritud üks kord Euroopa lehel.",
   euCountriesTitle: "Leidke oma riigis kehtivad ressursid",
   euCountriesLead: "Valige riik, et näha selle kohta dokumenteeritud ressursse.",
@@ -5741,8 +5738,8 @@ const ET = {
   available: ["Kataloogis: {count} · {where}", "Kataloogis: {count} · {where}"],
   includesEuropean: "Hõlmab kogu ELi ressursse, mis kehtivad ka piirkonnas {where}.",
   browseHint: "Otsige teema järgi või kasutage tulemuste täpsustamiseks filtreid.",
-  resultsFor: "{count} tulemust otsingule „{q}”",
-  filteredResults: "{count} tulemust valitud filtritega",
+  resultsFor: "{count} otsingule „{q}”",
+  filteredResults: "{count} valitud filtritega",
   loading: "Ressursside laadimine…",
   resetSearch: "Tühjenda otsing ja eemalda filtrid",
   clearQuery: "Tühjenda otsing",
@@ -5823,8 +5820,8 @@ const FI = {
   wholeCountryLead:
     "Valtakunnallisella tasolla dokumentoidut ohjelmat ja resurssit. Tarkista kunkin resurssin tiedoista, missä se on tarjolla.",
   alsoApplies: [
-    "{count} laajemman alueen resurssi, joka koskee myös aluetta {where}",
-    "{count} laajempien alueiden resurssia, jotka koskevat myös aluetta {where}",
+    "{count} laajemmalta alueelta, joka koskee myös aluetta {where}",
+    "{count} laajemmilta alueilta, jotka koskevat myös aluetta {where}",
   ],
   alsoAppliesNav: "Koskee myös tätä aluetta",
   navNeeds: "Mihin tarvitset apua",
@@ -5872,10 +5869,7 @@ const FI = {
   euMetaTitle: "Sukupolvenvaihdokset EU:ssa: maatilojen sukupolvenvaihdos ja nuoret viljelijät",
   euMetaDescription:
     "EU:n maatalouden sukupolvenvaihdosstrategia, yhteisen maatalouspolitiikan (CAP) tuet nuorille viljelijöille sekä kunkin maan CAP-suunnitelma ja maassa dokumentoidut tuet.",
-  euAppliesIn: [
-    "{count} Euroopan unionin resurssi, joka koskee aluetta {where}",
-    "{count} Euroopan unionin resurssia, jotka koskevat aluetta {where}",
-  ],
+  euAppliesIn: ["{count} Euroopan unionilta, joka koskee aluetta {where}", "{count} Euroopan unionilta, jotka koskevat aluetta {where}"],
   euAppliesLead:
     "Euroopan unionin toimenpiteet, jotka kattavat myös tämän maan. Kukin toimenpide on dokumentoitu kerran Euroopan tason sivulla.",
   euCountriesTitle: "Katso, mitä resursseja maassasi on",
@@ -6191,8 +6185,8 @@ const FI = {
   available: ["Hakemistossa: {count} · {where}", "Hakemistossa: {count} · {where}"],
   includesEuropean: "Mukana ovat myös koko EU:n resurssit, jotka koskevat aluetta {where}.",
   browseHint: "Hae aiheen perusteella tai rajaa tuloksia suodattimilla.",
-  resultsFor: "{count} hakutulosta haulle ”{q}”",
-  filteredResults: "{count} tulosta valituilla suodattimilla",
+  resultsFor: "{count} haulle ”{q}”",
+  filteredResults: "{count} valituilla suodattimilla",
   loading: "Ladataan resursseja…",
   resetSearch: "Tyhjennä haku ja suodattimet",
   clearQuery: "Tyhjennä haku",
@@ -6716,8 +6710,8 @@ const LV = {
     "Atveriet teritorijas lapu, lai apskatītu tās resursus. Visā valstī un Eiropā pieejamie resursi ir norādīti iepriekš.",
   wholeCountryLead: "Valsts līmenī dokumentētās programmas un resursi. Katra resursa aprakstā pārbaudiet, kur tas ir pieejams.",
   alsoApplies: [
-    "{count} plašākas teritorijas resurss, kas pieejams arī šeit ({where})",
-    "{count} plašāku teritoriju resursi, kas pieejami arī šeit ({where})",
+    "{count} no plašākas teritorijas, kas pieejams arī šeit ({where})",
+    "{count} no plašākām teritorijām, kas pieejami arī šeit ({where})",
   ],
   alsoAppliesNav: "Attiecas arī uz šo teritoriju",
   navNeeds: "Ko vēlaties atrisināt",
@@ -6766,8 +6760,8 @@ const LV = {
   euMetaDescription:
     "ES paaudžu nomaiņas stratēģija, kopējās lauksaimniecības politikas (KLP) atbalsts jaunajiem lauksaimniekiem un katras valsts KLP stratēģiskais plāns ar attiecīgajā valstī dokumentēto atbalstu.",
   euAppliesIn: [
-    "{count} Eiropas Savienības resurss, kas attiecas arī uz šo teritoriju ({where})",
-    "{count} Eiropas Savienības resursi, kas attiecas arī uz šo teritoriju ({where})",
+    "{count} no Eiropas Savienības, kas attiecas arī uz šo teritoriju ({where})",
+    "{count} no Eiropas Savienības, kas attiecas arī uz šo teritoriju ({where})",
   ],
   euAppliesLead:
     "Eiropas Savienības pasākumi, kas aptver arī šo valsti. Katrs no tiem ir dokumentēts vienu reizi Eiropas Savienības sadaļā.",
@@ -7607,9 +7601,9 @@ const CS = {
   regionalRecordsLead: "Vyberte území a prohlédněte si jeho zdroje. Zdroje pro celou zemi a Evropu jsou uvedeny výše.",
   wholeCountryLead: "Programy a zdroje evidované na celostátní úrovni. U každé položky si ověřte, kde je dostupná.",
   alsoApplies: [
-    "{count} zdroj s širší působností platný také pro území {where}",
-    "{count} zdroje s širší působností platné také pro území {where}",
-    "{count} zdrojů s širší působností platných také pro území {where}",
+    "{count} s širší působností platný také pro území {where}",
+    "{count} s širší působností platné také pro území {where}",
+    "{count} s širší působností platných také pro území {where}",
   ],
   alsoAppliesNav: "Platí i zde",
   navNeeds: "Co potřebujete vyřešit",
@@ -7662,9 +7656,9 @@ const CS = {
   euMetaDescription:
     "Strategie EU pro generační obměnu, podpora mladých zemědělců v rámci SZP a strategické plány SZP jednotlivých zemí, včetně podpory zdokumentované v každé zemi.",
   euAppliesIn: [
-    "{count} zdroj Evropské unie platný také pro území {where}",
-    "{count} zdroje Evropské unie platné také pro území {where}",
-    "{count} zdrojů Evropské unie platných také pro území {where}",
+    "{count} Evropské unie platný také pro území {where}",
+    "{count} Evropské unie platné také pro území {where}",
+    "{count} Evropské unie platných také pro území {where}",
   ],
   euAppliesLead:
     "Nástroje Evropské unie, které se vztahují i na tuto zemi. Každý je zdokumentován pouze jednou, na stránce věnované Evropě.",
@@ -7981,7 +7975,7 @@ const CS = {
   includesEuropean: "Zahrnuje také zdroje platné v celé EU, které se vztahují na území {where}.",
   browseHint: "Vyhledávejte podle tématu nebo pomocí filtrů upřesněte výsledky.",
   resultsFor: "{count} pro „{q}“",
-  filteredResults: "Počet výsledků se zvolenými filtry: {count}",
+  filteredResults: "{count} se zvolenými filtry",
   loading: "Načítání zdrojů…",
   resetSearch: "Vymazat hledání a zrušit filtry",
   clearQuery: "Vymazat hledaný text",
@@ -8061,9 +8055,9 @@ const SK = {
   wholeCountryLead:
     "Programy a zdroje zdokumentované na celoštátnej úrovni. V jednotlivých záznamoch nájdete informácie o tom, kde sú dostupné.",
   alsoApplies: [
-    "{count} zdroj zo širšieho územia, ktorý sa vzťahuje na územie {where}",
-    "{count} zdroje zo širších území, ktoré sa vzťahujú na územie {where}",
-    "{count} zdrojov zo širších území, ktoré sa vzťahujú na územie {where}",
+    "{count} zo širšieho územia, ktorý sa vzťahuje na územie {where}",
+    "{count} zo širších území, ktoré sa vzťahujú na územie {where}",
+    "{count} zo širších území, ktoré sa vzťahujú na územie {where}",
   ],
   alsoAppliesNav: "Platí aj tu",
   navNeeds: "Čo potrebujete vyriešiť",
@@ -8125,9 +8119,9 @@ const SK = {
   euMetaDescription:
     "Stratégia EÚ pre generačnú výmenu, podpora mladých poľnohospodárov v rámci SPP a strategické plány SPP jednotlivých krajín spolu s podporou zdokumentovanou v každej krajine.",
   euAppliesIn: [
-    "{count} zdroj Európskej únie, ktorý sa vzťahuje na územie {where}",
-    "{count} zdroje Európskej únie, ktoré sa vzťahujú na územie {where}",
-    "{count} zdrojov Európskej únie, ktoré sa vzťahujú na územie {where}",
+    "{count} Európskej únie, ktorý sa vzťahuje na územie {where}",
+    "{count} Európskej únie, ktoré sa vzťahujú na územie {where}",
+    "{count} Európskej únie, ktoré sa vzťahujú na územie {where}",
   ],
   euAppliesLead:
     "Nástroje Európskej únie, ktoré sa vzťahujú aj na túto krajinu. Každý je zdokumentovaný iba raz, na stránke venovanej Európe.",
@@ -8527,9 +8521,9 @@ const LT = {
   regionalRecordsLead: "Pasirinkite teritoriją ir peržiūrėkite jos išteklius. Visai šaliai ir Europai skirti ištekliai pateikti pirmiau.",
   wholeCountryLead: "Nacionaliniu lygmeniu dokumentuotos programos ir ištekliai. Kiekviename įraše patikrinkite, kur jie prieinami.",
   alsoApplies: [
-    "{count} platesnės teritorijos išteklius, taikomas ir čia ({where})",
-    "{count} platesnių teritorijų ištekliai, taikomi ir čia ({where})",
-    "{count} platesnių teritorijų išteklių, taikomų ir čia ({where})",
+    "{count} iš platesnės teritorijos, taikomas ir čia ({where})",
+    "{count} iš platesnių teritorijų, taikomi ir čia ({where})",
+    "{count} iš platesnių teritorijų, taikomų ir čia ({where})",
   ],
   alsoAppliesNav: "Čia taip pat taikoma",
   navNeeds: "Ko Jums reikia",
@@ -8586,9 +8580,9 @@ const LT = {
   euMetaDescription:
     "ES kartų kaitos strategija, bendros žemės ūkio politikos (BŽŪP) parama jauniesiems ūkininkams ir kiekvienos šalies BŽŪP strateginis planas bei šalyje dokumentuota parama.",
   euAppliesIn: [
-    "{count} Europos Sąjungos išteklius, taikomas ir čia ({where})",
-    "{count} Europos Sąjungos ištekliai, taikomi ir čia ({where})",
-    "{count} Europos Sąjungos išteklių, taikomų ir čia ({where})",
+    "{count} iš Europos Sąjungos, taikomas ir čia ({where})",
+    "{count} iš Europos Sąjungos, taikomi ir čia ({where})",
+    "{count} iš Europos Sąjungos, taikomų ir čia ({where})",
   ],
   euAppliesLead: "Europos Sąjungos priemonės, kurios apima ir šią šalį. Kiekviena dokumentuojama vieną kartą Europos puslapyje.",
   euCountriesTitle: "Sužinokite, kas taikoma Jūsų šalyje",
@@ -8907,8 +8901,8 @@ const LT = {
   available: ["Kataloge: {count} · {where}", "Kataloge: {count} · {where}", "Kataloge: {count} · {where}"],
   includesEuropean: "Įtraukti ir visos ES ištekliai, kurie taikomi šioje teritorijoje ({where}).",
   browseHint: "Ieškokite pagal temą arba naudokite filtrus rezultatams susiaurinti.",
-  resultsFor: "Rezultatų pagal „{q}“: {count}",
-  filteredResults: "Rezultatų pagal pasirinktus filtrus: {count}",
+  resultsFor: "{count} pagal „{q}“",
+  filteredResults: "{count} pagal pasirinktus filtrus",
   loading: "Įkeliami ištekliai…",
   resetSearch: "Išvalyti paiešką ir filtrus",
   clearQuery: "Išvalyti paiešką",
@@ -8987,10 +8981,10 @@ const SL = {
   regionalRecordsLead: "Izberite območje in si oglejte njegove vire. Viri za celotno državo in Evropo so navedeni zgoraj.",
   wholeCountryLead: "Programi in viri, dokumentirani na državni ravni. V posameznem zapisu preverite, kje so na voljo.",
   alsoApplies: [
-    "{count} vir za širše območje, ki velja tudi za območje {where}",
-    "{count} vira za širša območja, ki veljata tudi za območje {where}",
-    "{count} viri za širša območja, ki veljajo tudi za območje {where}",
-    "{count} virov za širša območja, ki veljajo tudi za območje {where}",
+    "{count} za širše območje, ki velja tudi za območje {where}",
+    "{count} za širša območja, ki veljata tudi za območje {where}",
+    "{count} za širša območja, ki veljajo tudi za območje {where}",
+    "{count} za širša območja, ki veljajo tudi za območje {where}",
   ],
   alsoAppliesNav: "Velja tudi tukaj",
   navNeeds: "Kaj potrebujete",
@@ -9055,10 +9049,10 @@ const SL = {
   euMetaDescription:
     "Strategija EU za generacijsko prenovo, podpora mladim kmetom v okviru skupne kmetijske politike (SKP) in strateški načrti SKP posameznih držav z dokumentiranimi podporami v vsaki državi.",
   euAppliesIn: [
-    "{count} vir Evropske unije, ki velja za območje {where}",
-    "{count} vira Evropske unije, ki veljata za območje {where}",
-    "{count} viri Evropske unije, ki veljajo za območje {where}",
-    "{count} virov Evropske unije, ki veljajo za območje {where}",
+    "{count} Evropske unije, ki velja za območje {where}",
+    "{count} Evropske unije, ki veljata za območje {where}",
+    "{count} Evropske unije, ki veljajo za območje {where}",
+    "{count} Evropske unije, ki veljajo za območje {where}",
   ],
   euAppliesLead: "Ukrepi Evropske unije, ki zajemajo tudi to državo. Vsak je dokumentiran samo enkrat, na strani za Evropo.",
   euCountriesTitle: "Poiščite vire, ki veljajo v vaši državi",
@@ -9376,8 +9370,8 @@ const SL = {
   ],
   includesEuropean: "Vključuje vire za celotno EU, ki veljajo tudi za območje {where}.",
   browseHint: "Iščite po temi ali omejite rezultate s filtri.",
-  resultsFor: "Število rezultatov za »{q}«: {count}",
-  filteredResults: "Število rezultatov z izbranimi filtri: {count}",
+  resultsFor: "{count} za »{q}«",
+  filteredResults: "{count} z izbranimi filtri",
   loading: "Nalaganje virov …",
   resetSearch: "Počisti iskanje in filtre",
   clearQuery: "Počisti iskanje",
@@ -9456,7 +9450,7 @@ const BG = {
   regionalRecordsLead:
     "Отворете дадена територия, за да видите нейните ресурси. Ресурсите за цялата страна и за Европа са посочени по-горе.",
   wholeCountryLead: "Програми и ресурси, документирани на национално равнище. Проверете в описанието на всеки ресурс къде се предлага.",
-  alsoApplies: ["{count} ресурс с по-широк обхват, приложим и за {where}", "{count} ресурса с по-широк обхват, приложими и за {where}"],
+  alsoApplies: ["{count} с по-широк обхват, приложим и за {where}", "{count} с по-широк обхват, приложими и за {where}"],
   alsoAppliesNav: "Отнасят се и за тази територия",
   navNeeds: "С какво имате нужда от помощ",
   navOwn: "Ресурси за тази територия",
@@ -9499,7 +9493,7 @@ const BG = {
   euMetaTitle: "Приемственост между поколенията в ЕС: земеделски стопанства и млади земеделски стопани",
   euMetaDescription:
     "Стратегията на ЕС за приемственост между поколенията, подпомагането на млади земеделски стопани по ОСП и стратегическият план по ОСП на всяка държава, с документираната от нея помощ.",
-  euAppliesIn: ["{count} ресурс на Европейския съюз, приложим за {where}", "{count} ресурса на Европейския съюз, приложими за {where}"],
+  euAppliesIn: ["{count} на Европейския съюз, приложим за {where}", "{count} на Европейския съюз, приложими за {where}"],
   euAppliesLead: "Инструменти на Европейския съюз, които обхващат и тази държава. Всеки е документиран само веднъж, на страницата за ЕС.",
   euCountriesTitle: "Намерете ресурсите, приложими във Вашата държава",
   euCountriesLead: "Изберете държава, за да видите документираните за нея ресурси.",
