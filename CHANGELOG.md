@@ -10,6 +10,19 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.21.0 — 2026-12-23
+
+- Link the Bulgarian young farmer support to the European measure.
+- Add Bulgaria with 7 records.
+- State the census exemption for identified animals and quote the whole Swedish age limit.
+- Add the site in Bulgarian.
+- Link the Slovenian and Lithuanian records to the European measures.
+- Add Lithuania with 8 records.
+- Add Slovenia with 13 records.
+- Add the site in Lithuanian and Slovenian.
+- Link the Slovak young farmer payment to the European measure.
+- Add Slovakia with 13 records.
+
 ## 2.20.0 — 2026-12-23
 
 - Add the young farmer measures of Luxembourg and Malta.
