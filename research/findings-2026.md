@@ -231,7 +231,7 @@ What happened during the year:
 
 What this file does not cover:
 
-- El directorio aún no cubre la fiscalidad de la transmisión de explotaciones.
+- El directorio recoge algunas medidas fiscales, pero no cubre toda la fiscalidad de la transmisión de explotaciones.
 
 ### France — country
 
