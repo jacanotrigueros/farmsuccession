@@ -97,7 +97,10 @@ const dataset = JSON.stringify({
             <dd class="mt-1">
               <code>status</code> is about the resource: whether it operates. <code>calls[].state</code> is about one application period of
               it: whether that period was open, upcoming or closed, judged against the day its source was read and never against today. A
-              resource can be operating while its only documented call is closed, and an unknown status means the sources do not say.
+              resource can be operating while its only documented call is closed, and an unknown status means the sources do not say. A call
+              says nothing about who may apply through it: a call can be addressed to organisations that serve farmers, such as advisory
+              bodies or training providers, rather than to farmers themselves. Who the resource is aimed at is in <code>whoCanUseIt</code>,
+              as the source states it, so read the two together.
             </dd>
           </div>
           <div>

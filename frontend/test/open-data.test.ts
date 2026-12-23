@@ -241,7 +241,7 @@ test("the open data is linked from the pages and its page says what the statuses
   assert.match(pageOf(exported[0]!.url), /href="\/data\/"/u, "a record page does not link to /data/");
 
   const text = withoutScripts(readFileSync(path.join(DIST, "data", "index.html"), "utf8")).replaceAll(/<[^>]*>/gu, " ");
-  for (const field of ["calls[].state", "consultedOn", "checkedOn", "published", "lastEvidenceDate"]) {
+  for (const field of ["calls[].state", "consultedOn", "checkedOn", "published", "lastEvidenceDate", "whoCanUseIt"]) {
     assert.ok(text.includes(field), `the data page does not explain ${field}`);
   }
 
