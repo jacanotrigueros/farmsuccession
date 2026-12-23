@@ -4,7 +4,7 @@
   "edition": "2026",
   "country": "IE",
   "officialName": "Ireland",
-  "published": "2026-12-15",
+  "published": "2026-12-23",
   "metaTitle": "Taking over a farm in Ireland",
   "metaDescription": "Resources on farm succession, access to land, support for young farmers, training and advice in Ireland.",
   "summary": "Resources on starting in farming, taking over or handing on a farm and finding land in Ireland. European Union resources are shown separately.",
@@ -83,6 +83,13 @@
         "model": "claude-sonnet-5-5",
         "promptVersion": "1.14.0",
         "processedAt": "2026-12-15"
+      },
+      {
+        "id": "claude-ie-2026-12-23",
+        "tool": "CLAUDE",
+        "model": "claude-opus-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-23"
       }
     ]
   },
@@ -1191,6 +1198,41 @@
           "verification": {
             "checkedOn": "2026-12-15",
             "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-commission-generational-renewal-report",
+      "generatorId": "claude-ie-2026-12-23",
+      "name": "Report of the Commission on Generational Renewal in Farming",
+      "metaTitle": "Ireland: Generational Renewal Commission report",
+      "metaDescription": "What the Irish Commission on Generational Renewal in Farming recommended in 2025 on succession, land, pensions, tax and training.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Department of Agriculture, Food and the Marine",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "The report, published on 16 September 2025, makes 31 recommendations on support payments, pensions, tax, finance, land, collaborative arrangements, advice and training. They are recommendations for the Department to consider, not schemes a farmer can apply to.",
+      "howToAccess": "The Department's page links to the full report.",
+      "accessUrl": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/press-releases/minister-heydon-publishes-the-report-of-the-commission-on-generational-renewal-in-farming/",
+      "languages": ["en"],
+      "targetProfiles": ["TRANSFEROR", "SUCCESSOR", "NEW_ENTRANT"],
+      "sources": [
+        {
+          "url": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/press-releases/minister-heydon-publishes-the-report-of-the-commission-on-generational-renewal-in-farming/",
+          "title": "Minister Heydon publishes the report of the Commission on Generational Renewal in Farming",
+          "consultedOn": "2026-12-23",
+          "quotes": [
+            "made 31 recommendations across a wide range of areas",
+            "An implementation group within my department will now carefully consider these recommendations",
+            "Published on: 16 September 2025"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-23",
+            "method": "BROWSER"
           }
         }
       ]
