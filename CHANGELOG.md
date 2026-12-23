@@ -10,6 +10,15 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.19.0 — 2026-12-23
+
+- Keep hidden search words out of result excerpts.
+- Write the site in Estonian, Finnish, Danish, Latvian, Swedish, Czech and Slovak.
+- Name a call before its answer and link the open data from every page.
+- Add Luxembourg with eight records and two ASTA service areas.
+- Add Malta with four records and two island areas.
+- Add Cyprus with eleven records in six district office areas.
+
 ## 2.18.0 — 2026-12-22
 
 - Refresh the freshness paragraph of the source ledger.

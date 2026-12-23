@@ -232,3 +232,19 @@ test("the JSON files are not in the sitemap and the data page is not offered to 
   const html = readFileSync(path.join(DIST, "data", "index.html"), "utf8");
   assert.ok(!html.includes("data-pagefind-body"), "/data/ is offered to the site's own search, which lists records, not pages");
 });
+
+test("the open data is linked from the pages and its page says what the statuses and dates mean", () => {
+  for (const page of ["index.html", "es/index.html", "about/index.html"]) {
+    const html = readFileSync(path.join(DIST, page), "utf8");
+    assert.match(html, /<a [^>]*href="\/data\/"[^>]*lang="en"/u, `${page} does not link to /data/, in English as the page is`);
+  }
+  assert.match(pageOf(exported[0]!.url), /href="\/data\/"/u, "a record page does not link to /data/");
+
+  const text = withoutScripts(readFileSync(path.join(DIST, "data", "index.html"), "utf8")).replaceAll(/<[^>]*>/gu, " ");
+  for (const field of ["calls[].state", "consultedOn", "checkedOn", "published", "lastEvidenceDate"]) {
+    assert.ok(text.includes(field), `the data page does not explain ${field}`);
+  }
+
+  const llms = readFileSync(path.join(DIST, "llms.txt"), "utf8");
+  assert.ok(llms.includes(`${SITE}/data/manifest.json`), "llms.txt does not point to the list of files");
+});
