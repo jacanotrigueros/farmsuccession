@@ -95,7 +95,57 @@ const SPANISH: ExitWords = {
   external: "sitio externo",
 };
 
-const WORDS: Partial<Record<string, ExitWords>> = { es: SPANISH };
+const GERMAN: ExitWords = {
+  title: "Den Betrieb verkaufen oder seine Fortführung planen",
+  navLabel: "Verkaufen oder fortführen",
+  lead: "Was die amtlichen Texte zu den beiden häufigsten Wegen sagen, einen Betrieb abzugeben, nebeneinandergestellt und mit dem Zitat, das jede Aussage belegt.",
+  notAdvice:
+    "Dies ist eine Lesart öffentlicher Quellen, keine Beratung: Sie empfiehlt keinen Weg, berechnet keine Steuern und sagt nichts darüber, was für Ihren Betrieb passt. Ein Verkauf kann auch das Mittel einer geplanten Übergabe sein; hier sind die Wege nur getrennt, damit sich die Texte lesen lassen.",
+  rowsNav: "Fragen des Vergleichs",
+  draftNotice:
+    "Interner Entwurf: Niemand hat diesen Vergleich bisher geprüft, und er wird nicht veröffentlicht. Er ist nur im Entwicklungsserver sichtbar.",
+  columns: {
+    SELL: { title: "Den Betrieb verkaufen", summary: "Verkauf des Betriebs an Dritte, ohne ein eigenes Ziel der Fortführung." },
+    CONTINUITY: {
+      title: "Die Fortführung planen",
+      summary:
+        "Geplante Übergabe des Betriebs oder seiner Tätigkeit an eine Nachfolgerin oder einen Nachfolger auf den Wegen, die das Recht vorsieht.",
+    },
+  },
+  rows: {
+    TRANSFER_OBJECT: "Was übertragen wird",
+    RECIPIENT: "Wer es erhalten kann",
+    TIMING: "Fristen und Zeitpunkt",
+    FORMALITIES: "Formalitäten",
+    PUBLIC_SUPPORT: "An den Weg geknüpfte öffentliche Förderung",
+    TAX_ORIENTATION: "Steuern, die die Texte nennen",
+    RISKS: "Wovor die Texte selbst warnen",
+  },
+  kinds: { ADVANTAGE: "Belegter Vorteil", LIMITATION: "Belegte Einschränkung", DISTINCTION: "Unterscheidung" },
+  states: {
+    GAP: "Keine amtlich überprüfte Information",
+    NOT_OPENED: "Quelle noch nicht geöffnet: nichts überprüft",
+    STALE: "Wartet auf eine neue Lektüre der Quelle",
+  },
+  appliesTo: "Gilt für",
+  regime: "Regelung",
+  condition: "Bedingung",
+  evidence: "Was die Quelle sagt",
+  openAt: "Öffnen bei",
+  consultedOn: "Abgerufen am",
+  updatedOn: "Letzte Aktualisierung des Textes",
+  limitsTitle: "Was dieser Vergleich nicht abdeckt",
+  limitsLead: "Eine nationale Zusammenfassung ist nur ehrlich, wenn sie sagt, wo sie nicht mehr gilt.",
+  sourcesTitle: "Quellen dieses Vergleichs",
+  sourcesLead: "Jede Aussage verweist auf eine dieser amtlichen Seiten, mit den genauen Worten, die sie belegen.",
+  basedOn: "Auf Grundlage von Daten von",
+  informational: "Konsolidierter Text, der nur der Information dient und nicht die amtliche Veröffentlichung ist.",
+  notOfficial:
+    "Dieser Vergleich ist eine eigene Zusammenfassung öffentlicher Texte: Er ist nicht amtlich, und die genannten Stellen wirken an ihm nicht mit und fördern oder unterstützen ihn nicht. Wörtliche Zitate sind von unserer Zusammenfassung unterschieden.",
+  external: "externe Seite",
+};
+
+const WORDS: Partial<Record<string, ExitWords>> = { es: SPANISH, de: GERMAN };
 
 /** The words of a language, or an error naming what is missing: never another language's words by default. */
 export function exitWords(language: string): ExitWords {

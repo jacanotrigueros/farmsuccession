@@ -7,7 +7,7 @@ import { decodeHTML } from "entities";
 
 import { loadComparisons } from "../../src/comparisons.ts";
 import { readCurrentEdition } from "../../src/current-edition.ts";
-import { exitWords, publishersOf, ROUTES, shownRows } from "../src/lib/exit-comparison.ts";
+import { exitWords, hostOf, publishersOf, ROUTES, shownRows } from "../src/lib/exit-comparison.ts";
 
 /**
  * What a reader of the comparison is promised, kept as assertions: nothing unreviewed reaches a build, every
@@ -102,13 +102,28 @@ for (const { data } of comparisons) {
     }
     assert.ok(words.basedOn.length > 0 && words.notOfficial.length > 0, "the credit and the not-official sentence are written");
     if (data.sources.some(({ kind }) => kind === "CONSOLIDATED_LEGISLATION")) {
-      assert.match(words.informational, /informativo/u, "a consolidated text must be marked as informational");
+      assert.match(
+        words.informational,
+        INFORMATIONAL[data.language] ?? /$^/u,
+        `${data.language}: a consolidated text must be marked as informational, in words the test knows for that language`,
+      );
     }
-    for (const { id, updatedOn } of data.sources.filter(({ kind }) => kind === "CONSOLIDATED_LEGISLATION")) {
+    for (const { id, url, updatedOn } of data.sources.filter(({ kind }) => kind === "CONSOLIDATED_LEGISLATION")) {
+      if (NO_DATE_ON_PAGE.has(hostOf(url))) continue;
       assert.ok(updatedOn, `${id}: a consolidated law keeps the date its text was last updated, which its terms of reuse require`);
     }
   });
 }
+
+/** How each language's words say that a consolidated text is informational and not the official publication. */
+const INFORMATIONAL: Record<string, RegExp> = { es: /informativo/u, de: /nur der Information/u };
+
+/**
+ * Hosts whose single-norm pages show no date of last update and whose notice asks for none (the federal
+ * legislation portal dates a whole law by its latest amending act, not each section), so a source there
+ * has no `updatedOn` to keep. A host whose terms ask for the date is never listed here.
+ */
+const NO_DATE_ON_PAGE = new Set(["gesetze-im-internet.de"]);
 
 test("a language with no words for the section is refused, never shown in another", () => {
   assert.throws(() => exitWords("xx"), /has no words in "xx"/u);
