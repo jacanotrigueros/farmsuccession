@@ -10,7 +10,7 @@ import { reportEndpoint } from "../reporting.config.mjs";
 import { goatCounterEndpoint } from "../goatcounter.config.mjs";
 import { recordSlug, regionSlug, searchPath, SEARCH_SLUGS } from "../public/search-scope.js";
 import { publicCountryCodes, publicJurisdictions } from "./public-corpus.ts";
-import { countryNameIn } from "../src/lib/language.ts";
+import { countryNameIn, LANGUAGES } from "../src/lib/language.ts";
 import { words } from "../src/lib/words.ts";
 import { siteLanguages } from "./site-languages.ts";
 
@@ -1250,4 +1250,14 @@ test("a territory list sizes each row to its own cards", () => {
     .filter(({ html }) => /<ul\b[^>]*class="[^"]*\bterritory-list\b[^"]*\bauto-rows-fr\b/u.test(html))
     .map(({ file }) => file);
   assert.deepEqual(offenders, [], "pages whose territory list gives every row the tallest card's height");
+});
+
+test("the search example is short enough to be read in the narrowest search box", () => {
+  for (const language of LANGUAGES) {
+    const example = words(language).searchExamples;
+    assert.ok(
+      example.length <= 16,
+      `${language}: "${example}" is cut off on the results page at 320 px, where the box holds about 16 characters`,
+    );
+  }
 });
