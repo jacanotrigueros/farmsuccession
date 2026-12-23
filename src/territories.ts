@@ -113,3 +113,9 @@ function jurisdictionErrors(iso: string, entry: Jurisdiction): string[] {
   }
   return errors;
 }
+
+/** The language a territory's files are written in: its own where the catalogue gives one, otherwise its jurisdiction's. */
+export function languageOfTerritory(entry: Jurisdiction, slug?: string): string {
+  const own = [...entry.regions, ...entry.hubs].find((territory) => territory.slug === slug)?.lang;
+  return own ?? entry.lang;
+}

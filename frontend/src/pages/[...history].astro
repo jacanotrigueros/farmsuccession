@@ -11,22 +11,18 @@
  */
 import OnThisPage from "../components/OnThisPage.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { countryTerritories, euTerritory, href, languageOf, type Territory } from "../lib/corpus.ts";
+import { href, utilityPages } from "../lib/corpus.ts";
 import { words } from "../lib/words.ts";
 import { snippet } from "../lib/snippet.ts";
 
 export function getStaticPaths() {
-  const europe = euTerritory();
-  const everywhere: Territory[] = [...(europe ? [europe] : []), ...countryTerritories()];
-  return everywhere.map((territory) => {
-    const language = languageOf(territory);
-    const where = territory.layer.level === "EU" ? "" : `${territory.layer.country.toLowerCase()}/`;
-    return { params: { history: `${where}${words(language).historySlug}` }, props: { territory } };
-  });
+  return utilityPages().map(({ territory, language, where }) => ({
+    params: { history: `${where}${words(language).historySlug}` },
+    props: { territory, language },
+  }));
 }
 
-const { territory } = Astro.props;
-const language = languageOf(territory);
+const { territory, language } = Astro.props;
 const text = words(language);
 const home = href(territory.layer);
 const about = `${home === "/" ? "/" : home}${text.aboutSlug}/`;

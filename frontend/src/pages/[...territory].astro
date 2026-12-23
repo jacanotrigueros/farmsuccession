@@ -44,6 +44,7 @@ import {
   territories,
   type Territory,
   view,
+  nameOn,
 } from "../lib/corpus.ts";
 import { GOALS, isFirstEstablishmentAid } from "../lib/goals.ts";
 import { guideFor, pageHref } from "../lib/guides/index.ts";
@@ -158,7 +159,7 @@ const inheritedGroups = [...layers]
   .toReversed()
   .filter((layer) => layer !== territory)
   .map((layer) => ({
-    name: layer.layer.level === "EU" ? text.euName : layer.data.officialName,
+    name: layer.layer.level === "EU" ? text.euName : nameOn(layer, language),
     items: resources.filter(({ from }) => from === layer).map(({ resource }) => ({ resource, recordedIn: layer })),
   }))
   .filter(({ items }) => items.length > 0);
@@ -376,7 +377,7 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
             .map((above) =>
               above.layer.level === "EU"
                 ? { label: text.allCountries, href: "/" }
-                : { label: above.data.officialName, href: pageOf(above.layer) },
+                : { label: nameOn(above, language), href: pageOf(above.layer) },
             )
     }
     crumbsLabel={text.whereYouAre}

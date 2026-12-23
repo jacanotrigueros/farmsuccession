@@ -11,7 +11,7 @@ import { unsupportedFileFigures, unsupportedResourceFigures } from "./figures.ts
 import { ancestorLayers, layerKey, snapshotLayer } from "./layers.ts";
 import { internalReferencesInText, schemaCodesInText } from "./reader-text.ts";
 import { questionsOf } from "./reader-questions.ts";
-import { jurisdiction } from "./territories.ts";
+import { jurisdiction, languageOfTerritory } from "./territories.ts";
 import { textProblems } from "./text-hygiene.ts";
 import type { EditionSnapshot, Metric, Resource, Source } from "./types/edition.ts";
 import type { Territories } from "./types/territories.ts";
@@ -188,8 +188,9 @@ function checkIdentity(file: string, data: EditionSnapshot, territories: Territo
   if (data.officialName !== expectedName) {
     found.error(`officialName "${data.officialName}" must be "${expectedName}" as in data/territories.json`);
   }
-  if (data.metadata.language !== entry.lang) {
-    found.error(`metadata.language "${data.metadata.language}" must be "${entry.lang}" for this territory`);
+  const language = languageOfTerritory(entry, region ?? hubSlug);
+  if (data.metadata.language !== language) {
+    found.error(`metadata.language "${data.metadata.language}" must be "${language}" for this territory`);
   }
 }
 

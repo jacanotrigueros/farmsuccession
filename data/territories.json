@@ -4997,6 +4997,71 @@
           "parentHub": "slovensko"
         }
       ]
+    },
+    "BE": {
+      "name": "Belgium",
+      "lang": "en",
+      "hubLabel": "Regions",
+      "leafLevel": "NUTS 1 region",
+      "leafLabel": "Region",
+      "sources": [
+        {
+          "url": "https://www.belgium.be/sites/default/files/Brochure_2022_Anglais_web.pdf#page=4",
+          "authority": "Belgian Federal Government",
+          "purpose": "Identifies the Flemish Region, the Walloon Region and the Brussels-Capital Region, and explains that agriculture is among the responsibilities of the Regions."
+        }
+      ],
+      "rationale": "Agriculture is a competence of Belgium’s three regions, so each region is a territory written in its own language: Flanders in Dutch, Wallonia and Brussels in French. Wallonia and Brussels share a hub for resources that serve both.",
+      "hubs": [
+        {
+          "slug": "flanders",
+          "name": "Vlaanderen",
+          "members": ["flanders"]
+        },
+        {
+          "slug": "wallonia-brussels",
+          "lang": "fr",
+          "name": "Wallonie et Bruxelles",
+          "membersTitle": "Régions",
+          "members": ["wallonia", "brussels"]
+        }
+      ],
+      "regions": [
+        {
+          "slug": "flanders",
+          "lang": "nl",
+          "name": "Vlaanderen",
+          "inPhrase": "in Vlaanderen",
+          "parentHub": "flanders",
+          "searchNames": {
+            "en": "Flanders",
+            "fr": "Flandre"
+          }
+        },
+        {
+          "slug": "wallonia",
+          "lang": "fr",
+          "name": "Wallonie",
+          "inPhrase": "en Wallonie",
+          "parentHub": "wallonia-brussels",
+          "searchNames": {
+            "en": "Wallonia",
+            "nl": "Wallonië"
+          }
+        },
+        {
+          "slug": "brussels",
+          "lang": "fr",
+          "name": "Bruxelles",
+          "inPhrase": "à Bruxelles",
+          "parentHub": "wallonia-brussels",
+          "kind": "city-state",
+          "searchNames": {
+            "en": "Brussels",
+            "nl": "Brussel"
+          }
+        }
+      ]
     }
   }
 }

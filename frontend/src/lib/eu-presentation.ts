@@ -894,11 +894,32 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
 };
 
 /**
+ * The same, for a national record whose country writes its regions in other languages than the national
+ * page: Belgium's one federal record is written in English and listed on pages in Dutch and French.
+ */
+export const NATIONAL_PRESENTATION: Readonly<Record<string, Presentation>> = {
+  "be-agricultural-holding-inheritance": {
+    translates:
+      "The published Civil Code provisions establish a special inheritance arrangement for agricultural holdings, including a takeover right for direct descendants at an assessed value. This right is subject to the applicable rights of surviving spouses and surviving legal cohabitants.",
+    fr: {
+      name: "Code civil belge – succession des exploitations agricoles",
+      offers:
+        "Le Code civil prévoit un régime successoral particulier pour les exploitations agricoles, comprenant un droit de reprise sur estimation pour les héritiers en ligne descendante directe, sous réserve des droits du conjoint survivant et du cohabitant légal survivant.",
+    },
+    nl: {
+      name: "Belgisch Burgerlijk Wetboek – erfregeling landbouwbedrijven",
+      offers:
+        "Het Burgerlijk Wetboek bevat een bijzondere erfregeling voor landbouwbedrijven, met een recht van overname tegen geschatte waarde voor erfgenamen in rechte neerdalende lijn, onder voorbehoud van de rechten van de langstlevende echtgenoot en wettelijk samenwonende.",
+    },
+  },
+};
+
+/**
  * The card of a European record in a page's language, or nothing when the page is in English or the
  * translation no longer matches the record's English (the build test says which).
  */
 export const euCardIn = (id: string, whatItOffers: string, language: string): Card | undefined => {
-  const entry = EU_PRESENTATION[id];
+  const entry = EU_PRESENTATION[id] ?? NATIONAL_PRESENTATION[id];
   if (entry === undefined || entry.translates !== whatItOffers || language === "en") return undefined;
   return entry[language as Exclude<Language, "en">];
 };
