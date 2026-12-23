@@ -517,7 +517,7 @@ const guides = guidesFor(resource.id);
             <KindTag kind={resource.kind} language={language} />
           </span>
           <span>
-            <StatusTag status={resource.status} language={language} quiet={(resource.calls?.length ?? 0) > 0} />
+            <StatusTag resource={resource} language={language} quiet={(resource.calls?.length ?? 0) > 0} />
           </span>
         </p>
         <h1 class="page-title mt-4 text-3xl sm:text-4xl" data-pagefind-meta="title">

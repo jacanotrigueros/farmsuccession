@@ -12,6 +12,10 @@
  * fecha de consulta: Cerrada", and the date under it — and the caveat above the list says it once for
  * all of them.
  *
+ * A state the dates already answer is not printed. "State when consulted: Open" stayed on the page after the
+ * closing date beside it had passed, under a headline saying the period had ended: two answers to one question.
+ * The dates and the day they were read say what the source said; the headline answers from them.
+ *
  * One card per period, with the two dates named rather than run together in a sentence: a reader
  * checking whether they have missed a deadline is looking for one date, and "Cierre" above it finds it
  * faster than reading a line to the end.
@@ -24,6 +28,10 @@ import { words } from "../lib/words.ts";
 type Props = { calls: readonly Call[]; sources: readonly Source[]; language: string; locale?: string };
 const { calls, sources, language, locale = language } = Astro.props;
 const text = words(language);
+
+/** The headline answers these from their dates (public/apply.js), so the state that was read adds nothing. */
+const datesAnswer = ({ state, opens, closes }: Call) =>
+  (state === "OPEN" && closes !== undefined) || (state === "UPCOMING" && (opens ?? closes) !== undefined);
 
 const consulted = new Map(sources.map((source) => [source.url, source.consultedOn]));
 ---
@@ -39,10 +47,12 @@ const consulted = new Map(sources.map((source) => [source.url, source.consultedO
         return (
           <li class="card p-5">
             <h3 class="font-bold">{call.name}</h3>
-            <p class="mt-2">
-              {text.asConsulted}
-              {text.labelSeparator} <strong>{callStateLabel(call.state, language)}</strong>
-            </p>
+            {!datesAnswer(call) && (
+              <p class="mt-2">
+                {text.asConsulted}
+                {text.labelSeparator} <strong>{callStateLabel(call.state, language)}</strong>
+              </p>
+            )}
             {read && (
               <p class="meta">
                 {text.recordedOn} <time datetime={read}>{dateIn(read, locale)}</time>
