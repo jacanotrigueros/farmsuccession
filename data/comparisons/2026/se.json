@@ -1,0 +1,926 @@
+{
+  "schemaId": "exit-comparison",
+  "schemaVersion": "1.0.0",
+  "edition": "2026",
+  "country": "SE",
+  "language": "sv",
+  "reviewState": "DRAFT",
+  "limits": [
+    {
+      "id": "L1",
+      "text": "Skattereglerna för privatbostadsdelen av en lantbruksenhet behandlas inte här. Mangårdsbyggnaden med tomt kan ha en annan skattemässig klassificering än jordbruksmarken.",
+      "evidence": [
+        {
+          "source": "klass",
+          "locator": "När du äger en lantbruksenhet",
+          "url": "https://www.skatteverket.se/privat/fastigheterochbostad/inkomsterfranbostad/skillnadenmellanprivatbostadsfastighetochnaringsfastighet.4.6e1dd38d196873bc1e16249.html",
+          "quote": "Det är bara småhuset (mangårdsbyggnaden) med tillhörande tomtmark som kan vara privatbostadsfastighet."
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "text": "Jämförelsen av förvärvstillstånd gäller reglerna under 2026, inte den nya lydelsen av jordförvärvslagen som börjar gälla den 1 januari 2027.",
+      "evidence": [
+        {
+          "source": "jfl",
+          "locator": "4 §",
+          "url": "https://data.riksdagen.se/dokument/sfs-1979-230.html",
+          "quote": "kraft I:2027-01-01/"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "text": "Jämförelsen tar inte upp villkoren för att överföra ett företag som bedriver renskötsel; startstödet har särskilda villkor för sådana företag.",
+      "evidence": [
+        {
+          "source": "start",
+          "locator": "Villkor för stödet",
+          "url": "https://jordbruksverket.se/stod/jordbruk-tradgard-och-rennaring/nystartade-foretag-och-unga-jordbrukare/startstod",
+          "quote": "Fler villkor för rennäringsföretag"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "jb",
+      "title": "Jordabalk (1970:994) (ändrad t.o.m. SFS 2026:1498)",
+      "publisher": "Sveriges riksdag",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/jordabalk-1970994_sfs-1970-994/",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "ab",
+      "title": "Ärvdabalk (1958:637) (ändrad t.o.m. SFS 2026:251)",
+      "publisher": "Sveriges riksdag",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arvdabalk-1958637_sfs-1958-637/",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "jfl",
+      "title": "Jordförvärvslag (1979:230) (ändrad t.o.m. SFS 2026:596)",
+      "publisher": "Sveriges riksdag",
+      "url": "https://data.riksdagen.se/dokument/sfs-1979-230.html",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "fbl",
+      "title": "Fastighetsbildningslag (1970:988) (ändrad t.o.m. SFS 2020:921)",
+      "publisher": "Sveriges riksdag",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/fastighetsbildningslag-1970988_sfs-1970-988/",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "kop",
+      "title": "Köplag (1990:931) (ändrad t.o.m. SFS 2022:981)",
+      "publisher": "Sveriges riksdag",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/koplag-1990931_sfs-1990-931/",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "hembud",
+      "title": "Lag (1985:658) om arrendatorers rätt att förvärva arrendestället (ändrad t.o.m. SFS 2000:247)",
+      "publisher": "Sveriges riksdag",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1985658-om-arrendatorers-ratt-att-forvarva_sfs-1985-658/",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "samag",
+      "title": "Lag (1989:31) om förvaltning av vissa samägda jordbruksfastigheter (ändrad t.o.m. SFS 2008:162)",
+      "publisher": "Sveriges riksdag",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-198931om-forvaltning-av-vissa-samagda_sfs-1989-31/",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "gava",
+      "title": "Lag (1936:83) angående vissa utfästelser om gåva (ändrad t.o.m. SFS 2020:1029)",
+      "publisher": "Sveriges riksdag",
+      "url": "https://data.riksdagen.se/dokument/sfs-1936-83.html",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "aktie",
+      "title": "Aktiebolagslag (2005:551) (ändrad t.o.m. SFS 2026:2212)",
+      "publisher": "Sveriges riksdag",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/aktiebolagslag-2005551_sfs-2005-551/",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "stamp",
+      "title": "Lag (1984:404) om stämpelskatt vid inskrivningsmyndigheter (ändrad t.o.m. SFS 2025:391)",
+      "publisher": "Sveriges riksdag",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1984404-om-stampelskatt-vid_sfs-1984-404/",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "arvskatt",
+      "title": "Lag (1941:416) om arvsskatt och gåvoskatt (ändrad t.o.m. SFS 2004:496)",
+      "publisher": "Sveriges riksdag",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1941416-om-arvsskatt-och-gavoskatt_sfs-1941-416/",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "il",
+      "title": "Inkomstskattelag (1999:1229) (ändrad t.o.m. SFS 2026:2175)",
+      "publisher": "Sveriges riksdag",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "tillstand",
+      "title": "Förvärvstillstånd – tillstånd för förvärv av lantbruksfastighet",
+      "publisher": "Jordbruksverket",
+      "url": "https://jordbruksverket.se/utveckla-foretagande-pa-landsbygden/forvarvstillstand",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23",
+      "updatedOn": "2026-12-02"
+    },
+    {
+      "id": "sam",
+      "title": "Överlåta eller ta över mark, djur eller åtagande",
+      "publisher": "Jordbruksverket",
+      "url": "https://jordbruksverket.se/stod/jordbruk-tradgard-och-rennaring/sam-ansokan-och-allmant-om-jordbrukarstoden/overlata-eller-ta-over-mark-djur-eller-atagande",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23",
+      "updatedOn": "2026-01-23"
+    },
+    {
+      "id": "start",
+      "title": "Startstöd",
+      "publisher": "Jordbruksverket",
+      "url": "https://jordbruksverket.se/stod/jordbruk-tradgard-och-rennaring/nystartade-foretag-och-unga-jordbrukare/startstod",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23",
+      "updatedOn": "2025-11-27"
+    },
+    {
+      "id": "unga",
+      "title": "Stöd till unga jordbrukare 2026",
+      "publisher": "Jordbruksverket",
+      "url": "https://jordbruksverket.se/stod/jordbruk-tradgard-och-rennaring/nystartade-foretag-och-unga-jordbrukare/stod-till-unga-jordbrukare",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23",
+      "updatedOn": "2026-01-23"
+    },
+    {
+      "id": "forsaljning",
+      "title": "Försäljning av näringsfastighet",
+      "publisher": "Skatteverket",
+      "url": "https://www.skatteverket.se/foretag/drivaforetag/foretagsformer/enskildnaringsverksamhet/naringsfastigheter/forsaljningavnaringsfastigheter.4.569165a01749e7ae78911c.html",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "avsluta",
+      "title": "Avsluta enskild näringsverksamhet",
+      "publisher": "Skatteverket",
+      "url": "https://www.skatteverket.se/foretag/drivaforetag/avslutaforetag/avslutaenskildnaringsverksamhet.4.233f91f71260075abe8800023713.html",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "period",
+      "title": "Periodiseringsfond",
+      "publisher": "Skatteverket",
+      "url": "https://www.skatteverket.se/foretag/drivaforetag/foretagsformer/enskildnaringsverksamhet/periodiseringsfond.4.361dc8c15312eff6fd2b8f2.html",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "skog",
+      "title": "Skogsavdrag och skogskonto",
+      "publisher": "Skatteverket",
+      "url": "https://www.skatteverket.se/privat/folkbokforing/narenanhorigdor/fastighetenellerbostadsratten/skogsavdragochskogskonto.4.d5e04db14b6fef2c864a2e.html",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "bou",
+      "title": "Bouppteckning",
+      "publisher": "Skatteverket",
+      "url": "https://www.skatteverket.se/privat/folkbokforing/narenanhorigdor/bouppteckning",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "momsinfo",
+      "title": "Momssatser och undantag från moms",
+      "publisher": "Skatteverket",
+      "url": "https://www.skatteverket.se/foretag/moms/saljavarorochtjanster/momssatserochundantagfranmoms",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "klass",
+      "title": "Skillnaden mellan privatbostadsfastighet och näringsfastighet",
+      "publisher": "Skatteverket",
+      "url": "https://www.skatteverket.se/privat/fastigheterochbostad/inkomsterfranbostad/skillnadenmellanprivatbostadsfastighetochnaringsfastighet.4.6e1dd38d196873bc1e16249.html",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "arrendeavtal",
+      "title": "Avtal, tid och avgift vid jordbruksarrende",
+      "publisher": "Sveriges Domstolar",
+      "url": "https://www.domstol.se/amnen/hyra-bostadsratt-och-arrende/arrende/jordbruksarrende/avtal-tid-och-avgift-vid-jordbruksarrende/",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23",
+      "updatedOn": "2023-06-01"
+    },
+    {
+      "id": "arrendeover",
+      "title": "Överlåta",
+      "publisher": "Sveriges Domstolar",
+      "url": "https://www.domstol.se/amnen/hyra-bostadsratt-och-arrende/arrende/jordbruksarrende/overlata/",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23",
+      "updatedOn": "2023-06-16"
+    }
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "kind": "DISTINCTION",
+      "text": "Ett köp av lös egendom omfattas av köplagen; här avses exempelvis försäljning av lantbruksmaskiner och inte av själva marken.",
+      "appliesTo": "Säljare och köpare",
+      "regime": "Köplagen",
+      "condition": "Köp av lös egendom i ett förhållande där köplagen är tillämplig",
+      "evidence": [
+        {
+          "source": "kop",
+          "locator": "1 §",
+          "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/koplag-1990931_sfs-1990-931/",
+          "quote": "Denna lag gäller köp av lös egendom."
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "kind": "DISTINCTION",
+      "text": "Aktier i ett aktiebolag kan som huvudregel överlåtas fritt. Regeln gäller även ett ägarbyte som är en del av ett generationsskifte.",
+      "appliesTo": "Aktieägare och förvärvare",
+      "regime": "Aktiebolagslagen",
+      "condition": "Om inte annat följer av förbehåll i bolagsordningen eller av lag.",
+      "evidence": [
+        {
+          "source": "aktie",
+          "locator": "4 kap. 7 §",
+          "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/aktiebolagslag-2005551_sfs-2005-551/",
+          "quote": "Aktier kan överlåtas och förvärvas fritt"
+        },
+        {
+          "source": "aktie",
+          "locator": "4 kap. 7 §",
+          "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/aktiebolagslag-2005551_sfs-2005-551/",
+          "quote": "om inte annat följer av ett sådant förbehåll i bolagsordningen"
+        },
+        {
+          "source": "aktie",
+          "locator": "4 kap. 7 §",
+          "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/aktiebolagslag-2005551_sfs-2005-551/",
+          "quote": "eller annars av lag."
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "kind": "DISTINCTION",
+      "text": "Det finns en särskild lag om rätt för gårdsarrendatorer att förvärva arrendestället. Rätten är villkorad, inte ett automatiskt övertagande vid försäljning.",
+      "appliesTo": "Jordägare och gårdsarrendator",
+      "regime": "Lag om arrendatorers rätt att förvärva arrendestället",
+      "condition": "Jordbruksarrende som innefattar bostad; lagens övriga villkor måste vara uppfyllda.",
+      "evidence": [
+        {
+          "source": "hembud",
+          "locator": "1 §",
+          "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1985658-om-arrendatorers-ratt-att-forvarva_sfs-1985-658/",
+          "quote": "rätt att förvärva arrendestället, om avtalet gäller ett jordbruksarrende som omfattar bostad åt arrendatorn"
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "kind": "LIMITATION",
+      "text": "Förvärvstillstånd kan behövas vid köp eller gåva av en lantbruksfastighet, bland annat beroende på var fastigheten ligger. Länsstyrelsen i det län där fastigheten ligger tar emot ansökan.",
+      "appliesTo": "Förvärvare av lantbruksfastighet",
+      "regime": "Jordförvärvslagen och Jordbruksverkets vägledning",
+      "condition": "När förvärvet omfattas av tillståndsplikt",
+      "evidence": [
+        {
+          "source": "tillstand",
+          "locator": "Ansökan",
+          "url": "https://jordbruksverket.se/utveckla-foretagande-pa-landsbygden/forvarvstillstand",
+          "quote": "Du ansöker om förvärvstillstånd hos länsstyrelsen i det län där fastigheten ligger."
+        },
+        {
+          "source": "tillstand",
+          "locator": "Tillståndet behövs bara i vissa fall",
+          "url": "https://jordbruksverket.se/utveckla-foretagande-pa-landsbygden/forvarvstillstand",
+          "quote": "köpt eller fått en lantbruksfastighet"
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "kind": "LIMITATION",
+      "text": "Vid fastighetsbildning bedöms en jordbruksfastighets lämplighet bland annat utifrån om den verksamhet som kan bedrivas där ger ett godtagbart ekonomiskt resultat. Det är inte en regel enbart för försäljning.",
+      "appliesTo": "Ägare vid ändring av fastighetsindelningen",
+      "regime": "Fastighetsbildningslagen",
+      "condition": "Vid lämplighetsprövningen; särskilda undantag och övriga villkor i lagen behandlas inte här.",
+      "evidence": [
+        {
+          "source": "fbl",
+          "locator": "3 kap. 5 §",
+          "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/fastighetsbildningslag-1970988_sfs-1970-988/",
+          "quote": "det företag som skall bedrivas på fastigheten ger ett godtagbart ekonomiskt utbyte"
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "kind": "LIMITATION",
+      "text": "Ansökan om tillstånd till förvärv ska enligt huvudregeln göras inom tre månader från förvärvet.",
+      "appliesTo": "Tillståndspliktig köpare",
+      "regime": "Jordförvärvslagen, lydelsen under 2026",
+      "condition": "Med undantag för fall då frågan ska underställas tillståndsmyndigheten av lantmäterimyndigheten.",
+      "evidence": [
+        {
+          "source": "jfl",
+          "locator": "10 §",
+          "url": "https://data.riksdagen.se/dokument/sfs-1979-230.html",
+          "quote": "inom tre månader från det förvärvet skedde"
+        },
+        {
+          "source": "jfl",
+          "locator": "10 §",
+          "url": "https://data.riksdagen.se/dokument/sfs-1979-230.html",
+          "quote": "ska underställas tillståndsmyndigheten av lantmäterimyndigheten."
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "kind": "LIMITATION",
+      "text": "Vid köp av fast egendom krävs en köpehandling undertecknad av både säljare och köpare.",
+      "appliesTo": "Säljare och köpare av fastighet",
+      "regime": "Jordabalken",
+      "condition": "Köp av fast egendom",
+      "evidence": [
+        {
+          "source": "jb",
+          "locator": "4 kap. 1 §",
+          "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/jordabalk-1970994_sfs-1970-994/",
+          "quote": "köpehandling som underskrives av säljaren och köparen"
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "kind": "DISTINCTION",
+      "text": "Vid försäljning av en näringsfastighet som är en kapitaltillgång i en enskild näringsverksamhet beskattas en vinst i inkomstslaget kapital.",
+      "appliesTo": "Enskild näringsidkare som säljer fastighet",
+      "regime": "Inkomstbeskattning av näringsfastighet",
+      "condition": "Fastigheten är en kapitaltillgång, inte lager.",
+      "evidence": [
+        {
+          "source": "forsaljning",
+          "locator": "Beskattning av en fastighet som är kapitaltillgång",
+          "url": "https://www.skatteverket.se/foretag/drivaforetag/foretagsformer/enskildnaringsverksamhet/naringsfastigheter/forsaljningavnaringsfastigheter.4.569165a01749e7ae78911c.html",
+          "quote": "Om du säljer en fastighet som är en kapitaltillgång med vinst, beskattar du vinsten som kapitalinkomst."
+        }
+      ]
+    },
+    {
+      "id": "S9",
+      "kind": "LIMITATION",
+      "text": "Stämpelskatt tas enligt huvudregeln ut när fast egendom förvärvas genom köp.",
+      "appliesTo": "Parterna i ett fastighetsköp",
+      "regime": "Stämpelskattelagen",
+      "condition": "Förvärvet omfattas av skatteplikt och inte av ett undantag.",
+      "evidence": [
+        {
+          "source": "stamp",
+          "locator": "4 §",
+          "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1984404-om-stampelskatt-vid_sfs-1984-404/",
+          "quote": "Förvärv av fast egendom är skattepliktiga om de sker genom:"
+        },
+        {
+          "source": "stamp",
+          "locator": "4 § första punkten",
+          "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1984404-om-stampelskatt-vid_sfs-1984-404/",
+          "quote": "köp eller byte"
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "kind": "DISTINCTION",
+      "text": "En försäljning av endast en bil eller ett varulager i en momspliktig verksamhet behandlas inte som en momsfri överlåtelse av verksamheten.",
+      "appliesTo": "Säljare i momspliktig verksamhet",
+      "regime": "Mervärdesskatt",
+      "condition": "Endast enstaka tillgångar säljs, inte en verksamhet eller en del av en verksamhet.",
+      "evidence": [
+        {
+          "source": "momsinfo",
+          "locator": "Verksamhetsöverlåtelse",
+          "url": "https://www.skatteverket.se/foretag/moms/saljavarorochtjanster/momssatserochundantagfranmoms",
+          "quote": "Det är inte en momsfri verksamhetsöverlåtelse om du bara överlåter tillgångar som till exempel en bil eller ett varulager."
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "kind": "LIMITATION",
+      "text": "Vid ett skattepliktigt fastighetsförvärv ansvarar parterna solidariskt för stämpelskatten.",
+      "appliesTo": "Säljare och köpare",
+      "regime": "Stämpelskattelagen",
+      "condition": "När båda parterna är betalningsskyldiga.",
+      "evidence": [
+        {
+          "source": "stamp",
+          "locator": "27 §",
+          "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1984404-om-stampelskatt-vid_sfs-1984-404/",
+          "quote": "När flera svarar för skattens betalning är de solidariskt ansvariga."
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "kind": "LIMITATION",
+      "text": "Ett förvärv som omfattas av tillståndsplikt kan bli ogiltigt om förvärvstillstånd vägras.",
+      "appliesTo": "Tillståndspliktig förvärvare",
+      "regime": "Jordförvärvslagen",
+      "condition": "Undantaget är när lagfart redan har meddelats i strid med de bestämmelser som anges i paragrafen.",
+      "evidence": [
+        {
+          "source": "jfl",
+          "locator": "11 §",
+          "url": "https://data.riksdagen.se/dokument/sfs-1979-230.html",
+          "quote": "vägras förvärvstillstånd, är förvärvet ogiltigt."
+        },
+        {
+          "source": "jfl",
+          "locator": "11 §",
+          "url": "https://data.riksdagen.se/dokument/sfs-1979-230.html",
+          "quote": "lagfart meddelats i strid mot"
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "kind": "DISTINCTION",
+      "text": "En ägare av en näringsfastighet kan inte helt avsluta sin enskilda näringsverksamhet utan att fastigheten övergår till någon annan. Det kan ske även på annat sätt än genom försäljning.",
+      "appliesTo": "Enskild näringsidkare med jordbruks- eller skogsfastighet",
+      "regime": "Skatteverkets regler vid avslut av näringsverksamhet",
+      "condition": "Fastigheten är en näringsfastighet.",
+      "evidence": [
+        {
+          "source": "avsluta",
+          "locator": "Avsluta enskild näringsverksamhet",
+          "url": "https://www.skatteverket.se/foretag/drivaforetag/avslutaforetag/avslutaenskildnaringsverksamhet.4.233f91f71260075abe8800023713.html",
+          "quote": "kan endast avsluta verksamheten genom att överlåta fastigheten till någon annan."
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "kind": "DISTINCTION",
+      "text": "En utfäst gåva av vanliga lösören fullbordas när mottagaren får egendomen i sin besittning. Det gäller exempelvis lantbrukets lösa inventarier, inte överlåtelse av fastigheten.",
+      "appliesTo": "Givare och gåvotagare",
+      "regime": "Lag angående vissa utfästelser om gåva",
+      "condition": "Utfäst gåva av sådana lösören som omfattas av huvudregeln.",
+      "evidence": [
+        {
+          "source": "gava",
+          "locator": "2 §",
+          "url": "https://data.riksdagen.se/dokument/sfs-1936-83.html",
+          "quote": "fullbordas gåvan genom att det som utfästs kommer i gåvotagarens besittning."
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "kind": "LIMITATION",
+      "text": "Bröstarvingens laglott är hälften av den arvslott som följer av lag.",
+      "appliesTo": "Bröstarvinge och testator",
+      "regime": "Ärvdabalken",
+      "condition": "Vid bestämning av laglott, inte en särskild regel för jordbruk.",
+      "evidence": [
+        {
+          "source": "ab",
+          "locator": "7 kap. 1 §",
+          "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arvdabalk-1958637_sfs-1958-637/",
+          "quote": "Hälften av den arvslott, som enligt lag tillkommer bröstarvinge, utgör hans laglott."
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "kind": "LIMITATION",
+      "text": "Om en fastighet taxerad som lantbruksenhet ägs gemensamt av minst tre personer gäller särskilda förvaltningsregler, och ägarna ska utse en företrädare.",
+      "appliesTo": "Samägare till lantbruksenhet",
+      "regime": "Lag om förvaltning av vissa samägda jordbruksfastigheter",
+      "condition": "Gemensamt ägande utanför dödsbo.",
+      "evidence": [
+        {
+          "source": "samag",
+          "locator": "1 §",
+          "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-198931om-forvaltning-av-vissa-samagda_sfs-1989-31/",
+          "quote": "fast egendom som är taxerad som lantbruksenhet ägs av minst tre gemensamt"
+        },
+        {
+          "source": "samag",
+          "locator": "2 §",
+          "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-198931om-forvaltning-av-vissa-samagda_sfs-1989-31/",
+          "quote": "Delägarna i fastigheten ska utse en ställföreträdare."
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "kind": "LIMITATION",
+      "text": "Om ett jordbruksarrende inte har en arrendetid bestämd enligt lagens regler gäller avtalet i fem år.",
+      "appliesTo": "Jordägare och jordbruksarrendator",
+      "regime": "Jordabalken",
+      "condition": "Avtalstiden har inte bestämts på något av de sätt som lagen anger.",
+      "evidence": [
+        {
+          "source": "jb",
+          "locator": "9 kap. 2 §",
+          "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/jordabalk-1970994_sfs-1970-994/",
+          "quote": "gäller avtalet för fem år."
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "kind": "LIMITATION",
+      "text": "En begäran om anstånd med bouppteckningen ska göras inom tre månader från dödsfallet.",
+      "appliesTo": "Dödsbodelägare",
+      "regime": "Bouppteckning",
+      "condition": "Om anstånd behövs.",
+      "evidence": [
+        {
+          "source": "bou",
+          "locator": "Anstånd",
+          "url": "https://www.skatteverket.se/privat/folkbokforing/narenanhorigdor/bouppteckning",
+          "quote": "Behöver ni söka anstånd ska ni göra det inom tre månader efter dödsfallet."
+        }
+      ]
+    },
+    {
+      "id": "C6",
+      "kind": "DISTINCTION",
+      "text": "Startstödet riktar sig bland annat till personer som startar eller tar över ett jordbruksföretag. Sökanden måste vara högst 40 år.",
+      "appliesTo": "Den som söker startstöd",
+      "regime": "Startstöd inom EU:s jordbrukspolitik",
+      "condition": "Övriga stödvillkor måste också vara uppfyllda.",
+      "evidence": [
+        {
+          "source": "start",
+          "locator": "Vem kan få stöd?",
+          "url": "https://jordbruksverket.se/stod/jordbruk-tradgard-och-rennaring/nystartade-foretag-och-unga-jordbrukare/startstod",
+          "quote": "40 år eller yngre kan få stödet om du startar eller tar över ett jordbruks-, trädgårds- eller rennärings­företag."
+        }
+      ]
+    },
+    {
+      "id": "C7",
+      "kind": "DISTINCTION",
+      "text": "Den som söker stöd till unga jordbrukare måste ha startat ett jordbruksföretag för första gången.",
+      "appliesTo": "Unga jordbrukare som söker stöd",
+      "regime": "Stöd till unga jordbrukare",
+      "condition": "Ett av villkoren, inte en uppgift om att ansökan är öppen eller att stöd beviljas.",
+      "evidence": [
+        {
+          "source": "unga",
+          "locator": "Inledning",
+          "url": "https://jordbruksverket.se/stod/jordbruk-tradgard-och-rennaring/nystartade-foretag-och-unga-jordbrukare/stod-till-unga-jordbrukare",
+          "quote": "För att få stödet ska du ha startat ett jordbruks­företag för första gången."
+        }
+      ]
+    },
+    {
+      "id": "C8",
+      "kind": "LIMITATION",
+      "text": "Vid övertagande av en hel SAM-ansökan efter ansökningsperioden ska båda parter skriva under blanketten. Det gäller även vid försäljning.",
+      "appliesTo": "Överlåtare och övertagare",
+      "regime": "Jordbrukarstöd, SAM",
+      "condition": "Övertagande av hela ansökan efter ansökningsperioden.",
+      "evidence": [
+        {
+          "source": "sam",
+          "locator": "Om överlåtelsen gäller hela SAM‑ansökan",
+          "url": "https://jordbruksverket.se/stod/jordbruk-tradgard-och-rennaring/sam-ansokan-och-allmant-om-jordbrukarstoden/overlata-eller-ta-over-mark-djur-eller-atagande",
+          "quote": "Både överlåtare och övertagare ska skriva under blanketten."
+        }
+      ]
+    },
+    {
+      "id": "C9",
+      "kind": "DISTINCTION",
+      "text": "Den svenska lagen om arvs- och gåvoskatt upphörde att gälla vid utgången av 2004. Här avses nya överlåtelser, inte historiska skatteärenden.",
+      "appliesTo": "Arvingar och gåvotagare",
+      "regime": "Upphävande av lagen om arvsskatt och gåvoskatt",
+      "condition": "Andra skatter omfattas inte av upphävandet.",
+      "evidence": [
+        {
+          "source": "arvskatt",
+          "locator": "Övergångsbestämmelser 2004:1341",
+          "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1941416-om-arvsskatt-och-gavoskatt_sfs-1941-416/",
+          "quote": "lagen (1941:416) om arvsskatt och gåvoskatt skall upphöra att gälla vid utgången av år 2004."
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "kind": "DISTINCTION",
+      "text": "Vid förvärv av en tillgång genom arv, testamente, gåva, bodelning eller liknande gäller skattemässig kontinuitet vid kapitalvinstberäkningen.",
+      "appliesTo": "Förvärvare av tillgång",
+      "regime": "Inkomstskattelagen, kapitalvinst",
+      "condition": "Regeln avser den tidigare ägarens skattemässiga situation, inte att alla skatter bortfaller.",
+      "evidence": [
+        {
+          "source": "il",
+          "locator": "44 kap. 21 §",
+          "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/",
+          "quote": "Om en tillgång förvärvas genom arv, testamente, gåva, bodelning eller på liknande sätt, inträder förvärvaren i den tidigare ägarens skattemässiga situation."
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "kind": "LIMITATION",
+      "text": "En mottagare som tar över en periodiseringsfond genom arv eller testamente ska skriftligen förklara övertagandet i deklarationen för överlåtelseåret.",
+      "appliesTo": "Mottagare av periodiseringsfond",
+      "regime": "Enskild näringsverksamhet, periodiseringsfond",
+      "condition": "När de materiella villkoren för övertagande är uppfyllda.",
+      "evidence": [
+        {
+          "source": "period",
+          "locator": "Till annan fysisk person",
+          "url": "https://www.skatteverket.se/foretag/drivaforetag/foretagsformer/enskildnaringsverksamhet/periodiseringsfond.4.361dc8c15312eff6fd2b8f2.html",
+          "quote": "Vid arv eller testamente måste mottagaren själv förklara i skrift att hen tar över fonden."
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "kind": "LIMITATION",
+      "text": "Den som ärvt ett skogs-, skogsskade- eller naturvårdskonto beskattas för uttagen enligt de förutsättningar som skulle ha gällt för överlåtaren.",
+      "appliesTo": "Arvinge till skogskonto",
+      "regime": "Beskattning av skogsinkomster",
+      "condition": "Vid uttag från ett ärvt konto.",
+      "evidence": [
+        {
+          "source": "skog",
+          "locator": "Ärva skogs-, skogsskade- och naturvårdskonton",
+          "url": "https://www.skatteverket.se/privat/folkbokforing/narenanhorigdor/fastighetenellerbostadsratten/skogsavdragochskogskonto.4.d5e04db14b6fef2c864a2e.html",
+          "quote": "ska du ta upp uttag från dessa konton till beskattning under samma förutsättningar som skulle ha gällt för den som överlåtit kontona till dig."
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "kind": "LIMITATION",
+      "text": "En utfästelse om gåva av lös egendom enligt gåvolagen gäller inte mot givarens fordringsägare så länge gåvan inte har fullbordats.",
+      "appliesTo": "Givare, gåvotagare och givarens fordringsägare",
+      "regime": "Lag angående vissa utfästelser om gåva",
+      "condition": "Gåvan har ännu inte fullbordats.",
+      "evidence": [
+        {
+          "source": "gava",
+          "locator": "1 § andra stycket",
+          "url": "https://data.riksdagen.se/dokument/sfs-1936-83.html",
+          "quote": "Har gåvan ej fullbordats, vare mot givarens borgenärer utfästelsen ogill"
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "kind": "LIMITATION",
+      "text": "Efter att länsstyrelsen har börjat fatta beslut om en SAM-ansökan går det inte längre att ta över hela ansökan. Det gäller även vid köp.",
+      "appliesTo": "Överlåtare och övertagare",
+      "regime": "Jordbrukarstöd, SAM",
+      "condition": "Övertagande av hela ansökan efter ansökningsperioden.",
+      "evidence": [
+        {
+          "source": "sam",
+          "locator": "Om överlåtelsen gäller hela SAM‑ansökan",
+          "url": "https://jordbruksverket.se/stod/jordbruk-tradgard-och-rennaring/sam-ansokan-och-allmant-om-jordbrukarstoden/overlata-eller-ta-over-mark-djur-eller-atagande",
+          "quote": "När länsstyrelsen börjat fatta beslut om en ansökan går det inte längre att ta över en SAM‑ansökan."
+        }
+      ]
+    },
+    {
+      "id": "C16",
+      "kind": "DISTINCTION",
+      "text": "En fysisk person som förvärvar en lantbruksfastighet genom arv, bodelning eller testamente behöver enligt Jordbruksverkets vägledning inte förvärvstillstånd.",
+      "appliesTo": "Fysisk person som förvärvar fastighet",
+      "regime": "Jordförvärvslagen, lydelsen under 2026",
+      "condition": "Förvärvet sker genom arv, bodelning eller testamente.",
+      "evidence": [
+        {
+          "source": "tillstand",
+          "locator": "Fysisk person",
+          "url": "https://jordbruksverket.se/utveckla-foretagande-pa-landsbygden/forvarvstillstand",
+          "quote": "du får fastigheten genom arv, bodelning eller testamente"
+        }
+      ]
+    },
+    {
+      "id": "C17",
+      "kind": "ADVANTAGE",
+      "text": "Arrendenämnden kan tillåta en jordbruksarrendator att överlåta arrendet till sin make eller till en avkomling.",
+      "appliesTo": "Jordbruksarrendator och efterträdare",
+      "regime": "Överlåtelse av jordbruksarrende",
+      "condition": "Avtalet gäller för bestämd tid och avser ett utvecklat eller utvecklingsbart lantbruksföretag. Jordägaren saknar befogad anledning att motsätta sig överlåtelsen.",
+      "evidence": [
+        {
+          "source": "arrendeover",
+          "locator": "Överlåta till make eller avkomling",
+          "url": "https://www.domstol.se/amnen/hyra-bostadsratt-och-arrende/arrende/jordbruksarrende/overlata/",
+          "quote": "överlåta arrendet till en make eller avkomling"
+        },
+        {
+          "source": "arrendeover",
+          "locator": "Överlåta till make eller avkomling",
+          "url": "https://www.domstol.se/amnen/hyra-bostadsratt-och-arrende/arrende/jordbruksarrende/overlata/",
+          "quote": "Avtalet löper på en viss tid."
+        },
+        {
+          "source": "arrendeover",
+          "locator": "Överlåta till make eller avkomling",
+          "url": "https://www.domstol.se/amnen/hyra-bostadsratt-och-arrende/arrende/jordbruksarrende/overlata/",
+          "quote": "utvecklat eller utvecklingsbart lantbruksföretag."
+        },
+        {
+          "source": "arrendeover",
+          "locator": "Överlåta till make eller avkomling",
+          "url": "https://www.domstol.se/amnen/hyra-bostadsratt-och-arrende/arrende/jordbruksarrende/overlata/",
+          "quote": "befogad anledning att motsätta sig överlåtelsen."
+        }
+      ]
+    },
+    {
+      "id": "C18",
+      "kind": "LIMITATION",
+      "text": "Ett jordbruksarrende måste avtalas skriftligen; ett enbart muntligt avtal är inte giltigt.",
+      "appliesTo": "Jordägare och arrendator",
+      "regime": "Jordbruksarrende",
+      "condition": "Upplåtelse av jordbruksarrende.",
+      "evidence": [
+        {
+          "source": "arrendeavtal",
+          "locator": "Avtal, tid och avgift vid jordbruksarrende",
+          "url": "https://www.domstol.se/amnen/hyra-bostadsratt-och-arrende/arrende/jordbruksarrende/avtal-tid-och-avgift-vid-jordbruksarrende/",
+          "quote": "Vid jordbruksarrende måste du ha ett skriftligt avtal. Ett muntligt avtal är inte giltigt."
+        }
+      ]
+    },
+    {
+      "id": "C19",
+      "kind": "LIMITATION",
+      "text": "Ett dödsbo där en lantbruksenhet ingick vid dödsfallet ska som huvudregel avveckla fastighetsinnehavet senast fyra år efter slutet av det kalenderår då dödsfallet inträffade.",
+      "appliesTo": "Dödsbo som innehar lantbruksenhet",
+      "regime": "Ärvdabalken",
+      "condition": "Tillsynsmyndigheten kan medge anstånd om det finns särskilda skäl.",
+      "evidence": [
+        {
+          "source": "ab",
+          "locator": "18 kap. 7 §",
+          "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arvdabalk-1958637_sfs-1958-637/",
+          "quote": "senast fyra år efter utgången av det kalenderår då dödsfallet inträffade"
+        },
+        {
+          "source": "ab",
+          "locator": "18 kap. 7 §",
+          "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arvdabalk-1958637_sfs-1958-637/",
+          "quote": "särskilda skäl"
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "kind": "LIMITATION",
+      "text": "Den som köper en fastighet med äganderätt ska ansöka om lagfart. Kravet gäller även vid andra fastighetsförvärv, med särskilda undantag i lagen.",
+      "appliesTo": "Köpare av fastighet",
+      "regime": "Jordabalken",
+      "condition": "Förvärv av fast egendom med äganderätt.",
+      "evidence": [
+        {
+          "source": "jb",
+          "locator": "20 kap. 1 §",
+          "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/jordabalk-1970994_sfs-1970-994/",
+          "quote": "skall söka inskrivning av förvärvet (lagfart)"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "key": "TRANSFER_OBJECT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S1", "S2", "S5", "S13"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C1"]
+        }
+      }
+    },
+    {
+      "key": "RECIPIENT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S3", "S4"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C2", "C16", "C17"]
+        }
+      }
+    },
+    {
+      "key": "TIMING",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S6"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C4", "C5", "C19"]
+        }
+      }
+    },
+    {
+      "key": "FORMALITIES",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S7", "S14"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C3", "C18"]
+        }
+      }
+    },
+    {
+      "key": "PUBLIC_SUPPORT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "GAP"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C6", "C7", "C8"]
+        }
+      }
+    },
+    {
+      "key": "TAX_ORIENTATION",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S8", "S9", "S10"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C9", "C10", "C11", "C12"]
+        }
+      }
+    },
+    {
+      "key": "RISKS",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S11", "S12"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C13", "C14"]
+        }
+      }
+    }
+  ]
+}
