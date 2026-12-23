@@ -15,6 +15,7 @@ after the version was closed and is not a part of it.
 - Say that the agricultural advice of Namur and Hainaut serves its own province, not all of Wallonia.
 - Reopen the young farmers' aid of Friuli-Venezia Giulia: the region extended the deadline twice, to 11 February 2027.
 - Give one answer about each period: the state read on the day no longer stays as "Open" under a deadline that has passed.
+- State a documented application deadline as a deadline, without answering "yes, open".
 - Say "active, no known open call" when every documented period of a resource has ended.
 - Show amounts and dates for each regional aid in the Spanish guide for young farmers.
 
