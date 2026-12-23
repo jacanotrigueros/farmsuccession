@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { decodeHTML } from "entities";
 
 import { published } from "./public-corpus.ts";
-import { ancestorLayers, layerKey, leafLayers, snapshotLayer } from "../../src/layers.ts";
+import { ancestorLayers, layerKey, leafLayers, snapshotLayer, excludedFrom } from "../../src/layers.ts";
 import { loadTerritories } from "../../src/territories.ts";
 import { recordSlug, regionSlug, searchPath } from "../public/search-scope.js";
 import { isAppliedFor, isFirstEstablishmentAid } from "../src/lib/goals.ts";
@@ -34,7 +34,11 @@ test("every regional and grouping page retains exactly its own and inherited res
     const route = `/${layer.country.toLowerCase()}/${regionSlug(layer.country)}/${slug}/`;
     const scopes = [...ancestorLayers(layer, catalogue), layer].flatMap((l) => byLayer.get(layerKey(l)) ?? []);
     const expected = scopes
-      .flatMap(({ data }) => data.resources.map((r) => resourceUrl(r.id, "country" in data ? data.country : undefined)))
+      .flatMap(({ data }) =>
+        data.resources
+          .filter((r) => !excludedFrom(r.scope.except, layer))
+          .map((r) => resourceUrl(r.id, "country" in data ? data.country : undefined)),
+      )
       .toSorted();
     const actual = links(htmlAt(route))
       .filter((url) => allRecords.has(url))
@@ -55,7 +59,7 @@ test("inherited-only pages put applicable resources before discovery controls an
     const nearestFirst = ancestorLayers(layer, catalogue)
       .toReversed()
       .flatMap((above) => byLayer.get(layerKey(above)) ?? [])
-      .filter(({ data }) => data.resources.length > 0);
+      .filter(({ data }) => data.resources.some((r) => !excludedFrom(r.scope.except, layer)));
     assert.doesNotMatch(
       html,
       /id="own"|href="#own"|id="only"|data-filter\b|aria-label="[^"]*"[^>]*data-figure/u,
@@ -76,7 +80,8 @@ test("inherited-only pages put applicable resources before discovery controls an
       !html.includes(`aria-label="${words(language).statsLabel}"`),
       `${route}: an inherited-only page needs no zero local statistic`,
     );
-    if (nearestFirst.length > 0) {
+    // One contributing layer is not grouped: the section heading is its fold.
+    if (nearestFirst.length > 1) {
       const inherited = html.indexOf('id="inherited"');
       assert.ok(inherited >= 0 && inherited < html.indexOf('id="needs"'), `${route}: the usable records precede topic shortcuts`);
       const layerNames = [...html.matchAll(/<h[23]\b[^>]*data-layer[^>]*>\s*([^<]+)/gu)].map(([, name]) => name!.trim());
@@ -90,6 +95,9 @@ test("inherited-only pages put applicable resources before discovery controls an
         nearestFirst.length,
         `${route}: readers should not have to disclose groups to see what applies`,
       );
+    }
+    if (nearestFirst.length === 1) {
+      assert.match(html, /<details\b[^>]*data-record-group[^>]*\bopen(?:\s|>)/u, `${route}: the single layer must be open`);
     }
     checked++;
   }

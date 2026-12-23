@@ -318,6 +318,12 @@ export interface Scope {
    */
   level: "EU" | "NATIONAL" | "REGIONAL" | "SUBREGIONAL" | "LOCAL";
   /**
+   * Territories under this record's layer where its source says it does not apply: region slugs for a national record, country codes for a European one. The sentence that says so is quoted in the record's sources.
+   *
+   * @minItems 1
+   */
+  except?: [string, ...string[]];
+  /**
    * The area served, named as the source names it, for example "Comarca de la Sierra Norte", "Département du Gers" or "Comune di Siena".
    */
   area?: string;

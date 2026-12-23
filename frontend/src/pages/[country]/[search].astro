@@ -13,7 +13,16 @@
  */
 import SearchView from "../../components/SearchView.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { countryTerritories, euTerritory, hubTerritories, languageOf, regionsOf, view, type Territory } from "../../lib/corpus.ts";
+import {
+  countryTerritories,
+  excludedFrom,
+  euTerritory,
+  hubTerritories,
+  languageOf,
+  regionsOf,
+  view,
+  type Territory,
+} from "../../lib/corpus.ts";
 import { facetsFor, type Listed } from "../../lib/facets.ts";
 import { bundleLanguages } from "../../lib/catalogue-order.ts";
 import { words } from "../../lib/words.ts";
@@ -39,7 +48,9 @@ const inside = [
   ...(europe ? [europe] : []),
 ];
 const listed: Listed[] = inside.flatMap((from) =>
-  from.data.resources.map((resource) => ({ resource, from, inherited: from !== territory })),
+  from.data.resources
+    .filter((resource) => !excludedFrom(resource.scope.except, territory.layer))
+    .map((resource) => ({ resource, from, inherited: from !== territory })),
 );
 
 const languages = bundleLanguages(inside, languageOf);
