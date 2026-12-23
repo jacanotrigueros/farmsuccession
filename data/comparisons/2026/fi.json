@@ -1,0 +1,287 @@
+{
+  "schemaId": "exit-comparison",
+  "schemaVersion": "1.0.0",
+  "edition": "2026",
+  "country": "FI",
+  "language": "fi",
+  "reviewState": "DRAFT",
+  "limits": [
+    {
+      "id": "L1",
+      "text": "Vertailu käsittelee yrittäjän elinaikana tehtäviä luovutuksia; kuoleman jälkeisellä sukupolvenvaihdoksella on oma ohjeensa.",
+      "evidence": [
+        {
+          "source": "vero-6",
+          "locator": "Ohjeen soveltamisala",
+          "url": "https://www.vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/60537/sukupolvenvaihdos-perintotilanteissa2/",
+          "quote": "Tässä ohjeessa käsitellään maatilan ja yrityksen sukupolvenvaihdosten verotusta, kun sukupolvenvaihdos toteutetaan yrittäjän kuoleman jälkeen."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "vero-1",
+      "title": "Maatilan sukupolvenvaihdos verotuksessa",
+      "publisher": "Verohallinto",
+      "url": "https://www.vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/48496/maatilan-sukupolvenvaihdos-verotuksessa5/",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-22"
+    },
+    {
+      "id": "vero-2",
+      "title": "Perintönä saadun elinkeino- tai maatalousomaisuuden myynti, kun toimintaa ei jatketa",
+      "publisher": "Verohallinto",
+      "url": "https://vero.fi/syventavat-vero-ohjeet/kannanotot/79986/perintona-saadun-elinkeino-tai-maatalousomaisuuden-myynti-kun-toimintaa-ei-jatketa2/",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "vero-3",
+      "title": "Maatilan sukupolvenvaihdos",
+      "publisher": "Verohallinto",
+      "url": "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/maatalousyrittaja/maatilan-sukupolvenvaihdos/",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-22"
+    },
+    {
+      "id": "vero-4",
+      "title": "Maatilan jatkaja – ilmoita tiedot Verohallintoon",
+      "publisher": "Verohallinto",
+      "url": "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/maatalousyrittaja/maatilan-sukupolvenvaihdos/maatilan-jatkaja-ilmoita-tiedot-verohallintoon/",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-22"
+    },
+    {
+      "id": "ruokavirasto-5",
+      "title": "Nuoren viljelijän aloitustuki",
+      "publisher": "Ruokavirasto",
+      "url": "https://www.ruokavirasto.fi/tuet/maatalous/nuoren-viljelijan-tuet/nuoren-viljelijan-aloitustuki/",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-22"
+    },
+    {
+      "id": "vero-6",
+      "title": "Sukupolvenvaihdos perintötilanteissa",
+      "publisher": "Verohallinto",
+      "url": "https://www.vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/60537/sukupolvenvaihdos-perintotilanteissa2/",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-22"
+    }
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "kind": "LIMITATION",
+      "text": "Maatilan kiinteän omaisuuden myynnistä syntyvä luovutusvoitto on veronalaista pääomatuloa.",
+      "appliesTo": "Maatilan myyjä",
+      "regime": "Tuloverotus",
+      "evidence": [
+        {
+          "source": "vero-2",
+          "locator": "Luovutusvoitto",
+          "url": "https://vero.fi/syventavat-vero-ohjeet/kannanotot/79986/perintona-saadun-elinkeino-tai-maatalousomaisuuden-myynti-kun-toimintaa-ei-jatketa2/",
+          "quote": "Luovutusvoitto on veronalaista pääomatuloa"
+        },
+        {
+          "source": "vero-2",
+          "locator": "Luovutusvoitto",
+          "url": "https://vero.fi/syventavat-vero-ohjeet/kannanotot/79986/perintona-saadun-elinkeino-tai-maatalousomaisuuden-myynti-kun-toimintaa-ei-jatketa2/",
+          "quote": "Maatilan kiinteän omaisuuden myyntiin sovelletaan TVL:n luovutusvoittosäännöksiä"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "kind": "DISTINCTION",
+      "text": "Hankintameno-olettama on omistusajan mukaan 20 tai 40 prosenttia luovutushinnasta.",
+      "appliesTo": "Maatilan myyjä",
+      "regime": "Tuloverotus",
+      "evidence": [
+        {
+          "source": "vero-1",
+          "locator": "Maatilan myyjän tuloverotus",
+          "url": "https://www.vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/48496/maatilan-sukupolvenvaihdos-verotuksessa5/",
+          "quote": "luovutushinnasta vähennetään niin sanottu hankintameno-olettama, joka on omaisuuden omistusajan mukaan joko 20 prosenttia tai 40 prosenttia luovutushinnasta"
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "kind": "DISTINCTION",
+      "text": "Maatila voidaan siirtää jatkajalle kaupalla, vaihdolla, muulla vastikkeellisella luovutuksella tai lahjana.",
+      "appliesTo": "Luopuja ja jatkaja",
+      "regime": "Sukupolvenvaihdoksen verotus",
+      "evidence": [
+        {
+          "source": "vero-1",
+          "locator": "Sukupolvenvaihdoksen tavat",
+          "url": "https://www.vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/48496/maatilan-sukupolvenvaihdos-verotuksessa5/",
+          "quote": "Maatila voidaan siirtää toiminnan jatkajalle kaupalla, vaihdolla, muulla vastikkeellisella luovutuksella tai lahjana."
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "kind": "ADVANTAGE",
+      "text": "Sukupolvenvaihdoksen voi toteuttaa myös vaiheittain.",
+      "appliesTo": "Luopuja ja jatkaja",
+      "regime": "Sukupolvenvaihdoksen verotus",
+      "evidence": [
+        {
+          "source": "vero-1",
+          "locator": "Vaiheittainen sukupolvenvaihdos",
+          "url": "https://www.vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/48496/maatilan-sukupolvenvaihdos-verotuksessa5/",
+          "quote": "Sukupolvenvaihdos voidaan toteuttaa myös vaiheittain"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "kind": "ADVANTAGE",
+      "text": "Osapuolet voivat saada huojennuksia lahjaverotuksessa ja tuloverotuksessa.",
+      "appliesTo": "Luopuja ja jatkaja",
+      "regime": "Sukupolvenvaihdoksen verotus",
+      "evidence": [
+        {
+          "source": "vero-3",
+          "locator": "Veronhuojennukset",
+          "url": "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/maatalousyrittaja/maatilan-sukupolvenvaihdos/",
+          "quote": "sen osapuolet voivat saada veronhuojennuksia lahjaverotuksessa ja tuloverotuksessa."
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "kind": "LIMITATION",
+      "text": "Verotuksen lähtökohtana on omaisuuden käypä arvo.",
+      "appliesTo": "Luopuja ja jatkaja",
+      "regime": "Sukupolvenvaihdoksen verotus",
+      "evidence": [
+        {
+          "source": "vero-3",
+          "locator": "Omaisuuden arvo",
+          "url": "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/maatalousyrittaja/maatilan-sukupolvenvaihdos/",
+          "quote": "Sukupolvenvaihdoksessa verotuksen lähtökohtana on omaisuuden käypä arvo."
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "kind": "LIMITATION",
+      "text": "Jatkaja maksaa varainsiirtoveron ja hakee kiinteistöille lainhuudon.",
+      "appliesTo": "Tilan jatkaja",
+      "regime": "Jatkajan ilmoitukset",
+      "evidence": [
+        {
+          "source": "vero-4",
+          "locator": "Varainsiirtovero ja lainhuuto",
+          "url": "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/maatalousyrittaja/maatilan-sukupolvenvaihdos/maatilan-jatkaja-ilmoita-tiedot-verohallintoon/",
+          "quote": "Maksa varainsiirtovero ja hae kiinteistöille lainhuuto"
+        }
+      ]
+    },
+    {
+      "id": "C6",
+      "kind": "ADVANTAGE",
+      "text": "Nuoren viljelijän aloitustuella helpotetaan sukupolvenvaihdoksia.",
+      "appliesTo": "Nuori viljelijä",
+      "regime": "Nuoren viljelijän aloitustuki",
+      "evidence": [
+        {
+          "source": "ruokavirasto-5",
+          "locator": "Tuen tarkoitus",
+          "url": "https://www.ruokavirasto.fi/tuet/maatalous/nuoren-viljelijan-tuet/nuoren-viljelijan-aloitustuki/",
+          "quote": "Tuella helpotetaan sukupolvenvaihdoksia ja kannustetaan uusia viljelijöitä ryhtymään alalle."
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "key": "TRANSFER_OBJECT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C1"]
+        }
+      }
+    },
+    {
+      "key": "RECIPIENT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "NOT_OPENED"
+        }
+      }
+    },
+    {
+      "key": "TIMING",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S2"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C2"]
+        }
+      }
+    },
+    {
+      "key": "FORMALITIES",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C5"]
+        }
+      }
+    },
+    {
+      "key": "PUBLIC_SUPPORT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C6"]
+        }
+      }
+    },
+    {
+      "key": "TAX_ORIENTATION",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S1"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C3"]
+        }
+      }
+    },
+    {
+      "key": "RISKS",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C4"]
+        }
+      }
+    }
+  ]
+}

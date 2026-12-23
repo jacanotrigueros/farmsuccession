@@ -1,0 +1,224 @@
+{
+  "schemaId": "exit-comparison",
+  "schemaVersion": "1.0.0",
+  "edition": "2026",
+  "country": "MT",
+  "language": "en",
+  "reviewState": "DRAFT",
+  "limits": [
+    {
+      "id": "L1",
+      "text": "The sale column describes property in general. No source read here sets out rules of its own for selling a farm.",
+      "evidence": [
+        {
+          "source": "mtca-gov-1",
+          "locator": "Selling property",
+          "url": "https://mtca.gov.mt/personal-tax/property-taxes/selling-property",
+          "quote": "dependent on several factors including the relationship between the buyer and the seller"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mtca-gov-1",
+      "title": "Selling property",
+      "publisher": "Malta Tax and Customs Administration",
+      "url": "https://mtca.gov.mt/personal-tax/property-taxes/selling-property",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "landsauthority-org-2",
+      "title": "I hold land on an agricultural lease, can I transfer the lease to third parties",
+      "publisher": "Lands Authority",
+      "url": "https://landsauthority.org.mt/faq/i-hold-land-on-an-agricultural-lease-can-i-transfer-the-lease-to-third-parties/",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-22"
+    },
+    {
+      "id": "malta-representation-ec-europa-3",
+      "title": "The Commission approves the CAP Strategic Plan of Malta",
+      "publisher": "European Commission Representation in Malta",
+      "url": "https://malta.representation.ec.europa.eu/news/commission-approves-cap-strategic-plan-malta-2022-11-30_en",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    }
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "kind": "DISTINCTION",
+      "text": "On the sale of property, the stamp duty is paid by the buyer.",
+      "appliesTo": "Buyers and sellers of property",
+      "regime": "Property transfer taxes",
+      "evidence": [
+        {
+          "source": "mtca-gov-1",
+          "locator": "Selling property",
+          "url": "https://mtca.gov.mt/personal-tax/property-taxes/selling-property",
+          "quote": "stamp duty is paid by the buyer"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "kind": "DISTINCTION",
+      "text": "The tax on a property transfer depends on several factors, including how the buyer and the seller are related.",
+      "appliesTo": "Buyers and sellers of property",
+      "regime": "Property transfer taxes",
+      "evidence": [
+        {
+          "source": "mtca-gov-1",
+          "locator": "Selling property",
+          "url": "https://mtca.gov.mt/personal-tax/property-taxes/selling-property",
+          "quote": "dependent on several factors including the relationship between the buyer and the seller"
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "kind": "LIMITATION",
+      "text": "The promise of sale must be presented within 21 days of its signing.",
+      "appliesTo": "Parties to a promise of sale",
+      "regime": "Property transfer taxes",
+      "evidence": [
+        {
+          "source": "mtca-gov-1",
+          "locator": "Promise of sale",
+          "url": "https://mtca.gov.mt/personal-tax/property-taxes/selling-property",
+          "quote": "within 21 days of the actual signing"
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "kind": "ADVANTAGE",
+      "text": "An agricultural lease may be transferred to the tenant's descendants or ascendants in the direct line.",
+      "appliesTo": "Tenants of government agricultural land",
+      "regime": "Agricultural leases, Lands Authority",
+      "evidence": [
+        {
+          "source": "landsauthority-org-2",
+          "locator": "Transfer of an agricultural lease",
+          "url": "https://landsauthority.org.mt/faq/i-hold-land-on-an-agricultural-lease-can-i-transfer-the-lease-to-third-parties/",
+          "quote": "an agricultural lease may be transferred to lineal descendants or ascendants of the tenant"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "kind": "LIMITATION",
+      "text": "The Lands Authority does not agree to transfer an agricultural lease in any way other than the one set out in the Act.",
+      "appliesTo": "Tenants of government agricultural land",
+      "regime": "Agricultural leases, Lands Authority",
+      "evidence": [
+        {
+          "source": "landsauthority-org-2",
+          "locator": "Transfer of an agricultural lease",
+          "url": "https://landsauthority.org.mt/faq/i-hold-land-on-an-agricultural-lease-can-i-transfer-the-lease-to-third-parties/",
+          "quote": "The Lands Authority will not agree to transfer the lease other than as stipulated in the said Act."
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "kind": "ADVANTAGE",
+      "text": "Malta's CAP plan includes start-up support of up to €100 000 for young farmers with successful business plans.",
+      "appliesTo": "Young farmers",
+      "regime": "CAP Strategic Plan of Malta",
+      "evidence": [
+        {
+          "source": "malta-representation-ec-europa-3",
+          "locator": "Approval of the plan",
+          "url": "https://malta.representation.ec.europa.eu/news/commission-approves-cap-strategic-plan-malta-2022-11-30_en",
+          "quote": "The Maltese Plan has a particular focus on young farmers with a start-up support of up to €100 000 for successful business plans."
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "key": "TRANSFER_OBJECT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "NOT_OPENED"
+        }
+      }
+    },
+    {
+      "key": "RECIPIENT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C1"]
+        }
+      }
+    },
+    {
+      "key": "TIMING",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S3"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "NOT_OPENED"
+        }
+      }
+    },
+    {
+      "key": "FORMALITIES",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "NOT_OPENED"
+        }
+      }
+    },
+    {
+      "key": "PUBLIC_SUPPORT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C3"]
+        }
+      }
+    },
+    {
+      "key": "TAX_ORIENTATION",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S1", "S2"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "NOT_OPENED"
+        }
+      }
+    },
+    {
+      "key": "RISKS",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C2"]
+        }
+      }
+    }
+  ]
+}

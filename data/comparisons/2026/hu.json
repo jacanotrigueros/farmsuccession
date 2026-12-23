@@ -1,0 +1,340 @@
+{
+  "schemaId": "exit-comparison",
+  "schemaVersion": "1.0.0",
+  "edition": "2026",
+  "country": "HU",
+  "language": "hu",
+  "reviewState": "DRAFT",
+  "limits": [
+    {
+      "id": "L1",
+      "text": "Az összehasonlítás nem ismerteti a támogatási felhívás minden feltételét.",
+      "evidence": [
+        {
+          "source": "kap-gov-3",
+          "locator": "Generációs megújulás gazdaságátvevő támogatásával",
+          "url": "https://kap.gov.hu/tamogatas/kap-rd06-1-25",
+          "quote": "Magyarország KAP Stratégiai Tervében"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "njt-jog-gov-1",
+      "title": "2021. évi CXLIII. törvény az agrárgazdaságok átadásáról",
+      "publisher": "Nemzeti Jogszabálytár",
+      "url": "https://njt.jog.gov.hu/jogszabaly/2021-143-00-00",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-11-27"
+    },
+    {
+      "id": "njt-jog-gov-2",
+      "title": "2013. évi CXXII. törvény a mező- és erdőgazdasági földek forgalmáról",
+      "publisher": "Nemzeti Jogszabálytár",
+      "url": "https://njt.jog.gov.hu/jogszabaly/2013-122-00-00",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-11-27"
+    },
+    {
+      "id": "kap-gov-3",
+      "title": "Generációs megújulás gazdaságátvevő támogatásával",
+      "publisher": "Agrárminisztérium, KAP portál",
+      "url": "https://kap.gov.hu/tamogatas/kap-rd06-1-25",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-11-27"
+    },
+    {
+      "id": "nav-gov-4",
+      "title": "19. A visszterhes vagyonátruházási illeték – 2026",
+      "publisher": "Nemzeti Adó- és Vámhivatal",
+      "url": "https://nav.gov.hu/pfile/file?path=%2Fugyfeliranytu%2Fnezzen-utana%2Finf_fuz%2F2026%2F19.-A-visszterhes-vagyonatruhazasi-illetek-20260130",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-11-27"
+    },
+    {
+      "id": "kap-gov-5",
+      "title": "Generációs megújulás gazdaságátvevő támogatásával",
+      "publisher": "Agrárminisztérium, KAP portál",
+      "url": "https://kap.gov.hu/sites/default/files/2026-08/KAP-RD06-1-25%20Gener%C3%A1ci%C3%B3s%20meg%C3%BAjul%C3%A1s%20gazdas%C3%A1g%C3%A1tvev%C5%91%20t%C3%A1mogat%C3%A1s%C3%A1val.pdf",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-11-27"
+    }
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "kind": "LIMITATION",
+      "text": "Mező- és erdőgazdasági föld eladásakor a törvény meghatározza az elővásárlásra jogosultak sorrendjét.",
+      "appliesTo": "A föld eladója és vevője",
+      "regime": "Földforgalmi törvény",
+      "evidence": [
+        {
+          "source": "njt-jog-gov-2",
+          "locator": "Elővásárlási jog",
+          "url": "https://njt.jog.gov.hu/jogszabaly/2013-122-00-00",
+          "quote": "Az elővásárlásra jogosultak sorrendje"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "kind": "DISTINCTION",
+      "text": "Az elővásárlásra jogosultak között szerepel a helyben lakónak minősülő földműves.",
+      "appliesTo": "Az elővásárlásra jogosult földműves",
+      "regime": "Földforgalmi törvény",
+      "evidence": [
+        {
+          "source": "njt-jog-gov-2",
+          "locator": "Elővásárlási jog",
+          "url": "https://njt.jog.gov.hu/jogszabaly/2013-122-00-00",
+          "quote": "földművest, aki helyben lakónak minősül"
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "kind": "LIMITATION",
+      "text": "Az elővásárlásra jogosult 30 napos jogvesztő határidőn belül nyilatkozhat.",
+      "appliesTo": "Az elővásárlásra jogosult",
+      "regime": "Földforgalmi törvény",
+      "evidence": [
+        {
+          "source": "njt-jog-gov-2",
+          "locator": "Nyilatkozattételi határidő",
+          "url": "https://njt.jog.gov.hu/jogszabaly/2013-122-00-00",
+          "quote": "30 napos jogvesztő határidőn belül"
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "kind": "DISTINCTION",
+      "text": "A jogosult elfogadó vagy az elővásárlási jogáról lemondó jognyilatkozatot tehet.",
+      "appliesTo": "Az elővásárlásra jogosult",
+      "regime": "Földforgalmi törvény",
+      "evidence": [
+        {
+          "source": "njt-jog-gov-2",
+          "locator": "Nyilatkozattétel",
+          "url": "https://njt.jog.gov.hu/jogszabaly/2013-122-00-00",
+          "quote": "elfogadó, vagy az elővásárlási jogáról lemondó jognyilatkozatot"
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "kind": "LIMITATION",
+      "text": "Gazdaságátadó az lehet, aki elérte az öregségi nyugdíjkorhatárt. A törvény a fogalomhoz további feltételeket is fűz.",
+      "appliesTo": "A gazdaság átadója",
+      "regime": "Az agrárgazdaságok átadásáról szóló törvény",
+      "evidence": [
+        {
+          "source": "njt-jog-gov-1",
+          "locator": "Fogalommeghatározások",
+          "url": "https://njt.jog.gov.hu/jogszabaly/2021-143-00-00",
+          "quote": "gazdaságátadó: az az öregségi nyugdíjkorhatárt elért"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "kind": "LIMITATION",
+      "text": "A gazdaságátvevőnek legalább tíz évvel fiatalabbnak kell lennie az átadónál.",
+      "appliesTo": "A gazdaság átvevője",
+      "regime": "Az agrárgazdaságok átadásáról szóló törvény",
+      "evidence": [
+        {
+          "source": "njt-jog-gov-1",
+          "locator": "Fogalommeghatározások",
+          "url": "https://njt.jog.gov.hu/jogszabaly/2021-143-00-00",
+          "quote": "gazdaságátvevő: az a gazdaságátadónál legalább tíz évvel fiatalabb"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "kind": "LIMITATION",
+      "text": "A gazdaságátadási szerződést közokiratba vagy ügyvéd által ellenjegyzett magánokiratba kell foglalni.",
+      "appliesTo": "Átadó és átvevő",
+      "regime": "Az agrárgazdaságok átadásáról szóló törvény",
+      "evidence": [
+        {
+          "source": "njt-jog-gov-1",
+          "locator": "A szerződés alakja",
+          "url": "https://njt.jog.gov.hu/jogszabaly/2021-143-00-00",
+          "quote": "közokiratba vagy ügyvéd által ellenjegyzett magánokiratba"
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "kind": "LIMITATION",
+      "text": "A gazdaságátadási szerződést be kell nyújtani a mezőgazdasági igazgatási szervhez.",
+      "appliesTo": "Átadó és átvevő",
+      "regime": "Az agrárgazdaságok átadásáról szóló törvény",
+      "evidence": [
+        {
+          "source": "njt-jog-gov-1",
+          "locator": "Hatósági jóváhagyás",
+          "url": "https://njt.jog.gov.hu/jogszabaly/2021-143-00-00",
+          "quote": "be kell nyújtani a mezőgazdasági igazgatási szervhez"
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "kind": "DISTINCTION",
+      "text": "A NAV tájékoztatója termőföldet, tanyát, művelés alól kivett területet, építményt és ingót sorol fel a gazdaságátadással megszerezhető javak között.",
+      "appliesTo": "A gazdaság átvevője",
+      "regime": "Visszterhes vagyonátruházási illeték",
+      "evidence": [
+        {
+          "source": "nav-gov-4",
+          "locator": "Illetékmentesség",
+          "url": "https://nav.gov.hu/pfile/file?path=%2Fugyfeliranytu%2Fnezzen-utana%2Finf_fuz%2F2026%2F19.-A-visszterhes-vagyonatruhazasi-illetek-20260130",
+          "quote": "a termőföld, a tanya, és a mezőgazdasági termelőtevékenységhez szükséges művelés alól kivett terület, építmény (magtár, istálló stb.) valamint ingó"
+        }
+      ]
+    },
+    {
+      "id": "C6",
+      "kind": "ADVANTAGE",
+      "text": "Illetékmentes lehet az a szerzés, amellyel a feltételeknek megfelelő földműves gazdaságátadási szerződés alapján jut a gazdasághoz.",
+      "appliesTo": "A feltételeknek megfelelő földműves átvevő",
+      "regime": "Visszterhes vagyonátruházási illeték",
+      "evidence": [
+        {
+          "source": "nav-gov-4",
+          "locator": "Illetékmentesség",
+          "url": "https://nav.gov.hu/pfile/file?path=%2Fugyfeliranytu%2Fnezzen-utana%2Finf_fuz%2F2026%2F19.-A-visszterhes-vagyonatruhazasi-illetek-20260130",
+          "quote": "Mentes a visszterhes vagyonátruházási illeték alól az az egyéni vállalkozónak, mezőgazdasági őstermelőnek, az őstermelők családi gazdasága tagjának minősülő földműves által, gazdaságátadási szerződéssel"
+        }
+      ]
+    },
+    {
+      "id": "C7",
+      "kind": "ADVANTAGE",
+      "text": "A jóváhagyott gazdaságátadási szerződéssel rendelkező átvevő vissza nem térítendő támogatást kérhet.",
+      "appliesTo": "A gazdaság átvevője",
+      "regime": "KAP Stratégiai Terv",
+      "evidence": [
+        {
+          "source": "kap-gov-3",
+          "locator": "Generációs megújulás gazdaságátvevő támogatásával",
+          "url": "https://kap.gov.hu/tamogatas/kap-rd06-1-25",
+          "quote": "Vissza nem térítendő támogatás (VNT)"
+        },
+        {
+          "source": "kap-gov-3",
+          "locator": "Generációs megújulás gazdaságátvevő támogatásával",
+          "url": "https://kap.gov.hu/tamogatas/kap-rd06-1-25",
+          "quote": "jóváhagyott gazdaságátadási szerződéssel rendelkező kedvezményezett, aki mezőgazdasági tevékenységet folytat"
+        }
+      ]
+    },
+    {
+      "id": "C8",
+      "kind": "LIMITATION",
+      "text": "A gazdaságátvevői támogatás utolsó ismert benyújtási szakasza 2026. december 3-tól december 16-ig tartott.",
+      "appliesTo": "A gazdaság átvevője",
+      "regime": "KAP-RD06-1-25 felhívás",
+      "evidence": [
+        {
+          "source": "kap-gov-5",
+          "locator": "Benyújtási szakaszok",
+          "url": "https://kap.gov.hu/sites/default/files/2026-08/KAP-RD06-1-25%20Gener%C3%A1ci%C3%B3s%20meg%C3%BAjul%C3%A1s%20gazdas%C3%A1g%C3%A1tvev%C5%91%20t%C3%A1mogat%C3%A1s%C3%A1val.pdf",
+          "quote": "2026. december 3. – 2026. december 16."
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "key": "TRANSFER_OBJECT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C5"]
+        }
+      }
+    },
+    {
+      "key": "RECIPIENT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S1", "S2"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C1", "C2"]
+        }
+      }
+    },
+    {
+      "key": "TIMING",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S3"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C8"]
+        }
+      }
+    },
+    {
+      "key": "FORMALITIES",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S4"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C3", "C4"]
+        }
+      }
+    },
+    {
+      "key": "PUBLIC_SUPPORT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C7"]
+        }
+      }
+    },
+    {
+      "key": "TAX_ORIENTATION",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C6"]
+        }
+      }
+    },
+    {
+      "key": "RISKS",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "NOT_OPENED"
+        }
+      }
+    }
+  ]
+}

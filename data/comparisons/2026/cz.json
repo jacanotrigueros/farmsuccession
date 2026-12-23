@@ -1,0 +1,254 @@
+{
+  "schemaId": "exit-comparison",
+  "schemaVersion": "1.0.0",
+  "edition": "2026",
+  "country": "CZ",
+  "language": "cs",
+  "reviewState": "DRAFT",
+  "limits": [
+    {
+      "id": "L1",
+      "text": "Srovnání nepopisuje podmínky přednostního pachtu, například hospodaření ve stejném nebo sousedním katastrálním území.",
+      "evidence": [
+        {
+          "source": "e-sbirka-gov-2",
+          "locator": "§ 4a",
+          "url": "https://e-sbirka.gov.cz/sb/2012/503",
+          "quote": "hospodaří na pozemcích ve stejném nebo sousedním katastrálním území"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "financnisprava-gov-1",
+      "title": "Aktuálně k dani z příjmů fyzických osob za zdaňovací období 2025",
+      "publisher": "Finanční správa České republiky",
+      "url": "https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/dotazy-a-odpovedi/dan-z-prijmu-fyzickych-osob/aktualne-k-dani-z-prijmu-fyzickych-osob-2025",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "e-sbirka-gov-2",
+      "title": "Zákon č. 503/2012 Sb., o Státním pozemkovém úřadu, § 4a",
+      "publisher": "Ministerstvo vnitra, e-Sbírka",
+      "url": "https://e-sbirka.gov.cz/sb/2012/503",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "mze-gov-3",
+      "title": "49.75 - Zahájení činnosti mladého zemědělce",
+      "publisher": "Ministerstvo zemědělství",
+      "url": "https://mze.gov.cz/public/portal/mze/dotace/szp-pro-obdobi-2021-2027/rozvoj-venkova/x49-75-zahajeni-cinnosti-mladeho",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-22"
+    },
+    {
+      "id": "pgrlf-4",
+      "title": "Podpora nákupu půdy",
+      "publisher": "Podpůrný a garanční rolnický a lesnický fond",
+      "url": "https://www.pgrlf.cz/program-podpora-nakupu-pudy/",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-22"
+    }
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "kind": "LIMITATION",
+      "text": "Finanční správa váže osvobození příjmu z prodeje na to, že mezi nabytím a prodejem uplynulo více než 5 let.",
+      "appliesTo": "Fyzická osoba, která prodává pozemek",
+      "regime": "Daň z příjmů fyzických osob",
+      "evidence": [
+        {
+          "source": "financnisprava-gov-1",
+          "locator": "Prodej nemovitých věcí",
+          "url": "https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/dotazy-a-odpovedi/dan-z-prijmu-fyzickych-osob/aktualne-k-dani-z-prijmu-fyzickych-osob-2025",
+          "quote": "přesáhne-li doba mezi jejich nabytím a prodejem dobu 5 let"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "kind": "LIMITATION",
+      "text": "U pozemku nabytého po 1. lednu 2021 se lhůta pro osvobození prodlužuje na 10 let.",
+      "appliesTo": "Fyzická osoba, která prodává pozemek",
+      "regime": "Daň z příjmů fyzických osob",
+      "evidence": [
+        {
+          "source": "financnisprava-gov-1",
+          "locator": "Prodej nemovitých věcí",
+          "url": "https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/dotazy-a-odpovedi/dan-z-prijmu-fyzickych-osob/aktualne-k-dani-z-prijmu-fyzickych-osob-2025",
+          "quote": "V případě nabytí pozemku po 1.1.2021 se tato doba prodlužuje na dobu 10 let."
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "kind": "DISTINCTION",
+      "text": "Podpora nákupu půdy snižuje kupujícímu úrokové zatížení úvěru na zemědělskou půdu, která nepatří státu.",
+      "appliesTo": "Kupující zemědělské půdy",
+      "regime": "Program Podpora nákupu půdy",
+      "evidence": [
+        {
+          "source": "pgrlf-4",
+          "locator": "Popis programu",
+          "url": "https://www.pgrlf.cz/program-podpora-nakupu-pudy/",
+          "quote": "snížení úrokového zatížení z úvěrů"
+        },
+        {
+          "source": "pgrlf-4",
+          "locator": "Popis programu",
+          "url": "https://www.pgrlf.cz/program-podpora-nakupu-pudy/",
+          "quote": "zpřístupnění nákupu zemědělské půdy, která není ve vlastnictví státu"
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "kind": "ADVANTAGE",
+      "text": "Příjem z dědictví je u všech dědiců od daně z příjmů zcela osvobozen.",
+      "appliesTo": "Dědicové",
+      "regime": "Daň z příjmů fyzických osob",
+      "evidence": [
+        {
+          "source": "financnisprava-gov-1",
+          "locator": "Osvobození dědictví",
+          "url": "https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/dotazy-a-odpovedi/dan-z-prijmu-fyzickych-osob/aktualne-k-dani-z-prijmu-fyzickych-osob-2025",
+          "quote": "úplné osvobození od daně z příjmů se vztahuje bez jakýchkoliv podmínek na všechny dědice"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "kind": "ADVANTAGE",
+      "text": "Prodává-li dědic zděděnou nemovitost, zkracuje se pětiletá doba o dobu, po kterou ji vlastnil zůstavitel.",
+      "appliesTo": "Dědic, který zděděnou nemovitost prodává",
+      "regime": "Daň z příjmů fyzických osob",
+      "evidence": [
+        {
+          "source": "financnisprava-gov-1",
+          "locator": "Prodej zděděné nemovité věci",
+          "url": "https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/dotazy-a-odpovedi/dan-z-prijmu-fyzickych-osob/aktualne-k-dani-z-prijmu-fyzickych-osob-2025",
+          "quote": "zkracuje se doba pěti let o dobu, po kterou byly tyto nemovité věci prokazatelně ve vlastnictví zůstavitele."
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "kind": "ADVANTAGE",
+      "text": "Mladý zemědělec může získat grant na realizaci podnikatelského plánu k zahájení činnosti.",
+      "appliesTo": "Mladý začínající zemědělec",
+      "regime": "Intervence 49.75",
+      "evidence": [
+        {
+          "source": "mze-gov-3",
+          "locator": "Zahájení činnosti mladého zemědělce",
+          "url": "https://mze.gov.cz/public/portal/mze/dotace/szp-pro-obdobi-2021-2027/rozvoj-venkova/x49-75-zahajeni-cinnosti-mladeho",
+          "quote": "formou grantu na realizaci podnikatelského plánu k zahájení činnosti"
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "kind": "ADVANTAGE",
+      "text": "Státní pozemkový úřad přednostně propachtovává své pozemky; zákon přednost váže na mladé zemědělce.",
+      "appliesTo": "Mladý zemědělec",
+      "regime": "Zákon o Státním pozemkovém úřadu",
+      "evidence": [
+        {
+          "source": "e-sbirka-gov-2",
+          "locator": "§ 4a",
+          "url": "https://e-sbirka.gov.cz/sb/2012/503",
+          "quote": "Státní pozemkový úřad přednostně propachtovává pozemky, se kterými je příslušný hospodařit"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "key": "TRANSFER_OBJECT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "NOT_OPENED"
+        }
+      }
+    },
+    {
+      "key": "RECIPIENT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C4"]
+        }
+      }
+    },
+    {
+      "key": "TIMING",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C2"]
+        }
+      }
+    },
+    {
+      "key": "FORMALITIES",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "NOT_OPENED"
+        }
+      }
+    },
+    {
+      "key": "PUBLIC_SUPPORT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S3"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C3"]
+        }
+      }
+    },
+    {
+      "key": "TAX_ORIENTATION",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S1", "S2"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C1"]
+        }
+      }
+    },
+    {
+      "key": "RISKS",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "NOT_OPENED"
+        }
+      }
+    }
+  ]
+}

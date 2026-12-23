@@ -1,0 +1,335 @@
+{
+  "schemaId": "exit-comparison",
+  "schemaVersion": "1.0.0",
+  "edition": "2026",
+  "country": "PL",
+  "language": "pl",
+  "reviewState": "DRAFT",
+  "limits": [
+    {
+      "id": "L1",
+      "text": "Porównanie nie opisuje warunków poszczególnych płatności, które przejmujący musi spełnić.",
+      "evidence": [
+        {
+          "source": "gov-3",
+          "locator": "Przekazanie gospodarstwa rolnego",
+          "url": "https://www.gov.pl/web/arimr/przekazanie-gospodarstwa-rolnego-2026",
+          "quote": "spełnia warunki do przyznania danej płatności"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gov-1",
+      "title": "Prawo pierwokupu w praktyce",
+      "publisher": "Krajowy Ośrodek Wsparcia Rolnictwa",
+      "url": "https://www.gov.pl/web/kowr/pierwokup-prawo-pierwokupu-w-praktyce",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-11-27"
+    },
+    {
+      "id": "eli-gov-2",
+      "title": "Obwieszczenie Marszałka Sejmu Rzeczypospolitej Polskiej z dnia 7 listopada 2025 r. w sprawie ogłoszenia jednolitego tekstu ustawy o kształtowaniu ustroju rolnego",
+      "publisher": "Kancelaria Sejmu",
+      "url": "https://eli.gov.pl/api/acts/DU/2025/1653/text/I/D20251653.pdf",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-11-27",
+      "updatedOn": "2025-11-07"
+    },
+    {
+      "id": "gov-3",
+      "title": "Przekazanie gospodarstwa rolnego",
+      "publisher": "Agencja Restrukturyzacji i Modernizacji Rolnictwa",
+      "url": "https://www.gov.pl/web/arimr/przekazanie-gospodarstwa-rolnego-2026",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-11-27"
+    },
+    {
+      "id": "podatki-gov-4",
+      "title": "Ulgi i zwolnienia",
+      "publisher": "Ministerstwo Finansów",
+      "url": "https://podatki.gov.pl/podatki-osobiste/sd/ulgi-i-zwolnienia",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-11-27"
+    },
+    {
+      "id": "eli-gov-5",
+      "title": "Obwieszczenie Marszałka Sejmu Rzeczypospolitej Polskiej z dnia 27 marca 2026 r. w sprawie ogłoszenia jednolitego tekstu ustawy o podatku od spadków i darowizn",
+      "publisher": "Kancelaria Sejmu",
+      "url": "https://eli.gov.pl/api/acts/DU/2026/478/text/I/D20260478.pdf",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-11-27",
+      "updatedOn": "2026-03-27"
+    },
+    {
+      "id": "gov-6",
+      "title": "Premie dla młodych rolników - trwa nabór wniosków",
+      "publisher": "Agencja Restrukturyzacji i Modernizacji Rolnictwa",
+      "url": "https://www.gov.pl/web/arimr/premie-dla-mlodych-rolnikow--trwa-nabor-wnioskow",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-11-27"
+    }
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "kind": "LIMITATION",
+      "text": "W przypadkach określonych w ustawie prawo pierwokupu przy sprzedaży ziemi rolnej przysługuje jej dzierżawcy.",
+      "appliesTo": "Sprzedający i dzierżawca",
+      "regime": "Ustawa o kształtowaniu ustroju rolnego",
+      "evidence": [
+        {
+          "source": "eli-gov-2",
+          "locator": "Prawo pierwokupu",
+          "url": "https://eli.gov.pl/api/acts/DU/2025/1653/text/I/D20251653.pdf",
+          "quote": "prawo pierwokupu przysługuje z mocy ustawy jej dzierżawcy"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "kind": "LIMITATION",
+      "text": "W określonych przypadkach KOWR ma pierwszeństwo nabycia sprzedawanej nieruchomości rolnej.",
+      "appliesTo": "Sprzedający i kupujący ziemię rolną",
+      "regime": "Prawo pierwokupu KOWR",
+      "evidence": [
+        {
+          "source": "gov-1",
+          "locator": "Prawo pierwokupu w praktyce",
+          "url": "https://www.gov.pl/web/kowr/pierwokup-prawo-pierwokupu-w-praktyce",
+          "quote": "w określonych przypadkach KOWR ma pierwszeństwo nabycia nieruchomości rolnej"
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "kind": "LIMITATION",
+      "text": "Gdy sprzedaż podlega prawu pierwokupu, strony zawierają przed notariuszem warunkową umowę sprzedaży.",
+      "appliesTo": "Sprzedający i kupujący ziemię rolną",
+      "regime": "Prawo pierwokupu KOWR",
+      "evidence": [
+        {
+          "source": "gov-1",
+          "locator": "Prawo pierwokupu w praktyce",
+          "url": "https://www.gov.pl/web/kowr/pierwokup-prawo-pierwokupu-w-praktyce",
+          "quote": "sprzedający i kupujący zawierają przed notariuszem warunkową umowę sprzedaży"
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "kind": "DISTINCTION",
+      "text": "O sprzedaży objętej prawem pierwokupu notariusz zawiadamia osoby uprawnione.",
+      "appliesTo": "Sprzedający, kupujący i uprawnieni",
+      "regime": "Ustawa o kształtowaniu ustroju rolnego",
+      "evidence": [
+        {
+          "source": "eli-gov-2",
+          "locator": "Zawiadomienie uprawnionych",
+          "url": "https://eli.gov.pl/api/acts/DU/2025/1653/text/I/D20251653.pdf",
+          "quote": "notariusz zawiadamia uprawnionych do prawa pierwokupu"
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "kind": "DISTINCTION",
+      "text": "Przejmujący gospodarstwo może wejść do postępowania o płatności na miejsce przekazującego.",
+      "appliesTo": "Przekazujący i przejmujący gospodarstwo",
+      "regime": "Płatności ARiMR, kampania 2026",
+      "evidence": [
+        {
+          "source": "gov-3",
+          "locator": "Przekazanie gospodarstwa rolnego",
+          "url": "https://www.gov.pl/web/arimr/przekazanie-gospodarstwa-rolnego-2026",
+          "quote": "przejmujący wstępuje do postępowania na miejsce przekazującego"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "kind": "LIMITATION",
+      "text": "W opisanym przez ARiMR przypadku termin na wniosek przejmującego w kampanii 2026 upłynął 30 czerwca 2026 r.",
+      "appliesTo": "Przejmujący gospodarstwo",
+      "regime": "Płatności ARiMR, kampania 2026",
+      "evidence": [
+        {
+          "source": "gov-3",
+          "locator": "Przekazanie gospodarstwa rolnego",
+          "url": "https://www.gov.pl/web/arimr/przekazanie-gospodarstwa-rolnego-2026",
+          "quote": "do dnia 30 czerwca 2026 r."
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "kind": "DISTINCTION",
+      "text": "Wniosek związany z przekazaniem gospodarstwa składa się w aplikacji eWniosekPlus.",
+      "appliesTo": "Przejmujący gospodarstwo",
+      "regime": "Płatności ARiMR, kampania 2026",
+      "evidence": [
+        {
+          "source": "gov-3",
+          "locator": "Przekazanie gospodarstwa rolnego",
+          "url": "https://www.gov.pl/web/arimr/przekazanie-gospodarstwa-rolnego-2026",
+          "quote": "za pośrednictwem aplikacji eWniosekPlus"
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "kind": "ADVANTAGE",
+      "text": "Ustawa zwalnia z podatku od spadków i darowizn określone nabycie własności gruntów stanowiących gospodarstwo rolne.",
+      "appliesTo": "Nabywca w drodze spadku lub darowizny",
+      "regime": "Podatek od spadków i darowizn",
+      "evidence": [
+        {
+          "source": "eli-gov-5",
+          "locator": "Art. 4 ust. 1 pkt 1",
+          "url": "https://eli.gov.pl/api/acts/DU/2026/478/text/I/D20260478.pdf",
+          "quote": "Zwalnia się od podatku"
+        },
+        {
+          "source": "eli-gov-5",
+          "locator": "Art. 4 ust. 1 pkt 1",
+          "url": "https://eli.gov.pl/api/acts/DU/2026/478/text/I/D20260478.pdf",
+          "quote": "nabycie własności gruntów, stanowiących gospodarstwo rolne"
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "kind": "LIMITATION",
+      "text": "Zwolnienie dotyczy gospodarstwa, które po nabyciu ma od 11 do 300 ha.",
+      "appliesTo": "Nabywca w drodze spadku lub darowizny",
+      "regime": "Podatek od spadków i darowizn",
+      "evidence": [
+        {
+          "source": "podatki-gov-4",
+          "locator": "Gospodarstwo rolne",
+          "url": "https://podatki.gov.pl/podatki-osobiste/sd/ulgi-i-zwolnienia",
+          "quote": "co najmniej 11 ha i nie więcej niż 300 ha"
+        }
+      ]
+    },
+    {
+      "id": "C6",
+      "kind": "LIMITATION",
+      "text": "Warunkiem zwolnienia jest prowadzenie gospodarstwa przez co najmniej 5 lat od dnia nabycia.",
+      "appliesTo": "Nabywca w drodze spadku lub darowizny",
+      "regime": "Podatek od spadków i darowizn",
+      "evidence": [
+        {
+          "source": "podatki-gov-4",
+          "locator": "Gospodarstwo rolne",
+          "url": "https://podatki.gov.pl/podatki-osobiste/sd/ulgi-i-zwolnienia",
+          "quote": "przez minimum 5 lat od dnia nabycia"
+        }
+      ]
+    },
+    {
+      "id": "C7",
+      "kind": "ADVANTAGE",
+      "text": "W naborze opisanym przez ARiMR młody rolnik mógł otrzymać premię w wysokości 200 lub 300 tys. zł.",
+      "appliesTo": "Młody rolnik rozpoczynający działalność",
+      "regime": "Interwencja I.11",
+      "evidence": [
+        {
+          "source": "gov-6",
+          "locator": "Premie dla młodych rolników",
+          "url": "https://www.gov.pl/web/arimr/premie-dla-mlodych-rolnikow--trwa-nabor-wnioskow",
+          "quote": "premię na start w wysokości 200 lub 300 tys. zł"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "key": "TRANSFER_OBJECT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C1"]
+        }
+      }
+    },
+    {
+      "key": "RECIPIENT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S1", "S2"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C5"]
+        }
+      }
+    },
+    {
+      "key": "TIMING",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C2"]
+        }
+      }
+    },
+    {
+      "key": "FORMALITIES",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S3", "S4"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C3"]
+        }
+      }
+    },
+    {
+      "key": "PUBLIC_SUPPORT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C7"]
+        }
+      }
+    },
+    {
+      "key": "TAX_ORIENTATION",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C4"]
+        }
+      }
+    },
+    {
+      "key": "RISKS",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C6"]
+        }
+      }
+    }
+  ]
+}

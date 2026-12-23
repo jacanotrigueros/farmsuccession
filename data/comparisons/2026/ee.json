@@ -1,0 +1,297 @@
+{
+  "schemaId": "exit-comparison",
+  "schemaVersion": "1.0.0",
+  "edition": "2026",
+  "country": "EE",
+  "language": "et",
+  "reviewState": "DRAFT",
+  "limits": [
+    {
+      "id": "L1",
+      "text": "Noore ettevõtja toetuse taotlusvoor lõppes 14. oktoobril 2026; võrdlus ei ütle, millal avaneb järgmine.",
+      "evidence": [
+        {
+          "source": "pria-6",
+          "locator": "Taotlemise aeg",
+          "url": "https://pria.ee/toetused/pollumajandusliku-tegevusega-alustava-noore-ettevotja-soodustamise-investeeringutoetus-0",
+          "quote": "Taotluste vastuvõtt on avatud kuni 14. oktoobrini 2026."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mes-1",
+      "title": "Põllumajandusmaa kapitalirent ettevõtjatele",
+      "publisher": "Maaelu Edendamise Sihtasutus",
+      "url": "https://mes.ee/laenud/laen-mes-omakapitalist/pollumaa-kapitalirent",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-22"
+    },
+    {
+      "id": "mes-2",
+      "title": "Laen VKE-dele põllumaa ostuks ja MTÜ-dele sildfinantseerimiseks",
+      "publisher": "Maaelu Edendamise Sihtasutus",
+      "url": "https://mes.ee/laenud/laen-mes-omakapitalist/laen-sihtasutuse-omakapitalist",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-22"
+    },
+    {
+      "id": "pria-3",
+      "title": "Põllumajandusliku majapidamise üleandmine",
+      "publisher": "Põllumajanduse Registrite ja Informatsiooni Amet",
+      "url": "https://www.pria.ee/infokeskus/pollumajandusliku-majapidamise-uleandmine",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-22"
+    },
+    {
+      "id": "emta-4",
+      "title": "Ettevõtte saamine pärimise teel",
+      "publisher": "Maksu- ja Tolliamet",
+      "url": "https://www.emta.ee/ariklient/registreerimine-ettevotlus/ettevotjale/fuusilisest-isikust-ettevotjale-fie/ettevotte-saamine-parimise-teel",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-22"
+    },
+    {
+      "id": "emta-5",
+      "title": "Ettevõtte vara üleandmine või pärandamine",
+      "publisher": "Maksu- ja Tolliamet",
+      "url": "https://emta.ee/ariklient/registreerimine-ettevotlus/ettevotjale/fuusilisest-isikust-ettevotjale-fie/ettevotte-vara-uleandmine-voi-parandamine",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-22"
+    },
+    {
+      "id": "pria-6",
+      "title": "Põllumajandusliku tegevusega alustava noore ettevõtja soodustamise investeeringutoetus 2026",
+      "publisher": "Põllumajanduse Registrite ja Informatsiooni Amet",
+      "url": "https://pria.ee/toetused/pollumajandusliku-tegevusega-alustava-noore-ettevotja-soodustamise-investeeringutoetus-0",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    }
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "kind": "DISTINCTION",
+      "text": "Maaelu Edendamise Sihtasutuse kapitalirent toimub nii, et ettevõtja müüb maa ja rendib selle tagasi.",
+      "appliesTo": "Põllumajandusmaaga ettevõtja",
+      "regime": "Põllumajandusmaa kapitalirent",
+      "evidence": [
+        {
+          "source": "mes-1",
+          "locator": "Teenuse kirjeldus",
+          "url": "https://mes.ee/laenud/laen-mes-omakapitalist/pollumaa-kapitalirent",
+          "quote": "Kapitalirent toimub müük-tagasirent põhimõttel"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "kind": "LIMITATION",
+      "text": "Kapitalirendi puhul on kohustus maa tagasi osta.",
+      "appliesTo": "Põllumajandusmaaga ettevõtja",
+      "regime": "Põllumajandusmaa kapitalirent",
+      "evidence": [
+        {
+          "source": "mes-1",
+          "locator": "Teenuse kirjeldus",
+          "url": "https://mes.ee/laenud/laen-mes-omakapitalist/pollumaa-kapitalirent",
+          "quote": "Seejuures on isikul kohustus maa tagasi osta."
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "kind": "DISTINCTION",
+      "text": "Põllumajandustoodete esmatootjast ettevõtja saab taotleda laenu põllumajandusmaa ostuks.",
+      "appliesTo": "Maad ostev esmatootja",
+      "regime": "Laen sihtasutuse omakapitalist",
+      "evidence": [
+        {
+          "source": "mes-2",
+          "locator": "Laenu sihtrühm",
+          "url": "https://mes.ee/laenud/laen-mes-omakapitalist/laen-sihtasutuse-omakapitalist",
+          "quote": "Põllumajandustoodete esmatootmisega tegelevad ettevõtjad põllumajandusmaa ostuks."
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "kind": "DISTINCTION",
+      "text": "Majapidamise üleandmine tähendab selle tervikuna võõrandamist või kasutusse andmist teisele isikule.",
+      "appliesTo": "Majapidamise üleandja ja ülevõtja",
+      "regime": "PRIA register ja toetused",
+      "evidence": [
+        {
+          "source": "pria-3",
+          "locator": "Üleandmise mõiste",
+          "url": "https://www.pria.ee/infokeskus/pollumajandusliku-majapidamise-uleandmine",
+          "quote": "põllumajandusliku majapidamise tervikuna teisele isikule võõrandamist või kasutusse andmist."
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "kind": "LIMITATION",
+      "text": "Majapidamise üleandmisest tuleb PRIA-le teatada seitsme kalendripäeva jooksul.",
+      "appliesTo": "Majapidamise üleandja ja ülevõtja",
+      "regime": "PRIA register ja toetused",
+      "evidence": [
+        {
+          "source": "pria-3",
+          "locator": "Teavitamine",
+          "url": "https://www.pria.ee/infokeskus/pollumajandusliku-majapidamise-uleandmine",
+          "quote": "Põllumajandusliku majapidamise üleandmisest tuleb PRIAt teavitada seitsme kalendripäeva jooksul."
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "kind": "LIMITATION",
+      "text": "Ettevõtte vara üleandmisel tuleb sõlmida leping ja koostada üleantud vara nimekiri.",
+      "appliesTo": "Füüsilisest isikust ettevõtja",
+      "regime": "Ettevõtte vara üleandmine",
+      "evidence": [
+        {
+          "source": "emta-5",
+          "locator": "Leping ja nimekiri",
+          "url": "https://emta.ee/ariklient/registreerimine-ettevotlus/ettevotjale/fuusilisest-isikust-ettevotjale-fie/ettevotte-vara-uleandmine-voi-parandamine",
+          "quote": "tuleb selle kohta vormistada leping ning koostada üle antud varade nimekiri."
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "kind": "ADVANTAGE",
+      "text": "Pärandvara vastuvõtmist ei maksustata tulumaksuga, ka siis, kui vara kasutati ettevõtluses.",
+      "appliesTo": "Pärija",
+      "regime": "Ettevõtte saamine pärimise teel",
+      "evidence": [
+        {
+          "source": "emta-4",
+          "locator": "Tulumaks",
+          "url": "https://www.emta.ee/ariklient/registreerimine-ettevotlus/ettevotjale/fuusilisest-isikust-ettevotjale-fie/ettevotte-saamine-parimise-teel",
+          "quote": "Pärija poolt pärandvara vastu võtmine ei ole tulumaksuga maksustatav, sh ka ettevõtluses kasutatud vara."
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "kind": "LIMITATION",
+      "text": "Pärijale lähevad üle ka pärandaja ettevõtlusest tulenevad maksukohustused.",
+      "appliesTo": "Pärija",
+      "regime": "Ettevõtte saamine pärimise teel",
+      "evidence": [
+        {
+          "source": "emta-4",
+          "locator": "Õigused ja kohustused",
+          "url": "https://www.emta.ee/ariklient/registreerimine-ettevotlus/ettevotjale/fuusilisest-isikust-ettevotjale-fie/ettevotte-saamine-parimise-teel",
+          "quote": "pärandaja ettevõtlusest tulenevad õigused ja maksukohustused lähevad üle pärijale."
+        }
+      ]
+    },
+    {
+      "id": "C6",
+      "kind": "ADVANTAGE",
+      "text": "Noore ettevõtja investeeringutoetus hõlmab kogu osaluse või füüsilisest isikust ettevõtja kogu ettevõtte omandamist.",
+      "appliesTo": "Alustav noor ettevõtja",
+      "regime": "Investeeringutoetus 2026",
+      "evidence": [
+        {
+          "source": "pria-6",
+          "locator": "Toetatavad tegevused",
+          "url": "https://pria.ee/toetused/pollumajandusliku-tegevusega-alustava-noore-ettevotja-soodustamise-investeeringutoetus-0",
+          "quote": "põllumajandusalal tegutseva äriühingu kogu osaluse või FIE kogu põllumajandusettevõtte omandamine."
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "key": "TRANSFER_OBJECT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C1"]
+        }
+      }
+    },
+    {
+      "key": "RECIPIENT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S3"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "NOT_OPENED"
+        }
+      }
+    },
+    {
+      "key": "TIMING",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C2"]
+        }
+      }
+    },
+    {
+      "key": "FORMALITIES",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C3"]
+        }
+      }
+    },
+    {
+      "key": "PUBLIC_SUPPORT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S1"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C6"]
+        }
+      }
+    },
+    {
+      "key": "TAX_ORIENTATION",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C4"]
+        }
+      }
+    },
+    {
+      "key": "RISKS",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S2"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C5"]
+        }
+      }
+    }
+  ]
+}

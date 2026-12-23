@@ -1,0 +1,241 @@
+{
+  "schemaId": "exit-comparison",
+  "schemaVersion": "1.0.0",
+  "edition": "2026",
+  "country": "PT",
+  "language": "pt",
+  "reviewState": "DRAFT",
+  "limits": [
+    {
+      "id": "L1",
+      "text": "A comparação não abrange os apoios próprios que dependem da freguesia onde a exploração se situa.",
+      "evidence": [
+        {
+          "source": "ifap-3",
+          "locator": "Regras e informações básicas",
+          "url": "https://www.ifap.pt/portal/novos-prod-pec-regras",
+          "quote": "e que se instalem nas freguesias previstas no anexo II da citada portaria."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "pgdlisboa-1",
+      "title": "Decreto-Lei n.º 294/2009, de 13 de outubro, artigo 31.º",
+      "publisher": "Procuradoria-Geral Regional de Lisboa",
+      "url": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?artigo_id=1431A0031&nid=1431&tabela=leis&pagina=1&ficha=1&nversao=",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "pepacc-2",
+      "title": "Prémio instalação Jovens Agricultores",
+      "publisher": "Autoridade de Gestão do PEPAC no Continente",
+      "url": "https://pepacc.pt/wp-content/uploads/2024/11/Ficha-de-intervencao-C.2.2.1-Premio-instalacao-Jovens-Agricultores-1.pdf",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-11-20"
+    },
+    {
+      "id": "ifap-3",
+      "title": "Novos Produtores Pecuários — Regras e Informações Básicas",
+      "publisher": "Instituto de Financiamento da Agricultura e Pescas",
+      "url": "https://www.ifap.pt/portal/novos-prod-pec-regras",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-09-28"
+    }
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "kind": "LIMITATION",
+      "text": "Na venda de um prédio arrendado, têm direito de preferência os arrendatários cujo contrato vigore há mais de três anos.",
+      "appliesTo": "Proprietário que vende um prédio arrendado",
+      "regime": "Regime do arrendamento rural",
+      "evidence": [
+        {
+          "source": "pgdlisboa-1",
+          "locator": "Artigo 31.º, n.º 2",
+          "url": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?artigo_id=1431A0031&nid=1431&tabela=leis&pagina=1&ficha=1&nversao=",
+          "quote": "cujo contrato vigore há mais de três anos, assiste o direito de preferirem na transmissão"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "kind": "LIMITATION",
+      "text": "O arrendatário que exerce a preferência tem de explorar o prédio como proprietário durante, pelo menos, cinco anos.",
+      "appliesTo": "Arrendatário que compra o prédio",
+      "regime": "Regime do arrendamento rural",
+      "evidence": [
+        {
+          "source": "pgdlisboa-1",
+          "locator": "Artigo 31.º, n.º 4",
+          "url": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?artigo_id=1431A0031&nid=1431&tabela=leis&pagina=1&ficha=1&nversao=",
+          "quote": "como seu proprietário durante, pelo menos, cinco anos"
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "kind": "DISTINCTION",
+      "text": "A lei refere o caso em que a preferência é exercida por um co-herdeiro ou comproprietário.",
+      "appliesTo": "Co-herdeiros e comproprietários",
+      "regime": "Regime do arrendamento rural",
+      "evidence": [
+        {
+          "source": "pgdlisboa-1",
+          "locator": "Artigo 31.º, n.º 3",
+          "url": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?artigo_id=1431A0031&nid=1431&tabela=leis&pagina=1&ficha=1&nversao=",
+          "quote": "co-herdeiro ou comproprietário"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "kind": "ADVANTAGE",
+      "text": "O prémio à primeira instalação é um incentivo não reembolsável de 25.000 €, com acréscimos.",
+      "appliesTo": "Jovem agricultor que se instala pela primeira vez",
+      "regime": "PEPAC no Continente, intervenção C.2.2.1",
+      "evidence": [
+        {
+          "source": "pepacc-2",
+          "locator": "Ficha de intervenção",
+          "url": "https://pepacc.pt/wp-content/uploads/2024/11/Ficha-de-intervencao-C.2.2.1-Premio-instalacao-Jovens-Agricultores-1.pdf",
+          "quote": "O apoio à instalação associado ao Plano de Negócios assume a forma de um incentivo não reembolsável (Prémio à 1ª instalação), no valor de 25.000€, tendo os seguintes acréscimos:"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "kind": "LIMITATION",
+      "text": "A formação agrícola pode ser iniciada até 12 meses depois de aceite o apoio.",
+      "appliesTo": "Jovem agricultor que se instala pela primeira vez",
+      "regime": "PEPAC no Continente, intervenção C.2.2.1",
+      "evidence": [
+        {
+          "source": "pepacc-2",
+          "locator": "Ficha de intervenção",
+          "url": "https://pepacc.pt/wp-content/uploads/2024/11/Ficha-de-intervencao-C.2.2.1-Premio-instalacao-Jovens-Agricultores-1.pdf",
+          "quote": "Possuir formação agrícola adequada ou comprometer-se a iniciar a mesma no prazo máximo de 12 meses após a submissão eletrónica e autenticação do termo de aceitação;"
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "kind": "LIMITATION",
+      "text": "A primeira instalação exige inscrição no Organismo Pagador, titularidade da exploração e inscrição na autoridade tributária.",
+      "appliesTo": "Jovem agricultor que se instala pela primeira vez",
+      "regime": "PEPAC no Continente, intervenção C.2.2.1",
+      "evidence": [
+        {
+          "source": "pepacc-2",
+          "locator": "Ficha de intervenção",
+          "url": "https://pepacc.pt/wp-content/uploads/2024/11/Ficha-de-intervencao-C.2.2.1-Premio-instalacao-Jovens-Agricultores-1.pdf",
+          "quote": "Inscrição no Organismo Pagador enquanto beneficiário; Detenção da titularidade da exploração; Inscrição na autoridade tributária com atividade agrícola."
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "kind": "DISTINCTION",
+      "text": "Uma das ajudas ao novo produtor pecuário exige que assuma formalmente a titularidade e a gestão direta da exploração.",
+      "appliesTo": "Novo produtor pecuário",
+      "regime": "Portaria dos novos produtores pecuários",
+      "evidence": [
+        {
+          "source": "ifap-3",
+          "locator": "Regras e informações básicas",
+          "url": "https://www.ifap.pt/portal/novos-prod-pec-regras",
+          "quote": "assumam formalmente a titularidade e a gestão direta de uma exploração pecuária de bovinos, ovinos ou caprinos, pela primeira vez"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "key": "TRANSFER_OBJECT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C5"]
+        }
+      }
+    },
+    {
+      "key": "RECIPIENT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S1"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C1"]
+        }
+      }
+    },
+    {
+      "key": "TIMING",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C3"]
+        }
+      }
+    },
+    {
+      "key": "FORMALITIES",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C4"]
+        }
+      }
+    },
+    {
+      "key": "PUBLIC_SUPPORT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C2"]
+        }
+      }
+    },
+    {
+      "key": "TAX_ORIENTATION",
+      "cells": {
+        "SELL": {
+          "evidenceState": "NOT_OPENED"
+        },
+        "CONTINUITY": {
+          "evidenceState": "NOT_OPENED"
+        }
+      }
+    },
+    {
+      "key": "RISKS",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S2"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "NOT_OPENED"
+        }
+      }
+    }
+  ]
+}
