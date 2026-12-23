@@ -4,6 +4,7 @@ import path from "node:path";
 import { test } from "node:test";
 
 import { decodeHTML } from "entities";
+import { siteLanguages } from "./site-languages.ts";
 
 const DIST = path.join(import.meta.dirname, "..", "dist");
 function pages(dir = DIST): string[] {
@@ -51,5 +52,5 @@ test("every footer renders the one shared source claim for its language, and the
     if (previous) assert.equal(rendered[0], previous, `${file}: the source claim must not change with page type or territory`);
     byLanguage.set(language!, rendered[0]!);
   }
-  assert.equal(byLanguage.size, 12, "the shared source claim was not checked in all twelve languages");
+  assert.equal(byLanguage.size, siteLanguages, "the shared source claim was not checked in every language");
 });

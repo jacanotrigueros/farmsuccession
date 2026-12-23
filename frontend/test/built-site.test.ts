@@ -12,6 +12,7 @@ import { recordSlug, regionSlug, searchPath, SEARCH_SLUGS } from "../public/sear
 import { publicCountryCodes, publicJurisdictions } from "./public-corpus.ts";
 import { countryNameIn } from "../src/lib/language.ts";
 import { words } from "../src/lib/words.ts";
+import { siteLanguages } from "./site-languages.ts";
 
 /**
  * What the built pages may and may not contain. These are the promises the site makes to a reader on a
@@ -1084,11 +1085,7 @@ test("every record prioritises actionable feedback with its context and retains 
     }
   }
   assert.ok(checked > 100, `only ${checked} records asked the question; every record page should`);
-  assert.equal(
-    byLanguage.size,
-    12,
-    "the question was not checked in all twelve languages: Hungarian and Croatian records joined the ten after 2.5.0",
-  );
+  assert.equal(byLanguage.size, siteLanguages, "the question was not checked in every language the site publishes");
 });
 
 test("every page links its scoped licence notice and every evidence block warns about third-party rights", () => {
