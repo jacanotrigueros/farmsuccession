@@ -19,6 +19,9 @@ after the version was closed and is not a part of it.
 - File six pages that offer public farmland as land banks and two legal pages as rules.
 - Describe the Dutch provinces by what they hold instead of as being prepared.
 - Keep the site's own words about sources out of search, which made one word match every record.
+- Pin every workflow action to a commit and let only the deploy job publish the site.
+- Escape structured data in breadcrumbs so that a name can never close its script.
+- Publish `/.well-known/security.txt` with the private channel for reporting a vulnerability.
 
 ## 2.22.1 — 2026-12-23
 
