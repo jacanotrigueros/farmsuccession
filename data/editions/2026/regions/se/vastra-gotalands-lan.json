@@ -5,14 +5,19 @@
   "country": "SE",
   "region": "vastra-gotalands-lan",
   "officialName": "Västra Götalands län",
-  "published": "2026-12-22",
-  "metaTitle": "Västra Götalands län: Sverige",
-  "metaDescription": "Information om startstöd, jordbruksarrenden, ägarskiften och myndighetsärenden för dig som vill starta, ta över eller överlåta ett lantbruk i Sverige.",
-  "summary": "Här finns dokumenterade resurser för dig som vill etablera dig inom lantbruket, ta över en gård eller överlåta din verksamhet i Sverige. Källor på EU-nivå presenteras separat.",
+  "published": "2026-12-23",
+  "metaTitle": "Betesmark och kurser i Västra Götalands län",
+  "metaDescription": "Länsstyrelsens betesförmedling och kurser för företagare på landsbygden i Västra Götaland.",
+  "summary": "Här finns Länsstyrelsen Västra Götalands betesförmedling och information om kurser och rådgivning för företagare på landsbygden.",
   "coverage": {
-    "status": "NOT_STARTED",
-    "note": "Länsindelningen är fastställd, men någon systematisk kartläggning av resurserna i detta län har ännu inte genomförts.",
-    "methods": []
+    "status": "PARTIAL",
+    "note": "Endast länsstyrelsens egna sidor i urvalet; länets övriga resurser har inte kartlagts.",
+    "methods": [
+      {
+        "method": "KNOWN_SOURCE",
+        "detail": "Länsstyrelsen Västra Götalands sidor om betesförmedling och företagande på landsbygden har lästs."
+      }
+    ]
   },
   "metadata": {
     "language": "sv",
@@ -23,10 +28,87 @@
         "tool": "OTHER",
         "promptVersion": "1.14.0",
         "processedAt": "2026-12-22"
+      },
+      {
+        "id": "claude-se-2026-12-23",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-23"
       }
     ]
   },
-  "resources": [],
+  "resources": [
+    {
+      "id": "se-vastra-gotaland-pasture-matching",
+      "generatorId": "claude-se-2026-12-23",
+      "name": "Betesförmedling i Västra Götaland",
+      "metaTitle": "Betesförmedling i Västra Götaland",
+      "metaDescription": "Länsstyrelsens betesförmedling hjälper djurhållare och markägare att hitta varandra, med en karta för sökning.",
+      "kind": "LAND_BANK",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Länsstyrelsen Västra Götaland",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.lansstyrelsen.se/vastra-gotaland/djur/skota-visa-behandla-eller-transportera-djur/betesformedling.html",
+      "languages": ["sv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LAND_SEEKER", "LANDOWNER"],
+      "whatItOffers": "Betesförmedling för den som söker betesdjur till sina marker eller mark till sina betesdjur. Parterna kommer själva överens om villkoren.",
+      "howToAccess": "Lägg en intresseanmälan i kartan för betesförmedling.",
+      "sources": [
+        {
+          "url": "https://www.lansstyrelsen.se/vastra-gotaland/djur/skota-visa-behandla-eller-transportera-djur/betesformedling.html",
+          "title": "Betesförmedling",
+          "consultedOn": "2026-12-23",
+          "quotes": [
+            "Söker du betesdjur till dina marker? Eller söker du mark till dina betesdjur?",
+            "Lägg en intresseanmälan i kartan om du vill söka djur eller bete."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-23",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "se-vastra-gotaland-rural-business-courses",
+      "generatorId": "claude-se-2026-12-23",
+      "name": "Företagande på landsbygden i Västra Götaland",
+      "metaTitle": "Kurser för företagare på landsbygden",
+      "metaDescription": "Länsstyrelsen Västra Götaland informerar om rådgivning, kurser och studiebesök för företagare på landsbygden.",
+      "kind": "TRAINING",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Länsstyrelsen Västra Götaland",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.lansstyrelsen.se/vastra-gotaland/natur-och-landsbygd/radgivning-och-utveckling-for-lantbruket/foretagande-pa-landsbygden.html",
+      "languages": ["sv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["NEW_ENTRANT", "GENERAL"],
+      "whatItOffers": "Aktiviteter och rådgivning för företagare på landsbygden, till exempel kurser, studieresor, studiebesök och föreläsningar om företagsutveckling.",
+      "sources": [
+        {
+          "url": "https://www.lansstyrelsen.se/vastra-gotaland/natur-och-landsbygd/radgivning-och-utveckling-for-lantbruket/foretagande-pa-landsbygden.html",
+          "title": "Företagande på landsbygden",
+          "consultedOn": "2026-12-23",
+          "quotes": [
+            "Här hittar du information om rådgivning, kurser och annat som kan stärka dig och ditt företag.",
+            "Länsstyrelsen erbjuder aktiviteter och rådgivning inom olika ämnesområden."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-23",
+            "method": "FETCH"
+          }
+        }
+      ]
+    }
+  ],
   "news": [],
   "limitations": []
 }
