@@ -183,7 +183,8 @@ test("a quote the page only shows once a script has run is found by drawing the 
   const common = { editionsDir, reportsDir, fetcher: rewritten, run, out: recorder().out };
 
   const unread = await checkSources(common);
-  const drawn = await checkSources({ ...common, render: () => Promise.resolve(`<p>${BODY}</p>`) });
+  // A run is a file named by its millisecond and never overwritten, so the second one keeps its own folder.
+  const drawn = await checkSources({ ...common, reportsDir: `${reportsDir}-drawn`, render: () => Promise.resolve(`<p>${BODY}</p>`) });
 
   assert.equal(unread.reports[0]?.status, "FAIL");
   assert.equal(drawn.reports[0]?.status, "PASS");
