@@ -82,6 +82,10 @@ export function ancestorLayers(layer: Layer, territories: Territories): Layer[] 
   return hub ? [eu, country, { level: "HUB", country: layer.country, hub: hub.slug }] : [eu, country];
 }
 
+/** Whether a record's own source says it does not apply in the territory being looked at. */
+export const excludedFrom = (except: readonly string[] | undefined, layer: Layer): boolean =>
+  layer.level !== "EU" && (except ?? []).some((name) => name === layer.country || (layer.level === "REGION" && name === layer.region));
+
 /** The layers a view of `layer` shows, widest first, ending with `layer` itself. */
 export const viewLayers = (layer: Layer, territories: Territories): Layer[] => [...ancestorLayers(layer, territories), layer];
 

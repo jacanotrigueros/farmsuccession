@@ -1,4 +1,5 @@
 ---
+import type { Layer } from "../lib/corpus.ts";
 /**
  * Territorial records in equal-height cards, with two columns when there is room and one otherwise.
  * Each card shows a short preview and links to the full record.
@@ -12,8 +13,9 @@ type Props = {
   level?: "h2" | "h3" | "h4";
   /** The country of the page, so a European card can lead to what that country made of it. */
   country?: string;
+  at?: Layer;
 };
-const { items, language, level = "h3", country } = Astro.props;
+const { items, language, level = "h3", country, at } = Astro.props;
 ---
 
 <ul data-records class="territory-records grid auto-rows-fr grid-cols-1 gap-3 lg:grid-cols-2">
@@ -24,6 +26,7 @@ const { items, language, level = "h3", country } = Astro.props;
       language={language}
       level={level}
       country={country}
+      at={at}
       compact
       territoryPreview
     />

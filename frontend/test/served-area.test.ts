@@ -1,3 +1,4 @@
+import { countryNameIn } from "../src/lib/language.ts";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -51,7 +52,9 @@ test("cards name the documented served area without replacing their containing t
           text.includes(resource.scope.area!),
           `${resource.id}: a card saying only ${snapshot.officialName} hides its documented served area ${resource.scope.area}`,
         );
-        assert.ok(text.includes(snapshot.officialName), `${resource.id}: the served area must not erase its containing territory`);
+        // A country record sits under the country's everyday name; a regional one under its region's official name.
+        const containing = inside === undefined ? countryNameIn(snapshot.country, language!) : snapshot.officialName;
+        assert.ok(text.includes(containing), `${resource.id}: the served area must not erase its containing territory`);
         assert.ok(text.includes(words(language!).reachRow), `${resource.id}: the served area needs the page language's existing label`);
       }
       const record = decodeHTML(htmlAt(`${snapshot.country.toLowerCase()}/${recordSlug(snapshot.country)}/${resource.id}/`));

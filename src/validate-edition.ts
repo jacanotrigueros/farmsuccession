@@ -117,7 +117,7 @@ export function checkSemantics(file: string, data: EditionSnapshot, territories:
     const at = `resource "${resource.id}"`;
     if (ids.has(resource.id)) found.error(`${at}: duplicate id`);
     ids.add(resource.id);
-    checkResource(data, resource, today, found);
+    checkResource(data, resource, territories, today, found);
   }
   checkNews(data, found);
 
@@ -232,13 +232,26 @@ function checkCoverage(data: EditionSnapshot, found: Problems): void {
   if (methods.length === 0) found.error(`coverage.status ${status} requires at least one discovery method`);
 }
 
-function checkResource(data: EditionSnapshot, resource: Resource, today: string, found: Problems): void {
+/** An exception has to name a territory under the record's own layer, or it silently excludes nothing. */
+function checkExceptions(data: EditionSnapshot, except: readonly string[], territories: Territories, at: string, found: Problems): void {
+  const known =
+    data.schemaId === "eu-snapshot"
+      ? Object.keys(territories.jurisdictions).filter((iso) => iso !== "EU")
+      : data.schemaId === "country-snapshot"
+        ? (territories.jurisdictions[data.country]?.regions ?? []).map((region) => region.slug)
+        : [];
+  for (const name of except) if (!known.includes(name)) found.error(`${at}: "${name}" is not a territory under this layer`);
+}
+
+function checkResource(data: EditionSnapshot, resource: Resource, territories: Territories, today: string, found: Problems): void {
   const at = `resource "${resource.id}"`;
 
   const levels = SCOPE_LEVELS_BY_SNAPSHOT[data.schemaId];
   if (!levels.includes(resource.scope.level)) {
     found.error(`${at}: scope ${resource.scope.level} does not belong in a ${data.schemaId}; use ${levels.join(" or ")}`);
   }
+
+  if (resource.scope.except) checkExceptions(data, resource.scope.except, territories, `${at}: scope.except`, found);
 
   const sourceUrls = new Set<string>();
   for (const source of resource.sources) {

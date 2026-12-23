@@ -13,7 +13,7 @@ import { asLanguage, type Language } from "./language.ts";
 const EN = {
   adviceEntry: "Find farm advice",
   needsLead: "Choose a topic to explore the documented resources.",
-  noResourcesDocumented: "Not yet documented",
+  noResourcesDocumented: "No record of this type yet",
   territoriesLead: "Choose a territory to see its local resources and those that also apply from wider areas.",
   emptyTerritoriesSummary: "Territories with no local resources documented yet ({count})",
   searchLanguageHint: "Resource names and descriptions stay in their original language. Try search terms in that language too.",
@@ -448,7 +448,7 @@ const ES = {
   siteName: "FarmSuccession",
   adviceEntry: "Buscar asesoramiento",
   needsLead: "Elige un tema para explorar los recursos documentados.",
-  noResourcesDocumented: "Todavía sin recursos documentados",
+  noResourcesDocumented: "Todavía sin recursos de este tipo",
   territoriesLead: "Elige un territorio para ver sus recursos locales y los de otros ámbitos que también se aplican allí.",
   emptyTerritoriesSummary: "Territorios sin recursos propios documentados todavía ({count})",
   searchLanguageHint: "Los nombres y descripciones conservan su idioma original. Prueba también términos en ese idioma.",
@@ -888,7 +888,7 @@ const DE = {
   siteName: "FarmSuccession",
   adviceEntry: "Beratung finden",
   needsLead: "Wählen Sie ein Thema, um die dokumentierten Angebote zu entdecken.",
-  noResourcesDocumented: "Noch keine Angebote dokumentiert",
+  noResourcesDocumented: "Noch kein Eintrag dieser Art",
   territoriesLead: "Wählen Sie ein Gebiet, um seine lokalen Angebote und die dort ebenfalls geltenden überregionalen Angebote zu sehen.",
   emptyTerritoriesSummary: "Gebiete ohne eigene erfasste Angebote ({count})",
   searchLanguageHint: "Namen und Beschreibungen bleiben in ihrer Originalsprache. Probieren Sie auch Suchbegriffe in dieser Sprache.",
@@ -1328,7 +1328,7 @@ const FR = {
   siteName: "FarmSuccession",
   adviceEntry: "Trouver un accompagnement",
   needsLead: "Choisissez un sujet pour explorer les ressources documentées.",
-  noResourcesDocumented: "Aucune ressource documentée pour le moment",
+  noResourcesDocumented: "Aucune ressource de ce type pour le moment",
   territoriesLead: "Choisissez un territoire pour voir ses ressources locales et celles des échelons supérieurs qui s’y appliquent aussi.",
   emptyTerritoriesSummary: "Territoires sans ressources propres documentées ({count})",
   searchLanguageHint:
@@ -1773,7 +1773,7 @@ const IT = {
   siteName: "FarmSuccession",
   adviceEntry: "Trovare consulenza",
   needsLead: "Scegli un tema per esplorare le risorse documentate.",
-  noResourcesDocumented: "Nessuna risorsa ancora documentata",
+  noResourcesDocumented: "Ancora nessuna risorsa di questo tipo",
   territoriesLead: "Scegli un territorio per vedere le sue risorse locali e quelle degli altri ambiti che vi si applicano.",
   emptyTerritoriesSummary: "Territori ancora senza risorse proprie documentate ({count})",
   searchLanguageHint: "Nomi e descrizioni restano nella lingua originale. Prova anche termini di ricerca in quella lingua.",
@@ -2222,7 +2222,7 @@ const PT = {
   siteName: "FarmSuccession",
   adviceEntry: "Encontrar aconselhamento",
   needsLead: "Escolha um tema para consultar os recursos documentados.",
-  noResourcesDocumented: "Ainda sem recursos documentados",
+  noResourcesDocumented: "Ainda sem recursos deste tipo",
   territoriesLead: "Escolha um território para ver os recursos locais e os de âmbito mais amplo que também se aplicam.",
   emptyTerritoriesSummary: "Territórios ainda sem recursos próprios documentados ({count})",
   searchLanguageHint: "Os nomes e as descrições dos recursos mantêm o idioma original. Experimente pesquisar também nesse idioma.",
@@ -2658,7 +2658,7 @@ const NL = {
   siteName: "FarmSuccession",
   adviceEntry: "Advies vinden",
   needsLead: "Kies een onderwerp om de gedocumenteerde vermeldingen te bekijken.",
-  noResourcesDocumented: "Nog geen vermeldingen opgenomen",
+  noResourcesDocumented: "Nog geen vermelding van dit type",
   territoriesLead: "Kies een gebied om lokale vermeldingen te zien en vermeldingen uit ruimere gebieden die er ook gelden.",
   emptyTerritoriesSummary: "Gebieden zonder eigen vermeldingen ({count})",
   searchLanguageHint: "Namen en beschrijvingen blijven in hun oorspronkelijke taal. Probeer ook zoekwoorden in die taal.",
@@ -3104,7 +3104,7 @@ const NL = {
 const RO = {
   adviceEntry: "Găsește consiliere agricolă",
   needsLead: "Alege un subiect pentru a vedea resursele documentate.",
-  noResourcesDocumented: "Încă nu sunt resurse documentate",
+  noResourcesDocumented: "Încă nu există resurse de acest tip",
   territoriesLead: "Alege un teritoriu pentru a vedea resursele locale și cele care se aplică și acolo.",
   emptyTerritoriesSummary: "Teritorii fără resurse proprii documentate încă ({count})",
   searchLanguageHint: "Denumirile și descrierile resurselor rămân în limba lor originală. Încearcă și termeni în acea limbă.",
@@ -3537,7 +3537,7 @@ const RO = {
 const EL = {
   adviceEntry: "Βρες συμβουλευτική για αγρότες",
   needsLead: "Διάλεξε ένα θέμα για να δεις τις σχετικές καταχωρίσεις.",
-  noResourcesDocumented: "Δεν υπάρχουν ακόμη καταχωρίσεις",
+  noResourcesDocumented: "Δεν υπάρχει ακόμη καταχώριση αυτού του τύπου",
   territoriesLead: "Διάλεξε μια περιοχή για να δεις τι προσφέρεται εκεί και ποιες ευρύτερες δράσεις την καλύπτουν.",
   emptyTerritoriesSummary: "Περιοχές χωρίς δικές τους καταχωρίσεις ακόμη ({count})",
   searchLanguageHint:
@@ -3984,7 +3984,7 @@ const EL = {
 const PL = {
   adviceEntry: "Znajdź doradztwo rolnicze",
   needsLead: "Wybierz temat, aby zobaczyć opisane zasoby.",
-  noResourcesDocumented: "Brak opisanych zasobów",
+  noResourcesDocumented: "Brak zasobów tego rodzaju",
   territoriesLead: "Wybierz obszar, aby zobaczyć lokalne zasoby i te, które również go obejmują.",
   emptyTerritoriesSummary: "Obszary bez własnych udokumentowanych zasobów ({count})",
   searchLanguageHint: "Nazwy i opisy zasobów są w językach oryginału. Spróbuj też wyszukać hasła w tych językach.",
@@ -4434,7 +4434,7 @@ const PL = {
 const HU = {
   adviceEntry: "Keress agrárszaktanácsadást",
   needsLead: "Válassz témát a dokumentált források megtekintéséhez.",
-  noResourcesDocumented: "Egyelőre nincs dokumentált forrás",
+  noResourcesDocumented: "Egyelőre nincs ilyen típusú forrás",
   territoriesLead: "Válassz területet, hogy lásd a helyi és az ott is érvényes forrásokat.",
   emptyTerritoriesSummary: "Területek, amelyekhez még nincs saját forrás dokumentálva ({count})",
   searchLanguageHint: "A források neve és leírása az eredeti nyelven jelenik meg. Próbálj azon a nyelven is keresni.",
@@ -4866,7 +4866,7 @@ const HU = {
 const HR = {
   adviceEntry: "Pronađi savjetovanje za poljoprivrednike",
   needsLead: "Odaberi temu i pogledaj dokumentirane resurse.",
-  noResourcesDocumented: "Još nije dokumentirano",
+  noResourcesDocumented: "Još nema zapisa ove vrste",
   territoriesLead: "Odaberi područje i pogledaj lokalne resurse i one sa širih razina koji vrijede i za to područje.",
   emptyTerritoriesSummary: "Područja bez vlastitih dokumentiranih resursa ({count})",
   searchLanguageHint: "Nazivi i opisi resursa ostaju na izvornom jeziku. Pokušaj pretraživati i pojmovima na tom jeziku.",
@@ -5319,7 +5319,7 @@ const HR = {
 const ET = {
   adviceEntry: "Leidke põllumajandusnõustamist",
   needsLead: "Valige teema, et tutvuda dokumenteeritud ressurssidega.",
-  noResourcesDocumented: "Pole veel dokumenteeritud",
+  noResourcesDocumented: "Seda tüüpi kirjet veel pole",
   territoriesLead: "Valige piirkond, et näha nii kohalikke kui ka laiemal alal kehtivaid ressursse.",
   emptyTerritoriesSummary: "Piirkonnad, mille kohalikke ressursse pole veel dokumenteeritud ({count})",
   searchLanguageHint: "Ressursside nimed ja kirjeldused on algkeeles. Proovige otsida ka selles keeles.",
@@ -5761,7 +5761,7 @@ const ET = {
 const FI = {
   adviceEntry: "Etsi maatalousneuvontaa",
   needsLead: "Valitse aihe ja tutustu dokumentoituihin resursseihin.",
-  noResourcesDocumented: "Ei vielä dokumentoitu",
+  noResourcesDocumented: "Ei vielä tämäntyyppisiä tietoja",
   territoriesLead: "Valitse alue nähdäksesi sen omat resurssit sekä laajemman alueen resurssit, jotka koskevat myös sitä.",
   emptyTerritoriesSummary: "Alueet, joiden omia resursseja ei ole vielä dokumentoitu ({count})",
   searchLanguageHint: "Resurssien nimet ja kuvaukset ovat alkuperäisellä kielellä. Kokeile hakusanoja myös tällä kielellä.",
@@ -6211,7 +6211,7 @@ const FI = {
 const DA = {
   adviceEntry: "Find rådgivning om landbrug",
   needsLead: "Vælg et emne for at se de dokumenterede ressourcer.",
-  noResourcesDocumented: "Endnu ikke dokumenteret",
+  noResourcesDocumented: "Endnu ingen poster af denne type",
   territoriesLead: "Vælg et område for at se dets lokale ressourcer og dem fra større områder, der også gælder her.",
   emptyTerritoriesSummary: "Områder, hvor der endnu ikke er dokumenteret lokale ressourcer ({count})",
   searchLanguageHint: "Ressourcernes navne og beskrivelser er på originalsproget. Prøv også at søge på det pågældende sprog.",
@@ -6654,7 +6654,7 @@ const DA = {
 const LV = {
   adviceEntry: "Atrast konsultācijas lauksaimniekiem",
   needsLead: "Izvēlieties tēmu, lai iepazītos ar dokumentētajiem resursiem.",
-  noResourcesDocumented: "Vēl nav dokumentēts",
+  noResourcesDocumented: "Šāda veida ierakstu vēl nav",
   territoriesLead: "Izvēlieties teritoriju, lai apskatītu vietējos resursus un plašākas teritorijas resursus, kas ir pieejami arī tajā.",
   emptyTerritoriesSummary: "Teritorijas, kurās vietējie resursi vēl nav dokumentēti ({count})",
   searchLanguageHint: "Resursu nosaukumi un apraksti ir to oriģinālvalodā. Mēģiniet meklēt arī šajā valodā.",
@@ -7106,7 +7106,7 @@ const LV = {
 const SV = {
   adviceEntry: "Hitta rådgivning för jordbrukare",
   needsLead: "Välj ett ämne för att se vilka resurser som finns dokumenterade.",
-  noResourcesDocumented: "Ännu inte dokumenterat",
+  noResourcesDocumented: "Ännu ingen post av det här slaget",
   territoriesLead: "Välj ett område för att se lokala resurser och resurser från större områden som också gäller där.",
   emptyTerritoriesSummary: "Områden där inga lokala resurser ännu har dokumenterats ({count})",
   searchLanguageHint: "Resursernas namn och beskrivningar visas på originalspråket. Prova att söka även på det språket.",
@@ -7547,7 +7547,7 @@ const SV = {
 const CS = {
   adviceEntry: "Najít zemědělské poradenství",
   needsLead: "Vyberte téma a prohlédněte si dostupné zdokumentované zdroje.",
-  noResourcesDocumented: "Zatím nezdokumentováno",
+  noResourcesDocumented: "Zatím žádný záznam tohoto typu",
   territoriesLead: "Vyberte území a zobrazte si místní zdroje i zdroje s širší působností, které se na něj vztahují.",
   emptyTerritoriesSummary: "Území, pro která zatím nejsou zdokumentovány místní zdroje ({count})",
   searchLanguageHint: "Názvy a popisy zdrojů zůstávají v původním jazyce. Zkuste vyhledávat také v tomto jazyce.",
@@ -8000,7 +8000,7 @@ const CS = {
 const SK = {
   adviceEntry: "Nájdite poľnohospodárske poradenstvo",
   needsLead: "Vyberte si tému a prezrite si zdokumentované zdroje.",
-  noResourcesDocumented: "Zatiaľ nezdokumentované",
+  noResourcesDocumented: "Zatiaľ žiadny záznam tohto typu",
   territoriesLead: "Vyberte územie a zobrazte si miestne zdroje aj zdroje s pôsobnosťou na širšom území, ktoré sa naň vzťahujú.",
   emptyTerritoriesSummary: "Územia, pre ktoré zatiaľ nie sú zdokumentované miestne zdroje ({count})",
   searchLanguageHint: "Názvy a opisy zdrojov zostávajú v pôvodnom jazyku. Skúste vyhľadávať aj v tomto jazyku.",
@@ -8465,7 +8465,7 @@ const SK = {
 const LT = {
   adviceEntry: "Rasti konsultacijų ūkininkavimo klausimais",
   needsLead: "Pasirinkite temą ir peržiūrėkite dokumentuotus išteklius.",
-  noResourcesDocumented: "Dar nedokumentuota",
+  noResourcesDocumented: "Šio tipo įrašų dar nėra",
   territoriesLead:
     "Pasirinkite teritoriją, kad pamatytumėte vietinius išteklius ir tuos platesnių teritorijų išteklius, kurie čia taip pat taikomi.",
   emptyTerritoriesSummary: "Teritorijos, kurių vietiniai ištekliai dar nedokumentuoti ({count})",
@@ -8927,7 +8927,7 @@ const LT = {
 const SL = {
   adviceEntry: "Poiščite svetovanje za kmetovanje",
   needsLead: "Izberite temo in si oglejte dokumentirane vire.",
-  noResourcesDocumented: "Še ni dokumentirano",
+  noResourcesDocumented: "Zapisa te vrste še ni",
   territoriesLead: "Izberite območje in si oglejte lokalne vire ter vire za širša območja, ki veljajo tudi tam.",
   emptyTerritoriesSummary: "Območja, za katera lokalni viri še niso dokumentirani ({count})",
   searchLanguageHint: "Imena in opisi virov ostajajo v izvirnem jeziku. Poskusite iskati tudi z besedami v tem jeziku.",
@@ -9396,7 +9396,7 @@ const SL = {
 const BG = {
   adviceEntry: "Намерете консултации в земеделието",
   needsLead: "Изберете тема, за да разгледате документираните ресурси.",
-  noResourcesDocumented: "Все още няма документирани ресурси",
+  noResourcesDocumented: "Все още няма запис от този вид",
   territoriesLead: "Изберете територия, за да видите местните ресурси и тези с по-широк териториален обхват, които се отнасят и за нея.",
   emptyTerritoriesSummary: "Територии без документирани местни ресурси засега ({count})",
   searchLanguageHint: "Наименованията и описанията на ресурсите остават на оригиналния език. Опитайте да търсите и с думи на този език.",
