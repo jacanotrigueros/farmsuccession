@@ -120,7 +120,7 @@ const INFORMATIONAL: Record<string, RegExp> = {
   es: /informativo/u,
   de: /nur der Information/u,
   it: /non autentico/u,
-  nl: /ter informatie/u,
+  nl: /authentiek/u,
 };
 
 /**

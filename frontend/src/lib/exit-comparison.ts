@@ -239,7 +239,7 @@ const DUTCH: ExitWords = {
   sourcesTitle: "Bronnen van deze vergelijking",
   sourcesLead: "Elke bewering verwijst naar een van deze officiële pagina's, met de exacte woorden die haar onderbouwen.",
   basedOn: "Gebaseerd op gegevens van",
-  informational: "Geconsolideerde tekst die alleen ter informatie dient en niet de officiële publicatie is.",
+  informational: "Geconsolideerde tekst met versiedatum: alleen de officiële bekendmaking is authentiek.",
   notOfficial:
     "Deze vergelijking is een eigen samenvatting van openbare teksten: ze is niet officieel en de genoemde instanties werken er niet aan mee en steunen of sponsoren haar niet. Letterlijke citaten zijn te onderscheiden van onze samenvatting.",
   external: "externe site",
