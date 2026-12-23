@@ -1,0 +1,691 @@
+{
+  "schemaVersion": "1.0.0",
+  "schemaId": "country-snapshot",
+  "edition": "2026",
+  "country": "LV",
+  "officialName": "Latvija",
+  "published": "2026-12-22",
+  "metaTitle": "Latvija — saimniecību pārņemšana un jaunie lauksaimnieki",
+  "metaDescription": "Informācija par saimniecību pārņemšanu, lauksaimniecības zemes iegādi un nomu, atbalstu jaunajiem lauksaimniekiem un konsultācijām Latvijā.",
+  "summary": "Šeit apkopoti informācijas avoti par lauku saimniecību pārņemšanu, lauksaimnieciskās darbības uzsākšanu, piekļuvi zemei, finansējumu un konsultācijām Latvijā. Eiropas Savienības līmeņa informācijas avoti ir pieejami atsevišķā sadaļā.",
+  "news": [],
+  "limitations": [
+    "Atbalsta summas, pieteikšanās termiņi un nosacījumi var mainīties; aktuālā informācija jāpārbauda oficiālajā avotā.",
+    "Vēl nav pilnībā apzināti profesionālās izglītības piedāvājumi, pašvaldību zemes nomas iespējas un specializētie saimniecību nodošanas pakalpojumi."
+  ],
+  "countryContext": {
+    "consultedOn": "2026-12-22",
+    "land": {
+      "year": 2023,
+      "hectares": 1969440,
+      "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_lus?lang=en&time=2023&so_eur=TOTAL&crops=UAA&unit=HA&geo=LV",
+      "europe": {
+        "year": 2023,
+        "hectares": 156217050,
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_lus?lang=en&time=2023&so_eur=TOTAL&crops=UAA&unit=HA&geo=EU27_2020",
+        "flag": "IMPUTED"
+      }
+    },
+    "economy": {
+      "year": 2024,
+      "sectorValueAdded": 765.0,
+      "gdp": 41108.0,
+      "sectorSourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a64?lang=en&time=2024&unit=CP_MEUR&nace_r2=A01&na_item=B1G&geo=LV",
+      "gdpSourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=en&time=2024&unit=CP_MEUR&na_item=B1GQ&geo=LV"
+    },
+    "succession": {
+      "year": 2023,
+      "holdings": 56390,
+      "under25": 240,
+      "from25To34": 2520,
+      "from35To39": 2800,
+      "atLeast65": 18230,
+      "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_agesex?lang=en&time=2023&so_eur=TOTAL&sex=T&unit=HLD&age=TOTAL&age=Y_LT25&age=Y25-34&age=Y35-39&age=Y_GE65&geo=LV",
+      "europe": {
+        "year": 2023,
+        "holdings": 8771680,
+        "under25": 49740,
+        "from25To34": 437990,
+        "from35To39": 446920,
+        "atLeast65": 3064730,
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_agesex?lang=en&time=2023&so_eur=TOTAL&sex=T&unit=HLD&age=TOTAL&age=Y_LT25&age=Y25-34&age=Y35-39&age=Y_GE65&geo=EU27_2020",
+        "flag": "IMPUTED"
+      }
+    }
+  },
+  "coverage": {
+    "status": "PARTIAL",
+    "note": "Apkopojums aptver valsts mēroga finansējumu, zemes fonda pakalpojumus, saimniecību īpašnieku maiņu, mantošanu, konsultācijas un atsevišķu pašvaldību pakalpojumus. Visu pašvaldību un reģionālo pakalpojumu piedāvājums vēl nav pārbaudīts.",
+    "methods": [
+      {
+        "method": "KNOWN_SOURCE",
+        "detail": "Pārbaudītas ALTUM, Lauku atbalsta dienesta, Uzņēmumu reģistra, Valsts ieņēmumu dienesta, pašvaldību un Latvijas Lauku konsultāciju un izglītības centra tīmekļvietnes, kā arī tiesību akti vietnē Likumi.lv."
+      },
+      {
+        "method": "WEB_SEARCH",
+        "detail": "Izmantots iepriekšējās izpētes ietvaros atlasīto avotu saraksts par saimniecību pārņemšanu, piekļuvi zemei, atbalstu jaunajiem lauksaimniekiem, izglītību un konsultācijām. Šajā pārbaudes posmā atkārtoti atvērtas atlasītās lapas; pilna neatkarīga avotu meklēšana nav veikta."
+      }
+    ]
+  },
+  "metadata": {
+    "language": "lv",
+    "sourcePolicy": "PUBLIC_SOURCES_ONLY",
+    "generatedBy": [
+      {
+        "id": "territory-preparation",
+        "tool": "OTHER",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      },
+      {
+        "id": "claude-lv-2026-12-22",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "id": "lv-latvian-land-fund",
+      "generatorId": "claude-lv-2026-12-22",
+      "name": "Latvijas zemes fonds",
+      "metaTitle": "Latvijas zemes fonds",
+      "metaDescription": "Latvijas zemes fonda informācija par zemes iegādi, pārdošanu, nomu un darījumiem ar zemes atpakaļpirkuma tiesībām.",
+      "kind": "LAND_BANK",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "AS Attīstības finanšu institūcija Altum",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.altum.lv/pakalpojumi/latvijas-zemes-fonds/",
+      "languages": ["lv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LANDOWNER", "LAND_SEEKER", "TRANSFEROR", "NEW_ENTRANT"],
+      "whatItOffers": "Fonds iegādājas, iznomā un pārdod zemi. Tas piedāvā arī darījumus, kuros zemes pārdevējs saglabā nomas un atpakaļpirkuma iespēju. Zemes iznomāšanai un pārdošanai izmanto izsoles.",
+      "sources": [
+        {
+          "url": "https://www.altum.lv/pakalpojumi/latvijas-zemes-fonds/",
+          "title": "Latvijas zemes fonds",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Latvijas zemes fonds pērk zemi, pērk zemi ar nomas un atpakaļpirkuma tiesībām (reversā noma), iznomā zemi, pārdod zemi.",
+            "Zemes pārdošana un noma notiek izsoles kārtībā"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lv-land-fund-land-sales-and-leases",
+      "generatorId": "claude-lv-2026-12-22",
+      "name": "Latvijas zemes fonda zemes noma un pārdošana",
+      "metaTitle": "Latvijas zemes fonda zemes noma un pārdošana",
+      "metaDescription": "Lauksaimniecības zemes nomas un iegādes piedāvājumi, līgumu paraugi un iespēja pieteikt interesi par zemi Latvijas reģionos.",
+      "kind": "LAND_BANK",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "AS Attīstības finanšu institūcija Altum",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.altum.lv/pakalpojumi/latvijas-zemes-fonds/fonds-pardod-zemi/",
+      "languages": ["lv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LAND_SEEKER", "NEW_ENTRANT", "YOUNG_FARMER"],
+      "whatItOffers": "Informācija par fonda piedāvāto lauksaimniecības zemi, tās iegādi un nomu. Lapā pieejami līgumu paraugi un veidlapa intereses pieteikšanai, ja piemērots īpašums vēl nav atrasts.",
+      "howToAccess": "Iepazīties ar piedāvājumiem zemes fonda izsoļu vietnē vai aizpildīt lapā pieejamo intereses pieteikumu.",
+      "sources": [
+        {
+          "url": "https://www.altum.lv/pakalpojumi/latvijas-zemes-fonds/fonds-pardod-zemi/",
+          "title": "Latvijas zemes fonds iznomā un pārdod zemi",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Latvijas zemes fonds iznomā un pārdod lauksaimniecības zemi",
+            "Atstāj savu kontaktinformāciju un norādi interesējošos novadus.",
+            "Līguma paraugi"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lv-land-fund-auction-procedure",
+      "generatorId": "claude-lv-2026-12-22",
+      "name": "Latvijas zemes fonda izsoļu norise",
+      "metaTitle": "Zemes nomas un pārdošanas izsoles",
+      "metaDescription": "Informācija par Latvijas zemes fonda izsoļu norisi, dalībnieku reģistrāciju un priekšrocībām lauksaimniecības zemes nomas izsolēs.",
+      "kind": "LAND_BANK",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "AS Attīstības finanšu institūcija Altum",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.altum.lv/pakalpojumi/latvijas-zemes-fonds/nomas-un-pardosanas-izsoles-process/",
+      "languages": ["lv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LAND_SEEKER", "YOUNG_FARMER", "NEW_ENTRANT"],
+      "whatItOffers": "Aprakstīta fonda zemes izsoļu norise, dalībnieku reģistrācija, solīšana un nomas tiesību piešķiršanas kārtība, tostarp noteiktām dalībnieku grupām paredzētās priekšrocības.",
+      "howToAccess": "Lai piedalītos nomas izsolē, jāreģistrējas vietnē zeme.altum.lv.",
+      "sources": [
+        {
+          "url": "https://www.altum.lv/pakalpojumi/latvijas-zemes-fonds/nomas-un-pardosanas-izsoles-process/",
+          "title": "Nomas un pārdošanas izsoles process",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Nomas izsoles dalībnieks reģistrējas vietnē",
+            "pēdējam nomniekam pierobežniekam, jaunajam lauksaimniekam.",
+            "veic solījumu, piedāvājot savu nomas izsoles cenu."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lv-land-sale-and-leaseback",
+      "generatorId": "claude-lv-2026-12-22",
+      "name": "Zemes reversā noma",
+      "metaTitle": "Zemes reversā noma un atpakaļpirkums",
+      "metaDescription": "Latvijas zemes fonda pakalpojums finanšu līdzekļu piesaistei, pārdodot zemi ar iespēju to turpmāk nomāt un atpirkt.",
+      "kind": "LAND_BANK",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "AS Attīstības finanšu institūcija Altum",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.altum.lv/pakalpojumi/latvijas-zemes-fonds/reversa-noma/",
+      "languages": ["lv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LANDOWNER"],
+      "whatItOffers": "Lauksaimnieks var pārdot savu zemi fondam, turpināt to izmantot kā nomnieks un saskaņā ar līguma nosacījumiem īpašumu atpirkt. Pakalpojuma mērķis ir finanšu līdzekļu piesaiste lauksaimnieciskajai darbībai.",
+      "howToAccess": "Pakalpojuma lapā iespējams elektroniski iesniegt pieteikumu.",
+      "sources": [
+        {
+          "url": "https://www.altum.lv/pakalpojumi/latvijas-zemes-fonds/reversa-noma/",
+          "title": "Zemes iegāde ar nomas un atpakaļpirkuma tiesībām",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Lauksaimnieks kļūst par pārdotās zemes nomnieku",
+            "ar tiesībām īpašumu atpirkt",
+            "Privātpersona vai uzņēmums aizpilda pieteikumu elektroniski"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lv-agricultural-loans",
+      "generatorId": "claude-lv-2026-12-22",
+      "name": "ALTUM aizdevumi lauksaimniekiem",
+      "metaTitle": "Aizdevumi lauksaimniekiem",
+      "metaDescription": "ALTUM finansējuma iespējas lauksaimnieciskajai darbībai, ieguldījumiem, apgrozāmajiem līdzekļiem un zemes iegādei.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "AS Attīstības finanšu institūcija Altum",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.altum.lv/pakalpojumi/lauksaimniekiem/aizdevums-lauksaimniekiem/",
+      "languages": ["lv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["NEW_ENTRANT", "YOUNG_FARMER", "SUCCESSOR", "GENERAL"],
+      "whatItOffers": "Informācija par aizdevumiem lauksaimniecības produktu ražotājiem un pārstrādātājiem. Lapā skaidro finansējuma nosacījumus ieguldījumiem, zemes iegādei un apgrozāmo līdzekļu nodrošināšanai.",
+      "howToAccess": "Aizdevuma pieteikumu aizpilda ALTUM klientu portālā mans.altum.lv.",
+      "sources": [
+        {
+          "url": "https://www.altum.lv/pakalpojumi/lauksaimniekiem/aizdevums-lauksaimniekiem/",
+          "title": "Aizdevums lauksaimniekiem",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "lauksaimniecības produktu primāro ražošanu un pārstrādi",
+            "Aizpildi aizdevuma pieteikumu",
+            "Pieteikumi➥ Jauns pieteikums ➥ Aizdevums lauksaimniekiem"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lv-rural-loans-with-capital-rebate",
+      "generatorId": "claude-lv-2026-12-22",
+      "name": "Mazie aizdevumi lauku teritorijās ar kapitāla atlaidi",
+      "metaTitle": "Mazie aizdevumi ar kapitāla atlaidi",
+      "metaDescription": "ALTUM aizdevumi lauku investīciju projektiem, tostarp jauno lauksaimnieku saimniecību izveidei, ar nosacītu kapitāla atlaidi.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "AS Attīstības finanšu institūcija Altum",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.altum.lv/pakalpojumi/lauksaimniekiem/mazie-aizdevumi-lauku-teritorijas-ar-kapitala-atlaidi/",
+      "languages": ["lv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT"],
+      "whatItOffers": "Finansējums investīciju projektiem lauku teritorijās, tostarp gados jauno lauksaimnieku darbības sākšanai un saimniecību attīstībai. Pēc projekta pabeigšanas un noteikto rezultātu sasniegšanas aizdevumam iespējama kapitāla atlaide.",
+      "sources": [
+        {
+          "url": "https://www.altum.lv/pakalpojumi/lauksaimniekiem/mazie-aizdevumi-lauku-teritorijas-ar-kapitala-atlaidi/",
+          "title": "Mazie aizdevumi lauku teritorijās ar kapitāla atlaidi",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "lauksaimnieciskās darbības uzsākšanai, saimniecības izveidei vai paplašināšanai.",
+            "Pēc projekta īstenošanas un noteikto rezultātu sasniegšanas",
+            "aizdevumam var piemērot kapitāla atlaidi"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lv-farm-ownership-change-registration",
+      "generatorId": "claude-lv-2026-12-22",
+      "name": "Zemnieku saimniecības īpašnieka maiņas reģistrācija",
+      "metaTitle": "Zemnieku saimniecības īpašnieka maiņa",
+      "metaDescription": "Uzņēmumu reģistra informācija par zemnieku saimniecības īpašnieka maiņas reģistrāciju un dokumentiem saimniecības mantošanas gadījumā.",
+      "kind": "SUCCESSION_SERVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Latvijas Republikas Uzņēmumu reģistrs",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://apraksti.ur.gov.lv/lv/registre/ipasnieku-maina/kopsavilkums",
+      "languages": ["lv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR", "TRANSFEROR"],
+      "whatItOffers": "Aprakstīta zemnieku saimniecības īpašnieka maiņas reģistrācija, tostarp iesniedzamie dokumenti, ja saimniecība iegūta mantojumā.",
+      "howToAccess": "Uzņēmumu reģistra lapā norādīti iesniedzamie dokumenti un pieejama saite uz elektronisko pakalpojumu.",
+      "sources": [
+        {
+          "url": "https://apraksti.ur.gov.lv/lv/registre/ipasnieku-maina/kopsavilkums",
+          "title": "Īpašnieku maiņa",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Lēmumu par izmaiņām īpašnieku sastāvā pieņem iepriekšējais īpašnieks.",
+            "ja zemnieku vai zvejnieku saimniecība iegūta mantojuma rezultātā, jāiesniedz notariāli apliecināta mantojuma apliecības kopija;"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lv-farm-manager-appointment",
+      "generatorId": "claude-lv-2026-12-22",
+      "name": "Zemnieku saimniecības pārvaldnieka iecelšana",
+      "metaTitle": "Zemnieku saimniecības pārvaldnieka iecelšana",
+      "metaDescription": "Uzņēmumu reģistra informācija par saimniecības pārvaldnieka iecelšanu, tostarp rīcību pēc saimniecības īpašnieka nāves.",
+      "kind": "SUCCESSION_SERVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Latvijas Republikas Uzņēmumu reģistrs",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://apraksti.ur.gov.lv/lv/registre/parvaldnieka-iecelsana/kopsavilkums",
+      "languages": ["lv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR", "TRANSFEROR"],
+      "whatItOffers": "Informācija par pārvaldnieka iecelšanu zemnieku saimniecībā un par mantojuma aizgādņa tiesībām iecelt pārvaldnieku pēc īpašnieka nāves, pirms ir saņemta mantojuma apliecība.",
+      "howToAccess": "Lapā sniegts reģistrācijas procesa un iesniedzamo dokumentu apraksts.",
+      "sources": [
+        {
+          "url": "https://apraksti.ur.gov.lv/lv/registre/parvaldnieka-iecelsana/kopsavilkums",
+          "title": "Pārvaldnieka iecelšana",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "var iecelt pārvaldnieku, kam tiek piešķirtas paraksta tiesības.",
+            "līdz mantojuma apliecības saņemšanai lēmumu par pārvaldnieka iecelšanu ir tiesīgs pieņemt mantojuma aizgādnis."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lv-young-farmer-complementary-income-support",
+      "generatorId": "claude-lv-2026-12-22",
+      "name": "Ienākumu papildatbalsts gados jaunajiem lauksaimniekiem (JAL)",
+      "metaTitle": "Ienākumu papildatbalsts jaunajiem lauksaimniekiem",
+      "metaDescription": "Lauku atbalsta dienesta informācija par jauno lauksaimnieku ienākumu papildatbalstu, pirmās saimniecības izveidi un pārņemšanu.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Lauku atbalsta dienests",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.lad.gov.lv/lv/katalogs/ienakumu-papildatbalsts-gados-jaunajiem-lauksaimniekiem-jal-2026-gada",
+      "languages": ["lv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT", "SUCCESSOR"],
+      "whatItOffers": "Platību maksājuma veida papildatbalsts gados jaunajiem lauksaimniekiem saistībā ar pirmo lauku saimniecību, tostarp pārņemtu saimniecību. Lapā aprakstīti atbalsta nosacījumi.",
+      "howToAccess": "Pieteikšanās paredzēta LAD elektroniskajā pieteikšanās sistēmā. Aktuālais kārtas statuss jāpārbauda avotā.",
+      "sources": [
+        {
+          "url": "https://www.lad.gov.lv/lv/katalogs/ienakumu-papildatbalsts-gados-jaunajiem-lauksaimniekiem-jal-2026-gada",
+          "title": "Ienākumu papildatbalsts gados jaunajiem lauksaimniekiem (JAL) 2026. gādā",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Ienākumu papildatbalsts gados jaunajiem lauksaimniekiem (JAL) 2026. gādā",
+            "par savas pirmās lauku saimniecības (t.sk. pārņemtās) platību",
+            "Vienotā elektroniskā pieteikšanās sistēma (EPS)"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lv-young-farmer-start-up-support",
+      "generatorId": "claude-lv-2026-12-22",
+      "name": "LA 6 — Atbalsts gados jaunajiem lauksaimniekiem uzņēmējdarbības uzsākšanai",
+      "metaTitle": "LA 6 — Atbalsts jaunajiem lauksaimniekiem",
+      "metaDescription": "Lauku atbalsta dienesta atbalsta pasākums gados jaunajiem lauksaimniekiem jaunas saimniecības izveidei vai esošas saimniecības pārņemšanai.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Lauku atbalsta dienests",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.lad.gov.lv/lv/katalogs/la-6-atbalsts-gados-jaunajiem-lauksaimniekiem-uznemejdarbibas-uzsaksanai",
+      "languages": ["lv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT", "SUCCESSOR"],
+      "whatItOffers": "Vienreizēja maksājuma veida atbalsts jaunajiem lauksaimniekiem saimniecības izveidei vai pārņemšanai un attīstībai. Atbalsts saistīts ar iesniegtā darījumdarbības plāna īstenošanu.",
+      "howToAccess": "Projektu iesniegumi iesniedzami LAD elektroniskajā pieteikšanās sistēmā attiecīgās projektu iesniegumu pieņemšanas kārtas laikā.",
+      "sources": [
+        {
+          "url": "https://www.lad.gov.lv/lv/katalogs/la-6-atbalsts-gados-jaunajiem-lauksaimniekiem-uznemejdarbibas-uzsaksanai",
+          "title": "LA 6 Atbalsts gados jaunajiem lauksaimniekiem uzņēmējdarbības uzsākšanai",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "LA 6 Atbalsts gados jaunajiem lauksaimniekiem uzņēmējdarbības uzsākšanai",
+            "vienreizējs maksājums jaundibināta (vai pārņemta) lauksaimniecības uzņēmuma dibināšanai un attīstībai",
+            "Vienotā elektroniskā pieteikšanās sistēma (EPS)"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lv-civil-law-inheritance",
+      "generatorId": "claude-lv-2026-12-22",
+      "name": "Civillikums — Mantojuma tiesības",
+      "metaTitle": "Mantojuma tiesības un lauksaimniecības zemes dalīšana",
+      "metaDescription": "Civillikuma normas par mantošanu, mantinieku tiesībām un ārpus pilsētu robežām esošas lauksaimnieciska rakstura zemes dalīšanu.",
+      "kind": "SUCCESSION_SERVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Latvijas Vēstnesis",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://likumi.lv/doc.php?id=90222",
+      "languages": ["lv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR", "TRANSFEROR", "LANDOWNER"],
+      "whatItOffers": "Civillikuma daļa, kas regulē mantojuma tiesības, tostarp mantošanu pēc testamenta vai mantojuma līguma un īpašus noteikumus par lauksaimnieciska rakstura zemes sadalīšanu starp mantiniekiem.",
+      "sources": [
+        {
+          "url": "https://likumi.lv/doc.php?id=90222",
+          "title": "Civillikums. OTRĀ DAĻA. Mantojuma tiesības",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Mantojuma atstājējs savu gribu var izteikt testamentā vai mantojuma līgumā.",
+            "Ārpus pilsētu administrātīvām robežām esošas lauksaimnieciska rakstura zemes dalīšana"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lv-young-farmer-start-up-support-regulation",
+      "generatorId": "claude-lv-2026-12-22",
+      "name": "Noteikumi par atbalstu gados jauno lauksaimnieku uzņēmējdarbības uzsākšanai",
+      "metaTitle": "Jauno lauksaimnieku atbalsta piešķiršanas noteikumi",
+      "metaDescription": "Ministru kabineta noteikumi par jauno lauksaimnieku atbalsta piešķiršanu, tostarp saimniecības dibināšanas, pārņemšanas un mantošanas gadījumos.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Latvijas Vēstnesis",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://likumi.lv/ta/id/342328",
+      "languages": ["lv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT", "SUCCESSOR"],
+      "whatItOffers": "Tiesību akts, kas reglamentē atbalsta piešķiršanu gados jaunajiem lauksaimniekiem, tostarp saimniecības dibināšanu, pārņemšanu vai mantošanu. Noteikti atbalsta saņemšanas nosacījumi un iesniedzamie dokumenti.",
+      "sources": [
+        {
+          "url": "https://likumi.lv/ta/id/342328",
+          "title": "Valsts un Eiropas Savienības atbalsta piešķiršanas kārtība Eiropas Lauksaimniecības fonda lauku attīstībai intervencē \"Atbalsts gados jaunajiem lauksaimniekiem uzņēmējdarbības uzsākšanai\"",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "pirmo reizi dibina, pārņem vai manto tās kontrolē esošu lauksaimniecības produkcijas ražošanas saimniecību",
+            "saimniecības pārņemšanas līgumu, ja plānota saimniecības pārņemšana."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lv-rural-land-privatisation-law",
+      "generatorId": "claude-lv-2026-12-22",
+      "name": "Likums par zemes privatizāciju lauku apvidos",
+      "metaTitle": "Lauksaimniecības zemes iegādes tiesiskais regulējums",
+      "metaDescription": "Likums par darījumiem ar lauksaimniecības zemi, pašvaldību kompetenci, pirmpirkuma tiesībām un izņēmumiem zemes iegādes procedūrās.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Latvijas Vēstnesis",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://likumi.lv/ta/id/74241-par-zemes-privatizaciju-lauku-apvidos",
+      "languages": ["lv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LANDOWNER", "LAND_SEEKER", "SUCCESSOR", "TRANSFEROR"],
+      "whatItOffers": "Likums ietver normas par lauksaimniecības zemes darījumu izskatīšanu, pirmpirkuma tiesībām un izņēmumiem, tostarp mantošanas gadījumos. Tajā noteikti arī Latvijas zemes fonda darbības tiesiskie pamati.",
+      "sources": [
+        {
+          "url": "https://likumi.lv/ta/id/74241-par-zemes-privatizaciju-lauku-apvidos",
+          "title": "Par zemes privatizāciju lauku apvidos",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Darījumu ar lauksaimniecības zemi izskatīšanas kārtība",
+            "Pirmpirkuma tiesības uz lauksaimniecības zemi",
+            "mantošanas ceļā iegūstamu lauksaimniecības zemi;"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lv-crop-production-advisory-services",
+      "generatorId": "claude-lv-2026-12-22",
+      "name": "LLKC konsultācijas augkopībā",
+      "metaTitle": "Konsultācijas augkopībā",
+      "metaDescription": "Latvijas Lauku konsultāciju un izglītības centra konsultācijas augkopībā, augsnes apstrādē, šķirņu izvēlē un bioloģiskajā lauksaimniecībā.",
+      "kind": "ADVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Latvijas Lauku konsultāciju un izglītības centrs",
+      "operatorType": "MIXED",
+      "accessUrl": "https://llkc.lv/augkopiba/konsultacijas/",
+      "languages": ["lv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["NEW_ENTRANT", "YOUNG_FARMER", "SUCCESSOR", "GENERAL"],
+      "whatItOffers": "Specializētas konsultācijas augkopībā, tostarp pārejai uz bioloģisko lauksaimniecību, augsnes apstrādes metožu un kultūraugu šķirņu izvēlei.",
+      "howToAccess": "Pakalpojumus iespējams pieteikt, izmantojot attiecīgās pieteikšanās iespējas lapā.",
+      "sources": [
+        {
+          "url": "https://llkc.lv/augkopiba/konsultacijas/",
+          "title": "Konsultācijas",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Konsultācija par pāreju uz bioloģisko lauksaimniecību",
+            "Augsnes apstrāde, t.sk., bezaršanas tehnoloģijas",
+            "Kultūraugu sēklas materiāla un šķirņu izvēle"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lv-business-document-preparation",
+      "generatorId": "claude-lv-2026-12-22",
+      "name": "LLKC uzņēmējdarbības dokumentu sagatavošanas pakalpojumi",
+      "metaTitle": "Uzņēmējdarbības dokumentu un plānu sagatavošana",
+      "metaDescription": "LLKC palīdzība uzņēmuma dibināšanas dokumentu, biznesa plānu un atbalsta projektu pieteikumu sagatavošanā lauku uzņēmējiem.",
+      "kind": "ADVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Latvijas Lauku konsultāciju un izglītības centrs",
+      "operatorType": "MIXED",
+      "accessUrl": "https://llkc.lv/biznesa-attistiba/dokumentu-pieteikumu-planu-atskaisu-sagatavosana/",
+      "languages": ["lv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT", "SUCCESSOR", "TRANSFEROR"],
+      "whatItOffers": "Dokumentu sagatavošanas pakalpojumi uzņēmējiem, tostarp uzņēmuma dibināšanai, biznesa plānošanai un LAD projektu pieteikumiem. Pakalpojumu piedāvājums ietver arī atbalstu paaudžu nomaiņai saimniecībā.",
+      "howToAccess": "Lapā iespējams pieteikties interesējošajam dokumentu sagatavošanas pakalpojumam.",
+      "sources": [
+        {
+          "url": "https://llkc.lv/biznesa-attistiba/dokumentu-pieteikumu-planu-atskaisu-sagatavosana/",
+          "title": "Dokumentu – pieteikumu, plānu, atskaišu – sagatavošana",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Atbalsts veiksmīgai paaudžu nomaiņai saimniecībā.",
+            "Uzņēmuma dibināšanas dokumentu sagatavošana",
+            "ES projektu pieteikumu sagatavošana (LAD)"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lv-farm-business-development-advice",
+      "generatorId": "claude-lv-2026-12-22",
+      "name": "LLKC konsultācijas uzņēmējdarbības attīstībai",
+      "metaTitle": "Konsultācijas uzņēmējdarbības attīstībai",
+      "metaDescription": "LLKC konsultācijas par uzņēmuma dibināšanu, juridiskās formas izvēli, finansēm un saimniecību attīstību, tostarp paaudžu nomaiņas kontekstā.",
+      "kind": "ADVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Latvijas Lauku konsultāciju un izglītības centrs",
+      "operatorType": "MIXED",
+      "accessUrl": "https://llkc.lv/biznesa-attistiba/konsultacijas/",
+      "languages": ["lv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["NEW_ENTRANT", "YOUNG_FARMER", "SUCCESSOR", "TRANSFEROR"],
+      "whatItOffers": "Uzņēmējdarbības konsultācijas gan jaunajiem, gan pieredzējušiem uzņēmējiem, tostarp par uzņēmuma dibināšanu, juridiskās formas izvēli un finanšu jautājumiem. Centrs norāda arī atbalstu paaudžu nomaiņai saimniecībās.",
+      "howToAccess": "Lapā pieejamas pieteikšanās iespējas atbilstoši konsultācijas tematam.",
+      "sources": [
+        {
+          "url": "https://llkc.lv/biznesa-attistiba/konsultacijas/",
+          "title": "Konsultācijas",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Atbalsts veiksmīgai paaudžu nomaiņai saimniecībā.",
+            "Skaidrība par juridiskās formas izvēli un nepieciešamajiem dokumentiem veiksmīgam startam.",
+            "Finanses un to analīze"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lv-agricultural-land-sale-income-tax",
+      "generatorId": "claude-lv-2026-12-22",
+      "name": "VID skaidrojumi par ienākuma nodokli no nekustamā īpašuma pārdošanas",
+      "metaTitle": "Ienākuma nodoklis, pārdodot lauksaimniecības zemi",
+      "metaDescription": "Valsts ieņēmumu dienesta atbildes par nekustamā īpašuma pārdošanas ienākuma aplikšanu ar nodokli un lauksaimniecības zemes nodokļa atbrīvojumu.",
+      "kind": "ADVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Valsts ieņēmumu dienests",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.vid.gov.lv/lv/biezak-uzdotie-jautajumi-katalogs/iedzivotaju-ienakuma-nodoklis-nodoklis-no-nekustama-ipasuma-pardosanas-ienakuma",
+      "languages": ["lv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LANDOWNER", "TRANSFEROR"],
+      "whatItOffers": "Atbildes uz biežāk uzdotajiem jautājumiem par ienākuma nodokli, pārdodot nekustamo īpašumu. Atsevišķi skaidroti nosacījumi, kuru izpildes gadījumā lauksaimniecībā izmantojamās zemes pārdošanas ienākums nav apliekams ar nodokli.",
+      "sources": [
+        {
+          "url": "https://www.vid.gov.lv/lv/biezak-uzdotie-jautajumi-katalogs/iedzivotaju-ienakuma-nodoklis-nodoklis-no-nekustama-ipasuma-pardosanas-ienakuma",
+          "title": "Iedzīvotāju ienākuma nodoklis (nodoklis no nekustamā īpašuma pārdošanas ienākuma)",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Vai ir jāmaksā nodoklis, pārdodot lauksaimniecības zemi?",
+            "Iedzīvotāju ienākuma nodoklis no lauksaimniecībā izmantojamās zemes pārdošanas nav jāmaksā, ja izpildās abi šie nosacījumi:"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    }
+  ]
+}
