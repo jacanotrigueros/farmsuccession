@@ -12,7 +12,7 @@ after the version was closed and is not a part of it.
 
 ## Unreleased
 
-- Record the Czech state land lease application, the Portuguese statute of Jovem Empresário Rural and the
+- Record the Czech state land lease application and the priority of young farmers on it, the Portuguese statute of Jovem Empresário Rural and the
   Irish report on generational renewal.
 - Close the calls that ended in Madeira, Sardinia, Campania, Marche, the Balearic Islands and Catalonia, and
   record the Madeira extensions.
