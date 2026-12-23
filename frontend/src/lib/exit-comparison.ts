@@ -294,7 +294,55 @@ const ENGLISH: ExitWords = {
   external: "external site",
 };
 
-const WORDS: Partial<Record<string, ExitWords>> = { es: SPANISH, de: GERMAN, it: ITALIAN, nl: DUTCH, en: ENGLISH };
+const SWEDISH: ExitWords = {
+  title: "Sälja gården eller planera för att den ska leva vidare",
+  navLabel: "Sälja eller låta leva vidare",
+  lead: "Vad de officiella texterna säger om de två vanligaste sätten att lämna en jordbruksfastighet, sida vid sida och med det citat som styrker varje påstående.",
+  notAdvice:
+    "Detta är en genomgång av offentliga källor och inte en rådgivning: den rekommenderar ingen väg, räknar inte ut någon skatt och säger inte vad som passar din gård. En försäljning kan i sig vara medlet för ett planerat generationsskifte; här är vägarna åtskilda bara för att texterna ska kunna läsas.",
+  rowsNav: "Frågor i jämförelsen",
+  draftNotice: "Internt utkast: ingen har ännu granskat jämförelsen och den publiceras inte. Den syns bara på utvecklingsservern.",
+  columns: {
+    SELL: { title: "Sälja gården", summary: "Försäljning av gården till en utomstående, utan något särskilt mål att den ska leva vidare." },
+    CONTINUITY: {
+      title: "Planera för att den ska leva vidare",
+      summary: "Ett planerat överlåtande av gården eller verksamheten till en efterträdare, med de verktyg som lagen medger.",
+    },
+  },
+  rows: {
+    TRANSFER_OBJECT: "Vad som överlåts",
+    RECIPIENT: "Vem som kan ta emot",
+    TIMING: "Frister och tidpunkt",
+    FORMALITIES: "Formaliteter",
+    PUBLIC_SUPPORT: "Offentligt stöd kopplat till vägen",
+    TAX_ORIENTATION: "Skatter som texterna nämner",
+    RISKS: "Vad texterna själva varnar för",
+  },
+  kinds: { ADVANTAGE: "Dokumenterad fördel", LIMITATION: "Dokumenterad begränsning", DISTINCTION: "Skillnad" },
+  states: {
+    GAP: "Ingen officiellt kontrollerad information",
+    NOT_OPENED: "Källan är inte öppnad ännu: inget är kontrollerat",
+    STALE: "Väntar på en ny genomläsning av källan",
+  },
+  appliesTo: "Gäller",
+  regime: "Regelverk",
+  condition: "Villkor",
+  evidence: "Vad källan säger",
+  openAt: "Öppna hos",
+  consultedOn: "Läst den",
+  updatedOn: "Textens senaste uppdatering",
+  limitsTitle: "Vad jämförelsen inte täcker",
+  limitsLead: "En nationell sammanfattning är bara ärlig om den säger var den slutar gälla.",
+  sourcesTitle: "Jämförelsens källor",
+  sourcesLead: "Varje påstående hänvisar till en av dessa officiella sidor, med de exakta orden som styrker det.",
+  basedOn: "Baserad på uppgifter från",
+  informational: "Konsoliderad text som bara är till upplysning: det är den officiellt utgivna författningen som gäller.",
+  notOfficial:
+    "Jämförelsen är vår egen sammanfattning av offentliga texter: den är inte officiell och de myndigheter som nämns deltar inte i den, godkänner den inte och står inte bakom den. Ordagranna citat går att skilja från vår sammanfattning.",
+  external: "extern webbplats",
+};
+
+const WORDS: Partial<Record<string, ExitWords>> = { es: SPANISH, de: GERMAN, it: ITALIAN, nl: DUTCH, en: ENGLISH, sv: SWEDISH };
 
 /** The words of a language, or an error naming what is missing: never another language's words by default. */
 export function exitWords(language: string): ExitWords {

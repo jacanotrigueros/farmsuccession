@@ -122,6 +122,7 @@ const INFORMATIONAL: Record<string, RegExp> = {
   it: /non autentico/u,
   nl: /authentiek/u,
   en: /administrative consolidation/iu,
+  sv: /bara är till upplysning/u,
 };
 
 /**
@@ -129,7 +130,7 @@ const INFORMATIONAL: Record<string, RegExp> = {
  * legislation portal dates a whole law by its latest amending act, not each section), so a source there
  * has no `updatedOn` to keep. A host whose terms ask for the date is never listed here.
  */
-const NO_DATE_ON_PAGE = new Set(["gesetze-im-internet.de", "gazzettaufficiale.it"]);
+const NO_DATE_ON_PAGE = new Set(["gesetze-im-internet.de", "gazzettaufficiale.it", "riksdagen.se", "data.riksdagen.se"]);
 
 test("a language with no words for the section is refused, never shown in another", () => {
   assert.throws(() => exitWords("xx"), /has no words in "xx"/u);
