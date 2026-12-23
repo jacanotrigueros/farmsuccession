@@ -10,6 +10,16 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## Unreleased
+
+- Record the Czech state land lease application, the Portuguese statute of Jovem Empresário Rural and the
+  Irish report on generational renewal.
+- Close the calls that ended in Madeira, Sardinia, Campania, Marche, the Balearic Islands and Catalonia, and
+  record the Madeira extensions.
+- File six pages that offer public farmland as land banks and two legal pages as rules.
+- Describe the Dutch provinces by what they hold instead of as being prepared.
+- Keep the site's own words about sources out of search, which made one word match every record.
+
 ## 2.22.1 — 2026-12-23
 
 - State the Belgian takeover duties in full and file the test space as advice.
