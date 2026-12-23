@@ -122,6 +122,11 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
       offers:
         "Okvir politike EU za lažji vstop v kmetijstvo: podpora pri začetku kmetovanja, pravičnejši in preglednejši trgi zemljišč, zgodnejši prenos kmetij in pokojninska varnost, usposabljanje ter storitve na podeželju. Strategija predlaga začetni paket za mlade kmete kot enotno nacionalno vstopno točko za financiranje, usposabljanje in svetovanje. Njen cilj je do leta 2040 podvojiti delež mladih in novih kmetov.",
     },
+    bg: {
+      name: "Стратегия за приемственост между поколенията в селското стопанство",
+      offers:
+        "Политическа рамка на ЕС за улесняване на достъпа до земеделска дейност: подкрепа за започване на дейност, по-справедливи и по-прозрачни пазари на земеделска земя, по-ранно предаване на стопанствата и пенсионна сигурност, обучение и услуги в селските райони. Стратегията предлага стартов пакет за млади земеделски стопани като единна национална точка за достъп до финансиране, обучение и консултации и има за цел да удвои дела на младите и новите земеделски стопани до 2040 г.",
+    },
   },
   "eu-cap-young-farmers": {
     translates:
@@ -225,6 +230,11 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
       name: "Podpora mladim kmetom v okviru SKP 2023–2027",
       offers:
         "Pojasnjuje podpore mladim kmetom v okviru SKP 2023–2027, ki jih posamezna država prilagodi v svojem strateškem načrtu SKP: dopolnilno dohodkovno podporo za mlade kmete (CISYF), ki se mladim kmetom, ki so prvič vzpostavili kmetijsko gospodarstvo, izplačuje letno na upravičeni hektar ali v pavšalnem znesku, ter podporo za vzpostavitev kmetijskega gospodarstva, naložbeno podporo in sodelovanje pri prenosu kmetij.",
+    },
+    bg: {
+      name: "Подпомагане на млади земеделски стопани по ОСП за 2023–2027 г.",
+      offers:
+        "Обяснява подпомагането на младите земеделски стопани по ОСП за 2023–2027 г., което всяка държава определя в своя стратегически план по ОСП: допълнително подпомагане на доходите за млади земеделски стопани (CISYF) — годишно плащане за всеки допустим хектар или еднократна сума за млади земеделски стопани, които се установяват за първи път, както и помощ за първоначално установяване, подкрепа за инвестиции и сътрудничество за приемственост в земеделските стопанства.",
     },
   },
   "eu-cap-strategic-plans": {
@@ -330,6 +340,11 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
       offers:
         "Portal Evropske komisije za dostop do strateškega načrta SKP vsake države EU za obdobje 2023–2027: intervencije in instrumenti SKP, ki jih uporablja posamezna država, način odobritve njenega načrta in letna poročila o smotrnosti.",
     },
+    bg: {
+      name: "Стратегически планове по ОСП по държави",
+      offers:
+        "Портал на Европейската комисия за достъп до стратегическия план по ОСП на всяка държава от ЕС за периода 2023–2027 г.: интервенциите и инструментите на ОСП, които всяка държава използва, как е одобрен планът ѝ и годишните ѝ доклади за качеството на изпълнението.",
+    },
   },
   "eu-newbie-practice-abstracts": {
     translates:
@@ -433,6 +448,11 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
       name: "NEWBIE – pregled praktičnih primerov",
       offers:
         "Kratke študije primerov poslovnih modelov in načinov vstopa v kmetijstvo, ki jih uporabljajo novi kmetje v evropskih državah. Pregledovalnik omogoča raziskovanje praktičnih pristopov k premagovanju ovir za vstop v kmetijstvo.",
+    },
+    bg: {
+      name: "NEWBIE — справочник с кратки описания на практически примери",
+      offers:
+        "Кратки примери от практиката за бизнес модели и начини за започване на земеделска дейност, използвани от нови земеделски стопани в европейски държави. Справочникът позволява да се разгледат практически подходи за преодоляване на пречките пред започването на дейност.",
     },
   },
   "eu-newbie-toolkits": {
@@ -538,6 +558,11 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
       offers:
         "Spletni priročniki s praktičnimi napotki, spoznanji in nasveti za vstop v kmetijstvo in prenos kmetij, ki temeljijo na razpravah v mreži in praktičnih izkušnjah.",
     },
+    bg: {
+      name: "Практически ръководства Newbie",
+      offers:
+        "Онлайн ръководства с практически насоки, уроци и съвети за започване на земеделска дейност и приемственост в стопанствата, основани на обсъждания в мрежата и практически опит.",
+    },
   },
   "eu-fi-compass-young-farmer-business-plans": {
     translates:
@@ -641,6 +666,11 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
       name: "Poslovni načrti in vloge mladih kmetov za posojila v EU",
       offers:
         "Priročnik za mlade in nove kmete, ki pripravljajo poslovni načrt za pridobitev bančnega posojila ali drugega zunanjega financiranja. Pojasnjuje, kaj banke preverjajo, kateri so najpogostejši razlogi za zavrnitev in kako pripraviti poslovni načrt za pridobitev financiranja, na primer z upoštevanjem dobrih in slabih let ter morebitnih zamud pri prejemanju nepovratnih sredstev ali drugih plačil.",
+    },
+    bg: {
+      name: "Бизнес планове и заявления за заеми на млади земеделски стопани в ЕС",
+      offers:
+        "Практическо ръководство за млади и нови земеделски стопани, които подготвят бизнес план за кандидатстване за банков заем или друго външно финансиране: какво очакват банките, кои са най-честите причини за отказ и как да се подготви план, подходящ за кандидатстване за финансиране, например като се вземат предвид добрите и лошите години и възможните забавяния на помощите или плащанията.",
     },
   },
   "eu-cap-network-generational-renewal": {
@@ -746,6 +776,11 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
       offers:
         "Tematska stran mreže EU za SKP o generacijski prenovi: novice, prihajajoči dogodki, publikacije in projekti dobrih praks iz vse EU, ki mladim in novim kmetom pomagajo pri vzpostavitvi kmetijskega podjetja.",
     },
+    bg: {
+      name: "Мрежа на ЕС по ОСП — приемственост между поколенията",
+      offers:
+        "Тематична страница на Мрежата на ЕС по ОСП за приемственост между поколенията: новини, предстоящи събития, публикации и проекти с добри практики от целия ЕС, които подпомагат младите и новите земеделски стопани при създаването на земеделско стопанство.",
+    },
   },
   "eu-observatory-on-farmland": {
     translates:
@@ -849,6 +884,11 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
       name: "Evropska opazovalnica za kmetijska zemljišča",
       offers:
         "Načrtovana opazovalnica EU za izboljšanje preglednosti trgov kmetijskih zemljišč in dostopa do zemljišč. Evropska komisija je leta 2026 poleg pilotnega projekta objavila poziv za oblikovanje strokovne skupine za kmetijska zemljišča, ki pripravlja vzpostavitev opazovalnice.",
+    },
+    bg: {
+      name: "Европейска обсерватория за земеделската земя",
+      offers:
+        "Планирана обсерватория на ЕС за подобряване на прозрачността на пазарите на земеделска земя и достъпа до земя. През 2026 г. Европейската комисия обяви покана за сформиране на експертна група по въпросите на земеделската земя, която подготвя създаването на обсерваторията, наред с пилотен проект.",
     },
   },
 };
