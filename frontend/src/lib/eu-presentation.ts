@@ -900,16 +900,16 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
 export const NATIONAL_PRESENTATION: Readonly<Record<string, Presentation>> = {
   "be-agricultural-holding-inheritance": {
     translates:
-      "The published Civil Code provisions establish a special inheritance arrangement for agricultural holdings, including a takeover right for direct descendants at an assessed value. This right is subject to the applicable rights of surviving spouses and surviving legal cohabitants.",
+      "The Civil Code gives heirs in the direct descending line a right to take over an agricultural holding at an assessed value, subject to the rights of a surviving spouse or legal cohabitant. Whoever takes over must farm the immovable property within six months and for ten years, and may not sell it for ten years, save for serious reasons accepted by the family court.",
     fr: {
       name: "Code civil belge – succession des exploitations agricoles",
       offers:
-        "Le Code civil prévoit un régime successoral particulier pour les exploitations agricoles, comprenant un droit de reprise sur estimation pour les héritiers en ligne descendante directe, sous réserve des droits du conjoint survivant et du cohabitant légal survivant.",
+        "Le Code civil accorde aux héritiers en ligne directe descendante un droit de reprise de l’exploitation agricole sur estimation, sous réserve des droits du conjoint survivant et du cohabitant légal survivant. Le repreneur doit exploiter les biens immobiliers dans les six mois et pendant dix ans, et ne peut pas les aliéner pendant dix ans, sauf motif grave admis par le tribunal de la famille.",
     },
     nl: {
       name: "Belgisch Burgerlijk Wetboek – erfregeling landbouwbedrijven",
       offers:
-        "Het Burgerlijk Wetboek bevat een bijzondere erfregeling voor landbouwbedrijven, met een recht van overname tegen geschatte waarde voor erfgenamen in rechte neerdalende lijn, onder voorbehoud van de rechten van de langstlevende echtgenoot en wettelijk samenwonende.",
+        "Het Burgerlijk Wetboek geeft erfgenamen in de rechte neerdalende lijn het recht een landbouwbedrijf over te nemen naar schatting, onder voorbehoud van de rechten van de langstlevende echtgenoot of wettelijk samenwonende. De overnemer moet de onroerende goederen binnen zes maanden en gedurende tien jaar exploiteren en mag ze tien jaar niet vervreemden, behalve om een ernstige, door de familierechtbank erkende reden.",
     },
   },
 };

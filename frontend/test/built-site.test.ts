@@ -8,7 +8,7 @@ import { decodeHTML } from "entities";
 import { readCurrentEdition } from "../../src/current-edition.ts";
 import { reportEndpoint } from "../reporting.config.mjs";
 import { goatCounterEndpoint } from "../goatcounter.config.mjs";
-import { recordSlug, regionSlug, searchPath, SEARCH_SLUGS } from "../public/search-scope.js";
+import { recordSlug, regionSlug, searchPath, searchSlug } from "../public/search-scope.js";
 import { publicCountryCodes, publicJurisdictions } from "./public-corpus.ts";
 import { countryNameIn, LANGUAGES } from "../src/lib/language.ts";
 import { words } from "../src/lib/words.ts";
@@ -423,7 +423,7 @@ test("a territory never shares a namespace with a page of the site", () => {
         const { aboutSlug, historySlug, reportSlug } = words(language);
         return [aboutSlug, historySlug, reportSlug];
       }),
-      SEARCH_SLUGS[iso] ?? "",
+      ...languages.map((language) => searchSlug(iso, language)),
       regionSlug(iso),
       recordSlug(iso),
       ...written,

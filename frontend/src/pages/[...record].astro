@@ -460,6 +460,7 @@ const citation = resource.sources.map(({ title, url }) => ({ title, url }));
 /** A way back into the same territorial catalogue after checking the evidence. */
 const browseHere = searchUrl("/", {
   country: country || null,
+  language,
   selected: belowCountry ? { territory: reaches } : {},
 });
 /** The pages that put this record as the answer to a question. */
