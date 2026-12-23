@@ -342,7 +342,64 @@ const SWEDISH: ExitWords = {
   external: "extern webbplats",
 };
 
-const WORDS: Partial<Record<string, ExitWords>> = { es: SPANISH, de: GERMAN, it: ITALIAN, nl: DUTCH, en: ENGLISH, sv: SWEDISH };
+const LATVIAN: ExitWords = {
+  title: "Pārdot saimniecību vai plānot tās turpināšanu",
+  navLabel: "Pārdot vai turpināt",
+  lead: "Ko oficiālie teksti saka par diviem biežākajiem veidiem, kā atstāt lauku saimniecību, blakus un ar citātu, kas pamato katru apgalvojumu.",
+  notAdvice:
+    "Šis ir publisku avotu izklāsts, nevis padoms: tas neiesaka nevienu ceļu, neaprēķina nodokli un nesaka, kas piemērots jūsu saimniecībai. Pārdošana var būt arī plānotas nodošanas līdzeklis; šeit abi ceļi ir nodalīti tikai tāpēc, lai tekstus varētu izlasīt.",
+  rowsNav: "Salīdzinājuma jautājumi",
+  draftNotice:
+    "Iekšējs melnraksts: neviens šo salīdzinājumu vēl nav pārskatījis, un tas netiek publicēts. Tas redzams tikai izstrādes serverī.",
+  columns: {
+    SELL: { title: "Pārdot saimniecību", summary: "Saimniecības pārdošana trešajai personai bez atsevišķa turpināšanas mērķa." },
+    CONTINUITY: {
+      title: "Plānot turpināšanu",
+      summary: "Plānota saimniecības vai saimnieciskās darbības nodošana pēctecim ar tiesību aktos paredzētajiem līdzekļiem.",
+    },
+  },
+  rows: {
+    TRANSFER_OBJECT: "Kas tiek nodots",
+    RECIPIENT: "Kas to var saņemt",
+    TIMING: "Termiņi un brīdis",
+    FORMALITIES: "Formalitātes",
+    PUBLIC_SUPPORT: "Ar ceļu saistīts valsts atbalsts",
+    TAX_ORIENTATION: "Nodokļi, ko minē teksti",
+    RISKS: "Par ko brīdina paši teksti",
+  },
+  kinds: { ADVANTAGE: "Dokumentēts ieguvums", LIMITATION: "Dokumentēts ierobežojums", DISTINCTION: "Atšķirība" },
+  states: {
+    GAP: "Nav oficiāli pārbaudītas informācijas",
+    NOT_OPENED: "Avots vēl nav atvērts: nekas nav pārbaudīts",
+    STALE: "Gaida avota atkārtotu izlasi",
+  },
+  appliesTo: "Attiecas uz",
+  regime: "Regulējums",
+  condition: "Nosacījums",
+  evidence: "Ko saka avots",
+  openAt: "Atvērt vietnē",
+  consultedOn: "Izlasīts",
+  updatedOn: "Teksta pēdējais atjauninājums",
+  limitsTitle: "Ko šis salīdzinājums neaptver",
+  limitsLead: "Valsts kopsavilkums ir godīgs tikai tad, ja tas norāda, kur beidzas tā piemērošana.",
+  sourcesTitle: "Salīdzinājuma avoti",
+  sourcesLead: "Katrs apgalvojums atsaucas uz vienu no šīm oficiālajām lapām ar precīziem vārdiem, kas to pamato.",
+  basedOn: "Balstīts uz datiem no",
+  informational: "Konsolidēts teksts tikai informācijai: spēkā ir oficiāli publicētais normatīvais akts.",
+  notOfficial:
+    "Šis salīdzinājums ir mūsu pašu publisku tekstu kopsavilkums: tas nav oficiāls, un minētās iestādes tajā nepiedalās, to neatbalsta un nesponsorē. Burtiskie citāti ir atšķirami no mūsu kopsavilkuma.",
+  external: "ārēja vietne",
+};
+
+const WORDS: Partial<Record<string, ExitWords>> = {
+  es: SPANISH,
+  de: GERMAN,
+  it: ITALIAN,
+  nl: DUTCH,
+  en: ENGLISH,
+  sv: SWEDISH,
+  lv: LATVIAN,
+};
 
 /** The words of a language, or an error naming what is missing: never another language's words by default. */
 export function exitWords(language: string): ExitWords {
