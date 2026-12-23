@@ -1,0 +1,1213 @@
+{
+  "schemaId": "exit-comparison",
+  "schemaVersion": "1.0.0",
+  "edition": "2026",
+  "country": "NL",
+  "language": "nl",
+  "reviewState": "DRAFT",
+  "limits": [
+    {
+      "id": "L1",
+      "text": "Deze vergelijking gaat over Europees Nederland en behandelt het afzonderlijke belastingstelsel van Caribisch Nederland niet.",
+      "evidence": [
+        {
+          "source": "carib",
+          "locator": "Belastingen Caribisch Nederland",
+          "url": "https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/belasting-betalen/overzicht-rijksbelastingen",
+          "quote": "Caribisch Nederland heeft wel een eigen fiscaal stelsel."
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "text": "De vergelijking behandelt geen grensoverschrijdende nalatenschappen, waarvoor ook buitenlandse belastingregels van belang kunnen zijn.",
+      "evidence": [
+        {
+          "source": "cross",
+          "locator": "Wanneer betaal ik erfbelasting in het buitenland?",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/ik-heb-een-erfenis-uit-het-buitenland-waar-betaal-ik-erfbelasting",
+          "quote": "Dat hangt af van het land waar de overledene woonde."
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "text": "De vergelijking bevat geen afzonderlijke pachtprijzen per regio: pachtprijzen verschillen per regio en de regionorm wordt jaarlijks vastgesteld.",
+      "evidence": [
+        {
+          "source": "rvo-begrip",
+          "locator": "Pachtnorm",
+          "url": "https://www.rvo.nl/onderwerpen/pachten-en-pachtovereenkomsten/begrippen",
+          "quote": "Pachtprijzen verschillen per regio."
+        },
+        {
+          "source": "pacht-price",
+          "locator": "Maximale pachtprijs landbouwgrond",
+          "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/landbouw-en-tuinbouw/wat-zijn-de-maximale-pachtprijzen-voor-landbouwgrond",
+          "quote": "de zogeheten regionorm. Ook deze stelt de Rijksoverheid jaarlijks vast."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "bw3",
+      "title": "Burgerlijk Wetboek Boek 3",
+      "publisher": "Kennis- en Exploitatiecentrum Officiële Overheidspublicaties (KOOP)",
+      "url": "https://wetten.overheid.nl/BWBR0005291/2025-07-01",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-12-23",
+      "updatedOn": "2025-07-01"
+    },
+    {
+      "id": "bw4",
+      "title": "Burgerlijk Wetboek Boek 4",
+      "publisher": "Kennis- en Exploitatiecentrum Officiële Overheidspublicaties (KOOP)",
+      "url": "https://wetten.overheid.nl/BWBR0002761/2025-07-01",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-12-23",
+      "updatedOn": "2025-07-01"
+    },
+    {
+      "id": "bw7",
+      "title": "Burgerlijk Wetboek Boek 7",
+      "publisher": "Kennis- en Exploitatiecentrum Officiële Overheidspublicaties (KOOP)",
+      "url": "https://wetten.overheid.nl/BWBR0005290/2026-12-09",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-12-23",
+      "updatedOn": "2026-12-09"
+    },
+    {
+      "id": "omg",
+      "title": "Omgevingswet",
+      "publisher": "Kennis- en Exploitatiecentrum Officiële Overheidspublicaties (KOOP)",
+      "url": "https://wetten.overheid.nl/BWBR0037885/2026-07-01",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-12-23",
+      "updatedOn": "2026-07-01"
+    },
+    {
+      "id": "wbr",
+      "title": "Wet op belastingen van rechtsverkeer",
+      "publisher": "Kennis- en Exploitatiecentrum Officiële Overheidspublicaties (KOOP)",
+      "url": "https://wetten.overheid.nl/BWBR0002740/2026-01-01",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-12-23",
+      "updatedOn": "2026-01-01"
+    },
+    {
+      "id": "ib",
+      "title": "Wet inkomstenbelasting 2001",
+      "publisher": "Kennis- en Exploitatiecentrum Officiële Overheidspublicaties (KOOP)",
+      "url": "https://wetten.overheid.nl/BWBR0011353/2026-02-21",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-12-23",
+      "updatedOn": "2026-02-21"
+    },
+    {
+      "id": "sw",
+      "title": "Successiewet 1956",
+      "publisher": "Kennis- en Exploitatiecentrum Officiële Overheidspublicaties (KOOP)",
+      "url": "https://wetten.overheid.nl/BWBR0002226/2026-01-01",
+      "kind": "CONSOLIDATED_LEGISLATION",
+      "consultedOn": "2026-12-23",
+      "updatedOn": "2026-01-01"
+    },
+    {
+      "id": "stakingsaftrek",
+      "title": "Stakingsaftrek",
+      "publisher": "Belastingdienst",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/ondernemersaftrek/stakingsaftrek",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "lijfrente2026",
+      "title": "Extra lijfrentepremieaftrek bij stakende ondernemers 2026",
+      "publisher": "Belastingdienst",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/extra-lijfrentepremieaftrek-bij-stakende-ondernemers-2026",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "sale",
+      "title": "U verkoopt (een deel van) uw onderneming",
+      "publisher": "Belastingdienst",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_wijzigen_of_beeindigen/u_draagt_uw_onderneming_over/u_verkoopt_een_deel_van_uw_onderneming",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "staking",
+      "title": "Stakingswinst berekenen",
+      "publisher": "Belastingdienst",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_wijzigen_of_beeindigen/u_staakt_uw_onderneming/stakingswinst_berekenen",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "lijfrente",
+      "title": "(Gedeeltelijke) doorschuiving of staking onderneming",
+      "publisher": "Belastingdienst",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/gedeeltelijke_doorschuiving_of_staking_onderneming",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "overdrachts",
+      "title": "Wanneer kunt u nog meer een vrijstelling van overdrachtsbelasting krijgen?",
+      "publisher": "Belastingdienst",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/woning/overdrachtsbelasting/wanneer_kunt_u_vrijstelling_krijgen/",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "btw",
+      "title": "Onderneming wijzigen of beëindigen: hoe zit het met de btw?",
+      "publisher": "Belastingdienst",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/btw-onderneming-wijzigen-of-beeindigen",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "bor",
+      "title": "Ik krijg een bedrijf, moet ik erfbelasting of schenkbelasting betalen?",
+      "publisher": "Belastingdienst",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/bedrijf-overnemen-door-schenking-of-erfenis",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "bor-stop",
+      "title": "Ik voldoe niet meer aan het voortzettingsvereiste van de BOR – wat moet ik doen?",
+      "publisher": "Belastingdienst",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/ik-voldoe-niet-meer-aan-het-voortzettingsvereiste-bor",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "death",
+      "title": "Onderneming wijzigen of beëindigen bij een overlijden",
+      "publisher": "Belastingdienst",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_wijzigen_of_beeindigen/u_overlijdt/",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "gift-time",
+      "title": "Wanneer moet mijn aangifte schenkbelasting binnen zijn?",
+      "publisher": "Belastingdienst",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/wanneer-moet-mijn-aangifte-schenkbelasting-binnen-zijn",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "cross",
+      "title": "Ik heb een erfenis gekregen uit het buitenland. Betaal ik erfbelasting in Nederland?",
+      "publisher": "Belastingdienst",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/ik-heb-een-erfenis-uit-het-buitenland-waar-betaal-ik-erfbelasting",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "gift-tax",
+      "title": "Overdrachtsbelasting verrekenen met schenkbelasting",
+      "publisher": "Belastingdienst",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/woning/overdrachtsbelasting/overdrachtsbelasting_verrekenen_met_schenkbelasting/",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "fellow",
+      "title": "Uw onderneming overdragen aan een medeondernemer of werknemer",
+      "publisher": "Belastingdienst",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_wijzigen_of_beeindigen/u_draagt_uw_onderneming_over/uw-onderneming-overdragen-aan-een-medeondernemer-of-werknemer",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "carib",
+      "title": "Overzicht rijksbelastingen",
+      "publisher": "Rijksoverheid",
+      "url": "https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/belasting-betalen/overzicht-rijksbelastingen",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "pacht-price",
+      "title": "Wat zijn de maximale pachtprijzen voor landbouwgrond?",
+      "publisher": "Rijksoverheid",
+      "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/landbouw-en-tuinbouw/wat-zijn-de-maximale-pachtprijzen-voor-landbouwgrond",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "debt",
+      "title": "Wat moet ik doen als ik schulden erf?",
+      "publisher": "Rijksoverheid",
+      "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/erven/wat-moet-ik-doen-als-ik-schulden-erf",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "rvo-pacht",
+      "title": "Voorwaarden voor reguliere pacht",
+      "publisher": "Rijksdienst voor Ondernemend Nederland",
+      "url": "https://www.rvo.nl/onderwerpen/pachten-en-pachtovereenkomsten/reguliere-pacht",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "rvo-voorkeur",
+      "title": "Voorkeursrecht en taxatie pacht",
+      "publisher": "Rijksdienst voor Ondernemend Nederland",
+      "url": "https://www.rvo.nl/onderwerpen/pachten-en-pachtovereenkomsten/voorkeursrecht-taxatie",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "rvo-glb",
+      "title": "Bedrijfsoverdracht en GLB 2026",
+      "publisher": "Rijksdienst voor Ondernemend Nederland",
+      "url": "https://www.rvo.nl/onderwerpen/glb-2026/bedrijfsoverdracht-en-glb-2026",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "rvo-vest",
+      "title": "Subsidie voor de vestiging van jonge landbouwers 2026",
+      "publisher": "Rijksdienst voor Ondernemend Nederland",
+      "url": "https://www.rvo.nl/subsidies-financiering/glb-2026/subsidie-voor-de-vestiging-van-jonge-landbouwers-2026",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    },
+    {
+      "id": "rvo-begrip",
+      "title": "Begrippen pachten en verpachten",
+      "publisher": "Rijksdienst voor Ondernemend Nederland",
+      "url": "https://www.rvo.nl/onderwerpen/pachten-en-pachtovereenkomsten/begrippen",
+      "kind": "OFFICIAL_GUIDANCE",
+      "consultedOn": "2026-12-23"
+    }
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "kind": "DISTINCTION",
+      "text": "Koop houdt in dat de verkoper een zaak geeft en de koper daarvoor een geldprijs betaalt.",
+      "appliesTo": "Verkoper en koper",
+      "regime": "Burgerlijk Wetboek, Boek 7",
+      "evidence": [
+        {
+          "source": "bw7",
+          "locator": "Artikel 1",
+          "url": "https://wetten.overheid.nl/BWBR0005290/2026-12-09#Boek7_Titeldeel1_Afdeling1_Artikel1",
+          "quote": "Koop is de overeenkomst waarbij de een zich verbindt een zaak te geven en de ander om daarvoor een prijs in geld te betalen."
+        }
+      ],
+      "condition": "Koopovereenkomst"
+    },
+    {
+      "id": "S2",
+      "kind": "LIMITATION",
+      "text": "Bij verkoop van regulier verpachte grond gaan de rechten en verplichtingen van de verpachter over op de nieuwe eigenaar, voor zover zij daarna opeisbaar worden en rechtstreeks verband houden met het gebruik tegen een tegenprestatie.",
+      "appliesTo": "Verpachter en koper",
+      "regime": "Burgerlijk Wetboek, Boek 7, pacht",
+      "evidence": [
+        {
+          "source": "bw7",
+          "locator": "Artikel 361",
+          "url": "https://wetten.overheid.nl/BWBR0005290/2026-12-09#Boek7_Titeldeel5_Afdeling8_Artikel361",
+          "quote": "die daarna opeisbaar worden, overgaan op de verkrijger."
+        },
+        {
+          "source": "bw7",
+          "locator": "Artikel 361",
+          "url": "https://wetten.overheid.nl/BWBR0005290/2026-12-09#Boek7_Titeldeel5_Afdeling8_Artikel361",
+          "quote": "die onmiddellijk verband houden met het doen hebben van het gebruik van de zaak tegen een door de pachter te betalen tegenprestatie."
+        },
+        {
+          "source": "rvo-pacht",
+          "locator": "Regels overeenkomst reguliere pacht",
+          "url": "https://www.rvo.nl/onderwerpen/pachten-en-pachtovereenkomsten/reguliere-pacht",
+          "quote": "Bij verkoop gaan de rechten en plichten van de verpachter over naar de nieuwe eigenaar."
+        }
+      ],
+      "condition": "Overdracht van het verpachte"
+    },
+    {
+      "id": "S3",
+      "kind": "LIMITATION",
+      "text": "Bij reguliere pacht kan de pachter een voorkeursrecht op koop hebben. De wet kent uitzonderingen op deze aanbiedingsplicht.",
+      "appliesTo": "Verpachter en pachter",
+      "regime": "Burgerlijk Wetboek, Boek 7, afdeling 11",
+      "evidence": [
+        {
+          "source": "rvo-voorkeur",
+          "locator": "Voorkeursrecht en taxatie pacht",
+          "url": "https://www.rvo.nl/onderwerpen/pachten-en-pachtovereenkomsten/voorkeursrecht-taxatie",
+          "quote": "Door het voorkeursrecht krijgt de pachter als eerste de kans om te kopen."
+        },
+        {
+          "source": "bw7",
+          "locator": "Artikel 380",
+          "url": "https://wetten.overheid.nl/BWBR0005290/2026-12-09#Boek7_Titeldeel5_Afdeling11_Artikel380",
+          "quote": "De in artikel 378 lid 1 bedoelde verplichting bestaat niet:"
+        }
+      ],
+      "condition": "Bij vervreemding waarop het wettelijke voorkeursrecht van toepassing is."
+    },
+    {
+      "id": "S4",
+      "kind": "LIMITATION",
+      "text": "Rust op grond een voorkeursrecht van de overheid, dan geldt in beginsel dat de overheid eerst de gelegenheid moet krijgen die grond te verkrijgen. De Omgevingswet kent uitzonderingen; de regel kan ook bij andere vormen van overdracht spelen.",
+      "appliesTo": "Grondeigenaar",
+      "regime": "Omgevingswet",
+      "evidence": [
+        {
+          "source": "omg",
+          "locator": "Artikel 9.7",
+          "url": "https://wetten.overheid.nl/BWBR0037885/2026-07-01#Hoofdstuk9_Afdeling9.2_Paragraaf9.2.2_Artikel9.7",
+          "quote": "Een vervreemder gaat niet over tot vervreemding dan nadat hij de rechtspersoon op wiens naam het voorkeursrecht is gevestigd"
+        },
+        {
+          "source": "omg",
+          "locator": "Artikel 9.7",
+          "url": "https://wetten.overheid.nl/BWBR0037885/2026-07-01#Hoofdstuk9_Afdeling9.2_Paragraaf9.2.2_Artikel9.7",
+          "quote": "in de gelegenheid heeft gesteld het goed te verkrijgen."
+        },
+        {
+          "source": "omg",
+          "locator": "Artikel 9.8",
+          "url": "https://wetten.overheid.nl/BWBR0037885/2026-07-01#Hoofdstuk9_Afdeling9.2_Paragraaf9.2.2_Artikel9.8",
+          "quote": "Artikel 9.7 is niet van toepassing op vervreemding:"
+        }
+      ],
+      "condition": "Vestiging van een voorkeursrecht op de grond"
+    },
+    {
+      "id": "S5",
+      "kind": "LIMITATION",
+      "text": "De stakingswinst behoort tot het inkomen in het jaar waarin de onderneming wordt gestaakt. Dit geldt ook bij staking anders dan door verkoop.",
+      "appliesTo": "Ondernemer voor de inkomstenbelasting",
+      "regime": "Inkomstenbelasting, stakingswinst",
+      "evidence": [
+        {
+          "source": "staking",
+          "locator": "Stakingswinst berekenen",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_wijzigen_of_beeindigen/u_staakt_uw_onderneming/stakingswinst_berekenen",
+          "quote": "De stakingswinst maakt deel uit van uw inkomen in het jaar van staking."
+        }
+      ],
+      "condition": "Staking van een onderneming of een deel daarvan"
+    },
+    {
+      "id": "S6",
+      "kind": "LIMITATION",
+      "text": "Voor levering van onroerende zaken is een notariële akte tussen partijen nodig, gevolgd door inschrijving in de openbare registers. Dit geldt niet uitsluitend bij verkoop.",
+      "appliesTo": "Verkoper en verkrijger van onroerend goed",
+      "regime": "Burgerlijk Wetboek, Boek 3",
+      "evidence": [
+        {
+          "source": "bw3",
+          "locator": "Artikel 89",
+          "url": "https://wetten.overheid.nl/BWBR0005291/2025-07-01#Boek3_Titeldeel4_Afdeling2_Artikel89",
+          "quote": "tussen partijen opgemaakte notariële akte, gevolgd door de inschrijving daarvan in de daartoe bestemde openbare registers."
+        }
+      ],
+      "condition": "Juridische overdracht van grond of gebouwen"
+    },
+    {
+      "id": "S7",
+      "kind": "LIMITATION",
+      "text": "Bij verkoop van een onderneming of een deel ervan moet de stakingswinst worden berekend; daarover is in beginsel inkomstenbelasting verschuldigd. Er bestaan onder voorwaarden doorschuifregelingen.",
+      "appliesTo": "Verkopende ondernemer voor de inkomstenbelasting",
+      "regime": "Inkomstenbelasting, stakingswinst",
+      "evidence": [
+        {
+          "source": "sale",
+          "locator": "U verkoopt (een deel van) uw onderneming",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_wijzigen_of_beeindigen/u_draagt_uw_onderneming_over/u_verkoopt_een_deel_van_uw_onderneming",
+          "quote": "Over de stakingswinst moet u inkomstenbelasting betalen."
+        },
+        {
+          "source": "lijfrente",
+          "locator": "(Gedeeltelijke) doorschuiving of staking onderneming",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/gedeeltelijke_doorschuiving_of_staking_onderneming",
+          "quote": "In bepaalde gevallen kunt u de belasting over de stakingswinst doorschuiven naar degene die de onderneming heeft overgenomen."
+        }
+      ],
+      "condition": "Verkoop van de onderneming of een deel ervan"
+    },
+    {
+      "id": "S8",
+      "kind": "ADVANTAGE",
+      "text": "De landbouwvrijstelling sluit waardeveranderingen van landbouwgrond, inclusief de ondergrond van gebouwen, uit van de winst voor zover zij voortkomen uit de waardeontwikkeling bij voortgezet landbouwgebruik en niet door de bedrijfsuitoefening zijn ontstaan. Dit is niet uitsluitend een verkoopregeling.",
+      "appliesTo": "Ondernemer met landbouwgrond",
+      "regime": "Wet inkomstenbelasting 2001, landbouwvrijstelling",
+      "evidence": [
+        {
+          "source": "ib",
+          "locator": "Artikel 3.12",
+          "url": "https://wetten.overheid.nl/BWBR0011353/2026-02-21#Hoofdstuk3_Afdeling3.2_Paragraaf3.2.2_Artikel3.12",
+          "quote": "Tot de winst behoren niet voordelen uit landbouwbedrijf ter zake van waardeveranderingen van gronden"
+        },
+        {
+          "source": "ib",
+          "locator": "Artikel 3.12",
+          "url": "https://wetten.overheid.nl/BWBR0011353/2026-02-21#Hoofdstuk3_Afdeling3.2_Paragraaf3.2.2_Artikel3.12",
+          "quote": "daaronder begrepen de ondergrond van gebouwen"
+        },
+        {
+          "source": "ib",
+          "locator": "Artikel 3.12",
+          "url": "https://wetten.overheid.nl/BWBR0011353/2026-02-21#Hoofdstuk3_Afdeling3.2_Paragraaf3.2.2_Artikel3.12",
+          "quote": "bij voortzetting van de aanwending van de grond in het kader van een landbouwbedrijf, en niet is ontstaan in de uitoefening van het bedrijf."
+        }
+      ],
+      "condition": "Voor zover aan de wettelijke voorwaarden wordt voldaan."
+    },
+    {
+      "id": "S9",
+      "kind": "ADVANTAGE",
+      "text": "Bij aankoop van landbouwgrond die bedrijfsmatig wordt gebruikt kan een vrijstelling van overdrachtsbelasting gelden. De vrijstelling is afhankelijk van de voorwaarden van de regeling.",
+      "appliesTo": "Koper van landbouwgrond",
+      "regime": "Overdrachtsbelasting, cultuurgrondvrijstelling",
+      "evidence": [
+        {
+          "source": "overdrachts",
+          "locator": "Vrijstellingen",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/woning/overdrachtsbelasting/wanneer_kunt_u_vrijstelling_krijgen/",
+          "quote": "u landbouwgrond koopt die u bedrijfsmatig gebruikt voor bijvoorbeeld akkerbouw, veeteelt of tuinbouw"
+        },
+        {
+          "source": "wbr",
+          "locator": "Artikel 15",
+          "url": "https://wetten.overheid.nl/BWBR0002740/2026-01-01#HoofdstukII_Afdeling3_Artikel15",
+          "quote": "De belasting die door toepassing van deze bepaling niet is geheven, is alsnog verschuldigd indien de exploitatie als zodanig niet gedurende ten minste tien jaren wordt voortgezet."
+        },
+        {
+          "source": "wbr",
+          "locator": "Artikel 15",
+          "url": "https://wetten.overheid.nl/BWBR0002740/2026-01-01#HoofdstukII_Afdeling3_Artikel15",
+          "quote": "De vorige volzin is niet van toepassing indien binnen de aldaar bedoelde termijn de cultuurgrond door overheidsbeleid aan de landbouw wordt onttrokken ten behoeve van de ontwikkeling en instandhouding van natuur en landschap"
+        }
+      ],
+      "condition": "Bedrijfsmatig gebruik voor landbouw. De exploitatie moet ten minste tien jaar worden voortgezet; bij onttrekking door overheidsbeleid voor natuur en landschap binnen de termijn geldt die terugbetalingsregel niet."
+    },
+    {
+      "id": "S10",
+      "kind": "ADVANTAGE",
+      "text": "Bij staking van een onderneming kan de belastingclaim op bedrijfsmiddelen en herinvesteringsreserves op verzoek worden doorgeschoven bij herinvestering in een andere onderneming waaruit de belastingplichtige winst geniet.",
+      "appliesTo": "Stakende ondernemer voor de inkomstenbelasting",
+      "regime": "Wet inkomstenbelasting 2001, doorschuiving via te conserveren inkomen",
+      "evidence": [
+        {
+          "source": "ib",
+          "locator": "Artikel 3.64",
+          "url": "https://wetten.overheid.nl/BWBR0011353/2026-02-21#Hoofdstuk3_Afdeling3.2_Paragraaf3.2.2_Artikel3.64",
+          "quote": "op verzoek van de belastingplichtige bij de aangifte de met of bij de staking behaalde winst die is toe te rekenen aan bedrijfsmiddelen en aan herinvesteringsreserves, afzonderlijk bepaald en behandeld als te conserveren inkomen"
+        },
+        {
+          "source": "ib",
+          "locator": "Artikel 3.64",
+          "url": "https://wetten.overheid.nl/BWBR0011353/2026-02-21#Hoofdstuk3_Afdeling3.2_Paragraaf3.2.2_Artikel3.64",
+          "quote": "voorzover aannemelijk wordt gemaakt dat die afzonderlijk bepaalde winst in het jaar van staking, dan wel binnen een periode van 12 maanden na staking, zal worden geherinvesteerd in een onderneming waaruit de belastingplichtige winst geniet."
+        }
+      ],
+      "condition": "Herinvestering in het jaar van staking of binnen 12 maanden daarna; het voornemen moet aannemelijk worden gemaakt. Op verzoek is verlenging mogelijk als de aard van de bedrijfsmiddelen dat vereist of als een begonnen herinvestering door bijzondere omstandigheden is vertraagd."
+    },
+    {
+      "id": "S11",
+      "kind": "ADVANTAGE",
+      "text": "Overdracht van een onderneming die de koper voortzet of wil voortzetten kan buiten de btw-heffing vallen als het overgedragene een onderneming of zelfstandig onderdeel daarvan vormt. Deze regel geldt ook voor andere vormen van overdracht.",
+      "appliesTo": "Verkoper en koper",
+      "regime": "Omzetbelasting, overgang van een algemeenheid van goederen",
+      "evidence": [
+        {
+          "source": "btw",
+          "locator": "Overdracht onderneming",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/btw-onderneming-wijzigen-of-beeindigen",
+          "quote": "Er wordt geen btw in rekening gebracht"
+        },
+        {
+          "source": "btw",
+          "locator": "Overdracht onderneming",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/btw-onderneming-wijzigen-of-beeindigen",
+          "quote": "een onderneming of een zelfstandig onderdeel daarvan"
+        },
+        {
+          "source": "btw",
+          "locator": "Overdracht onderneming",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/btw-onderneming-wijzigen-of-beeindigen",
+          "quote": "voortzetten of de bedoeling hebben dit te doen."
+        }
+      ],
+      "condition": "Overdracht van een onderneming of zelfstandig onderdeel, met voortzettingsbedoeling."
+    },
+    {
+      "id": "S12",
+      "kind": "LIMITATION",
+      "text": "Een overheid kan bij de rechter nietigheid inroepen van rechtshandelingen die kennelijk bedoeld zijn om afbreuk te doen aan een op haar naam gevestigd voorkeursrecht.",
+      "appliesTo": "Verkoper en koper van grond",
+      "regime": "Omgevingswet, voorkeursrecht",
+      "evidence": [
+        {
+          "source": "omg",
+          "locator": "Artikel 9.22",
+          "url": "https://wetten.overheid.nl/BWBR0037885/2026-07-01#Hoofdstuk9_Afdeling9.2_Paragraaf9.2.6_Artikel9.22",
+          "quote": "kan de nietigheid inroepen van rechtshandelingen die zijn verricht met de kennelijke strekking afbreuk te doen aan een op haar of zijn naam gevestigd voorkeursrecht."
+        },
+        {
+          "source": "omg",
+          "locator": "Artikel 9.22",
+          "url": "https://wetten.overheid.nl/BWBR0037885/2026-07-01#Hoofdstuk9_Afdeling9.2_Paragraaf9.2.6_Artikel9.22",
+          "quote": "Het verzoek tot nietigverklaring is niet-ontvankelijk als de indiener schriftelijk heeft ingestemd met de rechtshandeling."
+        }
+      ],
+      "condition": "Bij strijd met het gevestigde voorkeursrecht; een verzoek is niet ontvankelijk als de indiener schriftelijk heeft ingestemd."
+    },
+    {
+      "id": "C1",
+      "kind": "DISTINCTION",
+      "text": "Een schenking is een overeenkomst zonder tegenprestatie waarmee de schenker iemand anders ten laste van zijn eigen vermogen bevoordeelt.",
+      "appliesTo": "Schenker en begiftigde",
+      "regime": "Burgerlijk Wetboek, Boek 7, schenking",
+      "evidence": [
+        {
+          "source": "bw7",
+          "locator": "Artikel 175",
+          "url": "https://wetten.overheid.nl/BWBR0005290/2026-12-09#Boek7_Titeldeel3_Artikel175",
+          "quote": "Schenking is de overeenkomst om niet, die ertoe strekt dat de ene partij, de schenker, ten koste van eigen vermogen de andere partij, de begiftigde, verrijkt."
+        }
+      ],
+      "condition": "Schenkingsovereenkomst"
+    },
+    {
+      "id": "C2",
+      "kind": "DISTINCTION",
+      "text": "Pacht geeft een ander het gebruik van landbouwgrond of agrarische gebouwen tegen een tegenprestatie; dit is geen overdracht van de eigendom.",
+      "appliesTo": "Verpachter en pachter",
+      "regime": "Burgerlijk Wetboek, Boek 7, pacht",
+      "evidence": [
+        {
+          "source": "bw7",
+          "locator": "Artikel 311",
+          "url": "https://wetten.overheid.nl/BWBR0005290/2026-12-09#Boek7_Titeldeel5_Afdeling1_Artikel311",
+          "quote": "een onroerende zaak of een gedeelte daarvan in gebruik te verstrekken ter uitoefening van de landbouw en de pachter zich verbindt tot een tegenprestatie."
+        }
+      ],
+      "condition": "Gebruik voor landbouw"
+    },
+    {
+      "id": "C3",
+      "kind": "ADVANTAGE",
+      "text": "Een reguliere pachter kan de rechter vragen om zijn echtgenoot, geregistreerde partner, bloed- of aanverwanten in de rechte lijn, pleegkinderen of medepachters in zijn plaats te stellen. Toewijzing is niet vanzelfsprekend.",
+      "appliesTo": "Reguliere pachter en beoogde opvolger",
+      "regime": "Burgerlijk Wetboek, Boek 7, indeplaatsstelling",
+      "evidence": [
+        {
+          "source": "bw7",
+          "locator": "Artikel 363",
+          "url": "https://wetten.overheid.nl/BWBR0005290/2026-12-09#Boek7_Titeldeel5_Afdeling9_Artikel363",
+          "quote": "De pachter kan zich tot de rechter wenden met de vordering zijn echtgenoot of geregistreerde partner, één of meer zijner bloed- en aanverwanten in de rechte lijn, één of meer van zijn pleegkinderen of één of meer van de medepachters"
+        },
+        {
+          "source": "bw7",
+          "locator": "Artikel 363",
+          "url": "https://wetten.overheid.nl/BWBR0005290/2026-12-09#Boek7_Titeldeel5_Afdeling9_Artikel363",
+          "quote": "De rechter beslist naar billijkheid, met inachtneming van de overige bepalingen van dit artikel."
+        },
+        {
+          "source": "bw7",
+          "locator": "Artikel 363",
+          "url": "https://wetten.overheid.nl/BWBR0005290/2026-12-09#Boek7_Titeldeel5_Afdeling9_Artikel363",
+          "quote": "De rechter wijst de vordering af, indien de voorgestelde pachter niet voldoende waarborgen voor een behoorlijke bedrijfsvoering biedt."
+        }
+      ],
+      "condition": "De rechter beslist naar billijkheid met inachtneming van de wettelijke voorwaarden; onvoldoende waarborgen voor behoorlijke bedrijfsvoering zijn een afwijzingsgrond."
+    },
+    {
+      "id": "C4",
+      "kind": "LIMITATION",
+      "text": "Bij de wettelijke verdeling krijgt de achterblijvende echtgenoot de goederen van de nalatenschap; de kinderen krijgen een geldvordering ter grootte van hun erfdeel.",
+      "appliesTo": "Echtgenoot en kinderen van de overledene",
+      "regime": "Burgerlijk Wetboek, Boek 4, wettelijke verdeling",
+      "evidence": [
+        {
+          "source": "bw4",
+          "locator": "Artikel 13",
+          "url": "https://wetten.overheid.nl/BWBR0002761/2025-07-01#Boek4_Titeldeel3_Afdeling1_Artikel13",
+          "quote": "tenzij de erflater bij uiterste wilsbeschikking heeft bepaald dat deze afdeling geheel buiten toepassing blijft"
+        },
+        {
+          "source": "bw4",
+          "locator": "Artikel 13",
+          "url": "https://wetten.overheid.nl/BWBR0002761/2025-07-01#Boek4_Titeldeel3_Afdeling1_Artikel13",
+          "quote": "De echtgenoot verkrijgt van rechtswege de goederen van de nalatenschap."
+        },
+        {
+          "source": "bw4",
+          "locator": "Artikel 13",
+          "url": "https://wetten.overheid.nl/BWBR0002761/2025-07-01#Boek4_Titeldeel3_Afdeling1_Artikel13",
+          "quote": "Ieder van de kinderen verkrijgt als erfgenaam van rechtswege een geldvordering ten laste van de echtgenoot, overeenkomend met de waarde van zijn erfdeel."
+        }
+      ],
+      "condition": "De erflater laat een echtgenoot en kinderen als erfgenamen achter en heeft de wettelijke verdeling niet bij testament uitgesloten."
+    },
+    {
+      "id": "C5",
+      "kind": "LIMITATION",
+      "text": "Een legitimaris kan ondanks giften en testamentaire beschikkingen aanspraak maken op een deel van de waarde van het vermogen van de erflater.",
+      "appliesTo": "Legitimaris",
+      "regime": "Burgerlijk Wetboek, Boek 4, legitieme portie",
+      "evidence": [
+        {
+          "source": "bw4",
+          "locator": "Artikel 63",
+          "url": "https://wetten.overheid.nl/BWBR0002761/2025-07-01#Boek4_Titeldeel4_Afdeling3_Paragraaf1_Artikel63",
+          "quote": "De legitieme portie van een legitimaris is het gedeelte van de waarde van het vermogen van de erflater"
+        },
+        {
+          "source": "bw4",
+          "locator": "Artikel 63",
+          "url": "https://wetten.overheid.nl/BWBR0002761/2025-07-01#Boek4_Titeldeel4_Afdeling3_Paragraaf1_Artikel63",
+          "quote": "waarop de legitimaris in weerwil van giften en uiterste wilsbeschikkingen van de erflater aanspraak kan maken."
+        }
+      ],
+      "condition": "Voor de afstammelingen die als legitimaris worden aangemerkt."
+    },
+    {
+      "id": "C6",
+      "kind": "DISTINCTION",
+      "text": "De wettelijke duur van reguliere pacht is twaalf jaar voor een hoeve en zes jaar voor los land. Een langere of kortere duur is mogelijk met een vastgelegde einddatum; een kortere duur vereist goedkeuring van de grondkamer.",
+      "appliesTo": "Pachter en verpachter",
+      "regime": "Burgerlijk Wetboek, Boek 7, reguliere pacht",
+      "evidence": [
+        {
+          "source": "bw7",
+          "locator": "Artikel 325",
+          "url": "https://wetten.overheid.nl/BWBR0005290/2026-12-09#Boek7_Titeldeel5_Afdeling4_Artikel325",
+          "quote": "Deze tijd bedraagt twaalf jaren voor een hoeve en zes jaren voor los land."
+        },
+        {
+          "source": "bw7",
+          "locator": "Artikel 325",
+          "url": "https://wetten.overheid.nl/BWBR0005290/2026-12-09#Boek7_Titeldeel5_Afdeling4_Artikel325",
+          "quote": "Een pachtovereenkomst kan voor een langere duur worden aangegaan, mits een bepaalde datum van beëindiging is vastgesteld."
+        },
+        {
+          "source": "bw7",
+          "locator": "Artikel 325",
+          "url": "https://wetten.overheid.nl/BWBR0005290/2026-12-09#Boek7_Titeldeel5_Afdeling4_Artikel325",
+          "quote": "Een pachtovereenkomst kan voor een kortere duur worden aangegaan, mits een bepaalde datum van beëindiging is vastgesteld."
+        },
+        {
+          "source": "bw7",
+          "locator": "Artikel 325",
+          "url": "https://wetten.overheid.nl/BWBR0005290/2026-12-09#Boek7_Titeldeel5_Afdeling4_Artikel325",
+          "quote": "De kortere duur behoeft de goedkeuring van de grondkamer"
+        },
+        {
+          "source": "bw7",
+          "locator": "Artikel 325",
+          "url": "https://wetten.overheid.nl/BWBR0005290/2026-12-09#Boek7_Titeldeel5_Afdeling4_Artikel325",
+          "quote": "alleen op grond van de bijzondere omstandigheden van het geval en indien de algemene belangen van de landbouw daardoor niet worden geschaad."
+        }
+      ],
+      "condition": "Een kortere duur wordt alleen goedgekeurd bij bijzondere omstandigheden en als de algemene landbouwbelangen niet worden geschaad."
+    },
+    {
+      "id": "C7",
+      "kind": "LIMITATION",
+      "text": "Voor een schenking waarvoor aangifte schenkbelasting nodig is, moet de aangifte vóór 1 maart van het volgende jaar binnen zijn.",
+      "appliesTo": "Ontvanger van een schenking",
+      "regime": "Schenkbelasting, aangifte",
+      "evidence": [
+        {
+          "source": "gift-time",
+          "locator": "Wanneer moet mijn aangifte schenkbelasting binnen zijn?",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/wanneer-moet-mijn-aangifte-schenkbelasting-binnen-zijn",
+          "quote": "Uw aangifte moet voor 1 maart van het jaar na de schenking bij ons binnen zijn."
+        }
+      ],
+      "condition": "Als aangifte vereist is."
+    },
+    {
+      "id": "C8",
+      "kind": "LIMITATION",
+      "text": "Een reguliere pachtovereenkomst en een overeenkomst tot wijziging of beëindiging daarvan moeten schriftelijk worden aangegaan.",
+      "appliesTo": "Pachter en verpachter",
+      "regime": "Burgerlijk Wetboek, Boek 7, pacht",
+      "evidence": [
+        {
+          "source": "bw7",
+          "locator": "Artikel 317",
+          "url": "https://wetten.overheid.nl/BWBR0005290/2026-12-09#Boek7_Titeldeel5_Afdeling2_Artikel317",
+          "quote": "De pachtovereenkomst, de overeenkomst tot wijziging en die tot beëindiging van een pachtovereenkomst moeten schriftelijk worden aangegaan."
+        }
+      ],
+      "condition": "Reguliere pacht"
+    },
+    {
+      "id": "C9",
+      "kind": "DISTINCTION",
+      "text": "Een schenkingsaanbod aan een bepaalde persoon geldt als aangenomen als die persoon het na kennisneming niet onmiddellijk afwijst.",
+      "appliesTo": "Schenker en begiftigde",
+      "regime": "Burgerlijk Wetboek, Boek 7, schenking",
+      "evidence": [
+        {
+          "source": "bw7",
+          "locator": "Artikel 175",
+          "url": "https://wetten.overheid.nl/BWBR0005290/2026-12-09#Boek7_Titeldeel3_Artikel175",
+          "quote": "Het tot een bepaalde persoon gericht schenkingsaanbod geldt als aangenomen, wanneer deze na er van kennis te hebben genomen het niet onverwijld heeft afgewezen."
+        }
+      ],
+      "condition": "Een aanbod gericht tot een bepaalde persoon."
+    },
+    {
+      "id": "C10",
+      "kind": "ADVANTAGE",
+      "text": "Bij bedrijfsoverdracht kunnen GLB-subsidies worden overgezet. RVO verlangt daarvoor eerst een melding bij KVK en vervolgens bij RVO. Dit is ook mogelijk bij een overdracht door verkoop.",
+      "appliesTo": "Overdrager en overnemer",
+      "regime": "GLB 2026, bedrijfsoverdracht",
+      "evidence": [
+        {
+          "source": "rvo-glb",
+          "locator": "Stap 1: meld uw bedrijfsoverdracht",
+          "url": "https://www.rvo.nl/onderwerpen/glb-2026/bedrijfsoverdracht-en-glb-2026",
+          "quote": "U meldt dit eerst bij KVK. Daarna bij ons. Alleen dan kunnen wij uw GLB- subsidies overzetten."
+        }
+      ],
+      "condition": "Als GLB-subsidies worden overgedragen."
+    },
+    {
+      "id": "C11",
+      "kind": "ADVANTAGE",
+      "text": "De vestigingssubsidie voor jonge landbouwers is bedoeld voor jonge landbouwers die vanaf 2023 een bedrijf geheel of gedeeltelijk hebben overgenomen of een nieuw bedrijf beginnen. De aanvraagronde 2026 is gesloten.",
+      "appliesTo": "Jonge landbouwer die overneemt of start",
+      "regime": "GLB, vestigingssteun jonge landbouwers 2026",
+      "evidence": [
+        {
+          "source": "rvo-vest",
+          "locator": "Inleiding",
+          "url": "https://www.rvo.nl/subsidies-financiering/glb-2026/subsidie-voor-de-vestiging-van-jonge-landbouwers-2026",
+          "quote": "U bent een jonge landbouwer en u heeft vanaf 2023 een bedrijf helemaal of gedeeltelijk overgenomen."
+        },
+        {
+          "source": "rvo-vest",
+          "locator": "Inleiding",
+          "url": "https://www.rvo.nl/subsidies-financiering/glb-2026/subsidie-voor-de-vestiging-van-jonge-landbouwers-2026",
+          "quote": "Of u start een nieuw bedrijf."
+        },
+        {
+          "source": "rvo-vest",
+          "locator": "Status aanvraagronde",
+          "url": "https://www.rvo.nl/subsidies-financiering/glb-2026/subsidie-voor-de-vestiging-van-jonge-landbouwers-2026",
+          "quote": "Gesloten voor aanvragen"
+        }
+      ],
+      "condition": "De subsidie kent nadere voorwaarden; de openstelling is gesloten."
+    },
+    {
+      "id": "C12",
+      "kind": "ADVANTAGE",
+      "text": "Bij het erven of geschonken krijgen van een onderneming die wordt voortgezet, kan een vrijstelling van erf- of schenkbelasting gelden via de bedrijfsopvolgingsregeling (BOR).",
+      "appliesTo": "Verkrijger van een onderneming",
+      "regime": "Erf- en schenkbelasting, BOR",
+      "evidence": [
+        {
+          "source": "bor",
+          "locator": "Als u het bedrijf voortzet",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/bedrijf-overnemen-door-schenking-of-erfenis",
+          "quote": "Als u het bedrijf voortzet, kunt u een vrijstelling van erfbelasting of schenkbelasting krijgen"
+        }
+      ],
+      "condition": "Onder de voorwaarden van de regeling, waaronder voortzetting."
+    },
+    {
+      "id": "C13",
+      "kind": "ADVANTAGE",
+      "text": "Bij rechtstreekse voortzetting van de onderneming door erfgenamen kan fiscale afrekening over de overlijdenswinst achterwege blijven.",
+      "appliesTo": "Erfgenamen die voortzetten",
+      "regime": "Inkomstenbelasting, doorschuiving bij overlijden",
+      "evidence": [
+        {
+          "source": "death",
+          "locator": "Afwikkeling van de nalatenschap voor de inkomstenbelasting",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_wijzigen_of_beeindigen/u_overlijdt/",
+          "quote": "kan het zijn dat er over de overlijdenswinst niet fiscaal hoeft te worden afgerekend."
+        },
+        {
+          "source": "death",
+          "locator": "Afwikkeling van de nalatenschap voor de inkomstenbelasting",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_wijzigen_of_beeindigen/u_overlijdt/",
+          "quote": "Dit is het geval als zij de onderneming rechtstreeks (mede) voortzetten."
+        }
+      ],
+      "condition": "Rechtstreeks alleen of samen voortzetten."
+    },
+    {
+      "id": "C14",
+      "kind": "ADVANTAGE",
+      "text": "Een overdracht aan een medeondernemer of werknemer kan onder bepaalde voorwaarden met doorschuiving van de inkomstenbelasting plaatsvinden, zodat de opvolger met de bestaande boekwaarden verdergaat.",
+      "appliesTo": "Overdrager en medeondernemer of werknemer",
+      "regime": "Wet inkomstenbelasting 2001, doorschuiving naar ondernemers",
+      "evidence": [
+        {
+          "source": "ib",
+          "locator": "Artikel 3.63",
+          "url": "https://wetten.overheid.nl/BWBR0011353/2026-02-21#Hoofdstuk3_Afdeling3.2_Paragraaf3.2.2_Artikel3.63",
+          "quote": "mits zowel de belastingplichtige als degene die de onderneming voortzet dit bij de aangifte van de belastingplichtige verzoeken."
+        },
+        {
+          "source": "fellow",
+          "locator": "Uw onderneming overdragen aan een medeondernemer of werknemer",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_wijzigen_of_beeindigen/u_draagt_uw_onderneming_over/uw-onderneming-overdragen-aan-een-medeondernemer-of-werknemer",
+          "quote": "Degene die een onderneming overneemt, gaat verder met de 'bestaande' boekwaarden."
+        },
+        {
+          "source": "fellow",
+          "locator": "Uw onderneming overdragen aan een medeondernemer of werknemer",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_wijzigen_of_beeindigen/u_draagt_uw_onderneming_over/uw-onderneming-overdragen-aan-een-medeondernemer-of-werknemer",
+          "quote": "kan deze termijn worden verkort."
+        },
+        {
+          "source": "ib",
+          "locator": "Artikel 3.63",
+          "url": "https://wetten.overheid.nl/BWBR0011353/2026-02-21#Hoofdstuk3_Afdeling3.2_Paragraaf3.2.2_Artikel3.63",
+          "quote": "gedurende de 36 maanden die onmiddellijk voorafgaan aan het tijdstip van de overdracht deel uitmaakte van een samenwerkingsverband met degene die de onderneming gaat voortzetten en degene die voortzet met betrekking tot dat samenwerkingsverband gedurende die 36 maanden als ondernemer winst heeft genoten."
+        },
+        {
+          "source": "ib",
+          "locator": "Artikel 3.63",
+          "url": "https://wetten.overheid.nl/BWBR0011353/2026-02-21#Hoofdstuk3_Afdeling3.2_Paragraaf3.2.2_Artikel3.63",
+          "quote": "gedurende de 36 maanden die onmiddellijk voorafgaan aan het tijdstip van de overdracht als werknemer in die onderneming werkzaam is geweest."
+        }
+      ],
+      "condition": "De hoofdregel vereist dat de voortzetter gedurende de onmiddellijk voorafgaande 36 maanden als ondernemer winst uit het samenwerkingsverband genoot of als werknemer in de onderneming werkte; onder bepaalde omstandigheden kan die termijn worden verkort. Beide partijen verzoeken om doorschuiving bij de aangifte van de overdrager."
+    },
+    {
+      "id": "C15",
+      "kind": "ADVANTAGE",
+      "text": "Bij overdracht van ondernemingsgoederen binnen de familie kan onder voorwaarden een vrijstelling van overdrachtsbelasting gelden, ook wanneer de voortzetting in fasen plaatsvindt.",
+      "appliesTo": "Verkrijger van ondernemingsgoederen binnen de in de wet bedoelde familiekring",
+      "regime": "Wet op belastingen van rechtsverkeer",
+      "evidence": [
+        {
+          "source": "wbr",
+          "locator": "Artikel 15",
+          "url": "https://wetten.overheid.nl/BWBR0002740/2026-01-01#HoofdstukII_Afdeling3_Artikel15",
+          "quote": "die wat de bedrijfsvoering betreft, in haar geheel (al dan niet in fasen) door de verkrijger of verkrijgers wordt voortgezet."
+        },
+        {
+          "source": "wbr",
+          "locator": "Artikel 15",
+          "url": "https://wetten.overheid.nl/BWBR0002740/2026-01-01#HoofdstukII_Afdeling3_Artikel15",
+          "quote": "door een of meer kinderen, kleinkinderen, broers, zusters, of hun echtgenoten"
+        }
+      ],
+      "condition": "De bedrijfsvoering wordt in haar geheel voortgezet door de verkrijger of verkrijgers; nadere voorwaarden gelden."
+    },
+    {
+      "id": "C16",
+      "kind": "LIMITATION",
+      "text": "Bij het niet langer voldoen aan het voortzettingsvereiste van de BOR kan de vrijstelling geheel of gedeeltelijk vervallen.",
+      "appliesTo": "Verkrijger die de BOR heeft toegepast",
+      "regime": "Erf- en schenkbelasting, BOR",
+      "evidence": [
+        {
+          "source": "bor-stop",
+          "locator": "Voortzettingsvereiste",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/ik-voldoe-niet-meer-aan-het-voortzettingsvereiste-bor",
+          "quote": "Dan kunt u (een deel van) de vrijstelling niet meer gebruiken."
+        },
+        {
+          "source": "bor-stop",
+          "locator": "Uitzonderingen",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/ik-voldoe-niet-meer-aan-het-voortzettingsvereiste-bor",
+          "quote": "Het kan zijn dat op uw situatie een uitzondering van toepassing is."
+        }
+      ],
+      "condition": "Bij niet voldoen aan het voortzettingsvereiste; uitzonderingen zijn mogelijk."
+    },
+    {
+      "id": "C17",
+      "kind": "LIMITATION",
+      "text": "Bij zuivere aanvaarding van een nalatenschap met meer schulden dan bezittingen moet de erfgenaam in beginsel de resterende schulden zelf betalen.",
+      "appliesTo": "Erfgenaam die zuiver aanvaardt",
+      "regime": "Erfrecht, zuivere aanvaarding",
+      "evidence": [
+        {
+          "source": "debt",
+          "locator": "Erfenis zuiver aanvaarden",
+          "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/erven/wat-moet-ik-doen-als-ik-schulden-erf",
+          "quote": "Als er meer schulden dan baten zijn, moet u de overgebleven schulden zelf betalen."
+        },
+        {
+          "source": "debt",
+          "locator": "Onverwachte schuld uit erfenis",
+          "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/erven/wat-moet-ik-doen-als-ik-schulden-erf",
+          "quote": "kantonrechter vragen of u de erfenis alsnog beneficiair mag aanvaarden."
+        }
+      ],
+      "condition": "Negatieve nalatenschap; bij onverwachte schulden kan een bijzondere procedure bij de kantonrechter van toepassing zijn."
+    },
+    {
+      "id": "C18",
+      "kind": "ADVANTAGE",
+      "text": "Als zowel overdrachtsbelasting als schenkbelasting is betaald, kan de overdrachtsbelasting worden verrekend met de schenkbelasting voor zover beide belastingen samenlopen.",
+      "appliesTo": "Ontvanger van geschonken onroerend goed",
+      "regime": "Schenkbelasting en overdrachtsbelasting, samenloop",
+      "evidence": [
+        {
+          "source": "gift-tax",
+          "locator": "Verrekening",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/woning/overdrachtsbelasting/overdrachtsbelasting_verrekenen_met_schenkbelasting/",
+          "quote": "Wij verrekenen deze overdrachtsbelasting met de schenkbelasting voor zover er sprake is van samenloop."
+        }
+      ],
+      "condition": "Voor zover sprake is van samenloop."
+    },
+    {
+      "id": "C19",
+      "kind": "DISTINCTION",
+      "text": "Het overlijden van een reguliere pachter of verpachter beëindigt de pacht niet automatisch.",
+      "appliesTo": "Pachter, verpachter en erfgenamen",
+      "regime": "Burgerlijk Wetboek, Boek 7, pacht",
+      "evidence": [
+        {
+          "source": "bw7",
+          "locator": "Artikel 366",
+          "url": "https://wetten.overheid.nl/BWBR0005290/2026-12-09#Boek7_Titeldeel5_Afdeling10_Artikel366",
+          "quote": "De dood van de pachter of de verpachter doet de pacht niet eindigen."
+        }
+      ],
+      "condition": "Reguliere pacht"
+    },
+    {
+      "id": "C20",
+      "kind": "LIMITATION",
+      "text": "Erfgenamen moeten giften van de erflater inbrengen ten behoeve van hun mede-erfgenamen voor zover de erflater dit bij de gift of in zijn testament heeft bepaald. Een bij de gift opgelegde inbrengplicht kan in een testament ongedaan worden gemaakt.",
+      "appliesTo": "Erfgenamen die giften ontvingen",
+      "regime": "Burgerlijk Wetboek, Boek 4, inbreng van giften",
+      "evidence": [
+        {
+          "source": "bw4",
+          "locator": "Artikel 229",
+          "url": "https://wetten.overheid.nl/BWBR0002761/2025-07-01#Boek4_Titeldeel6_Afdeling4_Artikel229",
+          "quote": "Erfgenamen zijn verplicht ten behoeve van hun mede-erfgenamen de waarde van de hun door de erflater gedane giften in te brengen, voor zover de erflater dit, hetzij bij de gift hetzij bij uiterste wilsbeschikking, heeft voorgeschreven."
+        },
+        {
+          "source": "bw4",
+          "locator": "Artikel 229",
+          "url": "https://wetten.overheid.nl/BWBR0002761/2025-07-01#Boek4_Titeldeel6_Afdeling4_Artikel229",
+          "quote": "Een bij de gift opgelegde verplichting tot inbreng kan bij uiterste wilsbeschikking worden ongedaan gemaakt."
+        }
+      ],
+      "condition": "Inbreng voorgeschreven door de erflater."
+    },
+    {
+      "id": "C21",
+      "kind": "LIMITATION",
+      "text": "De mogelijkheid om aanspraak te maken op de legitieme portie vervalt als de legitimaris niet binnen de door een belanghebbende gestelde redelijke termijn, en uiterlijk vijf jaar na overlijden, heeft verklaard dat hij die portie wil ontvangen.",
+      "appliesTo": "Legitimaris",
+      "regime": "Burgerlijk Wetboek, Boek 4, vervaltermijn",
+      "evidence": [
+        {
+          "source": "bw4",
+          "locator": "Artikel 85",
+          "url": "https://wetten.overheid.nl/BWBR0002761/2025-07-01#Boek4_Titeldeel4_Afdeling3_Paragraaf3_Artikel85",
+          "quote": "De mogelijkheid om aanspraak te maken op de legitieme portie vervalt, indien de legitimaris niet binnen een hem door een belanghebbende gestelde redelijke termijn, en uiterlijk vijf jaren na het overlijden van de erflater, heeft verklaard dat hij zijn legitieme portie wenst te ontvangen."
+        },
+        {
+          "source": "bw4",
+          "locator": "Artikel 85",
+          "url": "https://wetten.overheid.nl/BWBR0002761/2025-07-01#Boek4_Titeldeel4_Afdeling3_Paragraaf3_Artikel85",
+          "quote": "vervalt het deel van de vordering dat ten laste van de echtgenoot zou komen, tenzij de legitimaris binnen die termijn aan de echtgenoot heeft verklaard dat hij zijn legitieme portie wenst te ontvangen."
+        }
+      ],
+      "condition": "De hoofdregel van artikel 85, eerste lid; voor een deelvordering ten laste van de echtgenoot kan het tweede lid een bijzondere termijn geven."
+    },
+    {
+      "id": "C22",
+      "kind": "LIMITATION",
+      "text": "Een uiterste wil wordt in beginsel opgemaakt bij notariële akte of als onderhandse akte die bij een notaris in bewaring wordt gegeven. De wet kent bijzondere uitzonderingen.",
+      "appliesTo": "Erflater",
+      "regime": "Burgerlijk Wetboek, Boek 4, vorm uiterste wil",
+      "evidence": [
+        {
+          "source": "bw4",
+          "locator": "Artikel 94",
+          "url": "https://wetten.overheid.nl/BWBR0002761/2025-07-01#Boek4_Titeldeel4_Afdeling4_Artikel94",
+          "quote": "Behoudens hetgeen in de artikelen 97-107 is bepaald, kan een uiterste wil alleen worden gemaakt bij een notariële akte of bij een aan een notaris in bewaring gegeven onderhandse akte."
+        }
+      ],
+      "condition": "Behoudens de bijzondere wettelijke vormen."
+    },
+    {
+      "id": "C23",
+      "kind": "LIMITATION",
+      "text": "Een van de voorwaarden van de bedrijfsopvolgingsregeling is dat de onderneming na de verkrijging wordt voortgezet. Volgens de huidige regeling is de hoofdtermijn drie jaar; bij schenking moet de verkrijger bovendien ten minste 21 jaar oud zijn.",
+      "appliesTo": "Verkrijger die de BOR wil toepassen",
+      "regime": "Erf- en schenkbelasting, BOR",
+      "evidence": [
+        {
+          "source": "sw",
+          "locator": "Artikel 35b",
+          "url": "https://wetten.overheid.nl/BWBR0002226/2026-01-01#HoofdstukIIIA_Artikel35b",
+          "quote": "een verkrijging van ondernemingsvermogen als bedoeld in artikel 35c, van een erflater of schenker die voldoet aan de bezitstermijn als bedoeld in artikel 35d"
+        },
+        {
+          "source": "sw",
+          "locator": "Artikel 35b",
+          "url": "https://wetten.overheid.nl/BWBR0002226/2026-01-01#HoofdstukIIIA_Artikel35b",
+          "quote": "mits de verkrijger gedurende drie jaren voldoet aan het voortzettingvereiste, bedoeld in artikel 35e, en, indien sprake is van schenking, op het tijdstip van de verkrijging 21 jaar of ouder is."
+        }
+      ],
+      "condition": "De verkrijging moet ook aan de wettelijke bezitseis en de eisen voor ondernemingsvermogen voldoen."
+    },
+    {
+      "id": "S13",
+      "kind": "ADVANTAGE",
+      "text": "Bij staking van de gehele onderneming kan de stakingsaftrek de belastbare stakingswinst verminderen. De aftrek geldt niet voor winst als medegerechtigde en is niet uitsluitend aan verkoop verbonden.",
+      "appliesTo": "Stakende ondernemer voor de inkomstenbelasting",
+      "regime": "Inkomstenbelasting, stakingsaftrek",
+      "evidence": [
+        {
+          "source": "stakingsaftrek",
+          "locator": "Stakingsaftrek",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/ondernemersaftrek/stakingsaftrek",
+          "quote": "Hebt u uw hele onderneming gestaakt"
+        },
+        {
+          "source": "stakingsaftrek",
+          "locator": "Stakingsaftrek",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/ondernemersaftrek/stakingsaftrek",
+          "quote": "De stakingswinst wordt verminderd met de stakingsaftrek."
+        },
+        {
+          "source": "stakingsaftrek",
+          "locator": "Stakingsaftrek",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/ondernemersaftrek/stakingsaftrek",
+          "quote": "U krijgt geen stakingsaftrek over de winst die u behaalt als medegerechtigde."
+        }
+      ],
+      "condition": "Staking van de gehele onderneming; wettelijke beperkingen gelden."
+    },
+    {
+      "id": "S14",
+      "kind": "ADVANTAGE",
+      "text": "Ook bij het overdragen van een onderneming of een deel ervan kan extra ruimte voor lijfrentepremieaftrek bestaan. De hoogte is afhankelijk van de situatie van de stakende ondernemer.",
+      "appliesTo": "Stakende ondernemer voor de inkomstenbelasting",
+      "regime": "Inkomstenbelasting, extra lijfrentepremieaftrek bij staking",
+      "evidence": [
+        {
+          "source": "lijfrente2026",
+          "locator": "Extra lijfrentepremieaftrek bij stakende ondernemers 2026",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/extra-lijfrentepremieaftrek-bij-stakende-ondernemers-2026",
+          "quote": "Draagt u bijvoorbeeld (een deel van) uw onderneming over?"
+        },
+        {
+          "source": "lijfrente2026",
+          "locator": "Extra lijfrentepremieaftrek bij stakende ondernemers 2026",
+          "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/extra-lijfrentepremieaftrek-bij-stakende-ondernemers-2026",
+          "quote": "Dan is de extra ruimte van de lijfrentepremieaftrek afhankelijk van uw situatie."
+        }
+      ],
+      "condition": "Onder de voorwaarden en beperkingen van de regeling."
+    }
+  ],
+  "rows": [
+    {
+      "key": "TRANSFER_OBJECT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S1", "S2"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C1", "C2"]
+        }
+      }
+    },
+    {
+      "key": "RECIPIENT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S3", "S4"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C3", "C4", "C5", "C20"]
+        }
+      }
+    },
+    {
+      "key": "TIMING",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S5"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C6", "C7", "C19", "C23"]
+        }
+      }
+    },
+    {
+      "key": "FORMALITIES",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S6"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C8", "C9", "C22"]
+        }
+      }
+    },
+    {
+      "key": "PUBLIC_SUPPORT",
+      "cells": {
+        "SELL": {
+          "evidenceState": "GAP"
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C10", "C11"]
+        }
+      }
+    },
+    {
+      "key": "TAX_ORIENTATION",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S7", "S8", "S9", "S10", "S11", "S13", "S14"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C12", "C13", "C14", "C15", "C18"]
+        }
+      }
+    },
+    {
+      "key": "RISKS",
+      "cells": {
+        "SELL": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["S12"]
+        },
+        "CONTINUITY": {
+          "evidenceState": "VERIFIED",
+          "statementIds": ["C16", "C17", "C21"]
+        }
+      }
+    }
+  ]
+}
