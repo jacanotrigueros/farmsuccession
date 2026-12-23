@@ -145,7 +145,107 @@ const GERMAN: ExitWords = {
   external: "externe Seite",
 };
 
-const WORDS: Partial<Record<string, ExitWords>> = { es: SPANISH, de: GERMAN };
+const ITALIAN: ExitWords = {
+  title: "Vendere l'azienda o pianificarne la continuità",
+  navLabel: "Vendere o dare continuità",
+  lead: "Che cosa dicono i testi ufficiali sulle due vie più comuni per lasciare un'azienda agricola, una accanto all'altra e con la citazione che sostiene ogni affermazione.",
+  notAdvice:
+    "È una lettura di fonti pubbliche, non una consulenza: non raccomanda una via, non calcola imposte e non dice che cosa convenga alla sua azienda. Una vendita può essere anche lo strumento di un passaggio pianificato; qui le due vie sono separate solo per poter leggere i testi.",
+  rowsNav: "Domande del confronto",
+  draftNotice: "Bozza interna: nessuno ha ancora rivisto questo confronto e non viene pubblicato. Si vede solo nel server di sviluppo.",
+  columns: {
+    SELL: { title: "Vendere l'azienda", summary: "Vendita dell'azienda a un terzo, senza un obiettivo di continuità a parte." },
+    CONTINUITY: {
+      title: "Pianificare la continuità",
+      summary: "Passaggio pianificato dell'azienda o della sua attività a un successore, con gli strumenti che il diritto consente.",
+    },
+  },
+  rows: {
+    TRANSFER_OBJECT: "Che cosa si trasferisce",
+    RECIPIENT: "Chi può riceverlo",
+    TIMING: "Termini e momento",
+    FORMALITIES: "Formalità",
+    PUBLIC_SUPPORT: "Aiuti pubblici legati alla via",
+    TAX_ORIENTATION: "Imposte citate dai testi",
+    RISKS: "Ciò che i testi stessi segnalano",
+  },
+  kinds: { ADVANTAGE: "Vantaggio documentato", LIMITATION: "Limite documentato", DISTINCTION: "Distinzione" },
+  states: {
+    GAP: "Nessuna informazione ufficiale verificata",
+    NOT_OPENED: "Fonte non ancora aperta: nulla di verificato",
+    STALE: "In attesa di una nuova lettura della fonte",
+  },
+  appliesTo: "Si applica a",
+  regime: "Regime",
+  condition: "Condizione",
+  evidence: "Che cosa dice la fonte",
+  openAt: "Apri su",
+  consultedOn: "Consultato il",
+  updatedOn: "Ultimo aggiornamento del testo",
+  limitsTitle: "Che cosa questo confronto non copre",
+  limitsLead: "Una sintesi nazionale è onesta solo se dice dove smette di valere.",
+  sourcesTitle: "Fonti di questo confronto",
+  sourcesLead: "Ogni affermazione rinvia a una di queste pagine ufficiali, con le parole esatte che la sostengono.",
+  basedOn: "Basato su dati di",
+  informational: "Testo consolidato a carattere meramente informativo, che non è la pubblicazione ufficiale.",
+  notOfficial:
+    "Questo confronto è una sintesi propria di testi pubblici: non è ufficiale e gli organismi citati non vi partecipano, né lo sostengono né lo patrocinano. Le citazioni letterali si distinguono dalla nostra sintesi.",
+  external: "sito esterno",
+};
+
+const DUTCH: ExitWords = {
+  title: "Het bedrijf verkopen of de voortzetting plannen",
+  navLabel: "Verkopen of voortzetten",
+  lead: "Wat de officiële teksten zeggen over de twee meest gebruikelijke wegen om een boerenbedrijf te verlaten, naast elkaar en met het citaat dat elke bewering onderbouwt.",
+  notAdvice:
+    "Dit is een lezing van openbare bronnen, geen advies: het beveelt geen weg aan, berekent geen belasting en zegt niet wat voor uw bedrijf past. Een verkoop kan ook het middel zijn van een geplande overdracht; hier zijn de wegen alleen gescheiden om de teksten te kunnen lezen.",
+  rowsNav: "Vragen van de vergelijking",
+  draftNotice:
+    "Interne conceptversie: niemand heeft deze vergelijking al nagekeken en ze wordt niet gepubliceerd. Ze is alleen zichtbaar op de ontwikkelserver.",
+  columns: {
+    SELL: {
+      title: "Het bedrijf verkopen",
+      summary: "Verkoop van het bedrijf aan een derde, zonder een afzonderlijk doel van voortzetting.",
+    },
+    CONTINUITY: {
+      title: "De voortzetting plannen",
+      summary: "Geplande overdracht van het bedrijf of van de bedrijfsactiviteit aan een opvolger, met de middelen die het recht toestaat.",
+    },
+  },
+  rows: {
+    TRANSFER_OBJECT: "Wat wordt overgedragen",
+    RECIPIENT: "Wie het kan ontvangen",
+    TIMING: "Termijnen en moment",
+    FORMALITIES: "Formaliteiten",
+    PUBLIC_SUPPORT: "Overheidssteun verbonden aan de weg",
+    TAX_ORIENTATION: "Belastingen die de teksten noemen",
+    RISKS: "Waarvoor de teksten zelf waarschuwen",
+  },
+  kinds: { ADVANTAGE: "Gedocumenteerd voordeel", LIMITATION: "Gedocumenteerde beperking", DISTINCTION: "Onderscheid" },
+  states: {
+    GAP: "Geen officieel geverifieerde informatie",
+    NOT_OPENED: "Bron nog niet geopend: niets geverifieerd",
+    STALE: "Wacht op een nieuwe lezing van de bron",
+  },
+  appliesTo: "Geldt voor",
+  regime: "Regeling",
+  condition: "Voorwaarde",
+  evidence: "Wat de bron zegt",
+  openAt: "Openen bij",
+  consultedOn: "Geraadpleegd op",
+  updatedOn: "Laatste bijwerking van de tekst",
+  limitsTitle: "Wat deze vergelijking niet dekt",
+  limitsLead: "Een nationale samenvatting is alleen eerlijk als ze zegt waar ze ophoudt te gelden.",
+  sourcesTitle: "Bronnen van deze vergelijking",
+  sourcesLead: "Elke bewering verwijst naar een van deze officiële pagina's, met de exacte woorden die haar onderbouwen.",
+  basedOn: "Gebaseerd op gegevens van",
+  informational: "Geconsolideerde tekst die alleen ter informatie dient en niet de officiële publicatie is.",
+  notOfficial:
+    "Deze vergelijking is een eigen samenvatting van openbare teksten: ze is niet officieel en de genoemde instanties werken er niet aan mee en steunen of sponsoren haar niet. Letterlijke citaten zijn te onderscheiden van onze samenvatting.",
+  external: "externe site",
+};
+
+const WORDS: Partial<Record<string, ExitWords>> = { es: SPANISH, de: GERMAN, it: ITALIAN, nl: DUTCH };
 
 /** The words of a language, or an error naming what is missing: never another language's words by default. */
 export function exitWords(language: string): ExitWords {

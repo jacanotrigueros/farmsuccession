@@ -116,7 +116,12 @@ for (const { data } of comparisons) {
 }
 
 /** How each language's words say that a consolidated text is informational and not the official publication. */
-const INFORMATIONAL: Record<string, RegExp> = { es: /informativo/u, de: /nur der Information/u };
+const INFORMATIONAL: Record<string, RegExp> = {
+  es: /informativo/u,
+  de: /nur der Information/u,
+  it: /meramente informativo/u,
+  nl: /ter informatie/u,
+};
 
 /**
  * Hosts whose single-norm pages show no date of last update and whose notice asks for none (the federal
