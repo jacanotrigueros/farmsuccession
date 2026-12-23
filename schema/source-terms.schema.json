@@ -14,7 +14,7 @@
       "maxLength": 1000
     },
     "sources": {
-      "description": "One entry per host. A host, not a page: terms govern a site, and an organisation this project cannot quote is not quotable one address at a time.",
+      "description": "One entry per host, because terms govern a site. The exception is a permission that names single pages of a host that otherwise stays out: each such page is its own entry, with its `path`.",
       "type": "array",
       "uniqueItems": true,
       "items": {
@@ -32,6 +32,11 @@
           "description": "The host as it appears in an address, without a scheme, a path or a leading www. A subdomain is its own entry: a permission read on one host was not read on another.",
           "type": "string",
           "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$"
+        },
+        "path": {
+          "description": "The one page the reading covers, as the path of its address, matched exactly. Only for a permission somebody gave for that page, where the rest of the host stays as its host entry says.",
+          "type": "string",
+          "pattern": "^/[^?#\\s]+$"
         },
         "uses": {
           "description": "A notice answers one use at a time, and a single verdict for a host says more than any notice says. A record makes exactly two uses of a source: it quotes words from the page, and it sends the reader to it. Both have to be permitted for a record to stand, so either one refused stops a build. A use nobody read is UNKNOWN, which is not permission.",
@@ -86,6 +91,15 @@
           "type": "string",
           "minLength": 20,
           "maxLength": 600
+        }
+      },
+      "dependentSchemas": {
+        "path": {
+          "properties": {
+            "ground": {
+              "const": "PERMISSION_GRANTED"
+            }
+          }
         }
       },
       "allOf": [
