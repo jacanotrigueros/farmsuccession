@@ -194,6 +194,14 @@ const metaTitle = isEurope
   : territory.data.schemaId === "country-snapshot"
     ? (ownMetaTitle ?? text.countryMetaTitle.replace("{where}", name))
     : (ownMetaTitle ?? `${pageTitle} · ${text.siteName}`);
+const ownDescription = territory.data.schemaId === "eu-snapshot" ? undefined : territory.data.metaDescription;
+/** Many regions were written with their country's own description, and a result must tell them apart. */
+const repeatsCountry =
+  !isCountry &&
+  !isEurope &&
+  territory.data.schemaId !== "eu-snapshot" &&
+  territory.data.metaDescription !== undefined &&
+  layers.some(({ layer, data }) => layer.level === "COUNTRY" && data.schemaId !== "eu-snapshot" && data.metaDescription === ownDescription);
 /**
  * A territory's summary is written to be read on the page and ran to 456 characters as a description;
  * without a search description of its own, it is cut to what a result shows, as a record's is.
@@ -202,7 +210,9 @@ const metaDescription = isEurope
   ? text.euMetaDescription
   : territory.data.schemaId === "eu-snapshot"
     ? snippet(territory.data.summary)
-    : (territory.data.metaDescription ?? snippet(territory.data.summary, codesText ? `${name}${codesText} · ` : ""));
+    : territory.data.metaDescription !== undefined && !repeatsCountry
+      ? territory.data.metaDescription
+      : snippet(territory.data.metaDescription ?? territory.data.summary, repeatsCountry || codesText ? `${name}${codesText} · ` : "");
 /** A country inherits only from the European layer, so its heading can name it instead of "other scopes". */
 const inheritedForms = isCountry ? text.euAppliesIn : text.alsoApplies;
 // One name for the selector in every country, whatever its aid looks like. A
@@ -316,6 +326,7 @@ const inheritedProps = {
   language,
   locale,
   country: country || undefined,
+  at: territory.layer,
 };
 
 /**

@@ -106,6 +106,7 @@ test("a search page is complete before any search runs", () => {
     const inside = all.filter((snapshot) => snapshot.country === country || snapshot.schemaId === "eu-snapshot");
     for (const snapshot of inside) {
       for (const resource of snapshot.resources) {
+        if (resource.scope.except?.includes(country!)) continue;
         assert.ok(
           html.includes(recordHref(resource, snapshot)),
           `the ${country} search page does not list ${resource.id}. Without the index this list is the whole answer.`,

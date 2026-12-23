@@ -36,6 +36,7 @@ const { readCurrentEdition } = await fromRepository<typeof import("../../../src/
 const { loadTerritories } = await fromRepository<typeof import("../../../src/territories.ts")>("src/territories.ts");
 const {
   ancestorLayers,
+  excludedFrom,
   layerKey,
   leafLayers: catalogueLeaves,
   snapshotLayer,
@@ -89,6 +90,8 @@ export const regionsOf = (iso: string, edition = currentEdition): Territory[] =>
 
 const publicCountries = new Set(countryTerritories().flatMap(({ layer }) => (layer.level === "COUNTRY" ? [layer.country] : [])));
 
+export { excludedFrom };
+
 /** The search only offers leaves of countries present on the public site. */
 export function leafLayers(layer: Layer): Layer[] {
   return catalogueLeaves(layer, territories).filter((leaf) => leaf.level === "REGION" && publicCountries.has(leaf.country));
@@ -123,7 +126,11 @@ export function view(territory: Territory): { layers: Territory[]; resources: Vi
   const layers = [...inherited, territory];
   return {
     layers,
-    resources: layers.flatMap((from) => from.data.resources.map((resource) => ({ resource, from, inherited: from !== territory }))),
+    resources: layers.flatMap((from) =>
+      from.data.resources
+        .filter((resource) => !excludedFrom(resource.scope.except, territory.layer))
+        .map((resource) => ({ resource, from, inherited: from !== territory })),
+    ),
   };
 }
 

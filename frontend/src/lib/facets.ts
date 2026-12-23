@@ -10,7 +10,7 @@
  * a search be shared between languages: the link carries codes, the page carries words.
  */
 import { countryFilters } from "../../public/search-scope.js";
-import { leafLayers, territories, type Resource, type Territory } from "./corpus.ts";
+import { excludedFrom, leafLayers, territories, type Resource, type Territory } from "./corpus.ts";
 import { ICON } from "./icons.ts";
 import { countryNameIn } from "./language.ts";
 import { kindLabel, profileLabel, reachLabel, standing, stateLabel } from "./vocabulary.ts";
@@ -38,7 +38,9 @@ function tally<Value extends string>(
 
 /** Every region a record reaches, which is where a reader can ask for it by territory. */
 const reachOf = (entry: Listed): string[] =>
-  leafLayers(entry.from.layer).flatMap((leaf) => (leaf.level === "REGION" ? [`${leaf.country}/${leaf.region}`] : []));
+  leafLayers(entry.from.layer)
+    .filter((leaf) => !excludedFrom(entry.resource.scope.except, leaf))
+    .flatMap((leaf) => (leaf.level === "REGION" ? [`${leaf.country}/${leaf.region}`] : []));
 
 const countryOf = (entry: Listed): string => (entry.from.layer.level === "EU" ? "EU" : entry.from.layer.country);
 

@@ -51,6 +51,7 @@ import {
   territories,
   countryTerritories,
   view,
+  excludedFrom,
   leafLayers,
   type RecordedResource,
   implementationsOf,
@@ -448,6 +449,7 @@ const trail = [
 /** The country the record belongs to, and every region it reaches — the two things a search filters by. */
 const country = territory.layer.level === "EU" ? "" : territory.layer.country;
 const reaches = leafLayers(territory.layer)
+  .filter((leaf) => !excludedFrom(resource.scope.except, leaf))
   .map((leaf) => (leaf.level === "REGION" ? `${leaf.country}/${leaf.region}` : ""))
   .filter(Boolean);
 

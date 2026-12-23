@@ -18,7 +18,16 @@ import { resourcePlaceParts } from "../../public/resource-place.js";
 import { Icon } from "astro-icon/components";
 import KindTag from "./KindTag.astro";
 import StatusTag from "./StatusTag.astro";
-import { countryTerritories, languageOf, placeOf, recordHref, type Resource, type Territory } from "../lib/corpus.ts";
+import {
+  countryTerritories,
+  excludedFrom,
+  type Layer,
+  languageOf,
+  placeOf,
+  recordHref,
+  type Resource,
+  type Territory,
+} from "../lib/corpus.ts";
 import { ICON } from "../lib/icons.ts";
 import { euCardIn } from "../lib/eu-presentation.ts";
 import { words } from "../lib/words.ts";
@@ -33,8 +42,10 @@ type Props = {
   territoryPreview?: boolean;
   /** The country of the page a European card is shown on. */
   country?: string;
+  /** The territory being read, where that is narrower than the country. */
+  at?: Layer;
 };
-const { resource, recordedIn, language, level = "h3", compact = false, territoryPreview = false, country } = Astro.props;
+const { resource, recordedIn, language, level = "h3", compact = false, territoryPreview = false, country, at } = Astro.props;
 const Heading = level;
 const recordLanguage = languageOf(recordedIn);
 const text = words(language);
@@ -55,7 +66,10 @@ const name = translated?.name ?? resource.name;
 const home = countryTerritories().find(({ data }) => data.schemaId === "country-snapshot" && data.country === country);
 const counterparts =
   recordedIn.layer.level === "EU" && home
-    ? home.data.resources.filter((candidate) => candidate.implements?.some(({ resourceId }) => resourceId === resource.id))
+    ? home.data.resources.filter(
+        (candidate) =>
+          candidate.implements?.some(({ resourceId }) => resourceId === resource.id) && !(at && excludedFrom(candidate.scope.except, at)),
+      )
     : [];
 
 const place = resourcePlaceParts(placeOf(recordedIn, text.euName, language), resource.scope.area, text.reachRow, text.labelSeparator);
