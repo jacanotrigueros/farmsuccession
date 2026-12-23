@@ -84,6 +84,13 @@
         "model": "claude-sonnet-5-6",
         "promptVersion": "1.14.0",
         "processedAt": "2026-12-22"
+      },
+      {
+        "id": "claude-cz-2026-12-23",
+        "tool": "CLAUDE",
+        "model": "claude-opus-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-23"
       }
     ]
   },
@@ -475,6 +482,43 @@
           "verification": {
             "checkedOn": "2026-12-22",
             "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cz-state-land-lease-application",
+      "generatorId": "claude-cz-2026-12-23",
+      "name": "Žádost o nájem nebo pacht státních nemovitostí",
+      "metaTitle": "Žádost o pacht státní půdy v Česku",
+      "metaDescription": "Jak požádat Státní pozemkový úřad o nájem nebo pacht nepronajaté nemovité věci, se kterou je příslušný hospodařit.",
+      "kind": "LAND_BANK",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Státní pozemkový úřad",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Služba popisuje žádost o nájem nebo pacht nepronajatých nemovitých věcí, se kterými je příslušný hospodařit Státní pozemkový úřad. Stránka nezveřejňuje seznam volných pozemků.",
+      "whoCanUseIt": "Zájemce o nájem nebo pacht, který není dlužníkem Státního pozemkového úřadu.",
+      "howToAccess": "Žádost lze podat elektronicky přes Portál eAGRI, datovou schránkou, e-mailem, osobně nebo poštou. Podat ji lze kdykoli.",
+      "accessUrl": "https://portal.gov.cz/sluzby-vs/pronajempropachtovani-nemovitosti-jinym-osobam-S46714",
+      "languages": ["cs"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LAND_SEEKER", "GENERAL"],
+      "sources": [
+        {
+          "url": "https://portal.gov.cz/sluzby-vs/pronajempropachtovani-nemovitosti-jinym-osobam-S46714",
+          "title": "Žádost o užívání (pronájem a propachtování) nemovité věci",
+          "consultedOn": "2026-12-23",
+          "quotes": [
+            "může dát do užívání nebo požívání třetích osob nepronajaté nemovité věci, se kterými je SPÚ příslušný hospodařit",
+            "a nejste dlužníkem Státního pozemkového úřadu",
+            "Službu můžete řešit kdykoli"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-23",
+            "method": "BROWSER"
           }
         }
       ]
