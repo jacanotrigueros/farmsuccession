@@ -121,6 +121,7 @@ const INFORMATIONAL: Record<string, RegExp> = {
   de: /nur der Information/u,
   it: /non autentico/u,
   nl: /authentiek/u,
+  en: /administrative consolidation/iu,
 };
 
 /**

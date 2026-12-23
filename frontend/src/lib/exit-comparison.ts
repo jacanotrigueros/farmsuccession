@@ -245,7 +245,56 @@ const DUTCH: ExitWords = {
   external: "externe site",
 };
 
-const WORDS: Partial<Record<string, ExitWords>> = { es: SPANISH, de: GERMAN, it: ITALIAN, nl: DUTCH };
+const ENGLISH: ExitWords = {
+  title: "Selling the farm or planning its continuity",
+  navLabel: "Sell or continue",
+  lead: "What the official texts say about the two most common ways of leaving a farm, side by side and with the quotation that supports each statement.",
+  notAdvice:
+    "This is a reading of public sources, not advice: it does not recommend a route, calculate tax or say what suits your farm. A sale can itself be the means of a planned handover; the two routes are separated here only so that the texts can be read.",
+  rowsNav: "Questions of the comparison",
+  draftNotice:
+    "Internal draft: nobody has reviewed this comparison yet and it is not published. It is only visible on the development server.",
+  columns: {
+    SELL: { title: "Selling the farm", summary: "Sale of the farm to a third party, with no separate aim of continuity." },
+    CONTINUITY: {
+      title: "Planning continuity",
+      summary: "A planned handover of the farm or its activity to a successor, using the tools the law allows.",
+    },
+  },
+  rows: {
+    TRANSFER_OBJECT: "What is transferred",
+    RECIPIENT: "Who can receive it",
+    TIMING: "Deadlines and timing",
+    FORMALITIES: "Formalities",
+    PUBLIC_SUPPORT: "Public support tied to the route",
+    TAX_ORIENTATION: "Taxes the texts mention",
+    RISKS: "What the texts themselves warn about",
+  },
+  kinds: { ADVANTAGE: "Documented advantage", LIMITATION: "Documented limit", DISTINCTION: "Distinction" },
+  states: {
+    GAP: "No officially verified information",
+    NOT_OPENED: "Source not yet opened: nothing verified",
+    STALE: "Waiting for a new reading of the source",
+  },
+  appliesTo: "Applies to",
+  regime: "Regime",
+  condition: "Condition",
+  evidence: "What the source says",
+  openAt: "Open at",
+  consultedOn: "Consulted on",
+  updatedOn: "Text last updated",
+  limitsTitle: "What this comparison does not cover",
+  limitsLead: "A national summary is only honest if it says where it stops applying.",
+  sourcesTitle: "Sources of this comparison",
+  sourcesLead: "Every statement points to one of these official pages, with the exact words that support it.",
+  basedOn: "Based on data from",
+  informational: "Administrative consolidation, for information only: it is not the official text of the Act.",
+  notOfficial:
+    "This comparison is our own summary of public texts: it is not official and the bodies cited do not take part in it, endorse it or sponsor it. Literal quotations can be told apart from our summary.",
+  external: "external site",
+};
+
+const WORDS: Partial<Record<string, ExitWords>> = { es: SPANISH, de: GERMAN, it: ITALIAN, nl: DUTCH, en: ENGLISH };
 
 /** The words of a language, or an error naming what is missing: never another language's words by default. */
 export function exitWords(language: string): ExitWords {
