@@ -32,6 +32,15 @@ const PRODUCT = {
   pages: [
     ["Search the directory", "/search/"],
     ["The earlier project and this domain", "/history/"],
+    ["Spain, in Spanish: handing over or taking over a farm, with sources", "/es/"],
+    ["Spain, in Spanish: inheriting or handing over leased farmland", "/es/heredar-tierras-arrendadas/"],
+    ["Spain, in Spanish: changing the holder of a livestock farm", "/es/cambio-titular-explotacion-ganadera/"],
+    ["Spain, in Spanish: handing over or inheriting beehives", "/es/traspasar-explotacion-apicola/"],
+    ["Spain, in Spanish: CAP payment entitlements and aid when the holder changes", "/es/herencia-derechos-pac/"],
+    ["Spain, in Spanish: changing the holder of an irrigation water concession", "/es/cambio-titular-concesion-riego/"],
+    ["Spain, in Spanish: young farmer aid and its requirements", "/es/ayudas-jovenes-agricultores/"],
+    ["Spain, in Spanish: retiring or stopping farming", "/es/jubilacion-agricultor/"],
+    ["Spain, in Spanish: shared ownership of a farm by a couple", "/es/titularidad-compartida/"],
   ],
 };
 

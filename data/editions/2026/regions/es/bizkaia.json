@@ -7,7 +7,7 @@
   "metaTitle": "Ayudas a jóvenes y suelo agrario en Bizkaia",
   "metaDescription": "Consulta las ayudas forales de incorporación, el Fondo de Suelo Agrario para buscar tierras y el acompañamiento a nuevas incorporaciones de EHNE Bizkaia.",
   "officialName": "Bizkaia",
-  "published": "2026-11-27",
+  "published": "2026-12-22",
   "summary": "Bizkaia cuenta con ayudas forales al establecimiento de personas jóvenes y con un Fondo de Suelo Agrario que publica lotes y facilita la solicitud de acceso a tierra. EHNE Bizkaia mantiene una página de acompañamiento a nuevas incorporaciones, aunque su vigencia operativa actual no ha podido fecharse. La Oficina de Intermediación para el Relevo Generacional, común a los tres territorios históricos, se representa en la capa del País Vasco.",
   "coverage": {
     "status": "PARTIAL",
@@ -161,8 +161,8 @@
       "operator": "Diputación Foral de Bizkaia",
       "operatorType": "PUBLIC",
       "whatItOffers": "Ayudas para facilitar el establecimiento de personas jóvenes en explotaciones agrarias de Bizkaia. La Diputación indica que pueden alcanzar 70.000 euros y que la incorporación mediante relevo de una explotación que se jubila añade un incremento de 10.000 euros. La guía foral describe asesoramiento, formación y ayuda económica dentro de Gaztenek, y menciona el complemento de 10.000 euros para primera instalación en una empresa agraria existente cuyo titular o titulares cesen. La información territorial sobre GAZTENEK describe un acompañamiento escalonado e individual para poner en marcha el proyecto empresarial.",
-      "whoCanUseIt": "Personas mayores de 18 años y menores de 41 que se establecen como jóvenes agricultoras o agricultores y cumplen los requisitos de la convocatoria, incluido el registro de la explotación. La guía foral indica como banda de edad haber cumplido 18 años y no haber cumplido 41 en el año en que se presenta la solicitud. La página de GAZTENEK indica como requisito para su itinerario contar con un plan de empresa aprobado por el programa.",
-      "howToAccess": "Solicitar durante la convocatoria anual de la Diputación Foral de Bizkaia. La convocatoria 2026 cerró el 27 de febrero; consultar la ficha para la siguiente apertura.",
+      "whoCanUseIt": "Personas con 18 años cumplidos que no hayan cumplido 41 en el año de la solicitud, que se establecen por primera vez, no han recibido antes ayuda de primera instalación, siguen el procedimiento Gaztenek y presentan un plan empresarial aprobado por el programa. Se admite ser titular desde 36 meses antes; una titularidad más antigua no cuenta si la explotación no llegaba a 0,20 UTA o fue en un espacio test agrario. Piden 200 horas de formación, 100 al solicitar y el resto en 36 meses desde la concesión, salvo titulación o formación agraria reconocida.",
+      "howToAccess": "Solicitar durante la convocatoria anual de la Diputación Foral de Bizkaia. La convocatoria 2027 anuncia el plazo del 25 de enero al 26 de febrero de 2027.",
       "accessUrl": "https://gazteak.bizkaia.eus/es/-/ayudas-a-j%C3%B3venes-agricultores-y-agricultoras-2021",
       "instrumentType": "GRANT",
       "purposes": ["FIRST_ESTABLISHMENT", "RETIREMENT_SUCCESSION"],
@@ -172,12 +172,19 @@
           "state": "CLOSED",
           "closes": "2026-02-27",
           "sourceUrl": "https://gazteak.bizkaia.eus/es/-/ayudas-a-j%C3%B3venes-agricultores-y-agricultoras-2021"
+        },
+        {
+          "name": "Convocatoria 2027",
+          "state": "UPCOMING",
+          "opens": "2027-01-25",
+          "closes": "2027-02-26",
+          "sourceUrl": "https://www.infosubvenciones.es/bdnstrans/api/convocatorias/documentos?idDocumento=1575470"
         }
       ],
       "languages": ["es", "eu"],
       "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT"],
       "lastEvidenceDate": "2026-06-03",
-      "notes": "La URL mantiene un slug histórico, pero la ficha oficial muestra el plazo 2026. El incremento de 10.000 euros por relevo forma parte del apoyo a la persona que se incorpora; no se interpreta como una ayuda separada a quien cede la explotación.",
+      "notes": "La convocatoria 2027 figura en la Base de Datos Nacional de Subvenciones; las condiciones descritas son las de sus bases. El incremento de 10.000 euros por relevo forma parte del apoyo a la persona que se incorpora; no se interpreta como una ayuda separada a quien cede la explotación.",
       "sources": [
         {
           "url": "https://gazteak.bizkaia.eus/es/-/ayudas-a-j%C3%B3venes-agricultores-y-agricultoras-2021",
@@ -244,6 +251,25 @@
           "quotes": ["Las ayudas que se otorguen son las referidas a la intervención 6961.1"],
           "verification": {
             "checkedOn": "2026-11-27",
+            "method": "FETCH"
+          }
+        },
+        {
+          "url": "https://www.infosubvenciones.es/bdnstrans/api/convocatorias/documentos?idDocumento=1575470",
+          "title": "Decreto Foral de bases y convocatoria 2027 de las ayudas al establecimiento de personas jóvenes agricultoras - Diputación Foral de Bizkaia (BDNS 945434)",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "a) Haber cumplido los 18 años y no haber cumplido los 41 en el año de presentación de la solicitud.",
+            "No se considerará que una persona joven está ya instalada previamente si ha estado de alta como titular con una anterioridad superior a los 36 meses a la fecha de solicitud de una explotación menor de 0,20 UTAs",
+            "desee instalarse por vez primera",
+            "hayan sido analizados, valorados, calificados y aprobados previamente por la Comisión de Valoración Gaztenek.",
+            "de las cuales 100 horas deberán acreditarse en el momento de realizar la solicitud de ayuda.",
+            "Habrá un plazo de 36 meses como máximo desde la concesión de la ayuda para acreditar el cumplimiento de este requisito.",
+            "e) No haber recibido ayuda de primera instalación anteriormente a la solicitud de la ayuda.",
+            "Acreditar la capacitación y competencia profesional de 200 horas"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
             "method": "FETCH"
           }
         }

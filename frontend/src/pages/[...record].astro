@@ -58,6 +58,7 @@ import {
   type Territory,
 } from "../lib/corpus.ts";
 import { goalOf, isAppliedFor, isPdf } from "../lib/goals.ts";
+import { guidesFor } from "../lib/guides/index.ts";
 import { namesPlace, shortTitleTail } from "../lib/place-name.ts";
 import { snippet } from "../lib/snippet.ts";
 import { codesInBrackets, recordSubdivisions, titleWithCodes } from "../lib/subdivision.ts";
@@ -452,6 +453,8 @@ const browseHere = searchUrl("/", {
   country: country || null,
   selected: belowCountry ? { territory: reaches } : {},
 });
+/** The pages that put this record as the answer to a question. */
+const guides = guidesFor(resource.id);
 ---
 
 <SiteLayout title={pageTitle} description={pageDescription} language={language} current={pageOf(territory.layer)} citation={citation}>
@@ -845,6 +848,23 @@ const browseHere = searchUrl("/", {
         </Fold>
       </div>
     </section>
+
+    {guides && (
+      <nav class="wrap pt-8" aria-labelledby="guides" data-pagefind-ignore>
+        <h2 id="guides" class="text-xl font-bold">
+          {guides.title}
+        </h2>
+        <ul class="mt-2">
+          {guides.links.map(({ href, linkText }) => (
+            <li>
+              <a class="inline-flex min-h-(--spacing-target) items-center underline" href={href}>
+                {linkText}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
 
     <section class="wrap py-8" aria-labelledby="helpful" data-pagefind-ignore>
       <p class="mb-6">

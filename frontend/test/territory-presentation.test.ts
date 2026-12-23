@@ -228,7 +228,7 @@ test("Spain points to its documented grants, puts loans inside the disclosure, a
   assert.match(aragon.slice(disclosure), /Préstamos garantizados IFGC para jóvenes agricultores/u);
   assert.match(html, /href="\/es\/regiones\/el-hierro\/"[^>]*>[\s\S]*?Recursos de Canarias y de otros ámbitos<\/span>\s*<\/a>/u);
   assert.match(html, /href="\/es\/regiones\/formentera\/"[^>]*>[\s\S]*?Recursos de Illes Balears y de otros ámbitos<\/span>\s*<\/a>/u);
-  assert.match(html, /Convocatoria 2024<\/span> · Cerrada · [^<]*<time datetime="2026-10-13"/u);
+  assert.match(html, /Convocatoria 2024<\/span> · Cerrada · [^<]*<time datetime="2026-12-22"/u);
 });
 
 test("country search metadata uses the optional title and description from data", () => {
@@ -479,7 +479,9 @@ test("header actions share one wrapping row with a gap, so two buttons never tou
 });
 
 const sectionOrder = (html: string): string[] =>
-  [...html.matchAll(/<(?:section|div)\b[^>]*aria-labelledby="(territories|needs|own|inherited|countries)"/gu)].map((match) => match[1]!);
+  [...html.matchAll(/<(?:section|div)\b[^>]*aria-labelledby="(territories|needs|handover|own|inherited|countries)"/gu)].map(
+    (match) => match[1]!,
+  );
 
 test("every kind of page shows its sections in one order, the same in every country", () => {
   const expected: Record<string, string[]> = {
@@ -497,7 +499,9 @@ test("every kind of page shows its sections in one order, the same in every coun
           ? layer.country.toLowerCase()
           : `/${layer.country.toLowerCase()}/${regionSlug(layer.country)}/${layer.level === "REGION" ? layer.region : layer.hub}/`;
     const seen = sectionOrder(htmlAt(route));
-    const order = expected[layer.level]!.filter((id) => seen.includes(id));
+    // Where a country has pages on handing over, what somebody taking over came for is not put under its regions.
+    const levelOrder = seen.includes("handover") ? ["needs", "handover", "territories", "own", "inherited"] : expected[layer.level]!;
+    const order = levelOrder.filter((id) => seen.includes(id));
     assert.deepEqual(seen, order, `${route}: sections out of the shared order (the order is the key)`);
     checked++;
   }
