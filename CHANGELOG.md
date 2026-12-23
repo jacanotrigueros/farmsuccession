@@ -10,6 +10,20 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.20.0 — 2026-12-23
+
+- Add the young farmer measures of Luxembourg and Malta.
+- Keep the search example readable on the results page.
+- Handover pages, who-can-apply answers and re-read Spanish citations.
+- Link the new aid records to the European measures they apply.
+- Add Czechia with 23 records.
+- Add Sweden with 15 records.
+- End the Swedish licence line with the licence name.
+- Add Latvia with 22 records.
+- Add Denmark with 20 records.
+- Add Finland with 18 records.
+- Add Estonia with 14 records.
+
 ## 2.19.0 — 2026-12-23
 
 - Keep hidden search words out of result excerpts.
