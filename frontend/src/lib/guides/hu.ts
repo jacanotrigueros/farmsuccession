@@ -16,7 +16,7 @@ export const huGuide = build("HU", "hu", [
           ["Kaphat támogatást, aki átveszi a gazdaságot?", "hu-gazdasagatvevo-tamogatas"],
           ["Ki kérheti a gazdaságátvevői támogatást?", "hu-gazdasagatvevo-tamogatas", "whoCanUseIt"],
           ["Illetékmentes lehet a gazdaságátadás?", "hu-gazdasagatadas-visszterhes-vagyonatruhazasi-illetekmentesseg"],
-          ["Kell-e képzésen részt venni az átvevőnek?", "hu-kap-kotelezo-kepzesek-gazdasagatadas"],
+          ["Hol olvashatok az átvevő képzési kötelezettségéről?", "hu-kap-kotelezo-kepzesek-gazdasagatadas"],
         ],
       },
       {

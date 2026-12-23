@@ -11,7 +11,7 @@ export const plGuide = build("PL", "pl", [
       {
         title: "Przekazanie i sprzedaż",
         ask: [
-          ["Co się dzieje z płatnościami ARiMR po przekazaniu gospodarstwa?", "pl-arimr-przekazanie-gospodarstwa-platnosci"],
+          ["Gdzie sprawdzić, co z płatnościami ARiMR po przekazaniu gospodarstwa?", "pl-arimr-przekazanie-gospodarstwa-platnosci"],
           ["Kto ma prawo pierwokupu ziemi rolnej?", "pl-kowr-prawo-pierwokupu"],
           ["Jak przebiega sprzedaż objęta prawem pierwokupu?", "pl-kowr-prawo-pierwokupu", "howToAccess"],
         ],

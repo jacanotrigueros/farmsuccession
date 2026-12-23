@@ -13,7 +13,7 @@ export const dkGuide = build("DK", "da", [
         title: "Overdragelsen",
         ask: [
           ["Hvor finder jeg skattereglerne for generationsskifte i familien?", "dk-family-business-succession-taxation"],
-          ["Hvad skal jeg være opmærksom på ved et producentskifte?", "dk-farm-producer-transfer"],
+          ["Hvor finder jeg vejledning om producentskifte?", "dk-farm-producer-transfer"],
           ["Hvem rådgiver om generationsskifte?", "dk-east-denmark-succession-advice"],
           ["Hvad kan rådgivningen hos SAGRO omfatte?", "dk-sagro-farm-succession-and-establishment"],
           ["Kan ejerskiftet ske gradvist?", "dk-spiras-farm-ownership-transfer-advice"],
@@ -40,7 +40,7 @@ export const dkGuide = build("DK", "da", [
           ["Hvilken etableringsstøtte findes der til unge landbrugere?", "dk-young-farmer-establishment-support"],
           ["Kan jeg søge etableringsstøtte nu?", "dk-young-farmer-establishment-support", "howToAccess"],
           ["Kan jeg starte uden at købe en hel bedrift?", "dk-sagro-independent-farming-advice"],
-          ["Hvilke ejerformer kan jeg vælge imellem?", "dk-farm-ownership-and-establishment-models"],
+          ["Hvor kan jeg læse om ejerformer?", "dk-farm-ownership-and-establishment-models"],
           ["Hvor finder jeg samlet information til unge landbrugere?", "dk-young-farmer-establishment-portal"],
         ],
       },

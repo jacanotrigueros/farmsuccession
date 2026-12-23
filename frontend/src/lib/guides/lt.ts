@@ -11,7 +11,7 @@ export const ltGuide = build("LT", "lt", [
       {
         title: "Privati žemė",
         ask: [
-          ["Kaip parduodama, dovanojama ir paveldima privati žemė?", "lt-private-agricultural-land-transfer"],
+          ["Kur paaiškinta, kaip parduodama, dovanojama ir paveldima privati žemė?", "lt-private-agricultural-land-transfer"],
           ["Ar paveldint žemę reikia kreiptis į Nacionalinę žemės tarnybą?", "lt-private-agricultural-land-transfer", "howToAccess"],
           ["Kam reikalinga pažyma parduodant žemę?", "lt-private-agricultural-land-sale-certificate"],
         ],
@@ -19,7 +19,7 @@ export const ltGuide = build("LT", "lt", [
       {
         title: "Valstybinė žemė",
         ask: [
-          ["Kaip išnuomojama valstybinė žemė?", "lt-state-agricultural-land-rental"],
+          ["Kur skelbiami nuomojami valstybinės žemės sklypai?", "lt-state-agricultural-land-rental", "howToAccess"],
           ["Ar galima įsigyti valstybinę žemę be aukciono?", "lt-state-agricultural-land-acquisition"],
         ],
       },

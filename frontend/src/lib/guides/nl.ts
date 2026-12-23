@@ -12,7 +12,7 @@ export const nlGuide = build("NL", "nl", [
         title: "De overdracht melden",
         ask: [
           ["Hoe meld ik een agrarische bedrijfsoverdracht?", "nl-rvo-agrarische-bedrijfsoverdrachten", "howToAccess"],
-          ["Wat gebeurt er met de GLB-subsidies bij een overdracht?", "nl-rvo-bedrijfsoverdracht-glb"],
+          ["Waar staat hoe u GLB-subsidies overdraagt?", "nl-rvo-bedrijfsoverdracht-glb"],
           ["Wie vraagt de GLB-subsidies na de overdracht aan?", "nl-rvo-bedrijfsoverdracht-glb", "howToAccess"],
         ],
       },
@@ -29,8 +29,8 @@ export const nlGuide = build("NL", "nl", [
         title: "Grond en pacht",
         ask: [
           ["Waar regel ik een pachtovereenkomst?", "nl-rvo-pachten-en-pachtovereenkomsten"],
-          ["Kan ik grond verkopen als ik stop?", "nl-nationale-grondbank"],
-          ["Hoe kom ik aan grond zonder die te kopen?", "nl-landgilde-toegang-tot-grond"],
+          ["Wie koopt grond van stoppende landbouwbedrijven?", "nl-nationale-grondbank"],
+          ["Waar lees ik over grond gebruiken zonder die te kopen?", "nl-landgilde-toegang-tot-grond"],
         ],
       },
     ],

@@ -48,7 +48,7 @@ export const roGuide = build("RO", "ro", [
         ask: [
           ["Unde găsesc cursuri de calificare în agricultură?", "ro-daj-cursuri-formare-profesionala"],
           ["Cine poate urma cursurile gratuite pentru șomeri?", "ro-anofm-cursuri-gratuite-agricultura", "whoCanUseIt"],
-          ["Există consultanță gratuită în zona montană?", "ro-anzm-consultanta-zona-montana"],
+          ["Consultanța din zona montană este gratuită?", "ro-anzm-consultanta-zona-montana", "notes"],
         ],
       },
     ],

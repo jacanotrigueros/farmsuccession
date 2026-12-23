@@ -12,16 +12,16 @@ export const seGuide = build("SE", "sv", [
       {
         title: "Köpa eller ärva",
         ask: [
-          ["När krävs förvärvstillstånd för en lantbruksfastighet?", "se-agricultural-property-acquisition-permit"],
+          ["Var får jag veta när förvärvstillstånd krävs?", "se-agricultural-property-acquisition-permit"],
           ["Var lämnas ansökan om förvärvstillstånd?", "se-agricultural-property-acquisition-permit", "howToAccess"],
-          ["Hur registrerar jag en ärvd fastighet?", "se-property-registration-after-inheritance"],
-          ["Hur söker en ny ägare lagfart?", "se-land-ownership-registration"],
+          ["Hur registrerar jag en ärvd fastighet?", "se-property-registration-after-inheritance", "howToAccess"],
+          ["Hur söker en ny ägare lagfart?", "se-land-ownership-registration", "howToAccess"],
         ],
       },
       {
         title: "Sälja eller lämna över",
         ask: [
-          ["Vad händer med jordbrukarstöden när gården överlåts?", "se-transfer-agricultural-support-commitments"],
+          ["Var finns vägledning om jordbrukarstöden när gården överlåts?", "se-transfer-agricultural-support-commitments"],
           ["Var finns skattereglerna vid försäljning av näringsfastighet?", "se-business-property-sale-taxation"],
           ["Hur hittar jag någon som vill ta över?", "se-bondmatch-farm-succession-matching"],
         ],
@@ -40,7 +40,7 @@ export const seGuide = build("SE", "sv", [
           ["Hur söker jag startstöd?", "se-young-farmer-start-up-support", "howToAccess"],
           ["Finns det ett arealstöd för unga jordbrukare?", "se-young-farmer-area-support"],
           ["Var annonseras statens gårdsarrenden?", "se-state-agricultural-property-leases"],
-          ["Vilka regler gäller för ett jordbruksarrende?", "se-agricultural-lease-agreements"],
+          ["Var finns reglerna för jordbruksarrende?", "se-agricultural-lease-agreements"],
         ],
       },
     ],

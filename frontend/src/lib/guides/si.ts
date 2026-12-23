@@ -11,7 +11,7 @@ export const siGuide = build("SI", "sl", [
       {
         title: "Prenos kmetije",
         ask: [
-          ["Kako se prijavi nov nosilec kmetije?", "si-farm-transfer-register"],
+          ["Kje je pojasnjena sprememba nosilca kmetije?", "si-farm-transfer-register"],
           ["Kdo sporoči spremembo nosilca?", "si-farm-transfer-register", "howToAccess"],
           ["Kdo svetuje pri prenosu ali prevzemu kmetije?", "si-farm-transfer-advice"],
           ["Ali obstaja brezplačno svetovanje za kmete?", "si-comprehensive-farmer-advice"],
@@ -20,9 +20,9 @@ export const siGuide = build("SI", "sl", [
       {
         title: "Zemljišča",
         ask: [
-          ["Kako poteka nakup kmetijskega zemljišča ali kmetije?", "si-agricultural-land-purchase"],
+          ["Kje je opisan nakup kmetijskega zemljišča ali kmetije?", "si-agricultural-land-purchase"],
           ["Kje najdem vrstni red predkupnih upravičencev?", "si-agricultural-land-preemption"],
-          ["Kako se vzame v zakup državno kmetijsko zemljišče?", "si-agricultural-land-lease"],
+          ["Kako se vzame v zakup državno kmetijsko zemljišče?", "si-agricultural-land-lease", "howToAccess"],
         ],
       },
     ],

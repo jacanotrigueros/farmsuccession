@@ -14,7 +14,7 @@ export const fiGuide = build("FI", "fi", [
           ["Mistä löydän ohjeet sukupolvenvaihdoksen verotuksesta?", "fi-farm-succession-tax-overview"],
           ["Mitä ohje kertoo myynnistä, lahjasta ja vaiheittaisesta luovutuksesta?", "fi-farm-succession-detailed-tax-guidance"],
           ["Mistä löydän ohjeen, jos yrittäjä kuolee?", "fi-farm-succession-inheritance-tax-guidance"],
-          ["Mitä maatilan jatkajan on ilmoitettava?", "fi-farm-successor-tax-registration"],
+          ["Mistä löydän jatkajan ilmoitusohjeet?", "fi-farm-successor-tax-registration"],
         ],
       },
       {

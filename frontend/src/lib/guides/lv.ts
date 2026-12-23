@@ -10,8 +10,8 @@ export const lvGuide = build("LV", "lv", [
     stretches: [
       {
         ask: [
-          ["Kā reģistrē zemnieku saimniecības īpašnieka maiņu?", "lv-farm-ownership-change-registration"],
-          ["Kas var vadīt saimniecību, kamēr nav mantojuma apliecības?", "lv-farm-manager-appointment"],
+          ["Kur aprakstīta īpašnieka maiņas reģistrācija?", "lv-farm-ownership-change-registration"],
+          ["Kur uzzināt par pārvaldnieku, kamēr nav mantojuma apliecības?", "lv-farm-manager-appointment"],
           ["Kur atrast mantojuma noteikumus par lauksaimniecības zemi?", "lv-civil-law-inheritance"],
           ["Kur skaidrots nodoklis, pārdodot lauksaimniecības zemi?", "lv-agricultural-land-sale-income-tax"],
           ["Kurš likums regulē lauksaimniecības zemes darījumus?", "lv-rural-land-privatisation-law"],

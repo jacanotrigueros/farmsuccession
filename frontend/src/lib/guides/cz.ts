@@ -35,7 +35,7 @@ export const czGuide = build("CZ", "cs", [
         title: "Než začnete",
         ask: [
           ["Kde se zapsat jako zemědělský podnikatel?", "cz-agricultural-entrepreneur-register"],
-          ["Jak doložit minimální zemědělskou kvalifikaci?", "cz-minimum-agricultural-qualification"],
+          ["Kde je vysvětleno, jak doložit minimální kvalifikaci?", "cz-minimum-agricultural-qualification"],
           ["Který kurz lze použít jako doklad kvalifikace?", "cz-general-agricultural-activities-course"],
           ["Kde najít zemědělského poradce?", "cz-accredited-adviser-directory"],
         ],

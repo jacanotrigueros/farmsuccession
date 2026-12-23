@@ -10,7 +10,7 @@ export const eeGuide = build("EE", "et", [
     stretches: [
       {
         ask: [
-          ["Mis juhtub toetustega, kui majapidamine antakse üle?", "ee-agricultural-holding-transfer"],
+          ["Kust leida teavet toetuste kohta majapidamise üleandmisel?", "ee-agricultural-holding-transfer"],
           ["Kui kiiresti tuleb üleandmisest PRIA-le teatada?", "ee-agricultural-holding-transfer", "howToAccess"],
           ["Mida selgitatakse FIE vara üleandmise kohta?", "ee-business-assets-transfer"],
           ["Mida selgitatakse ettevõtte pärimise kohta?", "ee-business-inheritance"],

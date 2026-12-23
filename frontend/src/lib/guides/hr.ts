@@ -11,7 +11,7 @@ export const hrGuide = build("HR", "hr", [
     stretches: [
       {
         ask: [
-          ["Kako se mijenja nositelj ili prenosi cijeli OPG?", "hr-promjena-nositelja-i-prijenos-opg-a"],
+          ["Koja pravila uređuju promjenu nositelja i prijenos OPG-a?", "hr-promjena-nositelja-i-prijenos-opg-a"],
           ["Tko može postati novi nositelj?", "hr-promjena-nositelja-i-prijenos-opg-a", "whoCanUseIt"],
           ["Kome se prijavljuje promjena nositelja?", "hr-promjena-nositelja-i-prijenos-opg-a", "howToAccess"],
           ["Plaća li se porez na naslijeđenu ili darovanu nekretninu?", "hr-porez-na-nasljedstva-i-darove"],

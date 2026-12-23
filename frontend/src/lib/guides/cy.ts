@@ -11,7 +11,7 @@ export const cyGuide = build("CY", "el", [
       {
         title: "Γη",
         ask: [
-          ["Πώς εγγράφεται η γη στο όνομα των κληρονόμων;", "cy-inheritance-registration"],
+          ["Πού βρίσκω οδηγίες για την εγγραφή γης από κληρονομιά;", "cy-inheritance-registration"],
           ["Ποιος υποβάλλει την αίτηση;", "cy-inheritance-registration", "howToAccess"],
           ["Μπορεί να μεταβιβαστεί μια εγγεγραμμένη μίσθωση;", "cy-lease-right-transfer"],
           ["Πόσο κοστίζει η μεταβίβαση μίσθωσης σε παιδί;", "cy-lease-right-transfer", "howToAccess"],

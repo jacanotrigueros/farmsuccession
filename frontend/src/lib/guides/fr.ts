@@ -14,7 +14,7 @@ export const frGuide = build("FR", "fr", [
           ["Où déposer une annonce de cession ?", "fr-service-public-annonce-cession-rdi"],
           ["Où trouver des terres ou une ferme à reprendre ?", "fr-objectif-terres"],
           ["Comment publier une annonce ou demander un accompagnement ?", "fr-objectif-terres", "howToAccess"],
-          ["Une foncière peut-elle acheter les terres à ma place ?", "fr-feve-portage-foncier"],
+          ["Une foncière peut-elle acheter les terres et me les louer ?", "fr-feve-portage-foncier"],
           ["Qui peut demander ce portage foncier ?", "fr-feve-portage-foncier", "whoCanUseIt"],
         ],
       },
