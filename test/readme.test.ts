@@ -12,7 +12,7 @@ test("the README claims the countries the edition holds", () => {
   const files = readdirSync(countries).filter((file) => file.endsWith(".json"));
   assert.match(
     readme,
-    new RegExp(`the ${files.length} member states`, "u"),
+    new RegExp(`\\b${files.length} (?:EU )?member states`, "u"),
     "search engines show this page above the site: keep its coverage true",
   );
 });
