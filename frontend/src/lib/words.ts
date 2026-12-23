@@ -7426,7 +7426,7 @@ const SV = {
   notAService: "Den här förteckningen ersätter inte de officiella tjänsterna.",
   whoRuns:
     "Drivs av José Antonio Cano Trigueros som ett personligt projekt. Det är inte en officiell tjänst eller ett projekt som tillhör Europeiska unionen. Varje lands avsnitt visas på landets eget språk.",
-  licence: "FarmSuccession: eget innehåll under CC BY 4.0.",
+  licence: "Eget innehåll från FarmSuccession: CC BY 4.0.",
   offersTitle: "Vad som erbjuds",
   availabilityTitle: "Dokumenterad tillgänglighet",
   datesTitle: "Kan jag ansöka nu?",
