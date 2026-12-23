@@ -187,7 +187,7 @@ const ITALIAN: ExitWords = {
   sourcesTitle: "Fonti di questo confronto",
   sourcesLead: "Ogni affermazione rinvia a una di queste pagine ufficiali, con le parole esatte che la sostengono.",
   basedOn: "Basato su dati di",
-  informational: "Testo consolidato a carattere meramente informativo, che non è la pubblicazione ufficiale.",
+  informational: "Testo elettronico gratuito e di carattere non autentico: fa fede soltanto la Gazzetta Ufficiale a stampa.",
   notOfficial:
     "Questo confronto è una sintesi propria di testi pubblici: non è ufficiale e gli organismi citati non vi partecipano, né lo sostengono né lo patrocinano. Le citazioni letterali si distinguono dalla nostra sintesi.",
   external: "sito esterno",
