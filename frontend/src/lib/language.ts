@@ -35,6 +35,8 @@ export const LANGUAGES = [
   "sv",
   "cs",
   "sk",
+  "lt",
+  "sl",
 ] as const;
 export type Language = (typeof LANGUAGES)[number];
 

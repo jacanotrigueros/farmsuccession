@@ -112,6 +112,16 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
       offers:
         "Politický rámec EÚ na uľahčenie prístupu k poľnohospodárstvu: podpora pri začatí činnosti, spravodlivejšie a transparentnejšie trhy s pôdou, skoršie odovzdávanie poľnohospodárskych podnikov a dôchodkové zabezpečenie, vzdelávanie a služby na vidieku. Navrhuje balík opatrení na začatie činnosti pre mladých poľnohospodárov ako jednotné kontaktné miesto na vnútroštátnej úrovni pre financovanie, vzdelávanie a poradenstvo. Jeho cieľom je do roku 2040 zdvojnásobiť podiel mladých a začínajúcich poľnohospodárov.",
     },
+    lt: {
+      name: "Kartų kaitos žemės ūkyje strategija",
+      offers:
+        "ES politikos sistema, skirta palengvinti ūkininkavimo pradžią: parama įsikūrimui, sąžiningesnės ir skaidresnės žemės rinkos, ankstesnis ūkių perdavimas ir pensinio aprūpinimo užtikrinimas, mokymai bei paslaugos kaimo vietovėse. Siūloma sukurti jaunųjų ūkininkų įsikūrimo priemonių rinkinį, kuris taptų vienu nacionaliniu prieigos prie finansavimo, mokymų ir konsultacijų punktu. Siekiama iki 2040 m. padvigubinti jaunųjų ir naujųjų ūkininkų dalį.",
+    },
+    sl: {
+      name: "Strategija za generacijsko prenovo v kmetijstvu",
+      offers:
+        "Okvir politike EU za lažji vstop v kmetijstvo: podpora pri začetku kmetovanja, pravičnejši in preglednejši trgi zemljišč, zgodnejši prenos kmetij in pokojninska varnost, usposabljanje ter storitve na podeželju. Strategija predlaga začetni paket za mlade kmete kot enotno nacionalno vstopno točko za financiranje, usposabljanje in svetovanje. Njen cilj je do leta 2040 podvojiti delež mladih in novih kmetov.",
+    },
   },
   "eu-cap-young-farmers": {
     translates:
@@ -205,6 +215,16 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
       name: "Podpora mladých poľnohospodárov v rámci SPP na roky 2023 – 2027",
       offers:
         "Vysvetľuje podporu mladých poľnohospodárov v rámci spoločnej poľnohospodárskej politiky (SPP) na roky 2023 – 2027, ktorú každá krajina prispôsobuje vo svojom strategickom pláne SPP: komplementárnu podporu príjmu pre mladých poľnohospodárov (CISYF), každoročnú platbu na oprávnený hektár alebo paušálnu platbu pre mladých poľnohospodárov, ktorí prvýkrát zakladajú poľnohospodársky podnik, ako aj podporu na začatie činnosti, investičnú podporu a spoluprácu pri generačnej výmene.",
+    },
+    lt: {
+      name: "2023–2027 m. BŽŪP parama jauniesiems ūkininkams",
+      offers:
+        "Paaiškinama 2023–2027 m. BŽŪP parama jauniesiems ūkininkams, kurią kiekviena šalis pritaiko savo BŽŪP strateginiame plane: papildoma pajamų parama jauniesiems ūkininkams (CISYF) – metinė išmoka už reikalavimus atitinkantį hektarą arba fiksuoto dydžio išmoka pirmą kartą įsikūrusiems jauniesiems ūkininkams, taip pat įsikūrimo parama, parama investicijoms ir bendradarbiavimui ūkių perėmimo bei perdavimo srityje.",
+    },
+    sl: {
+      name: "Podpora mladim kmetom v okviru SKP 2023–2027",
+      offers:
+        "Pojasnjuje podpore mladim kmetom v okviru SKP 2023–2027, ki jih posamezna država prilagodi v svojem strateškem načrtu SKP: dopolnilno dohodkovno podporo za mlade kmete (CISYF), ki se mladim kmetom, ki so prvič vzpostavili kmetijsko gospodarstvo, izplačuje letno na upravičeni hektar ali v pavšalnem znesku, ter podporo za vzpostavitev kmetijskega gospodarstva, naložbeno podporo in sodelovanje pri prenosu kmetij.",
     },
   },
   "eu-cap-strategic-plans": {
@@ -300,6 +320,16 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
       offers:
         "Portál Európskej komisie s prístupom k strategickému plánu SPP každej krajiny EÚ na roky 2023 – 2027: intervencie a nástroje SPP využívané jednotlivými krajinami, spôsob schválenia ich plánov a výročné správy o výkonnosti.",
     },
+    lt: {
+      name: "BŽŪP strateginiai planai pagal šalis",
+      offers:
+        "Europos Komisijos portalas, kuriame galima susipažinti su kiekvienos ES šalies 2023–2027 m. BŽŪP strateginiu planu: šalies taikomomis intervencinėmis priemonėmis ir kitomis BŽŪP priemonėmis, plano patvirtinimu bei metinėmis veiklos rezultatų ataskaitomis.",
+    },
+    sl: {
+      name: "Strateški načrti SKP po državah",
+      offers:
+        "Portal Evropske komisije za dostop do strateškega načrta SKP vsake države EU za obdobje 2023–2027: intervencije in instrumenti SKP, ki jih uporablja posamezna država, način odobritve njenega načrta in letna poročila o smotrnosti.",
+    },
   },
   "eu-newbie-practice-abstracts": {
     translates:
@@ -393,6 +423,16 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
       name: "NEWBIE – prehľad praktických príkladov",
       offers:
         "Krátke prípadové štúdie o podnikateľských modeloch a spôsoboch začatia činnosti, ktoré využívajú začínajúci poľnohospodári v európskych krajinách. Prehľad umožňuje oboznámiť sa s praktickými postupmi pri prekonávaní prekážok vstupu do poľnohospodárstva.",
+    },
+    lt: {
+      name: "NEWBIE praktinių pavyzdžių paieškos sistema",
+      offers:
+        "Trumpi atvejų aprašymai apie verslo ir ūkininkavimo pradžios modelius, kuriuos naudoja pradedantieji ūkininkai Europos šalyse. Paieškos sistema leidžia susipažinti su praktiniais būdais, kaip įveikti kliūtis pradedant ūkininkauti.",
+    },
+    sl: {
+      name: "NEWBIE – pregled praktičnih primerov",
+      offers:
+        "Kratke študije primerov poslovnih modelov in načinov vstopa v kmetijstvo, ki jih uporabljajo novi kmetje v evropskih državah. Pregledovalnik omogoča raziskovanje praktičnih pristopov k premagovanju ovir za vstop v kmetijstvo.",
     },
   },
   "eu-newbie-toolkits": {
@@ -488,6 +528,16 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
       offers:
         "Online súbory nástrojov s praktickými príručkami, poznatkami a tipmi na začatie poľnohospodárskej činnosti a generačnú výmenu, založené na diskusiách v rámci siete a praktických skúsenostiach.",
     },
+    lt: {
+      name: "NEWBIE praktinių priemonių rinkiniai",
+      offers:
+        "Internete prieinami praktinių priemonių rinkiniai su vadovais, pamokomis ir patarimais apie ūkininkavimo pradžią bei ūkių perėmimą ir perdavimą, parengti remiantis tinklo diskusijomis ir praktine patirtimi.",
+    },
+    sl: {
+      name: "Priročniki Newbie",
+      offers:
+        "Spletni priročniki s praktičnimi napotki, spoznanji in nasveti za vstop v kmetijstvo in prenos kmetij, ki temeljijo na razpravah v mreži in praktičnih izkušnjah.",
+    },
   },
   "eu-fi-compass-young-farmer-business-plans": {
     translates:
@@ -581,6 +631,16 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
       name: "Podnikateľské plány a žiadosti mladých poľnohospodárov o úvery v EÚ",
       offers:
         "Praktická príručka pre mladých a začínajúcich poľnohospodárov, ktorí pripravujú podnikateľský plán na získanie bankového úveru alebo iného externého financovania: čo banky posudzujú, aké sú najčastejšie dôvody zamietnutia a ako pripraviť plán vhodný na predloženie poskytovateľom financovania, napríklad zohľadnením priaznivých a nepriaznivých rokov a možných oneskorení dotácií alebo platieb.",
+    },
+    lt: {
+      name: "ES jaunųjų ūkininkų verslo planai ir paraiškos paskoloms gauti",
+      offers:
+        "Praktinių priemonių rinkinys jauniesiems ir pradedantiesiems ūkininkams, rengiantiems verslo planą banko paskolai ar kitam išoriniam finansavimui gauti. Jame paaiškinama, į ką atsižvelgia bankai, dėl ko dažniausiai atmetamos paraiškos ir kaip parengti finansuotojų reikalavimus atitinkantį planą, pavyzdžiui, įvertinant sėkmingus ir nesėkmingus metus bei galimą paramos ar kitų išmokų vėlavimą.",
+    },
+    sl: {
+      name: "Poslovni načrti in vloge mladih kmetov za posojila v EU",
+      offers:
+        "Priročnik za mlade in nove kmete, ki pripravljajo poslovni načrt za pridobitev bančnega posojila ali drugega zunanjega financiranja. Pojasnjuje, kaj banke preverjajo, kateri so najpogostejši razlogi za zavrnitev in kako pripraviti poslovni načrt za pridobitev financiranja, na primer z upoštevanjem dobrih in slabih let ter morebitnih zamud pri prejemanju nepovratnih sredstev ali drugih plačil.",
     },
   },
   "eu-cap-network-generational-renewal": {
@@ -676,6 +736,16 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
       offers:
         "Tematická stránka siete SPP EÚ venovaná generačnej výmene: aktuality, pripravované podujatia, publikácie a projekty predstavujúce príklady dobrej praxe z celej EÚ, ktoré podporujú mladých a začínajúcich poľnohospodárov pri zakladaní poľnohospodárskych podnikov.",
     },
+    lt: {
+      name: "ES BŽŪP tinklas – kartų kaita",
+      offers:
+        "ES BŽŪP tinklo puslapis apie kartų kaitą: naujienos, būsimi renginiai, leidiniai ir gerosios praktikos projektai iš visos ES, padedantys jauniesiems ūkininkams ir kitiems pradedantiesiems ūkininkauti kurti žemės ūkio verslą.",
+    },
+    sl: {
+      name: "Mreža EU za SKP – generacijska prenova",
+      offers:
+        "Tematska stran mreže EU za SKP o generacijski prenovi: novice, prihajajoči dogodki, publikacije in projekti dobrih praks iz vse EU, ki mladim in novim kmetom pomagajo pri vzpostavitvi kmetijskega podjetja.",
+    },
   },
   "eu-observatory-on-farmland": {
     translates:
@@ -769,6 +839,16 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
       name: "Európske stredisko pre monitorovanie poľnohospodárskej pôdy",
       offers:
         "Plánované monitorovacie stredisko EÚ na zvýšenie transparentnosti trhov s poľnohospodárskou pôdou a zlepšenie transparentnosti prístupu k pôde. V roku 2026 Komisia vyhlásila výzvu na vytvorenie expertnej skupiny pre poľnohospodársku pôdu, ktorá pripravuje vznik strediska súbežne s pilotným projektom.",
+    },
+    lt: {
+      name: "Europos žemės ūkio paskirties žemės stebėjimo centras",
+      offers:
+        "Planuojamas ES stebėjimo centras, skirtas žemės ūkio paskirties žemės rinkų ir galimybių naudotis žeme skaidrumui didinti. 2026 m. Europos Komisija paskelbė kvietimą dalyvauti žemės ūkio paskirties žemės ekspertų grupėje, kuri rengia šio centro steigimą, ir pradėjo bandomąjį projektą.",
+    },
+    sl: {
+      name: "Evropska opazovalnica za kmetijska zemljišča",
+      offers:
+        "Načrtovana opazovalnica EU za izboljšanje preglednosti trgov kmetijskih zemljišč in dostopa do zemljišč. Evropska komisija je leta 2026 poleg pilotnega projekta objavila poziv za oblikovanje strokovne skupine za kmetijska zemljišča, ki pripravlja vzpostavitev opazovalnice.",
     },
   },
 };

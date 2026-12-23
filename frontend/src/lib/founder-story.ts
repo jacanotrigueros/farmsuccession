@@ -624,4 +624,68 @@ export const founderStory = {
       "Osobná a profesijná hodnota, ktorú mi projekt prináša, mi umožňuje poskytovať katalóg bezplatne a bezplatný aj zostane. Udelenie povolenia na zverejnenie organizáciu nikdy nič nestojí. Budúca údržba katalógu nie je zaručená.",
     ],
   },
+  lt: {
+    link: "Kodėl sukurtas FarmSuccession",
+    personalTitle: "Kas sukūrė šį projektą",
+    title: "Kodėl svarbus ūkių perėmimas ir perdavimas",
+    originTitle: "Kaip keitėsi idėja",
+    freeTitle: "Kodėl katalogas nemokamas",
+    personal: [
+      "Esu José Antonio Cano Trigueros, programuotojas. Mano profesinė veikla susijusi su technologijomis, taip pat dirbu aplinkoje, padedančioje ūkininkų produktams pasiekti vartotojus. FarmSuccession yra mano asmeninis projektas.",
+      "Laisvalaikiu nedideliame žemės sklype prižiūriu vaismedžius ir stengiuosi skatinti biologinę įvairovę, pavyzdžiui, įrengdamas prieglobsčius vabzdžiams. Nesu profesionalus ūkininkas. Ši patirtis padeda geriau pažinti kai kuriuos kaimo gyvenimo aspektus, tačiau labai skiriasi nuo ūkio valdymo.",
+    ],
+    paragraphs: [
+      "Man rūpi, ar naujos kartos turi realią galimybę gaminti maistą ir tęsti ūkininkavimą. Galimybė naudotis žeme yra svarbi šio kelio dalis, kaip ir finansavimas, mokymai bei konsultacijos. Kai ūkis neturi perėmėjo, man rūpi ir jo ateitis, ir per daugelį metų jame sukauptos žinios.",
+      "Noriu, kad ūkininkavimas būtų perspektyvus pasirinkimas, kuris taip pat leistų žmonėms rūpintis savo aplinka ir tobulinti ūkininkavimo praktiką. Šis rūpestis paskatino mane domėtis ūkių perėmimu ir perdavimu bei davė projektui pavadinimą. Katalogas negali išspręsti šių sunkumų, tačiau gali padėti lengviau rasti jau teikiamą pagalbą.",
+    ],
+    origin: [
+      "Pradinė idėja buvo komercinė: nagrinėjau galimybę sukurti platformą arba žemės banką, kuris sujungtų ūkių savininkus su norinčiais jų ūkius perimti. Tyrinėdamas sužinojau, kad šioje srityje jau dirba specializuoti tarpininkai, taip pat susiduriama su žmogiškaisiais, teisiniais ir ekonominiais sunkumais, kurių neįmanoma išspręsti vien supažindinus du žmones.",
+      "Taip pat radau naudingų išteklių, išsibarsčiusių po įvairių Europos valdžios institucijų, asociacijų ir kitų organizacijų informacijos šaltinius. Užuot kartojęs jų darbą, nusprendžiau sutvarkyti aprašymus ir nuorodas, kad žmonės galėtų rasti tuos paslaugų teikėjus. Taip atsirado FarmSuccession – nepriklausomas, dokumentais pagrįstas katalogas. Jis netarpininkauja perduodant ūkius, nenagrinėja paraiškų ir nepakeičia oficialių šaltinių ar specialistų konsultacijų.",
+      "Vėliau tą patį metodą pritaikiau verslinei žvejybai ir akvakultūrai giminingame kataloge FisheriesSuccession.",
+    ],
+    costsTitle: "Kiek kainuoja katalogo priežiūra",
+    costs: [
+      "Daugiausia šiame kataloge kainuoja ne pati svetainė, o duomenys: kiekvieno ištekliaus paieška, tikrinimas pagal šaltinį ir, jei to reikalauja šaltinio sąlygos, leidimo gavimas prieš skelbiant. Negavus tokio leidimo, išteklius neskelbiamas.",
+      "Kataloge yra daugiau kaip 700 įrašų iš bent 12 šalių, pagrįstų daugiau nei tūkstančiu šaltinių ir tūkstančiais pažodinių citatų.",
+      "Atlikus šį darbą, infrastruktūra yra paprasta: iš duomenų sugeneruojama statinė svetainė, kuri nemokamai talpinama GitHub Pages platformoje, kol saugykla išlieka vieša. Domenas farmsuccession.eu ir jo DNS tvarkomi per OVH, o domeno registracijos pratęsimas yra pasikartojanti išlaida.",
+      "Sprendimą skelbti informaciją priimu pats. Laiko vis dar reikia tikrinant, ar šaltiniai nepasikeitė arba nedingo, ir įtraukiant naujus išteklius pagal tą patį kriterijų: jie padeda žmogui pradėti ūkininkauti, tęsti ūkio veiklą arba ūkį perduoti. Už OVH kontaktinę el. pašto dėžutę sumokėjau vieną kartą. Kol išlaikau domeną, papildomai už ją mokėti nereikia. Pranešimų formai naudoju nemokamą Formspree planą, o puslapių peržiūroms skaičiuoti – nemokamą GoatCounter planą.",
+    ],
+    free: [
+      "Katalogo kūrimas ir priežiūra man naudingi ir profesiniu požiūriu. Tai realus, viešas mano darbų aplankas, kuriame galiu pritaikyti ir parodyti programinės įrangos kūrimo įgūdžius, eksperimentuoti, mokytis ir rodyti iniciatyvą. Savo profesinėje veikloje pastebėjau, kad noras mokytis ir imtis iniciatyvos yra vertinamas. Šis projektas suteikia šioms pastangoms praktinį tikslą.",
+      "Nemokama prieiga nereiškia, kad nėra išlaidų: skiriu savo asmeninį laiką, už kurį negaunu atlygio. Naudoju kai kurias mokamas priemones, įskaitant dirbtinį intelektą, kad geriau išnaudočiau laisvalaikį. Kai kurios prenumeratos neprivalomos arba naudojamos ir kituose projektuose. Neketinu jų visų išlaikyti neribotą laiką. Paskelbta statinė svetainė gali toliau veikti be šių kūrimui skirtų prenumeratų. Programinės įrangos ir dirbtinio intelekto priemones naudoju informacijai tirti ir katalogui prižiūrėti. Jų rezultatai patys savaime nėra įrodymai ir nepakeičia originalių šaltinių, žmogaus atliekamos peržiūros ar specialistų vertinimo.",
+      "Asmeninė ir profesinė projekto nauda leidžia man suteikti nemokamą prieigą prie katalogo. Ji ir toliau bus nemokama. Leidimo skelbti informaciją suteikimas organizacijai niekada nieko nekainuoja. Tolesnė katalogo priežiūra nėra garantuojama.",
+    ],
+  },
+  sl: {
+    link: "Zakaj obstaja FarmSuccession",
+    personalTitle: "O ustanovitelju projekta",
+    title: "Zakaj je prenos kmetij pomemben",
+    originTitle: "Kako se je zamisel spreminjala",
+    freeTitle: "Zakaj je dostop brezplačen",
+    personal: [
+      "Sem José Antonio Cano Trigueros, razvijalec programske opreme. Poklicno delujem na področju tehnologije, tudi v okolju, ki povezuje kmetijske pridelke s potrošniki. FarmSuccession je moj osebni projekt.",
+      "Zunaj delovnega časa skrbim za sadno drevje na manjši parceli in poskušam spodbujati biotsko raznovrstnost, na primer z zavetišči za žuželke. Nisem poklicni kmet. Ta izkušnja mi približa nekatere vidike podeželja, vendar se zelo razlikuje od vodenja kmetijskega gospodarstva.",
+    ],
+    paragraphs: [
+      "Pomembno mi je, da imajo nove generacije resnično možnost pridelovati hrano in nadaljevati kmetovanje. Dostop do zemljišč je del te poti, skupaj s financiranjem, usposabljanjem in svetovanjem. Kadar kmetija nima naslednika, me skrbi za njeno prihodnost in za znanje, ki se je na njej nabiralo.",
+      "Želim si, da bi bilo kmetovanje izvedljiva poklicna izbira, ki ljudem omogoča tudi skrb za okolico in izboljševanje načinov dela. Ta skrb me je spodbudila k raziskovanju prenosa kmetij in dala projektu njegovo ime. Imenik teh težav ne more rešiti, lahko pa olajša iskanje obstoječe podpore.",
+    ],
+    origin: [
+      "Prvotna zamisel je bila komercialna. Raziskoval sem možnost platforme ali zemljiške banke, ki bi povezovala lastnike kmetij z osebami, zainteresiranimi za prevzem. Raziskovanje je pokazalo, da na tem področju že delujejo specializirani posredniki in da obstajajo medosebne, pravne in gospodarske težave, ki jih ni mogoče rešiti zgolj s povezovanjem dveh oseb.",
+      "Odkril sem tudi koristne vire, razpršene med evropskimi upravnimi organi, združenji in drugimi organizacijami. Namesto da bi ponavljal njihovo delo, sem se odločil urediti opise in povezave, da bi ljudje lažje našli te ponudnike. Tako je nastal FarmSuccession, neodvisen dokumentarni imenik. Ne posreduje pri prenosih, ne obravnava vlog in ne nadomešča uradnih virov ali strokovnega svetovanja.",
+      "Od takrat sem enak način dela uporabil tudi za gospodarski ribolov in akvakulturo v sorodnem imeniku FisheriesSuccession.",
+    ],
+    costsTitle: "Stroški vzdrževanja",
+    costs: [
+      "Najdražji del tega imenika ni spletišče, temveč podatki: iskanje posameznih virov, preverjanje informacij v teh virih in pridobivanje dovoljenja pred objavo, kadar ga zahtevajo pogoji uporabe. V takem primeru brez dovoljenja vsebine ne objavim.",
+      "Imenik vsebuje več kot 700 zapisov iz najmanj 12 držav, podprtih z več kot tisoč viri in več tisoč dobesednimi navedki.",
+      "Ko je to delo opravljeno, je infrastruktura preprosta. Gre za statično spletišče, ustvarjeno iz podatkov, ki brezplačno gostuje na GitHub Pages, dokler je repozitorij javen. Domena farmsuccession.eu in njeni zapisi DNS so pri ponudniku OVH. Podaljševanje registracije domene je ponavljajoč se strošek.",
+      "O objavi se odločam sam, brez avtomatizacije. Čas mi še vedno vzameta preverjanje, ali so se viri spremenili ali izginili, in dodajanje novih virov, vedno po istem merilu: pomagati morajo nekomu pri začetku ali nadaljevanju kmetovanja oziroma pri prenosu kmetije. Za kontaktni e-poštni predal pri OVH sem plačal enkrat. Dokler obdržim domeno, zanj ni dodatnih stroškov. Za obrazec za obvestila uporabljam brezplačni paket storitve Formspree, za štetje ogledov strani pa brezplačni paket storitve GoatCounter.",
+    ],
+    free: [
+      "Izdelava in vzdrževanje imenika imata zame tudi poklicno vrednost. Gre za resničen, javno dostopen prikaz mojega dela, pri katerem lahko uporabljam in pokažem svoje znanje razvoja programske opreme, preizkušam nove stvari, se učim in izkazujem samoiniciativnost. Na svoji poklicni poti sem ugotovil, da sta pripravljenost na učenje in samoiniciativnost cenjeni. Ta projekt daje temu trudu praktičen namen.",
+      "Brezplačen dostop ne pomeni, da ni stroškov. Projektu namenjam svoj prosti čas brez plačila. Uporabljam nekatera plačljiva orodja, vključno z umetno inteligenco, da lahko bolje izkoristim prosti čas. Nekatere naročnine so neobvezne ali jih uporabljam tudi pri drugih projektih. Ne nameravam jih vseh ohraniti za nedoločen čas. Objavljeno statično spletišče lahko deluje tudi brez teh naročnin na razvojna orodja. Programska orodja in orodja umetne inteligence uporabljam kot pomoč pri raziskovanju in vzdrževanju. Njihovi rezultati sami po sebi niso dokaz in ne nadomeščajo izvirnih virov, človeškega pregleda ali strokovne presoje.",
+      "Osebna in poklicna vrednost, ki mi jo prinaša projekt, mi omogoča, da je imenik brezplačno dostopen in bo tak tudi ostal. Organizacija za izdajo dovoljenja za objavo nikoli ničesar ne plača. Vzdrževanje v prihodnosti ni zagotovljeno.",
+    ],
+  },
 } as const satisfies Record<Language, FounderStory>;
