@@ -40,8 +40,8 @@ export function localeOf(language) {
 }
 
 /**
- * Which of a word table's forms a count takes: [one, other] for most languages, [one, few, many] for Polish
- * and Croatian. Polish puts 5+ in "many" and fractions in "other" (the "few" form); Croatian has no "many",
+ * Which of a word table's forms a count takes: [one, other] for most languages, [one, few, many] for Polish,
+ * Croatian and Lithuanian, and [one, two, few, other] for Slovenian. Polish puts 5+ in "many" and fractions in "other" (the "few" form); Croatian has no "many",
  * so its "other" (5 and up) takes the third form. French zero and decimals below two use the first form.
  * The built pages and the script that rewrites a count after a filter both ask here, so a narrowed list
  * never says «15 zasoby» where the page said «15 zasobów».
@@ -52,7 +52,9 @@ export const formIndex = (value, language, forms = 2) => {
   const locale = localeOf(language);
   const form = new Intl.PluralRules(locale).select(value);
   if (form === "one") return 0;
-  const third = form === "many" || (form === "other" && /^(?:hr|cs|sk)-/u.test(locale));
+  // Slovenian counts in four forms: [one, two, few, other].
+  if (forms > 3) return form === "two" ? 1 : form === "few" ? 2 : 3;
+  const third = form === "many" || (form === "other" && /^(?:hr|cs|sk|lt)-/u.test(locale));
   return forms > 2 && third ? 2 : 1;
 };
 

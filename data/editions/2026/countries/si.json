@@ -4,12 +4,15 @@
   "edition": "2026",
   "country": "SI",
   "officialName": "Slovenija",
-  "published": "2026-12-15",
-  "metaTitle": "Prevzem kmetije v Sloveniji",
-  "metaDescription": "Informacije o nasledstvu kmetij, dostopu do zemlje, podpori mladim kmetom, usposabljanju in svetovanju v Sloveniji.",
-  "summary": "Informacije o začetku kmetovanja, prevzemu ali predaji kmetije in iskanju zemljišč v Sloveniji. Viri Evropske unije so prikazani posebej.",
+  "published": "2026-12-22",
+  "metaTitle": "Republika Slovenija – prevzem kmetij in mladi kmetje",
+  "metaDescription": "Uradni viri o prevzemu kmetij, dostopu do kmetijskih zemljišč, podporah mladim kmetom in kmetijskem svetovanju v Sloveniji.",
+  "summary": "Pregled zajema postopke prenosa kmetijskih gospodarstev, dostop do zemljišč, finančne podpore ter svetovanje in medgeneracijski prenos znanja. Viri Evropske unije so predstavljeni ločeno.",
   "news": [],
-  "limitations": [],
+  "limitations": [
+    "Zneski podpor, pogoji in roki se lahko spremenijo; preverite aktualne informacije na uradnih spletnih straneh.",
+    "Regionalni in lokalni ukrepi, možnosti formalnega kmetijskega izobraževanja ter davčni vidiki prenosa kmetij še niso sistematično dokumentirani."
+  ],
   "countryContext": {
     "consultedOn": "2026-12-15",
     "land": {
@@ -53,9 +56,18 @@
     }
   },
   "coverage": {
-    "status": "NOT_STARTED",
-    "note": "Ozemeljski okvir je pripravljen. Raziskava za to območje v tej izdaji ni zaključena.",
-    "methods": []
+    "status": "PARTIAL",
+    "note": "Zajeti so izbrani nacionalni upravni postopki, finančni ukrepi in storitve kmetijskega svetovanja. Pregled ne vključuje sistematičnega preverjanja regionalnih programov, vseh javnih razpisov ali njihove trenutne odprtosti.",
+    "methods": [
+      {
+        "method": "KNOWN_SOURCE",
+        "detail": "Pregledane so bile navedene strani državnih portalov eUprava in GOV.SI, Kmetijsko gozdarske zbornice Slovenije ter Slovenskega regionalno razvojnega sklada."
+      },
+      {
+        "method": "WEB_SEARCH",
+        "detail": "Iskanje je zajemalo prenos kmetijskih gospodarstev, nakup in zakup kmetijskih zemljišč, podpore mladim kmetom, posojila, svetovanje, usposabljanje in medgeneracijski prenos znanja. Posamezni zapisi temeljijo izključno na navedeni izvorni strani."
+      }
+    ]
   },
   "metadata": {
     "language": "sl",
@@ -65,9 +77,492 @@
         "id": "territory-preparation",
         "tool": "OTHER",
         "promptVersion": "1.14.0",
-        "processedAt": "2026-12-15"
+        "processedAt": "2026-12-22"
+      },
+      {
+        "id": "claude-si-2026-12-22",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
       }
     ]
   },
-  "resources": []
+  "resources": [
+    {
+      "id": "si-agricultural-land-lease",
+      "generatorId": "claude-si-2026-12-22",
+      "name": "Zakup kmetijskega zemljišča",
+      "metaTitle": "Zakup kmetijskega zemljišča v Sloveniji",
+      "metaDescription": "Uradni postopek zakupa državnih in občinskih kmetijskih zemljišč ter informacije o oddaji in sprejemu ponudbe za zakup.",
+      "kind": "OFFICIAL_PORTAL",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "eUprava",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://e-uprava.gov.si/podrocja/kmetijstvo-gozdarstvo-prehrana/kmetijska-zemljisca/zakup-kmetijskih-zemljisc-gozdov-kmetij?lang=si",
+      "languages": ["sl"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LAND_SEEKER"],
+      "whatItOffers": "Stran opisuje postopek zakupa kmetijskih zemljišč v lasti države ali lokalnih skupnosti, objavo ponudb in njihovo sprejemanje. Za zemljišča v zasebni lasti navaja drugačno pravno ureditev.",
+      "howToAccess": "Ponudbe so objavljene na oglasnih deskah upravnih enot in portalu eUprava. Interesent odda pisno izjavo o sprejemu ponudbe.",
+      "sources": [
+        {
+          "url": "https://e-uprava.gov.si/podrocja/kmetijstvo-gozdarstvo-prehrana/kmetijska-zemljisca/zakup-kmetijskih-zemljisc-gozdov-kmetij?lang=si",
+          "title": "Zakup kmetijskega zemljišča",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Zemljišča, ki se oddajo v zakup, so objavljena na oglasnih deskah upravnih enot in na državnem portalu eUprava.",
+            "Izjava o sprejemu ponudbe za zakup kmetijskega zemljišča"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "si-farm-transfer-register",
+      "generatorId": "claude-si-2026-12-22",
+      "name": "Prenos kmetijskega gospodarstva in sprememba podatkov o subjektih na kmetijskem gospodarstvu",
+      "metaTitle": "Prenos kmetije in sprememba nosilca",
+      "metaDescription": "Uradni postopek spremembe nosilca kmetijskega gospodarstva ter podatkov o članih kmetije in zaposlenih na kmetiji.",
+      "kind": "SUCCESSION_SERVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "eUprava",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://e-uprava.gov.si/si/podrocja/kmetijstvo-gozdarstvo-prehrana/kmetijska-gospodarstva/sprememba-podatkov-subjekti-kmetijsko-gospodarstvo.html?lang=si",
+      "languages": ["sl"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR", "TRANSFEROR"],
+      "whatItOffers": "Portal pojasnjuje prijavo spremembe nosilca kmetijskega gospodarstva ter sprememb podatkov o članih in zaposlenih na kmetiji v registru kmetijskih gospodarstev. Obravnava tudi primer smrti dosedanjega nosilca.",
+      "howToAccess": "Vlogo za spremembo podatkov je mogoče oddati elektronsko, po pošti ali osebno. Spremembo nosilca sporoči novi nosilec.",
+      "sources": [
+        {
+          "url": "https://e-uprava.gov.si/si/podrocja/kmetijstvo-gozdarstvo-prehrana/kmetijska-gospodarstva/sprememba-podatkov-subjekti-kmetijsko-gospodarstvo.html?lang=si",
+          "title": "Prenos kmetijskega gospodarstva in sprememba podatkov o subjektih na kmetijskem gospodarstvu",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Spremembo nosilca mora javiti novi nosilec kmetijskega gospodarstva.",
+            "V primeru smrti nosilca kmetijsko gospodarstvo preide na novega nosilca s soglasjem večine oseb, ki so poklicane k dedovanju."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "si-agricultural-land-purchase",
+      "generatorId": "claude-si-2026-12-22",
+      "name": "Nakup kmetijskega zemljišča, gozda ali kmetije",
+      "metaTitle": "Nakup kmetijskega zemljišča ali kmetije",
+      "metaDescription": "Uradne informacije o postopku nakupa kmetijskega zemljišča, gozda ali kmetije, sprejemu ponudbe in odobritvi pravnega posla.",
+      "kind": "OFFICIAL_PORTAL",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "eUprava",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://e-uprava.gov.si/si/podrocja/kmetijstvo-gozdarstvo-prehrana/kmetijska-zemljisca/nakup-kmetijskega-zemljisca.html?lang=si",
+      "languages": ["sl"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LAND_SEEKER", "LANDOWNER", "SUCCESSOR"],
+      "whatItOffers": "Portal opisuje postopek nakupa kmetijskega zemljišča, gozda ali kmetije, sprejem prodajne ponudbe in odobritev pravnega posla. Na voljo je tudi vloga za izdajo odločbe, da odobritev ni potrebna.",
+      "howToAccess": "Sprejem ponudbe in vloge se urejajo pri pristojni upravni enoti. Na strani so dostopni ustrezni elektronski postopki.",
+      "sources": [
+        {
+          "url": "https://e-uprava.gov.si/si/podrocja/kmetijstvo-gozdarstvo-prehrana/kmetijska-zemljisca/nakup-kmetijskega-zemljisca.html?lang=si",
+          "title": "Nakup kmetijskega zemljišča, gozda ali kmetije",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Izjava o sprejemu ponudbe za prodajo kmetijskega zemljišča, gozda ali kmetije",
+            "Vloga za odobritev pravnega posla pri prometu s kmetijskim zemljiščem, gozdom ali kmetijo"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "si-agricultural-land-preemption",
+      "generatorId": "claude-si-2026-12-22",
+      "name": "Predkupna pravica pri nakupu kmetijskega zemljišča ali kmetije",
+      "metaTitle": "Predkupna pravica pri nakupu kmetije",
+      "metaDescription": "Pojasnilo državnega portala o vrstnem redu predkupnih upravičencev pri nakupu kmetijskega zemljišča ali kmetije.",
+      "kind": "OFFICIAL_PORTAL",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "eUprava",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://e-uprava.gov.si/si/podrocja/kmetijstvo-gozdarstvo-prehrana/kmetijska-zemljisca/nakup-kmetijskega-zemljisca/pogosta-vprasanja/kdo-lahko-uveljavlja-predkupno-pravico--pri-nakupu-kmetijskega-zemljisca-ali-kmetije.html?lang=si",
+      "languages": ["sl"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LAND_SEEKER", "LANDOWNER", "SUCCESSOR"],
+      "whatItOffers": "Stran pojasnjuje vrstni red predkupnih upravičencev pri nakupu kmetijskega zemljišča ali kmetije ter dodatna merila za določitev prednosti med kmeti, ki so pri enakih pogojih uvrščeni na isto mesto.",
+      "sources": [
+        {
+          "url": "https://e-uprava.gov.si/si/podrocja/kmetijstvo-gozdarstvo-prehrana/kmetijska-zemljisca/nakup-kmetijskega-zemljisca/pogosta-vprasanja/kdo-lahko-uveljavlja-predkupno-pravico--pri-nakupu-kmetijskega-zemljisca-ali-kmetije.html?lang=si",
+          "title": "Kdo lahko uveljavlja predkupno pravico pri nakupu kmetijskega zemljišča ali kmetije?",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Predkupno pravico pri nakupu kmetijskega zemljišča ali kmetije lahko uveljavljajo predkupni upravičenci po naslednjem vrstnem redu:",
+            "kmet, ki mu kmetijska dejavnost pomeni edino ali glavno dejavnost;"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "si-young-farmers-income-support",
+      "generatorId": "claude-si-2026-12-22",
+      "name": "Dopolnilna dohodkovna podpora za mlade kmete",
+      "metaTitle": "Dopolnilna dohodkovna podpora za mlade kmete",
+      "metaDescription": "Informacije o dopolnilnem neposrednem plačilu za mlade kmete, pogojih za pridobitev podpore in trajanju njenega izplačevanja.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Ministrstvo za kmetijstvo, gozdarstvo in prehrano; Agencija Republike Slovenije za kmetijske trge in razvoj podeželja",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.gov.si/teme/dopolnilna-dohodkovna-podpora-za-mlade-kmete/",
+      "languages": ["sl"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER"],
+      "whatItOffers": "Intervencija predvideva letno plačilo na upravičen hektar za mlade kmete, ki se prvič vzpostavljajo kot mladi kmetje in izpolnjujejo pogoje za osnovno dohodkovno podporo za trajnostnost. Stran opisuje tudi pogoje glede starosti, položaja vodje gospodarstva in delovnih izkušenj.",
+      "howToAccess": "Podpora se uveljavlja z vsakoletnim zahtevkom. Stran vsebuje povezave do storitev za oddajo zbirne vloge.",
+      "sources": [
+        {
+          "url": "https://www.gov.si/teme/dopolnilna-dohodkovna-podpora-za-mlade-kmete/",
+          "title": "Dopolnilna dohodkovna podpora za mlade kmete",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "je letno enotno plačilo na upravičen hektar za mlade kmete",
+            "se prvič vzpostavljajo kot mladi kmetje skladno z definicijo mladega kmeta in",
+            "so upravičeni do osnovne dohodkovne podpore za trajnostnost.",
+            "Dopolnilna dohodkovna podpora za mlade kmete"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "implements": [
+        {
+          "resourceId": "eu-cap-young-farmers",
+          "named": "Dopolnilna dohodkovna podpora za mlade kmete",
+          "sourceUrl": "https://www.gov.si/teme/dopolnilna-dohodkovna-podpora-za-mlade-kmete/"
+        }
+      ]
+    },
+    {
+      "id": "si-young-farmers-establishment-support",
+      "generatorId": "claude-si-2026-12-22",
+      "name": "IRP24 Podpora za vzpostavitev gospodarstev mladih kmetov",
+      "metaTitle": "IRP24 – Podpora za vzpostavitev kmetij mladih kmetov",
+      "metaDescription": "Nepovratna finančna podpora za vzpostavitev gospodarstev mladih kmetov ter informacije o pogojih in poslovnem načrtu.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Ministrstvo za kmetijstvo, gozdarstvo in prehrano; Agencija Republike Slovenije za kmetijske trge in razvoj podeželja",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.gov.si/zbirke/projekti-in-programi/skupna-kmetijska-politika/strateski-nacrt-skupne-kmetijske-politike-20232027/intervencije-strateskega-nacrta-skupne-kmetijske-politike-2023-2027/irp24-podpora-za-vzpostavitev-gospodarstev-mladih-kmetov/",
+      "languages": ["sl"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT", "SUCCESSOR"],
+      "whatItOffers": "Intervencija je namenjena generacijski pomladitvi nosilcev kmetijskih gospodarstev. Predvideva nepovratno pavšalno pomoč za mlade kmete pod določenimi pogoji glede prevzema ali nakupa gospodarstva, usposobljenosti, gospodarskega obsega in poslovnega načrta.",
+      "sources": [
+        {
+          "url": "https://www.gov.si/zbirke/projekti-in-programi/skupna-kmetijska-politika/strateski-nacrt-skupne-kmetijske-politike-20232027/intervencije-strateskega-nacrta-skupne-kmetijske-politike-2023-2027/irp24-podpora-za-vzpostavitev-gospodarstev-mladih-kmetov/",
+          "title": "IRP24 Podpora za vzpostavitev gospodarstev mladih kmetov",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "IRP24 Podpora za vzpostavitev gospodarstev mladih kmetov",
+            "Podpora se dodeli v obliki pavšalne, nepovratne finančne pomoči, sestavljene iz posameznih zneskov glede na izpolnjene pogoje."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "implements": [
+        {
+          "resourceId": "eu-cap-young-farmers",
+          "named": "IRP24 Podpora za vzpostavitev gospodarstev mladih kmetov",
+          "sourceUrl": "https://www.gov.si/zbirke/projekti-in-programi/skupna-kmetijska-politika/strateski-nacrt-skupne-kmetijske-politike-20232027/intervencije-strateskega-nacrta-skupne-kmetijske-politike-2023-2027/irp24-podpora-za-vzpostavitev-gospodarstev-mladih-kmetov/"
+        }
+      ]
+    },
+    {
+      "id": "si-intergenerational-knowledge-transfer",
+      "generatorId": "claude-si-2026-12-22",
+      "name": "IRP30 Medgeneracijski prenos znanja",
+      "metaTitle": "IRP30 – Medgeneracijski prenos znanja na kmetiji",
+      "metaDescription": "Podpora prenosnikom kmetijskih gospodarstev za posredovanje praktičnih znanj in izkušenj mladim prevzemnikom kmetij.",
+      "kind": "SUCCESSION_SERVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Ministrstvo za kmetijstvo, gozdarstvo in prehrano; Agencija Republike Slovenije za kmetijske trge in razvoj podeželja",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.gov.si/zbirke/projekti-in-programi/skupna-kmetijska-politika/strateski-nacrt-skupne-kmetijske-politike-20232027/intervencije-strateskega-nacrta-skupne-kmetijske-politike-2023-2027/irp30-medgeneracijski-prenos-znanja/",
+      "languages": ["sl"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["TRANSFEROR", "SUCCESSOR", "YOUNG_FARMER"],
+      "whatItOffers": "Intervencija je namenjena prenosnikom, ki vodenje in lastništvo gospodarstva prenesejo na mladega kmeta ter mu posredujejo praktično znanje in izkušnje. Predvideva nepovratno finančno podporo prenosniku na podlagi potrjenih letnih poročil.",
+      "howToAccess": "Vloga vključuje program prenosa znanja, ki ga potrdi tudi prevzemnik. Prenosnik mora predložiti poročila o izvedenih dejavnostih.",
+      "sources": [
+        {
+          "url": "https://www.gov.si/zbirke/projekti-in-programi/skupna-kmetijska-politika/strateski-nacrt-skupne-kmetijske-politike-20232027/intervencije-strateskega-nacrta-skupne-kmetijske-politike-2023-2027/irp30-medgeneracijski-prenos-znanja/",
+          "title": "IRP30 Medgeneracijski prenos znanja",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "IRP30 Medgeneracijski prenos znanja",
+            "Intervencija je namenjena prenosnikom kmetijskega gospodarstva, ki prenesejo vodenje in lastništvo kmetijskega gospodarstva na mladega kmeta v okviru nasledstva."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "implements": [
+        {
+          "resourceId": "eu-cap-strategic-plans",
+          "named": "IRP30 Medgeneracijski prenos znanja",
+          "sourceUrl": "https://www.gov.si/zbirke/projekti-in-programi/skupna-kmetijska-politika/strateski-nacrt-skupne-kmetijske-politike-20232027/intervencije-strateskega-nacrta-skupne-kmetijske-politike-2023-2027/irp30-medgeneracijski-prenos-znanja/"
+        }
+      ]
+    },
+    {
+      "id": "si-family-farms-post-transfer-support",
+      "generatorId": "claude-si-2026-12-22",
+      "name": "Finančna pomoč družinskim kmetijam zaradi izvedenega prenosa kmetijskih gospodarstev",
+      "metaTitle": "Finančna pomoč družinskim kmetijam po prenosu",
+      "metaDescription": "Uradne informacije o finančni pomoči družinskim kmetijam po izvedenem prenosu gospodarstva, pogojih in roku za oddajo vloge.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Agencija Republike Slovenije za kmetijske trge in razvoj podeželja",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.gov.si/zbirke/storitve/uveljavljanje-financne-pomoci-druzinskim-kmetijam-zaradi-izvedenega-prenosa-kmetijskih-gospodarstev/",
+      "languages": ["sl"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR", "TRANSFEROR"],
+      "whatItOffers": "Ukrep predvideva nepovratno finančno pomoč družinskim kmetijam po že izvedenem prenosu gospodarstva ob izpolnjevanju posebnih pogojev za prenosnika in vlagatelja. Namen ukrepa je izboljšanje socialne varnosti. Rok za oddajo vlog, naveden na strani, je 7. aprila 2026 in je že potekel.",
+      "howToAccess": "Za opisani ukrep je bila predvidena elektronska vloga nosilca družinske kmetije prek portala e-kmetija s kvalificiranim digitalnim potrdilom.",
+      "sources": [
+        {
+          "url": "https://www.gov.si/zbirke/storitve/uveljavljanje-financne-pomoci-druzinskim-kmetijam-zaradi-izvedenega-prenosa-kmetijskih-gospodarstev/",
+          "title": "Uveljavljanje finančne pomoči družinskim kmetijam zaradi izvedenega prenosa kmetijskih gospodarstev",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Vlagatelj in upravičenec je nosilec družinske kmetije",
+            "Vloga se vloži naslednji dan po objavi v Uradnem listu Republike Slovenije in najkasneje do 7. aprila 2026."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "si-comprehensive-farmer-advice",
+      "generatorId": "claude-si-2026-12-22",
+      "name": "Celostna podpora kmetom",
+      "metaTitle": "Celostna podpora kmetom – KGZS",
+      "metaDescription": "Svetovanje kmetom na področju prenosa kmetije, socialne varnosti, zaposlovanja, duševnega zdravja in pravnih vprašanj.",
+      "kind": "ADVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Kmetijsko gozdarska zbornica Slovenije (KGZS)",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.kgzs.si/celostna-podpora-kmetom",
+      "languages": ["sl"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR", "TRANSFEROR", "GENERAL"],
+      "whatItOffers": "KGZS predstavlja brezplačna svetovanja na področju duševnega zdravja, socialne varnosti, prenosa in prevzema kmetije, zaposlovanja na kmetiji ter pravnih vprašanj. Stran opisuje tudi financiranje individualnih svetovanj.",
+      "sources": [
+        {
+          "url": "https://www.kgzs.si/celostna-podpora-kmetom",
+          "title": "Celostna podpora kmetom",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Celostna podpora kmetom vključuje brezplačna svetovanja s področja duševnega zdravja, socialne varnosti, prenosnika in prevzemnika kmetije, zaposlovanja na kmetiji in pravno svetovanje.",
+            "Financiranje 2026 - 2027"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "si-farm-transfer-advice",
+      "generatorId": "claude-si-2026-12-22",
+      "name": "Svetovanje prenosniku ali prevzemniku",
+      "metaTitle": "Svetovanje pri prenosu in prevzemu kmetije",
+      "metaDescription": "Svetovanje KGZS o lastništvu kmetije, pravicah prenosnika in prevzemnika, družinskih razmerjih ter organizaciji dela po prevzemu.",
+      "kind": "ADVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Kmetijsko gozdarska zbornica Slovenije (KGZS)",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.kgzs.si/celostna-podpora-kmetom/svetovanje-prenosniku-ali-prevzemniku",
+      "languages": ["sl"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR", "TRANSFEROR"],
+      "whatItOffers": "Svetovanje obravnava pridobitev lastninske pravice na kmetiji, pravice prenosnika in prevzemnika, organizacijo dela po prevzemu, oskrbo prenosnika ter urejanje družinskih razmerij in nesoglasij po prenosu kmetije.",
+      "howToAccess": "Na strani sta objavljena kontakt svetovalke in povezava do članka o prevzemu kmetije.",
+      "sources": [
+        {
+          "url": "https://www.kgzs.si/celostna-podpora-kmetom/svetovanje-prenosniku-ali-prevzemniku",
+          "title": "Svetovanje prenosniku ali prevzemniku",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "prevzem kmetije (kako do lastninske pravice na kmetiji)",
+            "pravice prenosnika/prevzemnika",
+            "nova organizacija dela po prevzemu"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "si-agricultural-support-information-points",
+      "generatorId": "claude-si-2026-12-22",
+      "name": "Info točke KGZS",
+      "metaTitle": "Info točke KGZS za mlade kmete in prenos znanja",
+      "metaDescription": "Kontaktne točke KGZS za informacije, svetovanje in pomoč pri razpisih za mlade kmete ter medgeneracijski prenos znanja.",
+      "kind": "ADVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Kmetijsko gozdarska zbornica Slovenije (KGZS)",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.kgzs.si/zbornica-svetuje/razpisi/info-tocke",
+      "languages": ["sl"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "SUCCESSOR", "TRANSFEROR", "GENERAL"],
+      "whatItOffers": "KGZS objavlja seznam specializiranih informacijskih točk za kmetijske razpise. Med njimi so kontaktne točke za razpise za mlade kmete in medgeneracijski prenos znanja. Zbornica nudi informiranje, svetovanje, izobraževanje in pomoč pri uveljavljanju ukrepov.",
+      "howToAccess": "Na strani je seznam pristojnih zavodov in kontaktnih oseb s telefonskimi številkami ter elektronskimi naslovi.",
+      "sources": [
+        {
+          "url": "https://www.kgzs.si/zbornica-svetuje/razpisi/info-tocke",
+          "title": "Info točke KGZS",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "KGZS nudi informiranje, svetovanje, izobraževanje in pomoč pri uveljavljanju in izvajanju ukrepov",
+            "INFO točke za potrebe razpisa za mlade kmete in medgeneracijski prenos znanja"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "si-agro-young-farmers-loan",
+      "generatorId": "claude-si-2026-12-22",
+      "name": "AGRO FI Mladi",
+      "metaTitle": "AGRO FI Mladi – razvojna posojila za mlade kmete",
+      "metaDescription": "Razvojno posojilo Slovenskega regionalno razvojnega sklada za mlade kmete s subvencionirano obrestno mero in portfeljsko garancijo.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Slovenski regionalno razvojni sklad",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.srrs.si/javni-razpisi/agro-fi-mladi-2/",
+      "languages": ["sl"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER"],
+      "whatItOffers": "Finančni produkt je razvojno posojilo za nosilce kmetijskih gospodarstev, ki izpolnjujejo pogoje za mladega kmeta. Vključuje portfeljsko garancijo, subvencionirano obrestno mero in kapitalsko znižanje ob izpolnjevanju določenih pogojev.",
+      "sources": [
+        {
+          "url": "https://www.srrs.si/javni-razpisi/agro-fi-mladi-2/",
+          "title": "AGRO FI Mladi",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Finančni produkt AGRO FI mladi je razvojno posojilo za mlade kmete, ki vključuje portfeljsko garancijo, subvencijo obrestne mere in kapitalsko znižanje.",
+            "Celotno območje Republike Slovenije"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "si-agro-land-and-farms-loan",
+      "generatorId": "claude-si-2026-12-22",
+      "name": "AGRO Zemljišča in kmetije",
+      "metaTitle": "AGRO Zemljišča in kmetije – posojila za nakup",
+      "metaDescription": "Posojila za nakup zemljišč, kmetijskih objektov ali celotnih kmetij za že registrirana kmetijska gospodarstva pod določenimi pogoji.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Slovenski regionalno razvojni sklad",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.srrs.si/javni-razpisi/agro-zemljisca-in-kmetije/",
+      "languages": ["sl"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LAND_SEEKER", "GENERAL"],
+      "whatItOffers": "Finančni produkt je namenjen razvoju obstoječih kmetijskih gospodarstev s posojili za nakup zemljišč, kmetijskih objektov ali celotnih kmetij. Med pogoji je vpis vlagatelja v register kmetijskih gospodarstev pred 1. 1. 2023.",
+      "sources": [
+        {
+          "url": "https://www.srrs.si/javni-razpisi/agro-zemljisca-in-kmetije/",
+          "title": "AGRO Zemljišča in kmetije",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "z nakupom zemljišč, objektov ali celotnih kmetij.",
+            "Vlagatelj mora biti vpisan v register kmetijskih gospodarstev pred 1. 1. 2023.",
+            "Možnost predčasnega poplačila"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    }
+  ]
 }
