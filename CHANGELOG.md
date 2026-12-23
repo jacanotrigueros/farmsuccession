@@ -10,6 +10,10 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.22.1 — 2026-12-23
+
+- State the Belgian takeover duties in full and file the test space as advice.
+
 ## 2.22.0 — 2026-12-23
 
 - Complete the decision facts in the Belgian records.
