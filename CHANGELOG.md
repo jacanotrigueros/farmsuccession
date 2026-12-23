@@ -13,6 +13,7 @@ after the version was closed and is not a part of it.
 ## Unreleased
 
 - Name Italian, not English, as the language of the Italian services.
+- Add short questions, each answered by a record, for taking over or handing on a farm in the 26 countries that had none.
 
 ## 2.23.1 — 2026-12-23
 

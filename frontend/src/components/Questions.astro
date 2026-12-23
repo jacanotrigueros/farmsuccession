@@ -5,7 +5,7 @@
  * the page answers no "can I apply?", which the record does for the reader's own day. The conditions, the steps and the quoted words are on the record's own page.
  */
 import StatusTag from "./StatusTag.astro";
-import { placeOf, recordHref } from "../lib/corpus.ts";
+import { localeOf, placeOf, recordHref } from "../lib/corpus.ts";
 import type { Guide, Item } from "../lib/handover.ts";
 import { dateIn } from "../lib/language.ts";
 import type { Call } from "../lib/corpus.ts";
@@ -52,7 +52,7 @@ const short = (title: string) => title.split(/[,:]/u)[0];
           {amounts(resource).map(({ label, value, unit }) => (
             <li>
               {label}
-              {text.labelSeparator} <strong class="tabular-nums">{quantity(value, unit, language)}</strong>
+              {text.labelSeparator} <strong class="tabular-nums">{quantity(value, unit, localeOf(recordedIn))}</strong>
             </li>
           ))}
         </ul>
@@ -62,11 +62,11 @@ const short = (title: string) => title.split(/[,:]/u)[0];
           found && (
             <p class="mt-2" data-period>
               <span class="font-bold">{found.call.name}</span>
-              {found.call.opens && ` · ${text.opensLabel}${text.labelSeparator}${dateIn(found.call.opens, language)}`}
-              {found.call.closes && ` · ${text.closesLabel}${text.labelSeparator}${dateIn(found.call.closes, language)}`}
+              {found.call.opens && ` · ${text.opensLabel}${text.labelSeparator}${dateIn(found.call.opens, localeOf(recordedIn))}`}
+              {found.call.closes && ` · ${text.closesLabel}${text.labelSeparator}${dateIn(found.call.closes, localeOf(recordedIn))}`}
               {!found.call.opens &&
                 !found.call.closes &&
-                ` · ${callStateLabel(found.call.state as Call["state"], language)} · ${text.checkedOn.replace("{date}", dateIn(found.checked, language))}`}
+                ` · ${callStateLabel(found.call.state as Call["state"], language)} · ${text.checkedOn.replace("{date}", dateIn(found.checked, localeOf(recordedIn)))}`}
             </p>
           ),
       )}
@@ -85,7 +85,7 @@ const short = (title: string) => title.split(/[,:]/u)[0];
             </a>
           </>
         ))}
-        . {guide.words.readOn} {dateIn(resource.sources.map(({ consultedOn }) => consultedOn).toSorted()[0] ?? "", language)}.
+        . {guide.words.readOn} {dateIn(resource.sources.map(({ consultedOn }) => consultedOn).toSorted()[0] ?? "", localeOf(recordedIn))}.
       </p>
     </li>
   ))}
