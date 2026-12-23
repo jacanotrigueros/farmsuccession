@@ -6,20 +6,33 @@
  * "this exists" and "you can apply today" are different claims — and this tag only ever answers the first
  * of them. The second is answered on the record's own page, from the dates its sources published.
  *
+ * An operating record whose documented periods have all ended says that too: "Active resource" alone, in green,
+ * over a call that closed months ago was read as a yes. A period that has ended stays ended, so the build can say it.
+ *
  * Green for operating and slate for everything else, with the word beside it: the colour is never the only
  * thing carrying the difference.
  */
 import { Icon } from "astro-icon/components";
 import { statusIcon } from "../lib/icons.ts";
 import type { Resource } from "../lib/corpus.ts";
-import { stateLabel } from "../lib/vocabulary.ts";
+import { noKnownCallLabel, stateLabel } from "../lib/vocabulary.ts";
+import { applyKey, APPLY_TONE } from "../../public/apply.js";
 
 /** Quiet when the record's own calls answer "can I apply?" beside it, so the green does not read as a yes. */
-type Props = { status: Resource["status"]; language: string; quiet?: boolean };
-const { status, language, quiet = false } = Astro.props;
+type Props = { resource: Resource; language: string; quiet?: boolean };
+const { resource, language, quiet = false } = Astro.props;
+const { status, calls = [] } = resource;
+const today = new Date().toISOString().slice(0, 10);
+const ended =
+  status === "ACTIVE" &&
+  calls.length > 0 &&
+  calls.every((call) => {
+    const key = applyKey(call, status, today);
+    return key !== undefined && APPLY_TONE[key] === "no";
+  });
 ---
 
-<span class:list={["tag tag-status", quiet && "tag-quiet"]} data-status={status}>
+<span class:list={["tag tag-status", (quiet || ended) && "tag-quiet"]} data-status={status}>
   <Icon name={statusIcon(status)} aria-hidden="true" class="size-4 shrink-0" />
-  {stateLabel(status, language)}
+  {ended ? noKnownCallLabel("NO_KNOWN_CALL", language) : stateLabel(status, language)}
 </span>

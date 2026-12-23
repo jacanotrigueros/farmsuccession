@@ -35,16 +35,12 @@ nothing here ever describes something the repository does not have. The empty on
 were held open by a `.gitkeep`; none is left, and a directory that fills up does not
 keep the placeholder that stood in for its contents.
 
-`data/editions/2026` and `research/` hold the real data: the European layer; Spain,
-with its three groupings of several regions and its 28 regional territories; Germany,
-with its 16 Länder; France, with its 18 régions; Italy, with its 19 regions and two
-autonomous provinces; Portugal, with its 9; Austria, with its 9 Länder; and the
-Netherlands, with its 12 provinces. They also hold Romania's prepared national layer,
-eight development-region hubs and 42 local leaves. Every territory has one research brief.
-Ireland (one unit), Lithuania (5), Bulgaria (28) and Slovenia (8) are prepared and hold no
-records yet (`decisions/055`).
-The catalogue and the edition files must name the same countries, including those prepared
-for research. The site builds a country's directory only when that edition has a national
+`data/editions/2026` and `research/` hold the real data: the European layer and the 27 member
+states, each with its national file and the regions the catalogue gives it. Spain has three
+groupings of several regions, Romania eight development-region hubs and Belgium one. Every
+territory has one research brief. A regional file can hold no records: its brief says what was
+searched.
+The catalogue and the edition files must name the same countries. The site builds a country's directory only when that edition has a national
 file and at least one resource recorded at its national, hub or regional layer.
 
 ## The site

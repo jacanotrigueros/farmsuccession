@@ -1,12 +1,16 @@
 ---
 /**
  * Questions, each answered by a record in as few words as it takes: what it offers, the one condition not to
- * miss, and where that was read. The conditions, the steps and the quoted words are on the record's own page.
+ * miss, and where that was read. An aid also gives what one person can get and its most useful period, by dates:
+ * the page answers no "can I apply?", which the record does for the reader's own day. The conditions, the steps and the quoted words are on the record's own page.
  */
 import StatusTag from "./StatusTag.astro";
 import { placeOf, recordHref } from "../lib/corpus.ts";
 import type { Guide, Item } from "../lib/handover.ts";
 import { dateIn } from "../lib/language.ts";
+import type { Call } from "../lib/corpus.ts";
+import { callStateLabel, quantity } from "../lib/vocabulary.ts";
+import { documentedPeriods, rankedPeriods } from "../../public/apply.js";
 import { words } from "../lib/words.ts";
 
 type Props = { items: readonly Item[]; guide: Guide; byRegion?: boolean; level?: "h2" | "h3" };
@@ -14,6 +18,17 @@ const { items, guide, byRegion = false, level = "h3" } = Astro.props;
 const Heading = level;
 const { language } = guide;
 const text = words(language);
+/** What one person can receive. A budget for everybody is not that, and stays on the record. */
+const amounts = ({ kind, metrics = [] }: Item["resource"]) =>
+  kind === "FINANCIAL_SUPPORT" ? metrics.filter(({ measure }) => measure.startsWith("AID_PER_BENEFICIARY_")) : [];
+const today = new Date().toISOString().slice(0, 10);
+/** The period to show: one that can still be used, or else the latest that ended. */
+const period = (resource: Item["resource"]) => {
+  if (resource.kind !== "FINANCIAL_SUPPORT") return undefined;
+  const ranked = rankedPeriods(documentedPeriods(resource), today);
+  const best = ranked.filter(({ key }) => key === ranked[0]?.key);
+  return best.toSorted((a, b) => (b.call.closes ?? b.checked).localeCompare(a.call.closes ?? a.checked))[0];
+};
 /** The name a reader knows a norm or a page by: its title up to the first comma or colon. */
 const short = (title: string) => title.split(/[,:]/u)[0];
 ---
@@ -32,9 +47,32 @@ const short = (title: string) => title.split(/[,:]/u)[0];
       </Heading>
       <p class="mt-2">{answer}</p>
       {warning && <p class="mt-2 border-s-3 border-accent-line ps-3">{warning}</p>}
+      {amounts(resource).length > 0 && (
+        <ul class="mt-2" data-amounts>
+          {amounts(resource).map(({ label, value, unit }) => (
+            <li>
+              {label}
+              {text.labelSeparator} <strong class="tabular-nums">{quantity(value, unit, language)}</strong>
+            </li>
+          ))}
+        </ul>
+      )}
+      {[period(resource)].map(
+        (found) =>
+          found && (
+            <p class="mt-2" data-period>
+              <span class="font-bold">{found.call.name}</span>
+              {found.call.opens && ` · ${text.opensLabel}${text.labelSeparator}${dateIn(found.call.opens, language)}`}
+              {found.call.closes && ` · ${text.closesLabel}${text.labelSeparator}${dateIn(found.call.closes, language)}`}
+              {!found.call.opens &&
+                !found.call.closes &&
+                ` · ${callStateLabel(found.call.state as Call["state"], language)} · ${text.checkedOn.replace("{date}", dateIn(found.checked, language))}`}
+            </p>
+          ),
+      )}
       {!(resource.kind === "POLICY" && resource.status === "ACTIVE") && (
         <p class="meta mt-2">
-          <StatusTag status={resource.status} language={language} />
+          <StatusTag resource={resource} language={language} />
         </p>
       )}
       <p class="relative z-10 mt-2 text-muted">

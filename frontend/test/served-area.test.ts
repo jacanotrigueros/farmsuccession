@@ -35,11 +35,14 @@ test("cards name the documented served area without replacing their containing t
     if (!("country" in snapshot)) continue;
     const inside = "region" in snapshot ? snapshot.region : "hub" in snapshot ? snapshot.hub : undefined;
     const route = `${snapshot.country.toLowerCase()}/${inside ? `${regionSlug(snapshot.country)}/${inside}/` : ""}`;
+    // A country's search speaks the country's language, which a region's file need not share: Belgium's is English.
+    const national = snapshots.find((other) => other.schemaId === "country-snapshot" && other.country === snapshot.country);
+    const searchLanguage = (national ?? snapshot).metadata.language;
     for (const resource of snapshot.resources.filter((record) => record.scope.area)) {
       checked++;
       for (const [page, language] of [
         [route, snapshot.metadata.language],
-        [searchPath("/", snapshot.country), snapshot.metadata.language],
+        [searchPath("/", snapshot.country), searchLanguage],
         ["search/", "en"],
       ]) {
         const html = htmlAt(page!);
