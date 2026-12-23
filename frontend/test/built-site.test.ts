@@ -416,10 +416,13 @@ test("a territory never shares a namespace with a page of the site", () => {
   for (const [iso, { lang }] of countries) {
     const text = words(lang);
     const written = HANDOVER_SLUGS[iso] ?? [];
+    // Belgium's regions write other languages than its national page, and link these pages in their own.
+    const languages = [lang, ...catalogueJurisdictions[iso]!.regions.flatMap((region) => region.lang ?? [])];
     const own = new Set([
-      text.aboutSlug,
-      text.historySlug,
-      text.reportSlug,
+      ...languages.flatMap((language) => {
+        const { aboutSlug, historySlug, reportSlug } = words(language);
+        return [aboutSlug, historySlug, reportSlug];
+      }),
       SEARCH_SLUGS[iso] ?? "",
       regionSlug(iso),
       recordSlug(iso),

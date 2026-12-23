@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1.0.0",
+  "schemaId": "country-snapshot",
+  "edition": "2026",
+  "country": "BE",
+  "officialName": "Belgium",
+  "published": "2026-12-23",
+  "metaTitle": "Belgium: farm succession and support for new farmers",
+  "metaDescription": "Explore resources for farm succession, agricultural land access, training and new farmers in Belgium, organised by region.",
+  "summary": "Agricultural rules and support in Belgium are largely organised at regional level: choose Flanders for resources in Dutch, or Wallonia and Brussels for resources in French. European Union resources are presented separately.",
+  "news": [],
+  "limitations": [
+    "Regional rules and support measures differ according to the competent authority.",
+    "The directory includes selected federal legislation and regional resources but does not cover every applicable procedure or support scheme.",
+    "The availability of a resource does not establish individual eligibility for financial support or other measures.",
+    "French is used for the Walloon and Brussels sections as an editorial choice; this does not imply that French is their only official language.",
+    "Resources in German for the German-speaking Community are not yet documented."
+  ],
+  "countryContext": {
+    "consultedOn": "2026-12-23",
+    "land": {
+      "year": 2023,
+      "hectares": 1353410,
+      "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_lus?lang=en&time=2023&so_eur=TOTAL&crops=UAA&unit=HA&geo=BE",
+      "europe": {
+        "year": 2023,
+        "hectares": 156217050,
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_lus?lang=en&time=2023&so_eur=TOTAL&crops=UAA&unit=HA&geo=EU27_2020",
+        "flag": "IMPUTED"
+      }
+    },
+    "economy": {
+      "year": 2024,
+      "sectorValueAdded": 5111.8,
+      "gdp": 619368.2,
+      "sectorSourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a64?lang=en&time=2024&unit=CP_MEUR&nace_r2=A01&na_item=B1G&geo=BE",
+      "gdpSourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=en&time=2024&unit=CP_MEUR&na_item=B1GQ&geo=BE"
+    },
+    "succession": {
+      "year": 2023,
+      "holdings": 34250,
+      "under25": 100,
+      "from25To34": 2190,
+      "from35To39": 2230,
+      "atLeast65": 8240,
+      "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_agesex?lang=en&time=2023&so_eur=TOTAL&sex=T&unit=HLD&age=TOTAL&age=Y_LT25&age=Y25-34&age=Y35-39&age=Y_GE65&geo=BE",
+      "europe": {
+        "year": 2023,
+        "holdings": 8771680,
+        "under25": 49740,
+        "from25To34": 437990,
+        "from35To39": 446920,
+        "atLeast65": 3064730,
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_agesex?lang=en&time=2023&so_eur=TOTAL&sex=T&unit=HLD&age=TOTAL&age=Y_LT25&age=Y25-34&age=Y35-39&age=Y_GE65&geo=EU27_2020",
+        "flag": "IMPUTED"
+      }
+    }
+  },
+  "coverage": {
+    "status": "PARTIAL",
+    "note": "The directory covers Flanders, Wallonia, the Brussels-Capital Region and selected resources shared between Wallonia and Brussels, alongside federal legislation relevant to agricultural succession.",
+    "methods": [
+      {
+        "method": "KNOWN_SOURCE",
+        "detail": "All listed provider, government and legislative pages were opened and reviewed individually."
+      },
+      {
+        "method": "WEB_SEARCH",
+        "detail": "Additional searches of Belgian federal government publications were conducted to verify the regional division of agricultural responsibilities. These searches were not used to add further resource records."
+      }
+    ]
+  },
+  "metadata": {
+    "language": "en",
+    "sourcePolicy": "PUBLIC_SOURCES_ONLY",
+    "generatedBy": [
+      {
+        "id": "territory-preparation",
+        "tool": "OTHER",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-23"
+      },
+      {
+        "id": "claude-be-2026-12-23",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-23"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "id": "be-agricultural-holding-inheritance",
+      "generatorId": "claude-be-2026-12-23",
+      "name": "Belgian Civil Code – inheritance of agricultural holdings",
+      "metaTitle": "Agricultural holding inheritance in Belgium",
+      "metaDescription": "Federal civil law provisions concerning the inheritance and takeover of agricultural holdings, including rights of direct descendants.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Federal Public Service Justice",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=list&language=nl&numac=2022030600&pub_date=2022-03-14",
+      "languages": ["nl"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR", "TRANSFEROR", "LANDOWNER"],
+      "whatItOffers": "The published Civil Code provisions establish a special inheritance arrangement for agricultural holdings, including a takeover right for direct descendants at an assessed value. This right is subject to the applicable rights of surviving spouses and surviving legal cohabitants.",
+      "sources": [
+        {
+          "url": "https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=list&language=nl&numac=2022030600&pub_date=2022-03-14",
+          "title": "Belgisch Staatsblad",
+          "consultedOn": "2026-12-23",
+          "quotes": [
+            "de rechten van de langstlevende echtgenoot en van de langstlevende wettelijk samenwonende",
+            "ieder van de erfgenamen in de rechte neerdalende lijn",
+            "het recht van overname naar schatting"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-23",
+            "method": "FETCH"
+          }
+        }
+      ]
+    }
+  ]
+}

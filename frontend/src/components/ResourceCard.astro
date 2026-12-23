@@ -51,10 +51,10 @@ const recordLanguage = languageOf(recordedIn);
 const text = words(language);
 
 /**
- * A European record on a page in another language is presented in that language, with its original name
+ * An inherited record on a page in another language (Europe's, or Belgium's own) is presented in that language, with its original name
  * underneath; the record page, its quotes and its official name stay as written (eu-presentation.ts).
  */
-const translated = recordedIn.layer.level === "EU" ? euCardIn(resource.id, resource.whatItOffers, language) : undefined;
+const translated = recordLanguage !== language ? euCardIn(resource.id, resource.whatItOffers, language) : undefined;
 const cardLanguage = translated ? language : recordLanguage;
 const name = translated?.name ?? resource.name;
 
