@@ -5,7 +5,7 @@
     "country": "ES"
   },
   "language": "es",
-  "updatedOn": "2026-11-24",
+  "updatedOn": "2026-12-15",
   "context": [
     "Agricultura es competencia autonómica: las ayudas a la incorporación de jóvenes y nuevos agricultores del Plan Estratégico de la PAC se convocan y tramitan en cada comunidad autónoma. El Ministerio coordina y mantiene programas estatales como CULTIVA.",
     "Los bancos de tierras existen a varios niveles: autonómico (Galicia), municipal (Zaragoza, Murcia, Molina de Segura) e intermunicipal (Red TERRAE). Busca siempre por debajo del nivel regional: diputaciones, comarcas, mancomunidades, cabildos, consells y ayuntamientos.",
@@ -128,6 +128,21 @@
       "id": "prepublication-2026-09-25-2",
       "kinds": ["LAND_BANK", "SUCCESSION_SERVICE", "FINANCIAL_SUPPORT", "TRAINING", "ADVICE"],
       "query": "España jóvenes agricultores ayudas"
+    },
+    {
+      "id": "es-arrendamiento-rustico-fallecimiento",
+      "kinds": ["POLICY"],
+      "query": "site:boe.es BOE-A-2003-21616 muerte arrendatario cesión artículo 24 23"
+    },
+    {
+      "id": "es-cambio-titular-concesion-agua",
+      "kinds": ["POLICY"],
+      "query": "site:boe.es BOE-A-1986-10638 titularidad concesión Registro de Aguas artículos 103 143 144 145 146"
+    },
+    {
+      "id": "es-rega-cambios-datos",
+      "kinds": ["POLICY"],
+      "query": "site:boe.es BOE-A-2004-6426 artículo 4 cambios datos registro explotaciones ganaderas"
     },
     {
       "id": "handover-procedures",
@@ -277,26 +292,37 @@
       "checkedOn": "2026-11-24"
     },
     {
-      "id": "lead-es-arrendamiento-muerte-arrendatario",
-      "name": "Arrendamiento rústico cuando muere el arrendatario",
+      "id": "es-arrendamiento-rustico-fallecimiento",
+      "name": "Arrendamiento rústico tras la muerte del arrendatario",
       "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21616",
       "kind": "POLICY",
       "status": "ADMITTED",
-      "resourceId": "es-arrendamiento-muerte-arrendatario",
-      "reason": "Artículos leídos en el texto consolidado del BOE, con sus notas de modificación.",
-      "foundBy": "handover-procedures",
-      "checkedOn": "2026-12-22"
+      "resourceId": "es-arrendamiento-rustico-fallecimiento",
+      "reason": "La ley estatal documenta la sucesión en el arrendamiento, el supuesto específico de notificación en un año, la cesión en vida y el alcance de sus propias reglas.",
+      "checkedOn": "2026-12-15",
+      "foundBy": "es-arrendamiento-rustico-fallecimiento"
     },
     {
-      "id": "lead-es-arrendamiento-cesion-subarriendo",
-      "name": "Ceder o subarrendar tierras arrendadas",
-      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21616",
+      "id": "es-cambio-titular-concesion-agua",
+      "name": "Cambio de titular de una concesión de agua",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1986-10638",
       "kind": "POLICY",
       "status": "ADMITTED",
-      "resourceId": "es-arrendamiento-cesion-subarriendo",
-      "reason": "Artículos leídos en el texto consolidado del BOE, con sus notas de modificación.",
-      "foundBy": "handover-procedures",
-      "checkedOn": "2026-12-22"
+      "resourceId": "es-cambio-titular-concesion-agua",
+      "reason": "El reglamento estatal distingue la solicitud de inscripción, sus plazos y documentos, y los supuestos que requieren autorización previa. La ficha se limita al marco estatal.",
+      "checkedOn": "2026-12-15",
+      "foundBy": "es-cambio-titular-concesion-agua"
+    },
+    {
+      "id": "es-rega-cambios-datos",
+      "name": "Comunicación de cambios en el Registro general de explotaciones ganaderas (REGA)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-6426",
+      "kind": "POLICY",
+      "status": "ADMITTED",
+      "resourceId": "es-rega-cambios-datos",
+      "reason": "El artículo 4.2 establece la obligación estatal de comunicar cambios y el plazo máximo. La ficha se limita a esa obligación.",
+      "checkedOn": "2026-12-15",
+      "foundBy": "es-rega-cambios-datos"
     },
     {
       "id": "lead-es-arrendamiento-venta-finca",
@@ -305,17 +331,6 @@
       "kind": "POLICY",
       "status": "ADMITTED",
       "resourceId": "es-arrendamiento-venta-finca",
-      "reason": "Artículos leídos en el texto consolidado del BOE, con sus notas de modificación.",
-      "foundBy": "handover-procedures",
-      "checkedOn": "2026-12-22"
-    },
-    {
-      "id": "lead-es-rega-cambios-titular",
-      "name": "Registro de explotaciones ganaderas: comunicar cambios",
-      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-6426",
-      "kind": "POLICY",
-      "status": "ADMITTED",
-      "resourceId": "es-rega-cambios-titular",
       "reason": "Artículos leídos en el texto consolidado del BOE, con sus notas de modificación.",
       "foundBy": "handover-procedures",
       "checkedOn": "2026-12-22"
@@ -426,17 +441,6 @@
       "kind": "POLICY",
       "status": "ADMITTED",
       "resourceId": "es-pac-agricultor-activo",
-      "reason": "Artículos leídos en el texto consolidado del BOE, con sus notas de modificación.",
-      "foundBy": "handover-procedures",
-      "checkedOn": "2026-12-22"
-    },
-    {
-      "id": "lead-es-concesion-riego-cambio-titular",
-      "name": "Cambiar el titular de una concesión de agua para riego",
-      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1986-10638",
-      "kind": "POLICY",
-      "status": "ADMITTED",
-      "resourceId": "es-concesion-riego-cambio-titular",
       "reason": "Artículos leídos en el texto consolidado del BOE, con sus notas de modificación.",
       "foundBy": "handover-procedures",
       "checkedOn": "2026-12-22"
@@ -636,9 +640,9 @@
       "summary": "ASAJA Madrid identifica a ASAJA nacional como responsable de AgroEmprende 5.0. La página nacional confirma el mismo servicio y a quién se dirige."
     },
     {
-      "date": "2026-12-22",
-      "by": "CLAUDE (claude-sonnet-5-6)",
-      "summary": "Trámites de quien asume una explotación leídos en el BOE: arrendamiento, registro ganadero y apícola, derechos y cambios de titular de la PAC, concesiones y comunidades de regantes, joven agricultor, jubilación y cese, y titularidad compartida. No se ha revisado la fiscalidad, los derechos civiles forales ni los trámites de cada comunidad."
+      "date": "2026-12-15",
+      "by": "CHATGPT (gpt-6.2-sol)",
+      "summary": "Lectura dirigida de tres normas estatales en el BOE. Se admiten tres fichas sobre arrendamiento rústico, concesiones de agua y cambios de datos en el REGA. Quedan fuera los derechos de ayuda de la PAC, la titularidad compartida, la maquinaria, la fiscalidad, el contenido de los derechos forales y las cifras de Eurostat. No se documentan los trámites autonómicos ni el reparto de competencias por cuenca."
     }
   ]
 }

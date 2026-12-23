@@ -10,6 +10,28 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.19.0 — 2026-12-23
+
+- Keep hidden search words out of result excerpts.
+- Write the site in Estonian, Finnish, Danish, Latvian, Swedish, Czech and Slovak.
+- Name a call before its answer and link the open data from every page.
+- Add Luxembourg with eight records and two ASTA service areas.
+- Add Malta with four records and two island areas.
+- Add Cyprus with eleven records in six district office areas.
+
+## 2.18.0 — 2026-12-22
+
+- Refresh the freshness paragraph of the source ledger.
+- Correct the generator entry and clarify the water and livestock records.
+- Document farm takeover procedures in Spain.
+
+## 2.17.0 — 2026-12-22
+
+- Let readers leave an optional contact email on the shared report form so that the maintainer can reply or ask for clarification.
+- Search: a country's name, in any of the site's languages, now finds that country's records ("Spain", "Spanien").
+- Search no longer returns records for a word that only shares its first letters with what they say.
+- Add three national records for taking over a farm in Spain, based on BOE texts read on 15 December 2026. They explain succession and lifetime assignment of rural leases, registration and prior authorisation for water concession transfers, and notification deadlines for changes to livestock holding records.
+
 ## 2.16.0 — 2026-12-22
 
 - Cite the CSO classification for the 26 counties.

@@ -165,3 +165,41 @@ test("with no data yet, the example says so instead of inventing one", () => {
     /No example is available yet; follow the schema and the rules above\./u,
   );
 });
+
+/** A prompt for any edition, over the same fictional repository. */
+const promptForEdition = (edition: string, territory: string, dirs: PromptDirs): string =>
+  buildPrompt({ edition, territory, today: "2027-01-12", mode: "full" }, territories, dirs).text;
+
+test("a pass that starts a new edition is given last time's file to re-read, not a blank page", () => {
+  const text = promptForEdition("2027", "xa/north-isle", dirsWith());
+  assert.match(text, /### Previous edition's file \(data\/editions\/2026\/regions\/xa\/north-isle\.json\): to re-read, not to copy/u);
+  assert.match(text, /"id": "north-isle-land-bank"/u, "the records to open again are the ones last time listed");
+  assert.match(text, /nothing carries over because it was true in 2026/u, "a date or an amount of last year is never a source");
+  assert.match(text, /UNKNOWN when the page is gone or silent\. It is never dropped\./u, "a vanished page is decision 015, not a deletion");
+  assert.doesNotMatch(text, /No file yet for 2027/u, "that note is for a territory that has never had a file");
+  assert.match(text, /data\/editions\/2027\/regions\/xa\/north-isle\.json/u, "what the pass writes is still the 2027 file");
+  assert.match(
+    text,
+    /- countries\/xa\.json \(2026, not yet re-read for 2027\): `terra-nostra-establishment-aid`/u,
+    "a layer above that has not had its 2027 pass still says what it listed, and says it is last time's",
+  );
+});
+
+test("once the new edition has its file, the pass updates that one and the old one is not offered", () => {
+  const dirs = dirsWith();
+  write(dirs.editions, "2027/regions/xa/north-isle.json", fakeEdition({ edition: "2027", published: "2027-01-12" }));
+  const text = promptForEdition("2027", "xa/north-isle", dirs);
+  assert.match(text, /### Current edition file \(data\/editions\/2027\/regions\/xa\/north-isle\.json\)/u);
+  assert.doesNotMatch(text, /Previous edition's file/u);
+});
+
+test("a territory that never had a file is told to write one", () => {
+  assert.match(promptForEdition("2027", "xa", dirsWith({ briefs: true })), /No file yet for 2027\. Write it\./u);
+});
+
+test("only an earlier edition counts as the previous one", () => {
+  const dirs = dirsWith();
+  write(dirs.editions, "2028/regions/xa/north-isle.json", fakeEdition({ edition: "2028" }));
+  const text = promptForEdition("2027", "xa/north-isle", dirs);
+  assert.match(text, /Previous edition's file \(data\/editions\/2026\//u, "2028 is ahead of the pass, not behind it");
+});

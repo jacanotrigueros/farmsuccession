@@ -27,6 +27,7 @@ export const SEARCH_SLUGS = {
   EU: "search",
   ES: "buscar",
   FR: "rechercher",
+  LU: "rechercher",
   IT: "cerca",
   PT: "pesquisar",
   DE: "suchen",
@@ -35,9 +36,17 @@ export const SEARCH_SLUGS = {
   RO: "cauta",
   PL: "szukaj",
   GR: "anazitisi",
+  CY: "anazitisi",
   HU: "kereses",
   HR: "trazi",
   IE: "search",
+  CZ: "vyhledavani",
+  SE: "sok",
+  LV: "meklesana",
+  DK: "soeg",
+  FI: "haku",
+  EE: "otsing",
+  MT: "search",
 };
 
 /**
@@ -52,6 +61,7 @@ export const SEARCH_SLUGS = {
 export const REGION_SLUGS = {
   ES: "regiones",
   FR: "regions",
+  LU: "regions",
   IT: "regioni",
   PT: "regioes",
   DE: "regionen",
@@ -60,9 +70,17 @@ export const REGION_SLUGS = {
   RO: "teritorii",
   PL: "obszary",
   GR: "perioxes",
+  CY: "perioxes",
   HU: "teruletek",
   HR: "podrucja",
   IE: "regions",
+  CZ: "regiony",
+  SE: "regioner",
+  LV: "regioni",
+  DK: "regioner",
+  FI: "alueet",
+  EE: "piirkonnad",
+  MT: "regions",
 };
 
 /** @param {string} country */
@@ -78,6 +96,7 @@ export const regionSlug = (country) => REGION_SLUGS[country] ?? "regions";
 export const RECORD_SLUGS = {
   ES: "recursos",
   FR: "ressources",
+  LU: "ressources",
   IT: "risorse",
   PT: "recursos",
   DE: "angebote",
@@ -86,9 +105,17 @@ export const RECORD_SLUGS = {
   RO: "resurse",
   PL: "zasoby",
   GR: "poroi",
+  CY: "poroi",
   HU: "forrasok",
   HR: "resursi",
   IE: "resources",
+  CZ: "zdroje",
+  SE: "resurser",
+  LV: "resursi",
+  DK: "ressourcer",
+  FI: "resurssit",
+  EE: "ressursid",
+  MT: "resources",
 };
 
 /** @param {string} country */

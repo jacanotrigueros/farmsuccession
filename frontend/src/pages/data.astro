@@ -83,6 +83,48 @@ const dataset = JSON.stringify({
           each record's page, beside their source.
         </p>
       </section>
+      <section class="mt-12 border-t border-line pt-8" id="fields">
+        <h2 class="text-2xl font-bold">What the statuses and dates mean</h2>
+        <p class="mt-4">
+          Several fields look alike and answer different questions. Read them as what the sources said on the day they were read, not as
+          what is true today.
+        </p>
+        <dl class="mt-4 space-y-4">
+          <div>
+            <dt class="font-bold">
+              <code>status</code> and <code>calls[].state</code>
+            </dt>
+            <dd class="mt-1">
+              <code>status</code> is about the resource: whether it operates. <code>calls[].state</code> is about one application period of
+              it: whether that period was open, upcoming or closed, judged against the day its source was read and never against today. A
+              resource can be operating while its only documented call is closed, and an unknown status means the sources do not say.
+            </dd>
+          </div>
+          <div>
+            <dt class="font-bold">
+              <code>sources[].consultedOn</code> and <code>sources[].checkedOn</code>
+            </dt>
+            <dd class="mt-1">
+              <code>consultedOn</code> is the day the page was read, and every statement drawn from it is about the page on that day.
+              <code>checkedOn</code>, when present, is a later day on which the quotations taken from it were found again on the live page;
+              it does not mean the status or the periods were reviewed again. <code>checkMethod</code> says how it was checked.
+            </dd>
+          </div>
+          <div>
+            <dt class="font-bold">
+              <code>published</code> and <code>lastEvidenceDate</code>
+            </dt>
+            <dd class="mt-1">
+              <code>published</code> is the day the territory file holding the record was published. <code>lastEvidenceDate</code> is the
+              latest date the source page itself shows, so it says how fresh the resource is, not when it was read.
+            </dd>
+          </div>
+          <div>
+            <dt class="font-bold">A field that is absent</dt>
+            <dd class="mt-1">The record's sources did not publish it. It is not a no, and it is not the same as a status of unknown.</dd>
+          </div>
+        </dl>
+      </section>
       <section class="mt-12 border-t border-line pt-8">
         <h2 class="text-2xl font-bold">Licence</h2>
         <p class="mt-4">

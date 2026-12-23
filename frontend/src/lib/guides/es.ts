@@ -4,8 +4,8 @@ import { reader, type Guide, type Item, type Page } from "../handover.ts";
 const { territory, regions, ask, unreviewed } = reader("ES");
 
 const leases = [
-  ask("¿Se puede heredar un arrendamiento rústico?", "es-arrendamiento-muerte-arrendatario", ["notes", "Los contratos"]),
-  ask("¿Puedo ceder un arrendamiento rústico a mi hijo o cónyuge?", "es-arrendamiento-cesion-subarriendo", ["howToAccess", "La cesión"]),
+  ask("¿Se puede heredar un arrendamiento rústico?", "es-arrendamiento-rustico-fallecimiento", ["notes", "Los contratos"]),
+  ask("¿Puedo ceder un arrendamiento rústico a mi hijo o cónyuge?", "es-arrendamiento-rustico-fallecimiento", undefined, "howToAccess"),
 ];
 const leasedSold = [
   ask("Si la finca arrendada cambia de dueño, ¿sigue el arrendamiento?", "es-arrendamiento-venta-finca"),
@@ -13,7 +13,7 @@ const leasedSold = [
 ];
 
 const livestock = [
-  ask("¿Qué plazo hay para comunicar un cambio en el REGA?", "es-rega-cambios-titular", ["howToAccess", "Las normas"]),
+  ask("¿Qué plazo hay para comunicar un cambio en el REGA?", "es-rega-cambios-datos", ["notes", "El artículo 4 no describe"]),
   ask("¿Qué pasa si la explotación ganadera se queda sin actividad?", "es-rega-inactividad-baja", ["notes", "La baja"]),
   ask("¿Cuándo hay que declarar el censo de animales?", "es-rega-censo-anual", ["notes", "No se aplica"]),
 ];
@@ -41,7 +41,10 @@ const holdingPayments = [
 ];
 
 const water = [
-  ask("¿Qué plazo hay para cambiar el titular de una concesión de riego?", "es-concesion-riego-cambio-titular", ["notes", "Las fuentes"]),
+  ask("¿Qué plazo hay para cambiar el titular de una concesión de riego?", "es-cambio-titular-concesion-agua", [
+    "notes",
+    "Para la transmisión",
+  ]),
   ask("¿La concesión de riego va con la tierra?", "es-concesion-riego-tierras", ["notes", "Quedan aparte"]),
 ];
 const irrigators = [

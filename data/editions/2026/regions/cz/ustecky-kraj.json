@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "schemaId": "regional-snapshot",
+  "edition": "2026",
+  "country": "CZ",
+  "region": "ustecky-kraj",
+  "officialName": "Ústecký kraj",
+  "published": "2026-12-22",
+  "metaTitle": "Ústecký kraj: Česko",
+  "metaDescription": "Přehled zdrojů o podpoře začínajících zemědělců, financování nákupu půdy, odborném vzdělávání a zemědělském poradenství v Česku.",
+  "summary": "Přehled dokumentovaných zdrojů pro zahájení zemědělského podnikání, financování, odborné vzdělávání a hledání zemědělského poradenství v Česku. Zdroje na úrovni Evropské unie jsou uvedeny samostatně.",
+  "coverage": {
+    "status": "PARTIAL",
+    "note": "Přehled zahrnuje celostátní dotační a úvěrové programy, evidenci podnikatelů, odbornou kvalifikaci a vybrané regionální poradenské služby. Úplnost regionálních zdrojů ani existence samostatných krajských programů nebyly ověřeny.",
+    "methods": [
+      {
+        "method": "KNOWN_SOURCE",
+        "detail": "Kontrola stránek Ministerstva zemědělství, Státního zemědělského intervenčního fondu, PGRLF, ÚZEI, agrárních komor a krajských informačních středisek."
+      }
+    ]
+  },
+  "metadata": {
+    "language": "cs",
+    "sourcePolicy": "PUBLIC_SOURCES_ONLY",
+    "generatedBy": [
+      {
+        "id": "territory-preparation",
+        "tool": "OTHER",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      },
+      {
+        "id": "claude-cz-2026-12-22",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "id": "cz-usti-agricultural-information-centre",
+      "generatorId": "claude-cz-2026-12-22",
+      "name": "Krajské informační středisko Ústeckého kraje",
+      "metaTitle": "Zemědělské informační středisko Ústeckého kraje",
+      "metaDescription": "Bezplatné zemědělské informace, podpora poradenského systému Ministerstva zemědělství a kontakty na odborné poradce.",
+      "kind": "ADVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Krajské informační středisko Ústeckého kraje",
+      "operatorType": "NONPROFIT",
+      "accessUrl": "https://www.kisuk.cz/o-nas/",
+      "languages": ["cs"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["GENERAL"],
+      "whatItOffers": "Středisko zajišťuje bezplatné předávání zemědělských informací a zprostředkovává kontakty na poradce z registru Ministerstva zemědělství.",
+      "sources": [
+        {
+          "url": "https://www.kisuk.cz/o-nas/",
+          "title": "O nás",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "pravidelné adresné a bezplatné předávání aktuálních informací z oblasti zemědělství, potravinářství a rozvoje venkova",
+            "zprostředkování kontaktů na zemědělské poradce z registru MZe"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    }
+  ],
+  "news": [],
+  "limitations": []
+}

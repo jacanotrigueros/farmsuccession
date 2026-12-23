@@ -13,6 +13,13 @@ const LOCALES = {
   pl: "pl-PL",
   hu: "hu-HU",
   hr: "hr-HR",
+  et: "et-EE",
+  fi: "fi-FI",
+  da: "da-DK",
+  lv: "lv-LV",
+  sv: "sv-SE",
+  cs: "cs-CZ",
+  sk: "sk-SK",
   lt: "lt-LT",
   bg: "bg-BG",
   sl: "sl-SI",
@@ -45,7 +52,7 @@ export const formIndex = (value, language, forms = 2) => {
   const locale = localeOf(language);
   const form = new Intl.PluralRules(locale).select(value);
   if (form === "one") return 0;
-  const third = form === "many" || (form === "other" && locale.startsWith("hr-"));
+  const third = form === "many" || (form === "other" && /^(?:hr|cs|sk)-/u.test(locale));
   return forms > 2 && third ? 2 : 1;
 };
 

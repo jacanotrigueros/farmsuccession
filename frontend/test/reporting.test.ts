@@ -40,7 +40,17 @@ test("every jurisdiction has one localized intake with all five reasons and no a
     assert.match(html, /name="where"/u);
     assert.match(html, /data-prefill="looking"/u);
     for (const name of ["territory", "record", "from"]) assert.ok(html.includes(`name="${name}"`));
-    assert.doesNotMatch(html, /name="email"|name="account"|type="file"/u);
+    const emailFields = [...html.matchAll(/<input\b[^>]*\bname="email"[^>]*>/gu)];
+    assert.equal(emailFields.length, 1, `${file}: one optional reply address`);
+    const email = emailFields[0]![0];
+    assert.match(email, /type="email"/u);
+    assert.match(email, /autocomplete="email"/u);
+    assert.match(email, /aria-describedby="report-email-hint"/u);
+    assert.doesNotMatch(email, /\brequired\b|\bdisabled\b/u);
+    assert.ok(html.includes(text.reportEmailLabel));
+    assert.ok(html.includes(text.reportEmailHint));
+    assert.ok(html.includes(`data-validation-email="${text.reportEmailMessage}"`));
+    assert.doesNotMatch(html, /name="account"|type="file"/u);
     assert.ok(html.includes(text.reportRemovalVerification));
     assert.equal([...html.matchAll(/data-removal-review/gu)].length, 1);
     assert.match(html, /<script[^>]*src="\/report\.js"/u);
@@ -144,7 +154,8 @@ test("preparing a report shows a copyable draft without navigating, and an edit 
   }
   const detail = { name: "detail", value: "Revisar <texto> & comillas: café", dataset: { mailLabel: "Revisión" } };
   const context = { name: "from", value: "/es/recursos/example/", dataset: { mailLabel: "Página" } };
-  const fields = [new Select(), detail, context];
+  const email = { name: "email", value: "", dataset: { mailLabel: "Correo electrónico" } };
+  const fields = [new Select(), detail, context, email];
   const preview = { value: "", focus() {}, select() {} };
   const openMail = { href: "mailto:contact@farmsuccession.eu" };
   const draft = { hidden: true, contains: (target: unknown) => target === preview };
@@ -179,6 +190,10 @@ test("preparing a report shows a copyable draft without navigating, and an edit 
   const mail = new URL(openMail.href);
   assert.equal(mail.searchParams.get("subject"), form.dataset.subject);
   assert.equal(mail.searchParams.get("body"), preview.value.split("\n\n").slice(1).join("\n\n"));
+  email.value = "reader@example.org";
+  listeners.submit!({ preventDefault() {} });
+  assert.ok(preview.value.includes("Correo electrónico: reader@example.org"));
+  assert.ok(new URL(openMail.href).searchParams.get("body")?.includes("reader@example.org"));
   listeners.input!({ target: detail, preventDefault() {} });
   assert.equal(draft.hidden, true, "changed answers must not leave an obsolete draft available");
 });
@@ -220,7 +235,14 @@ test("reason changes preserve the message, scope fields and require independent 
   }));
   const formListeners: Record<string, (...args: unknown[]) => void> = {};
   const form = {
-    dataset: { reportTransport: "post", kind: "", subject: "", validationRequired: "Obligatorio", validationUrl: "URL inválida" },
+    dataset: {
+      reportTransport: "post",
+      kind: "",
+      subject: "",
+      validationRequired: "Obligatorio",
+      validationUrl: "URL inválida",
+      validationEmail: "Correo inválido",
+    },
     querySelector(selector: string) {
       return (
         (
@@ -263,6 +285,7 @@ test("reason changes preserve the message, scope fields and require independent 
   assert.ok(formListeners.change);
   assert.equal(formListeners.submit, undefined, "native POST must retain browser/provider delivery and errors");
   const invalidField = {
+    type: "url",
     validity: { valueMissing: true, typeMismatch: false },
     message: "",
     setCustomValidity(message: string) {
@@ -277,6 +300,11 @@ test("reason changes preserve the message, scope fields and require independent 
   invalidField.validity.typeMismatch = true;
   formListeners.invalid!({ target: invalidField });
   assert.equal(invalidField.message, "URL inválida");
+  invalidField.type = "email";
+  formListeners.invalid!({ target: invalidField });
+  assert.equal(invalidField.message, "Correo inválido");
+  formListeners.input!({ target: invalidField });
+  assert.equal(invalidField.message, "");
   assert.equal(reason.value, "looking");
   assert.equal(detail.value, "Original question");
   assert.equal(from.value, "/es/buscar/");

@@ -5,11 +5,14 @@ import { test } from "node:test";
 
 import { decodeHTML } from "entities";
 
+import { readCurrentEdition } from "../../src/current-edition.ts";
 import { reportEndpoint } from "../reporting.config.mjs";
 import { goatCounterEndpoint } from "../goatcounter.config.mjs";
 import { recordSlug, regionSlug, searchPath, SEARCH_SLUGS } from "../public/search-scope.js";
 import { publicCountryCodes, publicJurisdictions } from "./public-corpus.ts";
+import { countryNameIn } from "../src/lib/language.ts";
 import { words } from "../src/lib/words.ts";
+import { siteLanguages } from "./site-languages.ts";
 
 /**
  * What the built pages may and may not contain. These are the promises the site makes to a reader on a
@@ -304,9 +307,7 @@ test("the 2014-2016 history stays reachable from each project page", () => {
  * every quote was found again on the official page.
  */
 test("a record shows its plan code and the act it rests on, labelled in the page's language", () => {
-  const editions = readdirSync(path.join(REPOSITORY, "data", "editions"))
-    .toSorted()
-    .toReversed();
+  const editions = [readCurrentEdition()];
   const files = readdirSync(path.join(REPOSITORY, "data", "editions", editions[0]!), { recursive: true, encoding: "utf8" })
     .filter((file) => file.endsWith(".json"))
     .map(
@@ -339,9 +340,7 @@ test("a record shows its plan code and the act it rests on, labelled in the page
 });
 
 test("a measure and the records that apply it link to each other, so neither page stands alone", () => {
-  const editions = readdirSync(path.join(REPOSITORY, "data", "editions"))
-    .toSorted()
-    .toReversed();
+  const editions = [readCurrentEdition()];
   const links = readdirSync(path.join(REPOSITORY, "data", "editions", editions[0]!), { recursive: true, encoding: "utf8" })
     .filter((file) => file.endsWith(".json"))
     .flatMap((file) => {
@@ -365,9 +364,7 @@ test("a measure and the records that apply it link to each other, so neither pag
 });
 
 test("a record says when each source was verified, and never that it awaits review", () => {
-  const editions = readdirSync(path.join(REPOSITORY, "data", "editions"))
-    .toSorted()
-    .toReversed();
+  const editions = [readCurrentEdition()];
   const edition = editions[0];
   assert.ok(edition, "no edition to render");
   for (const { file, html } of pages) {
@@ -775,7 +772,8 @@ test("a European record leads to every country, and only a European record's tra
 /**
  * A European record is English and applies everywhere, so its kind, audience and "European Union" are given
  * to the search index in every language the site writes, as an attribute nothing on the page displays.
- * A national record is already written in its readers' language and carries none.
+ * A national record is written in its readers' language and carries none of that vocabulary, only its
+ * country's name in every language, so that a search for "Spain" finds the Spanish records.
  */
 test("a European record can be searched for in every language, through the site's own vocabulary only", () => {
   const european = pages.filter(({ file }) => file.startsWith(`resources${path.sep}`));
@@ -793,9 +791,20 @@ test("a European record can be searched for in every language, through the site'
     // A national or regional record may carry the territory's other official names (Hargita megye for
     // Harghita), so a reader searching in a minority language finds it; never the European vocabulary.
     const terms = /data-terms="([^"]*)"/u.exec(html)?.[1] ?? "";
+    const country = /data-pagefind-meta="country:([A-Z]{2})"/u.exec(html)?.[1] ?? "";
+    if (country !== "EU") assert.ok(terms.includes(countryNameIn(country, "en")), `${file}: a search by its country in English misses it`);
     for (const language of ["en", "es", "de", "fr", "it", "pt", "nl", "ro"]) {
       assert.ok(!terms.includes(words(language).euName), `${file} is written in its readers' language and needs no translated terms`);
     }
+  }
+});
+
+test("the words a record is findable by close its indexed text, so an excerpt does not open on them", () => {
+  const records = pages.filter(({ html }) => html.includes('data-pagefind-index-attrs="data-terms"'));
+  assert.ok(records.length > 0, "no record page was checked");
+  for (const { file, html } of records) {
+    const afterTerms = html.slice(html.indexOf('data-pagefind-index-attrs="data-terms"'));
+    assert.match(afterTerms, /^[^>]*><\/span>\s*<\/div>/u, `${file}: text after the search words puts them inside ordinary excerpts`);
   }
 });
 
@@ -1099,11 +1108,7 @@ test("every record prioritises actionable feedback with its context and retains 
     }
   }
   assert.ok(checked > 100, `only ${checked} records asked the question; every record page should`);
-  assert.equal(
-    byLanguage.size,
-    12,
-    "the question was not checked in all twelve languages: Hungarian and Croatian records joined the ten after 2.5.0",
-  );
+  assert.equal(byLanguage.size, siteLanguages, "the question was not checked in every language the site publishes");
 });
 
 test("every page links its scoped licence notice and every evidence block warns about third-party rights", () => {

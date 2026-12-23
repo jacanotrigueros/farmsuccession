@@ -4,10 +4,11 @@
  * archives.json may list.
  */
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 
+import { readCurrentEdition } from "../../src/current-edition.ts";
 import { archivedAddress, archivePage, leftOut } from "../scripts/archive.ts";
 
 const FRONTEND = path.join(import.meta.dirname, "..");
@@ -82,10 +83,7 @@ test("archives.json lists only editions older than the current one, each with th
   const { archives } = JSON.parse(readFileSync(path.join(FRONTEND, "archives.json"), "utf8")) as {
     archives: Array<{ edition: string; tag: string }>;
   };
-  const current =
-    readdirSync(path.join(FRONTEND, "..", "data", "editions"))
-      .toSorted()
-      .at(-1) ?? "";
+  const current = readCurrentEdition();
   for (const { edition, tag } of archives) {
     assert.match(edition, /^\d{4}$/u, `${edition}: an edition is a year`);
     assert.ok(edition < current, `${edition}: the current edition (${current}) is published at the site's own addresses, not archived`);

@@ -101,6 +101,7 @@ const text = [
   "## Open data",
   "",
   `- [Records as JSON, one file per country](${SITE}/data/): the same records the pages hold, with the address of each, its sources and the dates they were read. Quotations are on the pages, not in the files.`,
+  `- [List of the files](${SITE}/data/manifest.json): every file, its territory and the number of records in it.`,
   "",
   "## Reuse, corrections and removal",
   "",

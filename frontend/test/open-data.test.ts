@@ -58,6 +58,36 @@ test("every field of a resource is either exported or withheld, and never both",
   assert.equal(new Set(decided).size, decided.length, "a field is both exported and withheld, or listed twice");
 });
 
+/**
+ * The fields of the objects nested inside a resource that the open data has decided to publish. A nested object
+ * is copied whole, so a field the schema adds to one of them would reach the files the day it is added unless
+ * this list says so: the same decision `EXPORTED_FIELDS` forces for a resource's own fields. `source` is not
+ * here because the export builds it field by field (it holds the quotations, which stay on the page).
+ */
+const NESTED_FIELDS_DECIDED: Record<string, string[]> = {
+  scope: ["level", "area"],
+  call: ["name", "state", "opens", "closes", "sourceUrl"],
+  metric: ["measure", "label", "value", "unit", "asOf", "sourceUrl"],
+  contactPoint: ["channel", "label", "value", "sourceUrl", "areas"],
+  notPublished: ["question", "sourceUrl"],
+  legalAct: ["title", "provisions", "sourceUrl", "actUrl"],
+  implementation: ["resourceId", "named", "sourceUrl"],
+  interventionCode: ["code", "sourceUrl"],
+};
+
+test("a field added inside a nested object is not published until somebody decides it", () => {
+  const schema = JSON.parse(readFileSync(SCHEMA, "utf8")) as { $defs: Record<string, { properties?: Record<string, unknown> }> };
+  for (const [name, decided] of Object.entries(NESTED_FIELDS_DECIDED)) {
+    const inSchema = Object.keys(schema.$defs[name]?.properties ?? {});
+    assert.ok(inSchema.length > 0, `${name}: no field was read from the schema: this check would pass without checking anything`);
+    assert.deepEqual(
+      inSchema.toSorted(),
+      decided.toSorted(),
+      `the schema's ${name} no longer has the fields the open data decided to publish: decide the change in NESTED_FIELDS_DECIDED in test/open-data.test.ts`,
+    );
+  }
+});
+
 test("a field nobody decided on is not exported", () => {
   const resource = {
     id: "x-record",
@@ -103,6 +133,24 @@ test("every exported field and source says what the corpus says", () => {
       Object.keys(record).filter((key) => !allowed.has(key)),
       [],
       `${record.id}: carries a field nobody decided to publish`,
+    );
+  }
+});
+
+test("a record's language and territory are the ones its page is written in and sits under", () => {
+  for (const record of exported) {
+    const html = pageOf(record.url);
+    assert.match(
+      html,
+      new RegExp(`<html[^>]*\\slang="${record.language}"`, "u"),
+      `${record.id}: its page is not written in ${record.language}`,
+    );
+    const path = record.url.replace(SITE, "");
+    // The European layer's records live under /resources/; a country's, and its regions', under the country.
+    const prefix = record.territory === "eu" ? "/resources/" : `/${record.territory.split("/")[0]}/`;
+    assert.ok(
+      path.startsWith(prefix),
+      `${record.id}: ${record.url} is not under ${prefix}, where territory ${record.territory} puts its records`,
     );
   }
 });
@@ -183,4 +231,20 @@ test("the JSON files are not in the sitemap and the data page is not offered to 
   assert.ok(![...lastmods.keys()].some((loc) => loc.endsWith(".json")), "the sitemap lists a JSON file");
   const html = readFileSync(path.join(DIST, "data", "index.html"), "utf8");
   assert.ok(!html.includes("data-pagefind-body"), "/data/ is offered to the site's own search, which lists records, not pages");
+});
+
+test("the open data is linked from the pages and its page says what the statuses and dates mean", () => {
+  for (const page of ["index.html", "es/index.html", "about/index.html"]) {
+    const html = readFileSync(path.join(DIST, page), "utf8");
+    assert.match(html, /<a [^>]*href="\/data\/"[^>]*lang="en"/u, `${page} does not link to /data/, in English as the page is`);
+  }
+  assert.match(pageOf(exported[0]!.url), /href="\/data\/"/u, "a record page does not link to /data/");
+
+  const text = withoutScripts(readFileSync(path.join(DIST, "data", "index.html"), "utf8")).replaceAll(/<[^>]*>/gu, " ");
+  for (const field of ["calls[].state", "consultedOn", "checkedOn", "published", "lastEvidenceDate"]) {
+    assert.ok(text.includes(field), `the data page does not explain ${field}`);
+  }
+
+  const llms = readFileSync(path.join(DIST, "llms.txt"), "utf8");
+  assert.ok(llms.includes(`${SITE}/data/manifest.json`), "llms.txt does not point to the list of files");
 });

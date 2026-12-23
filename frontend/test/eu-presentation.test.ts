@@ -10,13 +10,12 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
+import { readCurrentEdition } from "../../src/current-edition.ts";
 import { LANGUAGES } from "../src/lib/language.ts";
 import { EU_PRESENTATION } from "../src/lib/eu-presentation.ts";
 
 const REPOSITORY = path.resolve(import.meta.dirname, "..", "..");
-const edition = readdirSync(path.join(REPOSITORY, "data", "editions"))
-  .toSorted()
-  .at(-1)!;
+const edition = readCurrentEdition();
 const europe = JSON.parse(readFileSync(path.join(REPOSITORY, "data", "editions", edition, "eu.json"), "utf8")) as {
   resources: { id: string; whatItOffers: string }[];
 };

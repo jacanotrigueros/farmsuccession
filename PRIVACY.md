@@ -43,7 +43,7 @@ The editor has selected aggregate browser/operating-system and country dimension
 External providers may receive IP addresses and ordinary HTTP headers, including browser information, when a connection is made. They may process technical logs for delivery and security. This applies to hosting, analytics and explicitly requested form delivery; it does not mean that every provider is contacted on each page load.
 
 - **GitHub Pages** serves the website and may process ordinary technical connection information for delivery and security.
-- **Formspree** receives information and request metadata only when someone explicitly submits the public correction/removal form. The site explains the destination and related privacy details beside that form.
+- **Formspree** receives information and request metadata only when someone explicitly submits the public correction/removal form. The site explains the destination and related privacy details beside that form. An optional contact email is included only when supplied, for replies or clarification of that report. It is not published, used for marketing or included in analytics. Retain it only as long as needed to resolve the report, including copies in the receiving mailbox; provider history and technical logs follow the provider's own retention rules.
 - **Google Search Console** and **Bing Webmaster Tools** provide search-engine performance and indexing reports through DNS-verified site ownership, without adding their tracking scripts to pages.
 
 The website itself does not use a user-account system or advertising cookies. An opt-in service used on an external linked site has its own privacy terms.
