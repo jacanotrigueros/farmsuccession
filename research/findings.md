@@ -799,7 +799,7 @@ What this file does not cover:
 - La Banca della Terra d'Abruzzo è istituita da una legge regionale e disciplinata da un regolamento attuativo, ma non è stato verificato nel 2026 un elenco regionale corrente consultabile né una procedura attuale di domanda per l'assegnazione dei terreni.
 - L'avviso SRH03 2026 riguarda formazione e aggiornamento professionale generali per imprese agricole, con organismi di formazione come beneficiari; non dimostra una specifica offerta di formazione riconosciuta per il primo insediamento.
 - Non è stato verificato un servizio concreto e distinto di organizzazioni professionali agricole abruzzesi dedicato all'insediamento, al subentro o al ricambio generazionale.
-- Le altre misure regionali per il primo insediamento e le date delle finestre di domanda non sono descritte in questa edizione: le note legali del sito della Regione riservano la riproduzione dei contenuti e i link alle singole pagine.
+- Le altre misure regionali per il primo insediamento e le date delle finestre di domanda non sono descritte in questo elenco: le note legali del sito della Regione riservano la riproduzione dei contenuti e i link alle singole pagine.
 
 ### Ahvenanmaa — region
 
@@ -1170,7 +1170,7 @@ Still open:
 What this file does not cover:
 
 - Il programma pluriennale ALSIA in corso prevede la predisposizione della modulistica della Banca regionale della terra lucana: non è stato aperto un inventario o un bando attuale che ne dimostri l'accesso operativo.
-- La Banca nazionale delle Terre Agricole e gli strumenti ISMEA sono di ambito nazionale e non sono duplicati in questa edizione regionale.
+- La Banca nazionale delle Terre Agricole e gli strumenti ISMEA sono di ambito nazionale e non sono duplicati in questo elenco regionale.
 - Non è stata verificata un'offerta regionale attuale e accessibile di corsi riconosciuti per l'insediamento; il requisito nel bando non costituisce di per sé un corso disponibile.
 - Non è stato verificato un servizio locale specifico di mediazione per il trasferimento di aziende agricole.
 - Le pagine regionali SIA-RB e CSR e alcuni atti di proroga o graduatoria sono risultati inaccessibili allo strumento di apertura; lo stato delle nuove candidature richiede verifica ulteriore.
@@ -1235,7 +1235,7 @@ Considered and left out — 1 lead:
 
 What this file does not cover:
 
-- Landesförderungen für Junglandwirtinnen und Junglandwirte sind in dieser Ausgabe nicht aufgeführt; Angaben dazu stehen bei den zuständigen Stellen des Landes.
+- Landesförderungen für Junglandwirtinnen und Junglandwirte sind in diesem Verzeichnis nicht aufgeführt; Angaben dazu stehen bei den zuständigen Stellen des Landes.
 - Eine eigens im Land Berlin gelegene landwirtschaftliche Flächen- oder Hofbörse wurde nicht belegt. Die gelesenen Betreiberseiten verorten die landwirtschaftlichen Flächen der Berliner Stadtgüter in Brandenburg.
 - Ein aktueller, eigener Hofübergabe-Beratungsdienst für Berliner Betriebe konnte auf einer Betreiberseite nicht verifiziert werden.
 - Das Fehlen weiterer lokaler Ressourcen beweist nicht, dass keine existieren.
@@ -1355,7 +1355,7 @@ Against the checklist:
 What this file does not cover:
 
 - Die Kreis- und Gemeindeebene wurde nicht vollständig auf eigene Vermittlungs- und Beratungsangebote geprüft.
-- Landesförderungen wie die Niederlassungsbeihilfe und die geförderte Beratung sind in dieser Ausgabe nicht aufgeführt; Angaben dazu stehen bei den zuständigen Stellen des Landes.
+- Landesförderungen wie die Niederlassungsbeihilfe und die geförderte Beratung sind in diesem Verzeichnis nicht aufgeführt; Angaben dazu stehen bei den zuständigen Stellen des Landes.
 
 ### Brașov — region
 
@@ -2189,7 +2189,7 @@ Considered and left out — 3 leads:
 
 What this file does not cover:
 
-- No se ha verificado un banco de tierras operativo del Cabildo de El Hierro. En una fecha anterior a esta edición, el banco de tierras todavía se planteaba en el Parlamento de Canarias como una iniciativa a desarrollar para conectar propietarios de tierras abandonadas con jóvenes, y el barrido del portal insular en septiembre de 2026 no localizó inventario, formulario ni procedimiento de intermediación.
+- No se ha verificado un banco de tierras operativo del Cabildo de El Hierro. En una fecha anterior a este directorio, el banco de tierras todavía se planteaba en el Parlamento de Canarias como una iniciativa a desarrollar para conectar propietarios de tierras abandonadas con jóvenes, y el barrido del portal insular en septiembre de 2026 no localizó inventario, formulario ni procedimiento de intermediación.
 - El Cabildo mantiene en 2026 numerosas ayudas e infraestructuras para agricultura y ganadería, pero las líneas localizadas se orientan a producción, inversiones, recría o cultivos concretos; no se ha verificado una ayuda insular propia de primera instalación o de sucesión/cese.
 - La formación específica de incorporación disponible para residentes de El Hierro sigue siendo la programación común en línea del Gobierno de Canarias. Las páginas insulares localizadas sobre Escuela de Ganadería/PFAE corresponden a ediciones históricas y no prueban una convocatoria 2026 de incorporación.
 - No se ha encontrado un servicio actual de una organización agraria o cooperativa herreña dedicado específicamente a acompañar primera instalación, sucesión o relevo generacional.
