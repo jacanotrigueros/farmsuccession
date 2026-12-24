@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.0.0",
+  "schemaId": "regional-snapshot",
+  "country": "CZ",
+  "region": "olomoucky-kraj",
+  "officialName": "Olomoucký kraj",
+  "published": "2026-12-22",
+  "metaTitle": "Olomoucký kraj: Česko",
+  "metaDescription": "Přehled zdrojů o podpoře začínajících zemědělců, financování nákupu půdy, odborném vzdělávání a zemědělském poradenství v Česku.",
+  "summary": "Přehled dokumentovaných zdrojů pro zahájení zemědělského podnikání, financování, odborné vzdělávání a hledání zemědělského poradenství v Česku. Zdroje na úrovni Evropské unie jsou uvedeny samostatně.",
+  "coverage": {
+    "status": "PARTIAL",
+    "note": "Přehled zahrnuje celostátní dotační a úvěrové programy, evidenci podnikatelů, odbornou kvalifikaci a vybrané regionální poradenské služby. Úplnost regionálních zdrojů ani existence samostatných krajských programů nebyly ověřeny.",
+    "methods": [
+      {
+        "method": "KNOWN_SOURCE",
+        "detail": "Kontrola stránek Ministerstva zemědělství, Státního zemědělského intervenčního fondu, PGRLF, ÚZEI, agrárních komor a krajských informačních středisek."
+      }
+    ]
+  },
+  "metadata": {
+    "language": "cs",
+    "sourcePolicy": "PUBLIC_SOURCES_ONLY",
+    "generatedBy": [
+      {
+        "id": "territory-preparation",
+        "tool": "OTHER",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      },
+      {
+        "id": "claude-cz-2026-12-22",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "id": "cz-olomouc-advisory-information",
+      "generatorId": "claude-cz-2026-12-22",
+      "name": "Poradenské informace KIS Olomouckého kraje",
+      "metaTitle": "Poradenské informace v Olomouckém kraji",
+      "metaDescription": "Přehled oznámení o zemědělských dotacích, termínech podávání žádostí a vzdělávacích akcích pro zemědělce v Olomouckém kraji.",
+      "kind": "ADVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Krajské informační středisko pro rozvoj zemědělství a venkova Olomouckého kraje",
+      "operatorType": "UNKNOWN",
+      "accessUrl": "https://kis-olomoucky.cz/info-z-kis/46/0",
+      "languages": ["cs"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT", "GENERAL"],
+      "whatItOffers": "Rubrika zveřejňuje přehledy dotačních termínů a pozvánky na semináře a webináře pro zemědělce, mimo jiné k zahájení činnosti mladých zemědělců.",
+      "sources": [
+        {
+          "url": "https://kis-olomoucky.cz/info-z-kis/46/0",
+          "title": "Info z KIS - Poradenství",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "stručný přehled termínů, které žádosti a doklady se v rámci Zemědělských národních dotací (ZND) přijímají",
+            "semináře a on-line webinář",
+            "zahájení činnosti mladého zemědělce"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cz-olomouc-agricultural-information-centre",
+      "generatorId": "claude-cz-2026-12-22",
+      "name": "Krajské informační středisko Olomouckého kraje",
+      "metaTitle": "Informační středisko Olomouckého kraje",
+      "metaDescription": "Regionální informační služby pro zemědělce a zemědělské podnikatele, včetně informací o dotacích a systému poradenství.",
+      "kind": "ADVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Agrární komora Olomouckého kraje",
+      "operatorType": "NONPROFIT",
+      "accessUrl": "https://kis-olomoucky.cz/o-kis",
+      "languages": ["cs"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["GENERAL"],
+      "whatItOffers": "Středisko při agrární komoře zajišťuje bezplatné předávání oborových informací cílovým skupinám, včetně informací o zemědělských podporách a poradenském systému.",
+      "sources": [
+        {
+          "url": "https://kis-olomoucky.cz/o-kis",
+          "title": "O Krajském informačním středisku (KIS)",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Tok informací je pro cílové skupiny bezplatný.",
+            "programy národních dotací",
+            "Dále zajišťuje informační podporu systému zemědělského poradenství"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    }
+  ],
+  "news": [],
+  "limitations": []
+}

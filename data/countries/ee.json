@@ -1,0 +1,513 @@
+{
+  "schemaVersion": "1.0.0",
+  "schemaId": "country-snapshot",
+  "country": "EE",
+  "officialName": "Eesti",
+  "published": "2026-12-24",
+  "metaTitle": "Eesti: talude üleandmine ja alustavad põllumajandustootjad",
+  "metaDescription": "Teave Eestis põllumajandusega alustamise, talude üleandmise, põllumaa omandamise, toetuste, koolituse ja nõustamise kohta.",
+  "summary": "Siia on koondatud Eesti teabeallikad põllumajandusliku tegevusega alustamise, ettevõtte ülevõtmise ja üleandmise, maa kasutusse saamise, rahastamise, koolituse ning nõustamise kohta. Euroopa Liidu tasandi allikad on esitatud eraldi.",
+  "news": [],
+  "limitations": [
+    "Toetuste summad, tingimused ja taotlustähtajad võivad muutuda; kontrollige kehtivat teavet ametlikul veebilehel.",
+    "Kõigi maakondade kohalikke teenuseid, maa omandamise üksikasjalikke tingimusi ega põllumajandusettevõtte üleandmise kõiki õiguslikke ja maksualaseid küsimusi ei ole veel dokumenteeritud."
+  ],
+  "countryContext": {
+    "consultedOn": "2026-12-22",
+    "land": {
+      "year": 2023,
+      "hectares": 978360,
+      "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_lus?lang=en&time=2023&so_eur=TOTAL&crops=UAA&unit=HA&geo=EE",
+      "europe": {
+        "year": 2023,
+        "hectares": 156217050,
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_lus?lang=en&time=2023&so_eur=TOTAL&crops=UAA&unit=HA&geo=EU27_2020",
+        "flag": "IMPUTED"
+      }
+    },
+    "economy": {
+      "year": 2024,
+      "sectorValueAdded": 315.4,
+      "gdp": 39883.0,
+      "sectorSourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a64?lang=en&time=2024&unit=CP_MEUR&nace_r2=A01&na_item=B1G&geo=EE",
+      "gdpSourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=en&time=2024&unit=CP_MEUR&na_item=B1GQ&geo=EE"
+    },
+    "succession": {
+      "year": 2023,
+      "holdings": 10710,
+      "under25": 80,
+      "from25To34": 860,
+      "from35To39": 870,
+      "atLeast65": 3000,
+      "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_agesex?lang=en&time=2023&so_eur=TOTAL&sex=T&unit=HLD&age=TOTAL&age=Y_LT25&age=Y25-34&age=Y35-39&age=Y_GE65&geo=EE",
+      "europe": {
+        "year": 2023,
+        "holdings": 8771680,
+        "under25": 49740,
+        "from25To34": 437990,
+        "from35To39": 446920,
+        "atLeast65": 3064730,
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_agesex?lang=en&time=2023&so_eur=TOTAL&sex=T&unit=HLD&age=TOTAL&age=Y_LT25&age=Y25-34&age=Y35-39&age=Y_GE65&geo=EU27_2020",
+        "flag": "IMPUTED"
+      }
+    }
+  },
+  "coverage": {
+    "status": "PARTIAL",
+    "note": "Kirjed hõlmavad ettevõtte pärimist ja vara üleandmist, PRIA toetusi ning majapidamise üleandmise menetlust, riigimaa oksjoneid, rahastamisvõimalusi, kutseõpet ja nõustamist. Maakondlike teenuste käsitlus ei ole ammendav ning PIKK.ee lehekülgede otsene avamine ei õnnestunud.",
+    "methods": [
+      {
+        "method": "KNOWN_SOURCE",
+        "detail": "Loeti PRIA, Maksu- ja Tolliameti, Maa- ja Ruumiameti, Maaelu Edendamise Sihtasutuse, Maaelu Teadmuskeskuse, kutseõppeasutuste ning põllumajandusorganisatsioonide etteantud veebilehti."
+      },
+      {
+        "method": "WEB_SEARCH",
+        "detail": "Allikate kontroll hõlmas põllumajandusettevõtete üleandmist ja pärimist, juurdepääsu põllumajandusmaale, alustamis- ja investeeringutoetusi, rahastamist, kutseõpet ning nõustamist. Täiendavalt otsiti maakondliku jaotuse ametlikke allikaid ja PIKK.ee lehekülgi."
+      }
+    ]
+  },
+  "metadata": {
+    "language": "et",
+    "sourcePolicy": "PUBLIC_SOURCES_ONLY",
+    "generatedBy": [
+      {
+        "id": "territory-preparation",
+        "tool": "OTHER",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      },
+      {
+        "id": "claude-ee-2026-12-22",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "id": "ee-business-inheritance",
+      "generatorId": "claude-ee-2026-12-22",
+      "name": "Ettevõtte saamine pärimise teel",
+      "metaTitle": "Ettevõtte pärimine ja maksustamine",
+      "metaDescription": "Maksu- ja Tolliameti selgitused füüsilisest isikust ettevõtja vara pärimise ning päritud ettevõtlusega jätkamise kohta.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Maksu- ja Tolliamet",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.emta.ee/ariklient/registreerimine-ettevotlus/ettevotjale/fuusilisest-isikust-ettevotjale-fie/ettevotte-saamine-parimise-teel",
+      "languages": ["et"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR"],
+      "whatItOffers": "Selgitab füüsilisest isikust ettevõtja surma korral ettevõtluses kasutatud vara pärimist, pärandaja maksukohustuste üleminekut ja päritud vara kasutamist ettevõtlusega jätkamisel.",
+      "sources": [
+        {
+          "url": "https://www.emta.ee/ariklient/registreerimine-ettevotlus/ettevotjale/fuusilisest-isikust-ettevotjale-fie/ettevotte-saamine-parimise-teel",
+          "title": "Ettevõtte saamine pärimise teel",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "pärandaja ettevõtlusest tulenevad õigused ja maksukohustused lähevad üle pärijale.",
+            "Pärija poolt pärandvara vastu võtmine ei ole tulumaksuga maksustatav, sh ka ettevõtluses kasutatud vara."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ee-business-assets-transfer",
+      "generatorId": "claude-ee-2026-12-22",
+      "name": "Ettevõtte vara üleandmine või pärandamine",
+      "metaTitle": "FIE ettevõtte vara üleandmine",
+      "metaDescription": "Teave FIE ettevõtluses kasutatud vara üleandmise, maksuvabastuse tingimuste ja üleandmise dokumenteerimise kohta.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Maksu- ja Tolliamet",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://emta.ee/ariklient/registreerimine-ettevotlus/ettevotjale/fuusilisest-isikust-ettevotjale-fie/ettevotte-vara-uleandmine-voi-parandamine",
+      "languages": ["et"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["TRANSFEROR", "SUCCESSOR"],
+      "whatItOffers": "Selgitab FIE ettevõtluse lõpetamisel vara üleandmise maksustamist, vara saaja registreerimisega seotud nõudeid ning üleandmise ja vara koosseisu dokumenteerimist.",
+      "sources": [
+        {
+          "url": "https://emta.ee/ariklient/registreerimine-ettevotlus/ettevotjale/fuusilisest-isikust-ettevotjale-fie/ettevotte-vara-uleandmine-voi-parandamine",
+          "title": "Ettevõtte vara üleandmine või pärandamine",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "vara üle anda äriregistrisse kantud isikule",
+            "tuleb selle kohta vormistada leping ning koostada üle antud varade nimekiri."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ee-state-land-auctions",
+      "generatorId": "claude-ee-2026-12-22",
+      "name": "Riigimaa oksjonid",
+      "metaTitle": "Riigimaa müügi- ja rendioksjonid",
+      "metaDescription": "Maa- ja Ruumiameti teave riigimaa enampakkumiste, põllumajandusmaa rentimise ning senise maakasutaja eelisõiguse kohta.",
+      "kind": "LAND_BANK",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Maa- ja Ruumiamet",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.maaruum.ee/riigimaa-tehingud-ja-maakorraldus/riigimaa-oksjonid/muugi-ja-rendioksjonid",
+      "languages": ["et"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LAND_SEEKER", "NEW_ENTRANT", "GENERAL"],
+      "whatItOffers": "MaRu korraldab riigimaa müümiseks ja kasutusse andmiseks elektroonilisi enampakkumisi. Lehel selgitatakse müügi- ja renditingimusi ning senise maakasutaja eelisõigust maatulundusmaa puhul.",
+      "howToAccess": "Lehel on viited aktiivsetele müügi- ja rendioksjonitele. Osalemise tingimused avaldatakse enampakkumise teates ja oksjonikeskkonnas.",
+      "sources": [
+        {
+          "url": "https://www.maaruum.ee/riigimaa-tehingud-ja-maakorraldus/riigimaa-oksjonid/muugi-ja-rendioksjonid",
+          "title": "Riigimaa oksjonid",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Riigimaa müük ja kasutusse (sh rendile) andmine toimub avalikul elektroonilisel enampakkumisel (oksjonil)",
+            "Maatulundusmaa rendi ja müügi korral on eelisõigus senisel maakasutajal."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ee-rural-business-loan-guarantee",
+      "generatorId": "claude-ee-2026-12-22",
+      "name": "Käendus maapiirkonna ettevõtjate laenukohustustele",
+      "metaTitle": "MESi laenukäendus maapiirkonna ettevõtjatele",
+      "metaDescription": "Maaelu Edendamise Sihtasutuse teave laenude, kapitalirendi ja muude võlakohustuste käendamise ning taotlemise kohta.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Maaelu Edendamise Sihtasutus (MES)",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://mes.ee/kaendused/kaendusmeetmed/laenukaendus",
+      "languages": ["et"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["GENERAL", "NEW_ENTRANT"],
+      "whatItOffers": "MESi käendus on rahastamisvahend ettevõtja laenu, kapitalirendi või muu võlakohustuse tagamiseks. Käendus on piiratud nii summa kui ka kestuse poolest.",
+      "howToAccess": "Ettevõtja pöördub panga poole. MESile esitab käendustaotluse laenuandja.",
+      "sources": [
+        {
+          "url": "https://mes.ee/kaendused/kaendusmeetmed/laenukaendus",
+          "title": "Käendus maapiirkonna ettevõtjate laenukohustustele",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "MES saab anda käenduse laenule, kapitalirendile, või muule võlakohustusele.",
+            "Laenukäenduse saamiseks pöördu palun panga poole.",
+            "Laenuandja esitab MESile käenduse taotluse."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ee-agricultural-land-purchase-loan",
+      "generatorId": "claude-ee-2026-12-22",
+      "name": "MESi laen põllumaa ostuks",
+      "metaTitle": "MESi laen põllumajandusmaa ostmiseks",
+      "metaDescription": "Rahastamisvõimalus põllumajandustoodete esmatootmisega tegelevatele ettevõtjatele põllumajandusmaa soetamiseks.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Maaelu Edendamise Sihtasutus (MES)",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://mes.ee/laenud/laen-mes-omakapitalist/laen-sihtasutuse-omakapitalist",
+      "languages": ["et"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LAND_SEEKER", "GENERAL"],
+      "whatItOffers": "MES kirjeldab oma vahenditest antavat laenu põllumajandustoodete esmatootmisega tegelevatele ettevõtjatele maa ostmiseks. Sama leht käsitleb ka mittetulundusühingute ja sihtasutuste sildfinantseerimist.",
+      "howToAccess": "Lehel on avaldatud laenumeetme tingimused, taotlusvorm ja viide kliendihaldurite kontaktandmetele.",
+      "sources": [
+        {
+          "url": "https://mes.ee/laenud/laen-mes-omakapitalist/laen-sihtasutuse-omakapitalist",
+          "title": "Laen VKE-dele põllumaa ostuks ja MTÜ-dele sildfinantseerimiseks",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Põllumajandustoodete esmatootmisega tegelevad ettevõtjad põllumajandusmaa ostuks.",
+            "Mittetulundusühingud ja sihtasutused toetuste sildfinantseerimiseks."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ee-agricultural-land-sale-and-leaseback",
+      "generatorId": "claude-ee-2026-12-22",
+      "name": "Põllumajandusmaa kapitalirent",
+      "metaTitle": "MESi põllumajandusmaa kapitalirent",
+      "metaDescription": "Põllumajandusmaa müügil ja tagasirendil põhinev rahastamisvõimalus ettevõtjatele, millega kaasneb maa tagasiostmise kohustus.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Maaelu Edendamise Sihtasutus",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://mes.ee/laenud/laen-mes-omakapitalist/pollumaa-kapitalirent",
+      "languages": ["et"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["LANDOWNER", "GENERAL"],
+      "whatItOffers": "Rahastamisvahend võimaldab ettevõtjal müüa põllumajandusmaa MESile ning jätkata selle kasutamist kapitalirendi alusel. Ettevõtjale jääb kohustus maa tagasi osta.",
+      "howToAccess": "Lehel on taotlusvorm, mis tuleb saata aadressile mes@mes.ee.",
+      "sources": [
+        {
+          "url": "https://mes.ee/laenud/laen-mes-omakapitalist/pollumaa-kapitalirent",
+          "title": "Põllumajandusmaa kapitalirent ettevõtjatele",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Kapitalirent toimub müük-tagasirent põhimõttel",
+            "Seejuures on isikul kohustus maa tagasi osta.",
+            "Taotlusvormi palume saata aadressile mes@mes.ee."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ee-agricultural-training-and-advisory-service",
+      "generatorId": "claude-ee-2026-12-22",
+      "name": "Koolitus- ja nõuandeteenistus",
+      "metaTitle": "METKi koolitus- ja nõuandeteenistus",
+      "metaDescription": "Maaelu Teadmuskeskuse koolitus-, nõustamis- ja teadmussiirdetegevused põllumajandus- ning maamajandusettevõtjatele.",
+      "kind": "TRAINING",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Maaelu Teadmuskeskus (METK)",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://metk.agri.ee/vorgustikud-innovatsioon-koolitustegevused/koolitus-ja-nouandeteenistus",
+      "languages": ["et"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["GENERAL", "NEW_ENTRANT", "YOUNG_FARMER"],
+      "whatItOffers": "Teenistus korraldab põllumajandusvaldkonna teadmussiiret, täienduskoolitusi, infopäevi ja muid õppetegevusi ning arendab nõustamissüsteemi ja noortele toidutootjatele suunatud arenguprogramme.",
+      "howToAccess": "Lehel on teenistuse töötajate kontaktandmed ning viide täiendavale teabele portaalis pikk.ee.",
+      "sources": [
+        {
+          "url": "https://metk.agri.ee/vorgustikud-innovatsioon-koolitustegevused/koolitus-ja-nouandeteenistus",
+          "title": "Koolitus- ja nõuandeteenistus",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "noorte toidutootjate arenguprogrammi põhimõtete koostamine ja elluviimine",
+            "täienduskoolitused, infopäevad ning konverentsid;",
+            "esitlustegevused, ettevõtjate juhendamine, õpiringid, ettevõtete külastused ja õppereisid;"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ee-young-farmers-network",
+      "generatorId": "claude-ee-2026-12-22",
+      "name": "MTÜ Eesti Noortalunikud",
+      "metaTitle": "Eesti Noortalunike võrgustik",
+      "metaDescription": "Põllumajandusega tegelevate ja maaelust huvitatud noorte organisatsioon, mis toetab noorte ettevõtlusega alustamist.",
+      "kind": "NETWORK",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "MTÜ Eesti Noortalunikud",
+      "operatorType": "NONPROFIT",
+      "accessUrl": "https://www.noortalunikud.ee/",
+      "languages": ["et"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT"],
+      "whatItOffers": "Ühing koondab põllumajandusettevõtlusega tegelevaid ja maaelust huvitatud noori. Selle eesmärk on tutvustada põllumajandust võimaliku tegevusalana ning toetada noorte ettevõtlusega alustamist ja tegevuse jätkamist.",
+      "howToAccess": "Veebilehel on liikmeks astumise ja organisatsiooniga ühenduse võtmise jaotised.",
+      "sources": [
+        {
+          "url": "https://www.noortalunikud.ee/",
+          "title": "Avaleht",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "koondab põllumajandusliku ettevõtlusega tegelevaid ja maaeluhuvilisi noori.",
+            "toetada noori oma ettevõtlusega alustamisel ja tegevuste elluviimisel."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ee-agricultural-holding-transfer",
+      "generatorId": "claude-ee-2026-12-22",
+      "name": "Põllumajandusliku majapidamise üleandmine",
+      "metaTitle": "Põllumajandusliku majapidamise üleandmine PRIAle",
+      "metaDescription": "PRIA juhend põllumajandusliku majapidamise üleandmise, toetustega seotud õiguste ja kohustuste ning teavitamise kohta.",
+      "kind": "SUCCESSION_SERVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Põllumajanduse Registrite ja Informatsiooni Amet (PRIA)",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.pria.ee/infokeskus/pollumajandusliku-majapidamise-uleandmine",
+      "languages": ["et"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR", "TRANSFEROR"],
+      "whatItOffers": "PRIA selgitab majapidamise tervikuna üleandmise mõju toetustaotlustega seotud õigustele ja kohustustele. Lehel käsitletakse toetuste maksmist sõltuvalt üleandmise ajast ning PRIA teavitamise korda.",
+      "howToAccess": "Üleandmisest tuleb PRIAt teavitada seitsme kalendripäeva jooksul. Lehel on viide soovituslikule vormile, mille allkirjastavad digitaalselt nii üleandja kui ka ülevõtja.",
+      "sources": [
+        {
+          "url": "https://www.pria.ee/infokeskus/pollumajandusliku-majapidamise-uleandmine",
+          "title": "Põllumajandusliku majapidamise üleandmine",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "põllumajandusliku majapidamise tervikuna teisele isikule võõrandamist või kasutusse andmist.",
+            "Põllumajandusliku majapidamise üleandmisest tuleb PRIAt teavitada seitsme kalendripäeva jooksul."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ee-young-farmer-area-payment",
+      "generatorId": "claude-ee-2026-12-22",
+      "name": "Noore põllumajandustootja pindalapõhine toetus 2026",
+      "metaTitle": "Noore põllumajandustootja pindalatoetus 2026",
+      "metaDescription": "PRIA pindalapõhine toetus noortele ettevõtjatele põllumajandusliku tegevuse alustamise või ettevõtte ülevõtmise algusperioodil.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Põllumajanduse Registrite ja Informatsiooni Amet (PRIA)",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.pria.ee/toetused/noore-pollumajandustootja-pindalapohine-toetus-2026",
+      "languages": ["et"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT", "SUCCESSOR"],
+      "whatItOffers": "Pindalapõhise toetuse eesmärk on suurendada noorte juhtide osakaalu põllumajandusettevõtetes ning toetada põllumajandusega alustavaid või ettevõtet üle võtvaid noori ettevõtjaid. Lehel on kirjeldatud taotlejale esitatavad nõuded.",
+      "howToAccess": "Kirjeldatud taotlusvooru vastuvõtuperiood on lõppenud. Taotlusi esitati e-PRIAs. Esmakordsel toetuse taotlemisel on vajalik PRIA kliendiks registreerimine.",
+      "sources": [
+        {
+          "url": "https://www.pria.ee/toetused/noore-pollumajandustootja-pindalapohine-toetus-2026",
+          "title": "Noore põllumajandustootja pindalapõhine toetus 2026",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Noore põllumajandustootja pindalapõhine toetus 2026",
+            "põllumajandusliku tegevuse alustamisel või ettevõtte ülevõtmise algusperioodil.",
+            "Toetustaotlusi saab esitada 15. maist 15. juunini 2026."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-23",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "implements": [
+        {
+          "resourceId": "eu-cap-young-farmers",
+          "named": "Noore põllumajandustootja pindalapõhine toetus",
+          "sourceUrl": "https://www.pria.ee/toetused/noore-pollumajandustootja-pindalapohine-toetus-2026"
+        }
+      ]
+    },
+    {
+      "id": "ee-young-farmer-establishment-investment-support",
+      "generatorId": "claude-ee-2026-12-22",
+      "name": "Põllumajandusliku tegevusega alustava noore ettevõtja soodustamise investeeringutoetus 2026",
+      "metaTitle": "Noore põllumajandusettevõtja investeeringutoetus",
+      "metaDescription": "PRIA 2026: noortele põllumajandusettevõtjatele mõeldud investeeringutoetuse taotlusvoor oli avatud 30. septembrist 14. oktoobrini.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Põllumajanduse Registrite ja Informatsiooni Amet (PRIA)",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://pria.ee/toetused/pollumajandusliku-tegevusega-alustava-noore-ettevotja-soodustamise-investeeringutoetus-0",
+      "languages": ["et"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT", "SUCCESSOR"],
+      "whatItOffers": "Toetuse eesmärk on hõlbustada noorte ettevõtjate põllumajandusega alustamist ja põlvkonnavahetust. Toetatavate tegevuste hulka kuuluvad tootmise alustamine ja arendamine ning põllumajandusettevõtte omandamine lehel kirjeldatud tingimustel. Toetus on kuni 100 000 eurot taotleja kohta strateegiakava perioodil.",
+      "howToAccess": "Kirjeldatud taotlusvooru vastuvõtuperiood on lõppenud. Taotluste esitamine toimus e-PRIAs ning taotlejalt nõuti äriplaani.",
+      "sources": [
+        {
+          "url": "https://pria.ee/toetused/pollumajandusliku-tegevusega-alustava-noore-ettevotja-soodustamise-investeeringutoetus-0",
+          "title": "Põllumajandusliku tegevusega alustava noore ettevõtja soodustamise investeeringutoetus 2026",
+          "consultedOn": "2026-12-24",
+          "quotes": [
+            "Põllumajandusliku tegevusega alustava noore ettevõtja soodustamise investeeringutoetus 2026",
+            "põllumajandusalal tegutseva äriühingu kogu osaluse või FIE kogu põllumajandusettevõtte omandamine.",
+            "Taotluste vastuvõtt on avatud kuni 14. oktoobrini 2026.",
+            "Toetustaotlusi saab esitada alates 30. septembrist 2026. Taotluste vastuvõtt on avatud kuni 14. oktoobrini 2026.",
+            "Toetuse maksimaalne suurus ühe taotleja kohta on 100 000 eurot strateegiakava perioodil."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-24",
+            "method": "BROWSER"
+          }
+        }
+      ],
+      "implements": [
+        {
+          "resourceId": "eu-cap-young-farmers",
+          "named": "alustava noore ettevõtja soodustamise investeeringutoetus",
+          "sourceUrl": "https://pria.ee/toetused/pollumajandusliku-tegevusega-alustava-noore-ettevotja-soodustamise-investeeringutoetus-0"
+        }
+      ],
+      "calls": [
+        {
+          "name": "2026",
+          "state": "CLOSED",
+          "opens": "2026-09-30",
+          "closes": "2026-10-14",
+          "sourceUrl": "https://pria.ee/toetused/pollumajandusliku-tegevusega-alustava-noore-ettevotja-soodustamise-investeeringutoetus-0"
+        }
+      ],
+      "metrics": [
+        {
+          "measure": "AID_PER_BENEFICIARY_MAX",
+          "label": "Toetuse maksimaalne suurus taotleja kohta",
+          "value": 100000,
+          "unit": "EUR",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://pria.ee/toetused/pollumajandusliku-tegevusega-alustava-noore-ettevotja-soodustamise-investeeringutoetus-0"
+        }
+      ]
+    }
+  ]
+}
