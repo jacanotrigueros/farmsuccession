@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://farmsuccession.eu/schema/edition-1.0.0.json",
+  "$id": "https://farmsuccession.eu/schema/snapshot-1.0.0.json",
   "title": "Snapshot",
   "description": "One data file: what is documented for one territory. Four kinds share the same body and differ only in which territory they identify, discriminated by schemaId. Rules this schema does not state are enforced in code, where the message can explain them instead of pointing at a field: dates ordered against the publication date, every figure and contact traced to one of the resource's own sources, identifiers unique across the data, and each unit fitting its measure.",
   "type": "object",
@@ -492,7 +492,7 @@
       "required": ["method", "detail"],
       "properties": {
         "method": {
-          "description": "The kind of search that was run. KNOWN_SOURCE is a page already on record, OPEN_DATA_API and OFFICIAL_GAZETTE are machine-readable listings, PREVIOUS_EDITION is last year's file, and MANUAL_SUBMISSION is something a person brought in.",
+          "description": "The kind of search that was run. KNOWN_SOURCE is a page already on record, OPEN_DATA_API and OFFICIAL_GAZETTE are machine-readable listings, and MANUAL_SUBMISSION is something a person brought in.",
           "enum": [
             "KNOWN_SOURCE",
             "OFFICIAL_PORTAL",
@@ -501,7 +501,6 @@
             "SITEMAP",
             "RSS",
             "WEB_SEARCH",
-            "PREVIOUS_EDITION",
             "MANUAL_SUBMISSION"
           ]
         },
@@ -774,11 +773,17 @@
     },
     "call": {
       "title": "Call",
-      "description": "One application period. The programme stays a single resource and its calls are its history: a new call is added, a past one is never removed, and what differs from one call to the next is recorded on the call.",
+      "description": "One application window. The programme stays a single resource and its calls are its history: a new window is added with its own id and none is removed. A call changes to correct what its source said, or when an official amendment (an extension, new conditions) changes it, which does not make it a new call.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "state", "sourceUrl"],
+      "required": ["id", "name", "state", "sourceUrl", "consultedOn"],
       "properties": {
+        "id": {
+          "description": "Stable slug, unique among the calls of its resource, usually the year: \"2026\", \"2026-2\". It never changes, whatever the call is renamed or extended to.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 40
+        },
         "name": {
           "description": "How the source names the call, for example \"Convocatoria 2026\".",
           "type": "string",
@@ -786,7 +791,7 @@
           "maxLength": 200
         },
         "state": {
-          "description": "Judged against the consultation date of its source, never against today. UPCOMING: opens after it. OPEN: open on it. CLOSED: already closed. NOT_PUBLISHED: the programme exists but no period is published.",
+          "description": "Judged against this call's consultedOn, never against today. UPCOMING: opens after it. OPEN: open on it. CLOSED: already closed. NOT_PUBLISHED: the programme exists but no period is published.",
           "enum": ["UPCOMING", "OPEN", "CLOSED", "NOT_PUBLISHED"]
         },
         "opens": {
@@ -800,7 +805,7 @@
           "$ref": "#/$defs/httpsUrl"
         },
         "amounts": {
-          "description": "Figures published for this call only, such as its premium, rate ceiling or budget. A figure that holds for every call stays in the resource's metrics.",
+          "description": "Figures published for this call only, such as its premium or budget. A figure that holds for every call stays in the resource's metrics. What the units cannot express, a percentage or another currency, goes in terms; nothing is converted.",
           "type": "array",
           "minItems": 1,
           "items": {
@@ -812,6 +817,10 @@
           "type": "string",
           "minLength": 10,
           "maxLength": 1500
+        },
+        "consultedOn": {
+          "description": "The day this call was last read on its source. The state is judged against it, and it moves only when this call itself is read again, not when the same address is read for a newer one.",
+          "$ref": "#/$defs/isoDate"
         }
       }
     },
@@ -1151,7 +1160,7 @@
     },
     "newsItem": {
       "title": "NewsItem",
-      "description": "A dated event of the edition year, for example a government announcing a state land bank or a call closing earlier than published.",
+      "description": "A dated event, for example a government announcing a state land bank or a call closing earlier than published.",
       "type": "object",
       "additionalProperties": false,
       "required": ["id", "date", "type", "headline", "summary", "sources"],

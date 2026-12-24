@@ -17,11 +17,21 @@ repeats what did not change and asks every correction to be made twice.
 
 - One file per territory under `data/`, corrected in place. Git keeps what it said before.
 - `calls` is a history. A call has its dates and state and, where its source gives them for that call,
-  `amounts` and `terms`. A past call is not removed or rewritten, except to correct what its own source said.
+  `amounts` and `terms`. Each call has a stable `id` and the day it was read (`consultedOn`), so reading the same
+  address for a newer call does not re-date an old one. A call is never removed. It changes to correct what its
+  source said, or when an official amendment (an extension, new conditions) changes it. `ingest` refuses an
+  answer that drops one; a `NOT_PUBLISHED` entry is not a window and can go.
+- One entry is one application window: two windows of one notice are two calls; cut-off dates of a continuous
+  application are not.
 - `metrics` on a resource hold only what is true of every call.
 - A source may name its `locator`; a resource may name `nextCallAt`, a page watched and never cited as evidence.
 - No figure is moved onto a call unless its source names that call.
 - A citable state is a Git commit ([CITATION.md](../CITATION.md)).
+
+## What it does not model yet
+
+A closing hour, amounts that depend on who applies, percentages and other currencies, and amendments as
+documents of their own: they are written in `terms` or `notes`.
 
 ## What it costs
 

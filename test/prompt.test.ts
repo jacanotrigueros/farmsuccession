@@ -147,7 +147,17 @@ test("the example resource is the best-documented one, not a name written in cod
             sourceUrl: "https://example.test/aid",
           },
         ],
-        calls: [{ name: "2026 call", state: "OPEN", opens: "2026-09-01", closes: "2026-10-15", sourceUrl: "https://example.test/aid" }],
+        calls: [
+          {
+            id: "2026",
+            consultedOn: "2026-09-20",
+            name: "2026 call",
+            state: "OPEN",
+            opens: "2026-09-01",
+            closes: "2026-10-15",
+            sourceUrl: "https://example.test/aid",
+          },
+        ],
       }),
     ],
   });

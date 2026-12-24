@@ -39,6 +39,8 @@ export function collectSourceChecks(snapshots: readonly LoadedSnapshot[]): Plann
   for (const { file, data } of snapshots) {
     for (const resource of data.resources) {
       for (const source of resource.sources) checks.add(source.url, `${file}#${resource.id}`, source.quotes);
+      // No quotes: the page is watched for the next call and is evidence of nothing.
+      if (resource.nextCallAt) checks.add(resource.nextCallAt, `${file}#${resource.id}`, []);
     }
     for (const item of data.news) {
       for (const source of item.sources) checks.add(source.url, `${file}#news:${item.id}`, source.quotes);
@@ -62,6 +64,7 @@ export function collectLinkChecks(snapshots: readonly LoadedSnapshot[], territor
     const at = `data/${file}`;
     for (const resource of data.resources) {
       checks.add(resource.accessUrl, `${at}#${resource.id}`);
+      if (resource.nextCallAt) checks.add(resource.nextCallAt, `${at}#${resource.id}`);
       for (const source of resource.sources) checks.add(source.url, `${at}#${resource.id}`);
     }
     for (const item of data.news) {

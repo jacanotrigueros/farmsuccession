@@ -1,3 +1,21 @@
+type WithCalls = { resources?: Array<{ id: string; calls?: Array<{ id: string; state?: string }> }> };
+
+const callsIn = (data: unknown): string[] =>
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- only ids are read; the gate judges the shape afterwards
+  ((data as WithCalls).resources ?? []).flatMap((resource) =>
+    (resource.calls ?? [])
+      // "No period published" is not a window that happened: it goes when the first one is found.
+      .filter(({ state }) => state !== "NOT_PUBLISHED")
+      .map((call) => `${resource.id} call "${call.id}"`),
+  );
+
+/** The calls the file on disk holds and the answer drops. */
+function lostCalls(target: string, answer: unknown): string[] {
+  if (!existsSync(target)) return [];
+  const kept = new Set(callsIn(answer));
+  return callsIn(JSON.parse(readFileSync(target, "utf8"))).filter((call) => !kept.has(call));
+}
+
 /**
  * Integrates an answer from an assistant that cannot run commands: `npm run ingest -- <answer.md>`.
  *
@@ -13,7 +31,7 @@
  * It uses the repository's own formatter, which is a development dependency: this is a maintainer's
  * command, run in a checkout, never part of anything published.
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import { format, resolveConfig } from "prettier";
@@ -102,6 +120,11 @@ export async function ingest(markdown: string, options: { root: string; territor
   });
   // Nothing is written when anything was refused: half an answer on disk is worse than none.
   if (problems.length > 0) return { written: [], problems };
+
+  const lost = parsed.flatMap(({ file, data }) => lostCalls(path.join(root, file), data).map((call) => `${file}: ${call}`));
+  if (lost.length > 0) {
+    return { written: [], problems: lost.map((call) => `${call} is missing: a call is history and is never removed`) };
+  }
 
   // Everything is formatted before anything is written, for the same reason.
   const formatted = await Promise.all(

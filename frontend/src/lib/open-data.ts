@@ -22,7 +22,7 @@ export const LICENCE_URL = "https://creativecommons.org/licenses/by/4.0/";
 export const SCHEMA_VERSION = 2;
 /** Said in every file, because a status is only true on the day its source was read. */
 export const READING_NOTE =
-  "Statuses and application periods are what the cited sources said on the date each was consulted, not what is true today. A field that is absent was not published for that record; it does not mean no. Quotations are not included: they are on each record's page, beside their source.";
+  "Statuses and application periods are what the cited sources said on the date each was consulted, not what is true today. A field that is absent was not published for that record; it does not mean no. Quotations are not included: they are on each record's page, beside their source. nextCallAt is a page watched for the next call, not a source.";
 
 export type ExportFile = {
   /** Path below `/data/`, for example `es.json`. */

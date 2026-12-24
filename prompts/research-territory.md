@@ -131,7 +131,8 @@ itself establishes an instrument of the families above.
      record the conflict and omit disputed optional values. Never roll a
      earlier call's dates or amounts forward.
    - **Calls are a history.** Add each new call to `calls`; never remove or
-     rewrite a past one, except to correct what its own source said. What
+     rewrite a past one, except to correct what its own source said or to apply an official amendment to
+     it (an extension, new conditions), which is not a new call. One entry is one application window. What
      differs from call to call (premium, rate, budget, conditions) goes on that
      call, in `amounts` and `terms`; only what holds for every call stays in
      `metrics` and the record's text. Never move a figure to a call unless its
@@ -166,7 +167,7 @@ itself establishes an instrument of the families above.
      resource as an ADMITTED lead and use it for an `instrumentChecks` answer.
 4. **Update the data file** following the schema:
    - Keep the `id` of any resource already in the current file; ids never change
-     between editions. New ids are lowercase slugs that start with the territory
+     over time. New ids are lowercase slugs that start with the territory
      (for example `galicia-banco-tierras`, `es-programa-cultiva`).
    - Quotes are copied **character for character** from the page text, in its
      language: a name, a status line, a deadline, an amount, an eligibility
@@ -378,11 +379,12 @@ breaks one is refused as a whole.
   character, no text decoded with the wrong encoding (`Ã©`, `â€™`), and
   nothing written in another catalogue language. URLs carry no tracking
   parameters (`utm_…`, `fbclid`) or `#:~:text=` highlights.
-- **Calls.** `OPEN` needs a resource `ACTIVE`, an opening date no later than
-  the consultation and a closing date not before it. `UPCOMING` needs an
-  `opens` date after the consultation. `NOT_PUBLISHED` carries no dates: if
-  the page gives dates, use the state they show. `CLOSED` with a later
-  published deadline needs the page to say it closed early.
+- **Calls.** Each has an `id`, unique in its resource and never changed (usually the year, `2026`,
+  `2026-2`), and `consultedOn`, the day that call was read; move it only when you read that call again.
+  State and dates are judged against it. `OPEN` needs a resource `ACTIVE`; an opening or closing date the
+  page gives must not contradict it, and a continuous application with none is valid. `UPCOMING` needs an
+  `opens` date after it. `NOT_PUBLISHED` carries no dates: if the page gives dates, use the state they
+  show. `CLOSED` with a later published deadline needs the page to say it closed early.
 - **Dates.** `published` is refused when it is in the future or earlier than any
   `consultedOn` — write today's date. News dates are not after
   `published`. `lastEvidenceDate`

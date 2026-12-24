@@ -88,7 +88,7 @@ export interface Coverage {
 }
 export interface CoverageMethod {
   /**
-   * The kind of search that was run. KNOWN_SOURCE is a page already on record, OPEN_DATA_API and OFFICIAL_GAZETTE are machine-readable listings, PREVIOUS_EDITION is last year's file, and MANUAL_SUBMISSION is something a person brought in.
+   * The kind of search that was run. KNOWN_SOURCE is a page already on record, OPEN_DATA_API and OFFICIAL_GAZETTE are machine-readable listings, and MANUAL_SUBMISSION is something a person brought in.
    */
   method:
     | "KNOWN_SOURCE"
@@ -98,7 +98,6 @@ export interface CoverageMethod {
     | "SITEMAP"
     | "RSS"
     | "WEB_SEARCH"
-    | "PREVIOUS_EDITION"
     | "MANUAL_SUBMISSION";
   /**
    * The portal, API query, feed, search query or document actually used, concrete enough to run again.
@@ -409,15 +408,19 @@ export interface Implementation {
   sourceUrl: string;
 }
 /**
- * One application period. The programme stays a single resource and its calls are its history: a new call is added, a past one is never removed, and what differs from one call to the next is recorded on the call.
+ * One application window. The programme stays a single resource and its calls are its history: a new window is added with its own id and none is removed. A call changes to correct what its source said, or when an official amendment (an extension, new conditions) changes it, which does not make it a new call.
  */
 export interface Call {
+  /**
+   * Stable slug, unique among the calls of its resource, usually the year: "2026", "2026-2". It never changes, whatever the call is renamed or extended to.
+   */
+  id: string;
   /**
    * How the source names the call, for example "Convocatoria 2026".
    */
   name: string;
   /**
-   * Judged against the consultation date of its source, never against today. UPCOMING: opens after it. OPEN: open on it. CLOSED: already closed. NOT_PUBLISHED: the programme exists but no period is published.
+   * Judged against this call's consultedOn, never against today. UPCOMING: opens after it. OPEN: open on it. CLOSED: already closed. NOT_PUBLISHED: the programme exists but no period is published.
    */
   state: "UPCOMING" | "OPEN" | "CLOSED" | "NOT_PUBLISHED";
   opens?: IsoDate;
@@ -427,7 +430,7 @@ export interface Call {
    */
   sourceUrl: string;
   /**
-   * Figures published for this call only, such as its premium, rate ceiling or budget. A figure that holds for every call stays in the resource's metrics.
+   * Figures published for this call only, such as its premium or budget. A figure that holds for every call stays in the resource's metrics. What the units cannot express, a percentage or another currency, goes in terms; nothing is converted.
    *
    * @minItems 1
    */
@@ -436,6 +439,10 @@ export interface Call {
    * What this call asks or gives that another may not: conditions, rates, limits. Written in the territory's language, saying only what its sources say.
    */
   terms?: string;
+  /**
+   * The day this call was last read on its source. The state is judged against it, and it moves only when this call itself is read again, not when the same address is read for a newer one.
+   */
+  consultedOn: string;
 }
 /**
  * A published figure. The measure comes from a closed list so figures stay comparable across territories, and the unit has to fit the measure.
@@ -537,7 +544,7 @@ export interface Verification {
   method: "FETCH" | "BROWSER";
 }
 /**
- * A dated event of the edition year, for example a government announcing a state land bank or a call closing earlier than published.
+ * A dated event, for example a government announcing a state land bank or a call closing earlier than published.
  */
 export interface NewsItem {
   /**

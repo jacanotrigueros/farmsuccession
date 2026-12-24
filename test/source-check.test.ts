@@ -201,3 +201,12 @@ test("the totals say how much of the run proved anything", () => {
   assert.deepEqual(summarize(reports), { pass: 1, fail: 1, unchecked: 1 });
   assert.equal(renderTotals(summarize(reports)), "1 pass, 1 fail, 1 unchecked");
 });
+
+test("the page watched for the next call is visited and vouches for nothing", () => {
+  const nextCallAt = "https://example.test/calendar";
+  const snapshot = fakeEdition({ resources: [fakeResource({ nextCallAt })] });
+  const snapshots = [{ file: FAKE_EDITION_FILE, data: snapshot }];
+  const watched = collectSourceChecks(snapshots).find(({ url }) => url === nextCallAt);
+  assert.deepEqual(watched?.quotes, []);
+  assert.ok(collectLinkChecks(snapshots, fakeTerritories()).some(({ url }) => url === nextCallAt));
+});

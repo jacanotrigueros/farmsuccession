@@ -5,7 +5,7 @@ import path from "node:path";
 import { test } from "node:test";
 
 import { extractBlocks, ingest, isIngestablePath, territorySpecOf } from "../src/ingest.ts";
-import { fakeBrief, fakeEdition, fakeTerritories } from "./fixtures.ts";
+import { fakeBrief, fakeEdition, fakeResource, fakeTerritories } from "./fixtures.ts";
 
 /** An answer in the shape the process asks for: a path, then the file as a fenced JSON block. */
 const answer = (...files: Array<[string, unknown]>): string =>
@@ -126,4 +126,21 @@ test("the next step names the territory that was written", () => {
   assert.equal(territorySpecOf("data/hubs/xa/archipelago.json"), "xa/archipelago");
   assert.equal(territorySpecOf("data/eu.json"), "eu");
   assert.equal(territorySpecOf(BRIEF_FILE), undefined, "a brief is not checked against pages of its own");
+});
+
+test("an answer that drops a recorded call writes nothing", async () => {
+  const { root, territoriesFile } = repository();
+  const call = {
+    id: "2025",
+    consultedOn: "2026-09-20",
+    name: "2025 call",
+    state: "CLOSED" as const,
+    sourceUrl: "https://example.test/land-bank",
+  };
+  const withCall = fakeEdition({ resources: [fakeResource({ calls: [call] })] });
+  mkdirSync(path.join(root, path.dirname(EDITION_FILE)), { recursive: true });
+  writeFileSync(path.join(root, EDITION_FILE), JSON.stringify(withCall));
+  const result = await ingest(answer([EDITION_FILE, fakeEdition()]), { root, territoriesFile });
+  assert.deepEqual(result.written, []);
+  assert.match(result.problems.join("\n"), /call "2025" is missing/u);
 });

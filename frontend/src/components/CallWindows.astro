@@ -7,7 +7,7 @@
  * resource, which is where a public grant service puts it.
  *
  * What it must never do is answer that question by looking at today's date. A period's state was judged
- * against the day its source was read; this site is published once a year and cannot know what the page
+ * against the day its source was read; a published page cannot know what the page
  * says this afternoon. So the state is named as what it was at the date of consultation — "Estado en la
  * fecha de consulta: Cerrada", and the date under it — and the caveat above the list says it once for
  * all of them.
@@ -37,11 +37,10 @@ const text = words(language);
 const datesAnswer = ({ state, opens, closes }: Call) =>
   (state === "OPEN" && closes !== undefined) || (state === "UPCOMING" && (opens ?? closes) !== undefined);
 
-/** An open call with no closing date is still running, so it goes above the ones that ended. */
-const when = ({ state, opens, closes }: Call) => closes ?? (state === "OPEN" ? "9999" : (opens ?? ""));
+/** An open call with no closing date counts as running on the day it was read. */
+const when = ({ state, opens, closes, consultedOn }: Call) => closes ?? (state === "OPEN" ? consultedOn : (opens ?? ""));
 const latestFirst = calls.toSorted((a, b) => when(b).localeCompare(when(a)));
 const sourceNumber = new Map(sources.map((source, index) => [source.url, index + 1]));
-const consulted = new Map(sources.map((source) => [source.url, source.consultedOn]));
 ---
 
 {calls.length === 0 ? (
@@ -51,7 +50,7 @@ const consulted = new Map(sources.map((source) => [source.url, source.consultedO
     <p class="meta max-w-3xl">{text.periodsExplained}</p>
     <ul class="mt-5 grid gap-4">
       {latestFirst.map((call) => {
-        const read = consulted.get(call.sourceUrl);
+        const read = call.consultedOn;
         return (
           <li class="card p-5">
             <h3 class="font-bold">{call.name}</h3>
@@ -61,11 +60,9 @@ const consulted = new Map(sources.map((source) => [source.url, source.consultedO
                 {text.labelSeparator} <strong>{callStateLabel(call.state, language)}</strong>
               </p>
             )}
-            {read && (
-              <p class="meta">
-                {text.recordedOn} <time datetime={read}>{dateIn(read, locale)}</time>
-              </p>
-            )}
+            <p class="meta">
+              {text.recordedOn} <time datetime={read}>{dateIn(read, locale)}</time>
+            </p>
             {(call.opens || call.closes) && (
               <dl class="mt-3 flex flex-wrap gap-x-8 gap-y-2">
                 {call.opens && (

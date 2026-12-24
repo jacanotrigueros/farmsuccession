@@ -14,7 +14,8 @@ after the version was closed and is not a part of it.
 
 - Keep one set of data, corrected over time, instead of yearly editions: files are at `data/`, and the open data at
   `/data/<code>.json` (schema version 2). The `/data/2026/` addresses are no longer built.
-- A resource keeps its calls as a history. Each call can carry its own amounts and conditions, shown with its dates.
+- A resource keeps its calls as a history. Each call can carry its own amounts and conditions, shown with its dates, and has a stable `id` and the
+  day it was read (`consultedOn`); a recorded call is never dropped. The page announcing the next call is watched.
 - A source can say where in the page a fact was found, and a resource where its next call is announced.
 
 ## 2.23.2 — 2026-12-24

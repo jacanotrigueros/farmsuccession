@@ -256,6 +256,24 @@ function reporter(problems: string[], where: string) {
 /** The publication date and its year are always allowed: every sentence of the file may say them. */
 const alwaysAllowed = (data: Snapshot): Figure[] => [...figuresIn(data.published.slice(0, 4)), ...dateFigures([data.published])];
 
+/** The pages one call rests on: its window and its figures. */
+const pagesOf = (call: NonNullable<Resource["calls"]>[number]): string[] => [
+  call.sourceUrl,
+  ...(call.amounts ?? []).map(({ sourceUrl }) => sourceUrl),
+];
+
+/**
+ * The record as one of its calls sees it: without the other calls, and without the sources only they rest
+ * on, so that last year's premium cannot vouch for this year's terms.
+ */
+function ownEvidenceOf(resource: Resource, call: NonNullable<Resource["calls"]>[number]): Resource {
+  const own = new Set(pagesOf(call));
+  const others = new Set((resource.calls ?? []).filter((other) => other.id !== call.id).flatMap(pagesOf));
+  const [first, ...rest] = resource.sources.filter(({ url }) => own.has(url) || !others.has(url));
+  // The call cites one of the sources, so the list is only empty in a record the gate already rejects.
+  return first ? { ...resource, calls: [call], sources: [first, ...rest] } : resource;
+}
+
 /**
  * Figures in a resource's own text that its own evidence does not state. An invented amount, deadline or
  * percentage in a paraphrase is as serious as an invented quote, and harder to spot: the quote is checked
@@ -276,7 +294,13 @@ export function unsupportedResourceFigures(data: Snapshot): string[] {
       if (text) report(`resource "${resource.id}": ${field}`, text, evidence);
     }
     for (const call of resource.calls ?? []) {
-      if (call.terms) report(`resource "${resource.id}": call "${call.name}" terms`, call.terms, evidence);
+      if (call.terms) {
+        report(
+          `resource "${resource.id}": call "${call.name}" terms`,
+          call.terms,
+          resourceEvidence([ownEvidenceOf(resource, call)], always),
+        );
+      }
     }
   }
   return problems;

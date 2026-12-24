@@ -1,3 +1,4 @@
+import { statesAmountPerBeneficiary } from "./amounts.ts";
 import {
   identityFromPath,
   type LoadedSnapshot,
@@ -314,7 +315,7 @@ function checkResource(data: Snapshot, resource: Resource, territories: Territor
   const answered: Record<NonNullable<Resource["notPublished"]>[number]["question"], boolean> = {
     WHO_CAN_USE: resource.whoCanUseIt !== undefined,
     HOW_TO_ACCESS: resource.howToAccess !== undefined,
-    AMOUNT_PER_BENEFICIARY: (resource.metrics ?? []).some(({ measure }) => /_PER_BENEFICIARY_/u.test(measure)),
+    AMOUNT_PER_BENEFICIARY: statesAmountPerBeneficiary(resource),
     CONTACT_CHANNEL: (resource.contactPoints ?? []).length > 0,
     ACCESS_COST: resource.accessCostType !== undefined && resource.accessCostType !== "UNKNOWN",
     TRAINING_FORMAT: (resource.trainingFormats ?? []).length > 0,
@@ -375,14 +376,19 @@ function checkEvidenceDate(at: string, data: Snapshot, resource: Resource, today
  * because calls do close early when the budget runs out, and the page says so.
  */
 function checkCalls(at: string, resource: Resource, found: Problems): void {
-  const consultedOn = new Map(resource.sources.map((source) => [source.url, source.consultedOn]));
+  const readOn = new Map(resource.sources.map((source) => [source.url, source.consultedOn]));
+  const ids = new Set<string>();
   for (const call of resource.calls ?? []) {
     const where = `${at}: call "${call.name}"`;
-    const consulted = consultedOn.get(call.sourceUrl);
-    if (consulted === undefined) {
+    if (ids.has(call.id)) found.error(`${where} repeats the id "${call.id}": each call of a resource has its own`);
+    ids.add(call.id);
+    const sourceRead = readOn.get(call.sourceUrl);
+    if (sourceRead === undefined) {
       found.error(`${where} cites ${call.sourceUrl}, which is not one of the resource's sources`);
       continue;
     }
+    const consulted = call.consultedOn;
+    if (consulted > sourceRead) found.error(`${where} was read on ${consulted}, after its source was last read (${sourceRead})`);
     const { state, opens, closes } = call;
     if (opens && closes && closes < opens) found.error(`${where} closes before it opens`);
     if (state === "OPEN") {

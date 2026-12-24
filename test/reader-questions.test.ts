@@ -14,7 +14,7 @@ test("an aid leaves a reader's question open until it answers it or says the sou
   );
   const checked = fakeResource({
     ...aid,
-    calls: [{ name: "2026 call", state: "NOT_PUBLISHED", sourceUrl: page }],
+    calls: [{ id: "2026", consultedOn: "2026-09-20", name: "2026 call", state: "NOT_PUBLISHED", sourceUrl: page }],
     notPublished: [
       { question: "AMOUNT_PER_BENEFICIARY", sourceUrl: page },
       { question: "CONTACT_CHANNEL", sourceUrl: page },

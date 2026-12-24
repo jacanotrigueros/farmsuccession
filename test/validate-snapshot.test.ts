@@ -25,7 +25,11 @@ function warningsOf(data: Snapshot, file = FAKE_EDITION_FILE): string {
 /** The fixture with one resource replaced, which is what most rules are about. */
 const withResource = (overrides: Partial<Resource>): Snapshot => fakeEdition({ resources: [fakeResource(overrides)] });
 const withCall = (call: Partial<Call>): Snapshot =>
-  withResource({ calls: [{ name: "2026 call", state: "OPEN", sourceUrl: "https://example.test/land-bank", ...call }] });
+  withResource({
+    calls: [
+      { id: "2026", consultedOn: "2026-09-20", name: "2026 call", state: "OPEN", sourceUrl: "https://example.test/land-bank", ...call },
+    ],
+  });
 const withMetric = (metric: Partial<Metric>): Snapshot =>
   withResource({
     metrics: [
@@ -280,7 +284,10 @@ test("a call's state is what its source showed on the day it was read", () => {
 test("an OPEN call cannot sit on a resource that is not operating", () => {
   const unknown = fakeEdition({
     resources: [
-      fakeResource({ status: "UNKNOWN", calls: [{ name: "2026 call", state: "OPEN", sourceUrl: "https://example.test/land-bank" }] }),
+      fakeResource({
+        status: "UNKNOWN",
+        calls: [{ id: "2026", consultedOn: "2026-09-20", name: "2026 call", state: "OPEN", sourceUrl: "https://example.test/land-bank" }],
+      }),
     ],
   });
   assert.match(errorsOf(unknown), /is OPEN, which requires status ACTIVE/u);
@@ -345,10 +352,34 @@ test("a call carries its own figures and conditions, held to the same evidence a
     asOf: "2026-09-01",
     sourceUrl,
   };
-  const call = (extra: object) => withResource({ calls: [{ name: "First call", state: "NOT_PUBLISHED", sourceUrl, ...extra }] });
+  const call = (extra: object) =>
+    withResource({ calls: [{ id: "first", consultedOn: "2026-09-20", name: "First call", state: "NOT_PUBLISHED", sourceUrl, ...extra }] });
   assert.match(
     errorsOf(call({ amounts: [{ ...amount, sourceUrl: "https://example.test/elsewhere" }] })),
     /call "First call": metric .* not one of its sources/u,
   );
   assert.match(errorsOf(call({ terms: "Holdings of at least 87 hectares." })), /call "First call" terms states 87/u);
+});
+
+const yearCall = (year: number, terms: string, id = String(year)) => ({
+  id,
+  consultedOn: "2026-09-20",
+  name: `Call ${year}`,
+  state: "NOT_PUBLISHED" as const,
+  sourceUrl: `https://example.test/call-${year}`,
+  terms,
+});
+
+test("a call keeps its own id, reading date and figures", () => {
+  const sources = [2025, 2026].map((year) =>
+    fakeSource({
+      url: `https://example.test/call-${year}`,
+      quotes: [`The ${year} call pays ${year === 2025 ? "40000" : "60000"} euros.`],
+    }),
+  ) as [ReturnType<typeof fakeSource>, ReturnType<typeof fakeSource>];
+  const record = (second: ReturnType<typeof yearCall>) =>
+    errorsOf(withResource({ sources, calls: [yearCall(2025, "Pays 40000 euros."), second] }));
+  assert.doesNotMatch(record(yearCall(2026, "Pays 60000 euros.")), /40000|60000|repeats the id/u);
+  assert.match(record(yearCall(2026, "Pays 40000 euros.")), /call "Call 2026" terms.*40000/u);
+  assert.match(record(yearCall(2026, "Pays 60000 euros.", "2025")), /repeats the id "2025"/u);
 });
