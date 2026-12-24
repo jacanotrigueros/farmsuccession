@@ -10,6 +10,17 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## Unreleased
+
+- Withdraw six records of Occitanie, Grand Est, Guadeloupe and Abruzzo whose only source reserves the use of its contents, and rest the DJA and DNA
+  of Occitanie and the SRE01 of Abruzzo on other public sources, without the dates and amounts those sources do not give.
+- State amounts read on official pages for records of Calabria, Pays de la Loire, Denmark, Estonia, Finland, Hungary,
+  Latvia, Lithuania, Slovenia and Sweden.
+- Correct who may apply and the state of the Calabrian first installation call, the age wording in Abruzzo and the next
+  Hungarian application window.
+- Rest the Galician records on the official gazette and other public pages instead of the Xunta's electronic office, whose notice
+  only allows links to its home page.
+
 ## 2.23.1 — 2026-12-23
 
 - Say that the agricultural advice of Namur and Hainaut serves its own province, not all of Wallonia.
