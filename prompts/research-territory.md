@@ -379,7 +379,8 @@ breaks one is refused as a whole.
   character, no text decoded with the wrong encoding (`Ã©`, `â€™`), and
   nothing written in another catalogue language. URLs carry no tracking
   parameters (`utm_…`, `fbclid`) or `#:~:text=` highlights.
-- **Calls.** Each has an `id`, unique in its resource and never changed (usually the year, `2026`,
+- **Calls.** Name in `termsSources` every other source of the record that states a figure in that call's
+  `terms`, such as its notice. Each call has an `id`, unique in its resource and never changed (usually the year, `2026`,
   `2026-2`), and `consultedOn`, the day that call was read; move it only when you read that call again.
   State and dates are judged against it. `OPEN` needs a resource `ACTIVE`; an opening or closing date the
   page gives must not contradict it, and a continuous application with none is valid. `UPCOMING` needs an

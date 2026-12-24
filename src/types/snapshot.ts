@@ -443,6 +443,12 @@ export interface Call {
    * The day this call was last read on its source. The state is judged against it, and it moves only when this call itself is read again, not when the same address is read for a newer one.
    */
   consultedOn: string;
+  /**
+   * Other sources of the resource that state this call's terms, such as its notice. The terms are checked against the call's own sourceUrl, the sources of its amounts and these, and against no other page.
+   *
+   * @minItems 1
+   */
+  termsSources?: [HttpsUrl, ...HttpsUrl[]];
 }
 /**
  * A published figure. The measure comes from a closed list so figures stay comparable across territories, and the unit has to fit the measure.

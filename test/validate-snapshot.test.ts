@@ -382,4 +382,16 @@ test("a call keeps its own id, reading date and figures", () => {
   assert.doesNotMatch(record(yearCall(2026, "Pays 60000 euros.")), /40000|60000|repeats the id/u);
   assert.match(record(yearCall(2026, "Pays 40000 euros.")), /call "Call 2026" terms.*40000/u);
   assert.match(record(yearCall(2026, "Pays 60000 euros.", "2025")), /repeats the id "2025"/u);
+
+  // A notice no call names is not common to all of them: it vouches only for the call that cites it.
+  const notice = fakeSource({ url: "https://example.test/notice", quotes: ["The budget is 27000000 euros."] });
+  const withNotice = (termsSources: [string] | undefined) =>
+    errorsOf(
+      withResource({
+        sources: [...sources, notice],
+        calls: [{ ...yearCall(2025, "Budget of 27000000 euros."), ...(termsSources && { termsSources }) }],
+      }),
+    );
+  assert.match(withNotice(undefined), /call "Call 2025" terms.*27000000/u);
+  assert.doesNotMatch(withNotice([notice.url]), /27000000/u);
 });

@@ -256,20 +256,14 @@ function reporter(problems: string[], where: string) {
 /** The publication date and its year are always allowed: every sentence of the file may say them. */
 const alwaysAllowed = (data: Snapshot): Figure[] => [...figuresIn(data.published.slice(0, 4)), ...dateFigures([data.published])];
 
-/** The pages one call rests on: its window and its figures. */
-const pagesOf = (call: NonNullable<Resource["calls"]>[number]): string[] => [
-  call.sourceUrl,
-  ...(call.amounts ?? []).map(({ sourceUrl }) => sourceUrl),
-];
-
 /**
- * The record as one of its calls sees it: without the other calls, and without the sources only they rest
- * on, so that last year's premium cannot vouch for this year's terms.
+ * The record as one of its calls sees it: the figures that hold for every call and the pages this call
+ * names, its window, its amounts and its `termsSources`. Nothing is common by omission, or last year's
+ * premium would vouch for this year's terms.
  */
 function ownEvidenceOf(resource: Resource, call: NonNullable<Resource["calls"]>[number]): Resource {
-  const own = new Set(pagesOf(call));
-  const others = new Set((resource.calls ?? []).filter((other) => other.id !== call.id).flatMap(pagesOf));
-  const [first, ...rest] = resource.sources.filter(({ url }) => own.has(url) || !others.has(url));
+  const own = new Set([call.sourceUrl, ...(call.amounts ?? []).map(({ sourceUrl }) => sourceUrl), ...(call.termsSources ?? [])]);
+  const [first, ...rest] = resource.sources.filter(({ url }) => own.has(url));
   // The call cites one of the sources, so the list is only empty in a record the gate already rejects.
   return first ? { ...resource, calls: [call], sources: [first, ...rest] } : resource;
 }

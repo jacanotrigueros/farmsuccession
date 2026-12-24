@@ -28,6 +28,9 @@ repeats what did not change and asks every correction to be made twice.
 - No figure is moved onto a call unless its source names that call.
 - A citable state is a Git commit ([CITATION.md](../CITATION.md)).
 
+A call's `terms` are checked against the pages it names (`sourceUrl`, its amounts' sources and
+`termsSources`) and no other.
+
 ## What it does not model yet
 
 A closing hour, amounts that depend on who applies, percentages and other currencies, and amendments as

@@ -821,6 +821,15 @@
         "consultedOn": {
           "description": "The day this call was last read on its source. The state is judged against it, and it moves only when this call itself is read again, not when the same address is read for a newer one.",
           "$ref": "#/$defs/isoDate"
+        },
+        "termsSources": {
+          "description": "Other sources of the resource that state this call's terms, such as its notice. The terms are checked against the call's own sourceUrl, the sources of its amounts and these, and against no other page.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/httpsUrl"
+          },
+          "minItems": 1,
+          "uniqueItems": true
         }
       }
     },

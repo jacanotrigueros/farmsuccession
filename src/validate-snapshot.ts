@@ -389,6 +389,9 @@ function checkCalls(at: string, resource: Resource, found: Problems): void {
     }
     const consulted = call.consultedOn;
     if (consulted > sourceRead) found.error(`${where} was read on ${consulted}, after its source was last read (${sourceRead})`);
+    for (const url of call.termsSources ?? []) {
+      if (!readOn.has(url)) found.error(`${where} cites ${url} for its terms, which is not one of the resource's sources`);
+    }
     const { state, opens, closes } = call;
     if (opens && closes && closes < opens) found.error(`${where} closes before it opens`);
     if (state === "OPEN") {

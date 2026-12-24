@@ -66,7 +66,7 @@ test("every field of a resource is either exported or withheld, and never both",
  */
 const NESTED_FIELDS_DECIDED: Record<string, string[]> = {
   scope: ["level", "area", "except"],
-  call: ["id", "consultedOn", "name", "state", "opens", "closes", "sourceUrl", "amounts", "terms"],
+  call: ["id", "consultedOn", "name", "state", "opens", "closes", "sourceUrl", "amounts", "terms", "termsSources"],
   metric: ["measure", "label", "value", "unit", "asOf", "sourceUrl"],
   contactPoint: ["channel", "label", "value", "sourceUrl", "areas"],
   notPublished: ["question", "sourceUrl"],
