@@ -33,13 +33,13 @@ function values(document: Enumerated, definition: string): string[] {
 }
 
 test("every schema compiles under AJV strict mode", () => {
-  for (const name of ["edition.schema.json", "territories.schema.json", "research-brief.schema.json"]) {
+  for (const name of ["snapshot.schema.json", "territories.schema.json", "research-brief.schema.json"]) {
     assert.doesNotThrow(() => compile(name), `${name} does not compile in strict mode`);
   }
 });
 
 test("a lead kind is a resource kind, plus NEWS for an event", () => {
-  const resourceKinds = values(read("edition.schema.json"), "resourceKind");
+  const resourceKinds = values(read("snapshot.schema.json"), "resourceKind");
   const leadKinds = values(read("research-brief.schema.json"), "leadKind");
   assert.deepEqual(
     leadKinds,
@@ -132,7 +132,6 @@ const snapshot = (scope: Record<string, unknown>, resourceExtra: Record<string, 
   schemaVersion: "1.0.0",
   country: "ES",
   region: "galicia",
-  edition: "2026",
   officialName: "Galicia",
   published: "2026-10-01",
   summary: "Resumen de lo que ofrece el territorio para la sucesion agraria.",
@@ -144,7 +143,7 @@ const snapshot = (scope: Record<string, unknown>, resourceExtra: Record<string, 
 });
 
 test("a served area is named below region level, and never above it", () => {
-  const validate = compile("edition.schema.json");
+  const validate = compile("snapshot.schema.json");
   assert.ok(
     validate(snapshot({ level: "LOCAL", area: "Concello de Lugo" })),
     `a local resource names its area: ${JSON.stringify(validate.errors)}`,
@@ -158,7 +157,7 @@ test("a served area is named below region level, and never above it", () => {
 });
 
 test("a field that describes one kind of resource cannot appear on another", () => {
-  const validate = compile("edition.schema.json");
+  const validate = compile("snapshot.schema.json");
   const regional = { level: "REGIONAL" };
   const accepts = (extra: Record<string, unknown>): boolean => validate(snapshot(regional, extra));
   assert.ok(accepts({ assetTypes: ["PLOTS"] }), `a land bank hands over plots: ${JSON.stringify(validate.errors)}`);
@@ -188,7 +187,7 @@ const withVerification = (verification: unknown): Record<string, unknown> => {
 };
 
 test("a verified source says when and how its quotes were found again, and nothing else", () => {
-  const validate = compile("edition.schema.json");
+  const validate = compile("snapshot.schema.json");
   assert.ok(
     validate(withVerification({ checkedOn: "2026-10-01", method: "FETCH" })),
     `a dated fetch verification is valid: ${JSON.stringify(validate.errors)}`,
@@ -206,7 +205,7 @@ test("a verified source says when and how its quotes were found again, and nothi
 const withExtra = (extra: Record<string, unknown>): Record<string, unknown> => snapshot({ level: "REGIONAL" }, extra);
 
 test("intervention codes are literal and plural, and an act names its title", () => {
-  const validate = compile("edition.schema.json");
+  const validate = compile("snapshot.schema.json");
   const page = "https://example.test/page";
   assert.ok(
     validate(
@@ -230,7 +229,7 @@ test("intervention codes are literal and plural, and an act names its title", ()
 });
 
 test("no file claims a person's review", () => {
-  const validate = compile("edition.schema.json");
+  const validate = compile("snapshot.schema.json");
   assert.ok(
     !validate({ ...snapshot({ level: "REGIONAL" }), review: { status: "DRAFT" } }),
     "the per-file review state is gone: what a reader is told is when each source was verified",

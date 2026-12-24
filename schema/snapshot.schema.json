@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://farmsuccession.eu/schema/edition-1.0.0.json",
-  "title": "EditionSnapshot",
-  "description": "One edition file: what was documented for one territory in one year. Four kinds share the same body and differ only in which territory they identify, discriminated by schemaId. Rules this schema does not state are enforced in code, where the message can explain them instead of pointing at a field: dates ordered against the publication date, every figure and contact traced to one of the resource's own sources, identifiers unique across the edition, and each unit fitting its measure.",
+  "title": "Snapshot",
+  "description": "One data file: what is documented for one territory. Four kinds share the same body and differ only in which territory they identify, discriminated by schemaId. Rules this schema does not state are enforced in code, where the message can explain them instead of pointing at a field: dates ordered against the publication date, every figure and contact traced to one of the resource's own sources, identifiers unique across the data, and each unit fitting its measure.",
   "type": "object",
   "oneOf": [
     {
@@ -49,28 +49,12 @@
     },
     "snapshotBase": {
       "title": "SnapshotBase",
-      "description": "The body every edition file shares, whatever territory it is about. Deliberately not closed with additionalProperties: each snapshot kind adds its own identity through allOf and closes the object with unevaluatedProperties, which is the only form that accounts for both halves.",
+      "description": "The body every data file shares, whatever territory it is about. Deliberately not closed with additionalProperties: each snapshot kind adds its own identity through allOf and closes the object with unevaluatedProperties, which is the only form that accounts for both halves.",
       "type": "object",
-      "required": [
-        "schemaVersion",
-        "edition",
-        "officialName",
-        "published",
-        "summary",
-        "coverage",
-        "metadata",
-        "resources",
-        "news",
-        "limitations"
-      ],
+      "required": ["schemaVersion", "officialName", "published", "summary", "coverage", "metadata", "resources", "news", "limitations"],
       "properties": {
         "schemaVersion": {
           "const": "1.0.0"
-        },
-        "edition": {
-          "description": "Edition year, matching the directory the file sits in.",
-          "type": "string",
-          "pattern": "^[0-9]{4}$"
         },
         "officialName": {
           "description": "The territory's name exactly as the territory catalogue gives it.",
@@ -102,7 +86,7 @@
           }
         },
         "news": {
-          "description": "Dated events of this edition year that change the picture for a reader: announcements, launches, calls opening or closing, rules, discontinuations.",
+          "description": "Dated events that change the picture for a reader: announcements, launches, calls opening or closing, rules, discontinuations.",
           "type": "array",
           "items": {
             "$ref": "#/$defs/newsItem"
@@ -477,7 +461,7 @@
     },
     "coverage": {
       "title": "Coverage",
-      "description": "How far discovery went, so a later edition can repeat or extend it. Never a claim of exhaustiveness.",
+      "description": "How far discovery went, so a later pass can repeat or extend it. Never a claim of exhaustiveness.",
       "type": "object",
       "additionalProperties": false,
       "required": ["status", "note", "methods"],
@@ -633,6 +617,12 @@
               "enum": ["FETCH", "BROWSER"]
             }
           }
+        },
+        "locator": {
+          "description": "Where inside the source the facts were found, so the next check starts there: a page and article of a document, or a heading or field of a web page.",
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
         }
       }
     },
@@ -744,7 +734,11 @@
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "type": "string", "minLength": 2, "maxLength": 80 }
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          }
         },
         "area": {
           "description": "The area served, named as the source names it, for example \"Comarca de la Sierra Norte\", \"Département du Gers\" or \"Comune di Siena\".",
@@ -780,7 +774,7 @@
     },
     "call": {
       "title": "Call",
-      "description": "One application period. The programme stays a single resource and its calls are listed here, so a closed call never makes the programme itself look gone.",
+      "description": "One application period. The programme stays a single resource and its calls are its history: a new call is added, a past one is never removed, and what differs from one call to the next is recorded on the call.",
       "type": "object",
       "additionalProperties": false,
       "required": ["name", "state", "sourceUrl"],
@@ -804,6 +798,20 @@
         "sourceUrl": {
           "description": "The one source of this resource that shows the period.",
           "$ref": "#/$defs/httpsUrl"
+        },
+        "amounts": {
+          "description": "Figures published for this call only, such as its premium, rate ceiling or budget. A figure that holds for every call stays in the resource's metrics.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/metric"
+          }
+        },
+        "terms": {
+          "description": "What this call asks or gives that another may not: conditions, rates, limits. Written in the territory's language, saying only what its sources say.",
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1500
         }
       }
     },
@@ -864,7 +872,7 @@
       "required": ["id", "name", "kind", "status", "scope", "operator", "operatorType", "whatItOffers", "accessUrl", "sources"],
       "properties": {
         "id": {
-          "description": "Stable slug, unique across the edition. The same resource keeps the same id in every edition, which is how progress from one year to the next is read.",
+          "description": "Stable slug, unique across the data. A resource keeps its id over time, which is how what changed is read.",
           "$ref": "#/$defs/slug"
         },
         "generatorId": {
@@ -1076,6 +1084,10 @@
           "type": "string",
           "minLength": 10,
           "maxLength": 2000
+        },
+        "nextCallAt": {
+          "description": "The public page where the next call or an amendment is announced. Watched; it is not evidence of any statement.",
+          "$ref": "#/$defs/httpsUrl"
         }
       },
       "allOf": [
@@ -1145,7 +1157,7 @@
       "required": ["id", "date", "type", "headline", "summary", "sources"],
       "properties": {
         "id": {
-          "description": "Slug unique across the edition.",
+          "description": "Slug unique across the data.",
           "$ref": "#/$defs/slug"
         },
         "generatorId": {
@@ -1155,7 +1167,7 @@
           "maxLength": 100
         },
         "date": {
-          "description": "Date of the event, or of its first publication, within the edition year.",
+          "description": "Date of the event, or of its first publication.",
           "$ref": "#/$defs/isoDate"
         },
         "type": {

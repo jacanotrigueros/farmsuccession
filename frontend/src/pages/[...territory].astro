@@ -33,7 +33,6 @@ import {
   subdivisionsOf,
   countryTerritories,
   euTerritory,
-  currentEdition,
   EUROPE_PAGE,
   href,
   hubTerritories,
@@ -51,7 +50,7 @@ import { guideFor, pageHref } from "../lib/guides/index.ts";
 import { flagOf, ICON } from "../lib/icons.ts";
 import { dateIn } from "../lib/language.ts";
 import { kindLabel } from "../lib/vocabulary.ts";
-import { counted, editionNamed, formIndex, type Forms, words } from "../lib/words.ts";
+import { counted, formIndex, type Forms, words } from "../lib/words.ts";
 import { queryFromState, searchPath, searchUrl } from "../../public/search-scope.js";
 
 export function getStaticPaths() {
@@ -382,7 +381,7 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
             )
     }
     crumbsLabel={text.whereYouAre}
-    eyebrow={isEurope ? text.euEyebrow : isCountry ? undefined : `${text.siteName} · ${editionNamed(currentEdition, language)}`}
+    eyebrow={isEurope ? text.euEyebrow : isCountry ? undefined : text.siteName}
     title={pageTitle}
     lead={territory.data.summary}
     flag={territory.layer.level === "COUNTRY" ? flagOf(country) : territory.layer.level === "EU" ? flagOf("EU") : undefined}
@@ -744,8 +743,7 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
       </div>
       {!isCountry && (
         <p class="meta mt-6">
-          {editionNamed(currentEdition, language)} · {text.publishedOn}{" "}
-          <time datetime={territory.data.published}>{dateIn(territory.data.published, locale)}</time>
+          {text.publishedOn} <time datetime={territory.data.published}>{dateIn(territory.data.published, locale)}</time>
         </p>
       )}
     </Fold>

@@ -1,5 +1,5 @@
 /**
- * Fills the research process for one territory: `npm run prompt -- <year> eu | <iso> | <iso>/<region or hub>`.
+ * Fills the research process for one territory: `npm run prompt -- eu | <iso> | <iso>/<region or hub>`.
  *
  * The same prompt serves a person, a chat with no access to anything, and a coding agent inside the
  * repository. That is the point: who does the research is not what makes it trustworthy — the evidence
@@ -16,22 +16,23 @@
  * The result is written to `reports/prompts/` and its path printed, because a prompt is a working file
  * and not something to keep: the template and the data it was filled from are what the repository keeps.
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import { briefPathFor, RESEARCH_DIR } from "./briefs.ts";
-import { EDITIONS_DIR, editionPathFor } from "./editions.ts";
+import { DATA_DIR, listSnapshotFiles, snapshotPathFor } from "./snapshots.ts";
+import { readJson } from "./json-files.ts";
 import { ancestorLayers, type Layer, layerCountry, layerFromSpec, layerHub, layerRegion } from "./layers.ts";
 import { isEntryPoint, ROOT, runMain } from "./paths.ts";
 import { currentPromptVersion } from "./prompt-version.ts";
 import { compileSchema } from "./schema.ts";
 import { jurisdiction, languageOfTerritory, loadTerritories } from "./territories.ts";
-import type { EditionSnapshot, Resource } from "./types/edition.ts";
+import type { Snapshot, Resource } from "./types/snapshot.ts";
 import type { Territories } from "./types/territories.ts";
 
 export type PromptMode = "full" | "compact";
-export type PromptRequest = { edition: string; territory: string; today: string; mode?: PromptMode };
-export type PromptDirs = { root: string; research: string; editions: string };
+export type PromptRequest = { territory: string; today: string; mode?: PromptMode };
+export type PromptDirs = { root: string; research: string; data: string };
 
 const read = (file: string): string => readFileSync(file, "utf8").trim();
 const readOr = (file: string, fallback: string): string => (existsSync(file) ? read(file) : fallback);
@@ -42,18 +43,15 @@ const fenced = (title: string, json: string): string => `### ${title}\n\n\`\`\`j
  * completely it is documented rather than named in code, so it cannot become a reference to a record
  * somebody has since renamed, and so the example improves as the data does.
  */
-export function exampleResource(editionsDir: string): string {
-  const schema = compileSchema<EditionSnapshot>("schema/edition.schema.json");
-  const years = existsSync(editionsDir) ? readdirSync(editionsDir).filter((name) => /^[0-9]{4}$/u.test(name)) : [];
-  for (const year of years.toSorted().toReversed()) {
-    const resources: Resource[] = [];
-    for (const file of listEditionJson(path.join(editionsDir, year))) {
-      const data: unknown = JSON.parse(readFileSync(file, "utf8"));
-      if (schema.accepts(data)) resources.push(...data.resources);
-    }
-    const best = resources.toSorted((a, b) => richness(b) - richness(a) || a.id.localeCompare(b.id))[0];
-    if (best) return JSON.stringify(best, null, 2);
+export function exampleResource(dataDir: string): string {
+  const schema = compileSchema<Snapshot>("schema/snapshot.schema.json");
+  const resources: Resource[] = [];
+  for (const file of existsSync(dataDir) ? listSnapshotFiles(dataDir) : []) {
+    const data: unknown = readJson(dataDir, file);
+    if (schema.accepts(data)) resources.push(...data.resources);
   }
+  const best = resources.toSorted((a, b) => richness(b) - richness(a) || a.id.localeCompare(b.id))[0];
+  if (best) return JSON.stringify(best, null, 2);
   return `{ "note": "No example is available yet; follow the schema and the rules above." }`;
 }
 
@@ -67,28 +65,6 @@ function richness(resource: Resource): number {
     (resource.contactPoints?.length ?? 0) * 3 +
     (resource.notes === undefined ? 0 : 2)
   );
-}
-
-/**
- * The file this territory had in the most recent earlier edition, for a pass that starts a new one.
- * Without it a 2027 pass begins from nothing and invents new ids, which is the break `npm run validate`
- * warns about; with it the pass knows which records exist and opens each of them again.
- */
-function previousEditionFile(editionsDir: string, edition: string, file: string): { year: string; full: string } | undefined {
-  const years = existsSync(editionsDir) ? readdirSync(editionsDir).filter((name) => /^[0-9]{4}$/u.test(name) && name < edition) : [];
-  for (const year of years.toSorted().toReversed()) {
-    const full = path.join(editionsDir, year, file);
-    if (existsSync(full)) return { year, full };
-  }
-  return undefined;
-}
-
-function listEditionJson(dir: string): string[] {
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir, { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
-    .map((entry) => path.join(entry.parentPath, entry.name))
-    .toSorted();
 }
 
 const LAYER_TITLES = { EU: "EU brief", COUNTRY: "Country brief", HUB: "Hub brief", REGION: "Region brief" } as const;
@@ -110,27 +86,23 @@ function requireCountryBrief(layer: Layer, researchDir: string): void {
 }
 
 /** The resources a reader of this territory already sees, which this pass must not write again. */
-function higherLayerResources(layer: Layer, territories: Territories, edition: string, editionsDir: string): string {
-  const schema = compileSchema<EditionSnapshot>("schema/edition.schema.json");
+function higherLayerResources(layer: Layer, territories: Territories, dataDir: string): string {
+  const schema = compileSchema<Snapshot>("schema/snapshot.schema.json");
   const lines = ancestorLayers(layer, territories).flatMap((above) => {
-    const file = editionPathFor(above);
-    const own = path.join(editionsDir, edition, file);
-    // A layer not yet written for a new edition still lists what it published in the last one, said as such.
-    const before = existsSync(own) ? undefined : previousEditionFile(editionsDir, edition, file);
-    const full = before?.full ?? own;
+    const file = snapshotPathFor(above);
+    const full = path.join(dataDir, file);
     // A hub file is optional, so its absence is not a gap worth reporting.
-    if (!existsSync(full)) return above.level === "HUB" ? [] : [`- ${file}: not written yet for ${edition}`];
+    if (!existsSync(full)) return above.level === "HUB" ? [] : [`- ${file}: not written yet`];
     const data: unknown = JSON.parse(readFileSync(full, "utf8"));
     if (!schema.accepts(data)) return [`- ${file}: not valid against the schema; run npm run validate`];
-    const where = before === undefined ? "" : ` (${before.year}, not yet re-read for ${edition})`;
-    return data.resources.map((resource) => `- ${file}${where}: \`${resource.id}\` — ${resource.name} — ${resource.accessUrl}`);
+    return data.resources.map((resource) => `- ${file}: \`${resource.id}\` — ${resource.name} — ${resource.accessUrl}`);
   });
   return lines.length ? lines.join("\n") : "None: this is the highest layer.";
 }
 
 /**
  * The material the researcher works from. The brief of this territory, the resources of the layers
- * above and the current edition file are always inline, because they are what this pass reads and
+ * above and the current data file are always inline, because they are what this pass reads and
  * changes. The higher briefs and the two schemas are inline in full mode and named by path in compact
  * mode.
  */
@@ -146,9 +118,9 @@ function buildContext(layer: Layer, request: PromptRequest, dirs: PromptDirs, te
   const shared = [
     ...higher,
     {
-      title: "Edition schema",
-      file: "schema/edition.schema.json",
-      content: (): string => read(path.join(dirs.root, "schema/edition.schema.json")),
+      title: "Data schema",
+      file: "schema/snapshot.schema.json",
+      content: (): string => read(path.join(dirs.root, "schema/snapshot.schema.json")),
     },
     {
       title: "Research brief schema",
@@ -169,9 +141,8 @@ function buildContext(layer: Layer, request: PromptRequest, dirs: PromptDirs, te
         ]
       : ["## Research context", "", ...shared.map(({ title, file, content }) => fenced(`${title} (${file})`, content()))];
 
-  const editionFile = `${request.edition}/${editionPathFor(layer)}`;
-  const ownFile = path.join(dirs.editions, editionFile);
-  const before = existsSync(ownFile) ? undefined : previousEditionFile(dirs.editions, request.edition, editionPathFor(layer));
+  const dataFile = snapshotPathFor(layer);
+  const ownFile = path.join(dirs.data, dataFile);
   return [
     ...sharedSection,
     "## This territory",
@@ -182,38 +153,12 @@ function buildContext(layer: Layer, request: PromptRequest, dirs: PromptDirs, te
     ),
     "### Resources already listed in higher layers (do not repeat)",
     "",
-    higherLayerResources(layer, territories, request.edition, dirs.editions),
+    higherLayerResources(layer, territories, dirs.data),
     "",
-    before === undefined
-      ? fenced(
-          `Current edition file (data/editions/${editionFile})`,
-          readOr(ownFile, `{ "note": "No file yet for ${request.edition}. Write it." }`),
-        )
-      : previousEditionSection(request.edition, before.year, editionPathFor(layer), read(before.full)),
+    fenced(`Current data file (data/${dataFile})`, readOr(ownFile, `{ "note": "No file yet for this territory. Write it." }`)),
   ]
     .join("\n")
     .trim();
-}
-
-/**
- * What a pass for a new edition is given in place of a file to update: last time's file, as the list of
- * records to open again. A date, an amount or a status in it is what a page said once, so nothing in it
- * is carried over without the page saying it again (decisions/016, decisions/015).
- */
-function previousEditionSection(edition: string, year: string, file: string, json: string): string {
-  return [
-    `### Previous edition's file (data/editions/${year}/${file}): to re-read, not to copy`,
-    "",
-    `There is no ${edition} file for this territory yet, so this pass writes it whole. The ${year} file below is what was`,
-    `published the last time these pages were read, and it is for one thing: the records to open again. Keep each`,
-    `record's id. Read its sources again and write every status, call, date, amount and quote only from what the`,
-    `page says today; nothing carries over because it was true in ${year}. A record whose page no longer supports it`,
-    `keeps its id and takes the status the page supports: DISCONTINUED or HISTORICAL when the page says it ended,`,
-    `UNKNOWN when the page is gone or silent. It is never dropped. Anything the pages offer now that this file did`,
-    `not list is added like any other record.`,
-    "",
-    `\`\`\`json\n${json}\n\`\`\`\n`,
-  ].join("\n");
 }
 
 /** What a territory is called and what kind of territory it is, in the words the prompt addresses it by. */
@@ -236,7 +181,7 @@ function describe(layer: Layer, territories: Territories): { name: string; label
 export function buildPrompt(
   request: PromptRequest,
   territories: Territories = loadTerritories(),
-  dirs: PromptDirs = { root: ROOT, research: RESEARCH_DIR, editions: EDITIONS_DIR },
+  dirs: PromptDirs = { root: ROOT, research: RESEARCH_DIR, data: DATA_DIR },
 ): { layer: Layer; text: string } {
   const layer = layerFromSpec(request.territory, territories);
   requireCountryBrief(layer, dirs.research);
@@ -246,14 +191,13 @@ export function buildPrompt(
   const values: Record<string, string> = {
     territoryName: name,
     territoryLabel: label,
-    edition: request.edition,
     today: request.today,
     language: languageOfTerritory(jurisdiction(territories, layerCountry(layer) ?? "EU"), layerRegion(layer) ?? layerHub(layer)),
-    editionPath: editionPathFor(layer),
+    dataPath: snapshotPathFor(layer),
     briefPath: briefPathFor(layer),
     territorySpec: request.territory.toLowerCase(),
     promptVersion: currentPromptVersion(templatePath),
-    exampleResource: exampleResource(dirs.editions),
+    exampleResource: exampleResource(dirs.data),
     context: buildContext(layer, request, dirs, territories),
   };
 
@@ -273,23 +217,23 @@ export function buildPrompt(
  */
 export function parsePromptArgs(args: readonly string[]): Omit<PromptRequest, "today"> | undefined {
   const options = args.filter((arg) => arg.startsWith("--"));
-  const [edition, territory, ...extra] = args.filter((arg) => !arg.startsWith("--"));
-  if (!edition || !/^[0-9]{4}$/u.test(edition) || !territory || extra.length > 0) return undefined;
+  const [territory, ...extra] = args.filter((arg) => !arg.startsWith("--"));
+  if (!territory || extra.length > 0) return undefined;
   if (options.some((option) => option !== "--compact")) return undefined;
-  return { edition, territory, mode: options.length > 0 ? "compact" : "full" };
+  return { territory, mode: options.length > 0 ? "compact" : "full" };
 }
 
 if (isEntryPoint(import.meta.url)) {
   runMain(() => {
     const request = parsePromptArgs(process.argv.slice(2));
     if (!request) {
-      console.error("usage: npm run prompt -- <year> eu | <iso> | <iso>/<region or hub> [--compact]");
+      console.error("usage: npm run prompt -- eu | <iso> | <iso>/<region or hub> [--compact]");
       return 2;
     }
     const { text } = buildPrompt({ ...request, today: new Date().toISOString().slice(0, 10) });
     const outDir = path.join(ROOT, "reports/prompts");
     mkdirSync(outDir, { recursive: true });
-    const name = [request.edition, request.territory.toLowerCase().replaceAll("/", "-"), request.mode === "compact" ? "compact" : undefined]
+    const name = [request.territory.toLowerCase().replaceAll("/", "-"), request.mode === "compact" ? "compact" : undefined]
       .filter(Boolean)
       .join("-");
     const outFile = path.join(outDir, `${name}.md`);

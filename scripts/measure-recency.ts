@@ -13,8 +13,7 @@
  * the full `checkedAt` is read rather than a history's `day` is that two readings of one page on one day
  * cannot be ordered by a date.
  */
-import { readCurrentEdition } from "../src/current-edition.ts";
-import { EDITIONS_DIR, loadSnapshots } from "../src/editions.ts";
+import { DATA_DIR, loadSnapshots } from "../src/snapshots.ts";
 import { isEntryPoint, runMain } from "../src/paths.ts";
 import { collectSourceChecks } from "../src/sources/collect.ts";
 import { CHECKS_DIR, historyOf, readRuns, type Verdict } from "../src/sources/ledger.ts";
@@ -35,12 +34,12 @@ export type RecencyMeasurement = {
   changes: { url: string; lastPass: string; failedOn: string[] }[];
 };
 
-export function recencyMeasurement(options: { checksDir?: string; editionsDir?: string; edition?: string } = {}): RecencyMeasurement {
-  const { checksDir = CHECKS_DIR, editionsDir = EDITIONS_DIR, edition = readCurrentEdition() } = options;
+export function recencyMeasurement(options: { checksDir?: string; dataDir?: string } = {}): RecencyMeasurement {
+  const { checksDir = CHECKS_DIR, dataDir = DATA_DIR } = options;
   const runs = readRuns(checksDir);
   if (runs.length === 0) throw new Error(`${checksDir}: no recorded runs, so there is nothing to measure`);
 
-  const { snapshots, problems } = loadSnapshots({ editionsDir, edition });
+  const { snapshots, problems } = loadSnapshots({ dataDir });
   if (problems.length > 0) {
     throw new Error(`cannot say which pages are still cited\n${problems.map(({ file, message }) => `${file}: ${message}`).join("\n")}`);
   }

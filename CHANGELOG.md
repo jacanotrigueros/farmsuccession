@@ -10,6 +10,13 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## Unreleased
+
+- Keep one set of data, corrected over time, instead of yearly editions: files are at `data/`, and the open data at
+  `/data/<code>.json` (schema version 2). The `/data/2026/` addresses are no longer built.
+- A resource keeps its calls as a history. Each call can carry its own amounts and conditions, shown with its dates.
+- A source can say where in the page a fact was found, and a resource where its next call is announced.
+
 ## 2.23.2 — 2026-12-24
 
 - Record the two Portuguese young farmer calls open from 10 December 2026 to 10 February 2027, with their new conditions,

@@ -13,13 +13,13 @@ import {
   PROMPT_VERSIONS_DIR,
   promptVersionOf,
 } from "../src/prompt-version.ts";
-import type { EditionSnapshot } from "../src/types/edition.ts";
+import type { Snapshot } from "../src/types/snapshot.ts";
 import { fakeEdition } from "./fixtures.ts";
 
 const snapshotFiles = (): string[] => readdirSync(PROMPT_VERSIONS_DIR).filter((name) => name.endsWith(".md"));
 
 /** An edition file drafted by the tool and version given. */
-const draftedWith = (tool: "CLAUDE" | "PERSON", promptVersion?: string): EditionSnapshot =>
+const draftedWith = (tool: "CLAUDE" | "PERSON", promptVersion?: string): Snapshot =>
   fakeEdition({
     metadata: {
       language: "en",

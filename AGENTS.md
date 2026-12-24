@@ -9,14 +9,15 @@ tool to writing our own.
 A static site on GitHub Pages that centralises public, source-linked
 information about farm succession in Europe (land banks, succession services,
 aid, training, advice, official portals, policy frameworks and dated news),
-published as **yearly editions** of JSON files per EU / country / region.
+published as one set of JSON files per EU / country / region, corrected over time
+(`decisions/057`).
 
 ## Where things go
 
 | Path         | Purpose                                                                        |
 | ------------ | ------------------------------------------------------------------------------ |
 | `schema/`    | JSON Schemas (Draft 2020-12): the single source of truth for data shapes       |
-| `data/`      | The territory catalogue, the yearly editions and the one the site publishes    |
+| `data/`      | The territory catalogue and the data files                                     |
 | `research/`  | One research brief per territory, and the generated account of what each found |
 | `decisions/` | Why each rule is the way it is, and the evidence that decided it               |
 | `prompts/`   | The standard research process, used by any assistant or person                 |
@@ -35,12 +36,12 @@ nothing here ever describes something the repository does not have. The empty on
 were held open by a `.gitkeep`; none is left, and a directory that fills up does not
 keep the placeholder that stood in for its contents.
 
-`data/editions/2026` and `research/` hold the real data: the European layer and the 27 member
+`data/` and `research/` hold the real data: the European layer and the 27 member
 states, each with its national file and the regions the catalogue gives it. Spain has three
 groupings of several regions, Romania eight development-region hubs and Belgium one. Every
 territory has one research brief. A regional file can hold no records: its brief says what was
 searched.
-The catalogue and the edition files must name the same countries. The site builds a country's directory only when that edition has a national
+The catalogue and the data files must name the same countries. The site builds a country's directory only when it has a national
 file and at least one resource recorded at its national, hub or regional layer.
 
 ## The site
@@ -156,14 +157,14 @@ The rules, which are requirements rather than preferences:
   it without a template around it, and a test can reach it.
 
 Three data schemas are settled: `territories.schema.json` (the catalogue),
-`edition.schema.json` (one territory in one year) and
+`snapshot.schema.json` (one territory) and
 `research-brief.schema.json` (the research memory of a territory). They stay at
 `schemaVersion` `1.0.0` until the first public release.
 `tls-intermediates.schema.json` describes the one piece of configuration in
 `config/` and carries no version, because nothing publishes it.
 
 `data/territories.json` is the catalogue, keyed by ISO code plus `EU`. It
-carries the EU layer and the countries with edition files. Prepared files with empty
+carries the EU layer and the countries with data files. Prepared files with empty
 resource lists can be used by the research engine without publishing empty routes. `src/layers.ts` is the one implementation of the territorial tree —
 anything that needs to know what a page shows asks it, so a reader and a
 validator cannot disagree. `src/territories.ts` loads the catalogue and also
@@ -173,8 +174,8 @@ takes a region's slug.
 
 A research brief under `research/` is the memory of how a territory was
 searched: its portals, its queries, and every lead with what became of it. It is
-not a draft of an edition file, and it is what makes a published record
-re-verifiable rather than merely sourced — every resource in an edition file has
+not a draft of a data file, and it is what makes a published record
+re-verifiable rather than merely sourced — every resource in a data file has
 to trace back to a lead the brief admitted, and a lead that claims to have
 become a resource has to name one a reader of that territory can actually see.
 
@@ -185,17 +186,14 @@ Node.js 24.
 ```bash
 npm install            # also installs the git hooks
 npm run check          # everything below plus type-check, lint, formatting and tests
-npm run validate       # the catalogue, every edition file and every brief; -- <year> for one edition
+npm run validate       # the catalogue, every data file and every brief
 npm run types          # regenerate src/types from schema/
 npm run types:check    # fail if a committed generated file is stale
 npm run format         # format with Prettier
-npm run measure -- figures | units | language [editionsDir]
-npm run report         # rewrite research/findings-<year>.md; --check fails if one is stale
-npm run prompt -- <year> eu | <iso> | <iso>/<region or hub> [--compact]
+npm run measure -- figures | units | language [dataDir]
+npm run report         # rewrite research/findings.md; --check fails if one is stale
+npm run prompt -- eu | <iso> | <iso>/<region or hub> [--compact]
 npm run ingest -- <saved answer.md>
-npm run diff -- <from year> <to year>
-npm run readiness -- <year>   # what a new edition still has to re-read, per territory (docs/edition-2027.md)
-npm run --silent checksums:edition -- <year> # SHA-256 of exact JSON bytes, no network or writes
 npm run measure:recency  # what a rule about recency would move, from the committed runs only
 ```
 
@@ -210,18 +208,18 @@ The live checks do reach the network, and therefore never gate a commit:
 npm run check:sources  # re-read every cited page and look for its quotes
 npm run watch:sources   # the weekly report of the same pages (docs/source-watch.md)
 npm run check:links    # ask every address the repository points at whether it answers
-npm run check:territory -- <year> eu | <iso> | <iso>/<region or hub>
+npm run check:territory -- eu | <iso> | <iso>/<region or hub>
 ```
 
 `check:territory` is the gate for finishing one territory, and it is stricter
-than the others on purpose: for that territory's edition file and brief, a
+than the others on purpose: for that territory's data file and brief, a
 warning fails it too, a region has to answer every instrument its country brief
 expects, and every cited page has to give its quotes back. Passing means nothing
 in the territory contradicts itself, nothing published is untraceable and every
 quote was found again today — not that coverage is exhaustive, not that what is
 described still operates, and not that a person has reviewed it.
 
-Both take `-- <year>` for one edition, visit one host at a time with a pause
+Both visit one host at a time with a pause
 between requests, and write their full result to `reports/`. They answer PASS,
 FAIL or UNCHECKED, and the third is not a softer failure: it means this run could
 not read the page — no response, a bot challenge, a server error, a page a browser
@@ -240,8 +238,8 @@ measurement of the corpus — see [`decisions/025`](decisions/025-a-source-is-go
 for the French sweep that proved it, where 36 pages went unread one evening and
 every one of them answered the next day.
 
-One research pass is one territory in one edition: `npm run prompt` builds the
-instructions for it, the pass produces that territory's edition file and its
+One research pass is one territory: `npm run prompt` builds the
+instructions for it, the pass produces that territory's data file and its
 brief, and `npm run check:territory` decides whether it is finished. An assistant
 that can run commands works in the repository and checks its own work; one that
 cannot delivers the two files as fenced JSON blocks and `npm run ingest` writes
@@ -271,9 +269,8 @@ the other way round.
   is EU plus country; a region view is EU plus country plus region, plus a
   grouping layer where one genuinely applies. A fact is recorded once, at the
   widest territory it applies to, and a lower layer never repeats it.
-- A thing keeps the same identifier across editions, so progress from one year
-  to the next can be read from that identifier and the dated news of each
-  edition.
+- A thing keeps its identifier over time, so what changed can be read from that identifier
+  and the dated news. A call is history: it is added, never removed (`decisions/057`).
 - Territories come from the catalogue only. Never invent a territory or a slug.
 - Free text is written in the territory's language; quotes stay in the source
   language. Code, comments, commit messages and repository docs are in English.
@@ -316,12 +313,12 @@ the other way round.
 - Every rule that decides what is publishable ships with the test that proves
   it, in the same change. A rule the schema can state belongs in the schema; a
   rule that needs a sentence to explain itself belongs in
-  `src/validate-edition.ts`, where the message can say it.
+  `src/validate-snapshot.ts`, where the message can say it.
 - A threshold is measured against the corpus with `npm run measure`, and what it
   measured is recorded in `decisions/`. A number chosen because it looked right
   is a number nobody can defend, and the records are where the reasoning lives
   that no test can hold.
-- `research/findings-<year>.md` is written by `npm run report` from the edition
+- `research/findings.md` is written by `npm run report` from the data
   files and the briefs, never by hand, and `npm run check` fails while a committed
   one is stale. It is the account of what each pass concluded — what it looked for
   and did not find, what it left out and why — and an account that can drift from

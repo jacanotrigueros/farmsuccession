@@ -1,6 +1,6 @@
 /**
  * The open data files, written from the corpus at build time: `dist/data/manifest.json` and one file per
- * country below `dist/data/<edition>/`. What goes in them, and what stays out, is decided in
+ * country beside it. What goes in them, and what stays out, is decided in
  * `src/lib/open-data.ts`, which the `/data/` page reads too, so the page lists what this writes.
  *
  * The output is a function of the corpus alone: the same data gives the same bytes, with no build date in

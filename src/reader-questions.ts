@@ -6,7 +6,7 @@
  * answer, or when it says the source was read and does not publish one (`notPublished`, or a call with
  * state NOT_PUBLISHED for dates): "the official page does not say" is itself an answer a reader can act on.
  */
-import type { Resource } from "./types/edition.ts";
+import type { Resource } from "./types/snapshot.ts";
 
 export type Question =
   | "WHO_CAN_USE"

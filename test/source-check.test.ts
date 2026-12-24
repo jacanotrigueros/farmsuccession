@@ -37,7 +37,7 @@ function answered(overrides: Partial<FetchedPage> = {}): FetchedPage {
   };
 }
 
-const planned = (quotes: string[] = []): PlannedCheck => ({ url: URL_UNDER_CHECK, quotes, citedBy: ["2026/regions/xa/north-isle.json#a"] });
+const planned = (quotes: string[] = []): PlannedCheck => ({ url: URL_UNDER_CHECK, quotes, citedBy: ["regions/xa/north-isle.json#a"] });
 
 test("a page that answers and still carries its quotes passes", () => {
   const report = evaluate(planned(["The land bank lists plots offered for rent"]), answered());
@@ -53,7 +53,7 @@ test("a quote that is no longer on the page is a failure, and says which", () =>
   const report = evaluate(planned(["It lists holdings for sale"]), answered());
   assert.equal(report.status, "FAIL");
   assert.match(renderReport(report), /MISSING: "It lists holdings for sale"/u);
-  assert.match(renderReport(report), /cited by: 2026\/regions\/xa\/north-isle.json#a/u, "a failure has to say whose evidence it was");
+  assert.match(renderReport(report), /cited by: regions\/xa\/north-isle.json#a/u, "a failure has to say whose evidence it was");
 });
 
 test("an address that is gone fails; a host having a bad day does not", () => {
@@ -162,7 +162,7 @@ test("a page cited by several records is read once and reports every citation", 
   const snapshots = [
     { file: FAKE_EDITION_FILE, data: fakeEdition() },
     {
-      file: "2026/regions/xa/south-isle.json",
+      file: "regions/xa/south-isle.json",
       data: fakeEdition({
         region: "south-isle",
         officialName: "South Isle",
@@ -173,8 +173,8 @@ test("a page cited by several records is read once and reports every citation", 
   const checks = collectSourceChecks(snapshots);
   assert.equal(checks.length, 1, "one URL, one visit");
   assert.deepEqual(checks[0]?.citedBy, [
-    "2026/regions/xa/north-isle.json#north-isle-land-bank",
-    "2026/regions/xa/south-isle.json#south-isle-land-bank",
+    "regions/xa/north-isle.json#north-isle-land-bank",
+    "regions/xa/south-isle.json#south-isle-land-bank",
   ]);
   assert.equal(checks[0]?.quotes.length, 2, "both records' quotes are checked against the one page");
 });

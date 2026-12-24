@@ -13,13 +13,13 @@ const answer = (...files: Array<[string, unknown]>): string =>
     .map(([file, content]) => `Here is \`${file}\`:\n\n\`\`\`json\n${JSON.stringify(content, null, 2)}\n\`\`\`\n`)
     .join("\nAnd then:\n\n");
 
-const EDITION_FILE = "data/editions/2026/regions/xa/north-isle.json";
+const EDITION_FILE = "data/regions/xa/north-isle.json";
 const BRIEF_FILE = "research/xa/north-isle.json";
 
 /** A repository with the fictional catalogue in place, so ingestion is followed by the real gate. */
 function repository(): { root: string; territoriesFile: string } {
   const root = mkdtempSync(path.join(tmpdir(), "farmsuccession-ingest-"));
-  mkdirSync(path.join(root, "data/editions"), { recursive: true });
+  mkdirSync(path.join(root, "data"), { recursive: true });
   mkdirSync(path.join(root, "research"), { recursive: true });
   const territoriesFile = path.join(root, "territories.json");
   writeFileSync(territoriesFile, JSON.stringify(fakeTerritories()));
@@ -30,10 +30,14 @@ test("a path the layout does not define is refused, not written somewhere else",
   assert.equal(isIngestablePath(EDITION_FILE), true);
   assert.equal(isIngestablePath(BRIEF_FILE), true);
   assert.equal(isIngestablePath("research/eu.json"), true);
-  assert.equal(isIngestablePath("data/editions/2026/countries/xa.json"), true);
-  assert.equal(isIngestablePath("schema/edition.schema.json"), false, "a draft does not get to rewrite the contract it is checked against");
+  assert.equal(isIngestablePath("data/countries/xa.json"), true);
+  assert.equal(
+    isIngestablePath("schema/snapshot.schema.json"),
+    false,
+    "a draft does not get to rewrite the contract it is checked against",
+  );
   assert.equal(isIngestablePath("package.json"), false);
-  assert.equal(isIngestablePath("data/editions/2026/provinces/xa/somewhere.json"), false, "a place the layout does not define");
+  assert.equal(isIngestablePath("data/provinces/xa/somewhere.json"), false, "a place the layout does not define");
   assert.equal(isIngestablePath("research/xa/regions/north-isle.json"), false);
 });
 
@@ -57,18 +61,18 @@ test("a block with no path in front of it is an example, and is skipped in silen
 });
 
 test("an answer that writes nowhere useful says so", () => {
-  assert.match(extractBlocks("I could not find anything.").problems.join(" "), /no fenced JSON block preceded by an edition/u);
+  assert.match(extractBlocks("I could not find anything.").problems.join(" "), /no fenced JSON block preceded by a data/u);
   const twice = answer([EDITION_FILE, fakeEdition()], [EDITION_FILE, fakeEdition()]);
   assert.match(extractBlocks(twice).problems.join(" "), /appears in more than one block/u);
 });
 
 test("a block aimed at a file this command does not write is refused out loud", () => {
-  const atTheSchema = extractBlocks(answer(["schema/edition.schema.json", {}]));
+  const atTheSchema = extractBlocks(answer(["schema/snapshot.schema.json", {}]));
   assert.deepEqual(atTheSchema.blocks, [], "a draft does not rewrite the contract it is checked against");
-  assert.match(atTheSchema.problems.join(" "), /schema\/edition.schema.json: not an edition file or a research brief path/u);
+  assert.match(atTheSchema.problems.join(" "), /schema\/snapshot.schema.json: not a data file or a research brief path/u);
   assert.match(
     extractBlocks(answer(["data/territories.json", {}])).problems.join(" "),
-    /data\/territories.json: not an edition file or a research brief path/u,
+    /data\/territories.json: not a data file or a research brief path/u,
     "the catalogue is not something a research pass changes",
   );
 });
@@ -118,8 +122,8 @@ test("what was written is then judged by the whole gate, not by ingestion", asyn
 
 test("the next step names the territory that was written", () => {
   assert.equal(territorySpecOf(EDITION_FILE), "xa/north-isle");
-  assert.equal(territorySpecOf("data/editions/2026/countries/xa.json"), "xa");
-  assert.equal(territorySpecOf("data/editions/2026/hubs/xa/archipelago.json"), "xa/archipelago");
-  assert.equal(territorySpecOf("data/editions/2026/eu.json"), "eu");
+  assert.equal(territorySpecOf("data/countries/xa.json"), "xa");
+  assert.equal(territorySpecOf("data/hubs/xa/archipelago.json"), "xa/archipelago");
+  assert.equal(territorySpecOf("data/eu.json"), "eu");
   assert.equal(territorySpecOf(BRIEF_FILE), undefined, "a brief is not checked against pages of its own");
 });

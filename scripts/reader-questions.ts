@@ -5,17 +5,16 @@
  * The edition is the one the site publishes unless a year is given (`node scripts/reader-questions.ts 2027`),
  * which is how an edition being prepared is read.
  */
-import { readCurrentEdition } from "../src/current-edition.ts";
-import { loadSnapshots } from "../src/editions.ts";
+import { loadSnapshots } from "../src/snapshots.ts";
 import { isEntryPoint, runMain } from "../src/paths.ts";
 import { questionsOf } from "../src/reader-questions.ts";
 
-export function inventory(edition = readCurrentEdition()): {
+export function inventory(): {
   records: unknown[];
   byKind: Record<string, { total: number; complete: number }>;
 } {
-  const { snapshots: current, problems } = loadSnapshots({ edition });
-  if (problems.length) throw new Error(`the edition does not load: ${JSON.stringify(problems)}`);
+  const { snapshots: current, problems } = loadSnapshots();
+  if (problems.length) throw new Error(`the data does not load: ${JSON.stringify(problems)}`);
   const appliedBy = new Map<string, number>();
   for (const { data } of current) {
     for (const resource of data.resources) {
@@ -41,7 +40,7 @@ export function inventory(edition = readCurrentEdition()): {
 
 if (isEntryPoint(import.meta.url)) {
   runMain(() => {
-    process.stdout.write(`${JSON.stringify(inventory(process.argv[2]), null, 2)}\n`);
+    process.stdout.write(`${JSON.stringify(inventory(), null, 2)}\n`);
     return 0;
   });
 }

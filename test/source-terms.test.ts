@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 
-import { loadSnapshots } from "../src/editions.ts";
+import { loadSnapshots } from "../src/snapshots.ts";
 import { addressesIn, hostOf, loadSourceTerms, refuses } from "../src/source-terms.ts";
 import type { SourceTerms } from "../src/types/source-terms.ts";
 
@@ -23,7 +23,7 @@ const register = loadSourceTerms();
  * this test had one: it walked resources only, so thirty-three news addresses answered to nothing.
  */
 function citedUrls(): { where: string; url: string }[] {
-  const { snapshots, problems } = loadSnapshots({ edition: "2026" });
+  const { snapshots, problems } = loadSnapshots();
   assert.deepEqual(problems, [], "an edition file that will not load cannot be checked against the register");
   return snapshots.flatMap(({ file, data }) => addressesIn(data).map((url) => ({ where: file, url })));
 }
@@ -138,7 +138,7 @@ test("one host, one reading", () => {
 });
 
 test("a news item's own sources are walked, because it is published on the same pages", () => {
-  const { snapshots } = loadSnapshots({ edition: "2026" });
+  const { snapshots } = loadSnapshots();
   const fromNews = snapshots.flatMap(({ data }) =>
     ((data as { news?: { sources?: { url?: string }[] }[] }).news ?? []).flatMap((item) =>
       (item.sources ?? []).map((source) => source.url).filter((url): url is string => typeof url === "string"),

@@ -7,7 +7,7 @@
  *
  * Both plan before they fetch, so a page cited by twenty records is read once.
  */
-import type { LoadedSnapshot } from "../editions.ts";
+import type { LoadedSnapshot } from "../snapshots.ts";
 import type { Territories } from "../types/territories.ts";
 import type { PlannedCheck } from "./check.ts";
 
@@ -59,7 +59,7 @@ const urlsIn = (text: string): string[] => (text.match(HTTPS_URL) ?? []).map((ur
 export function collectLinkChecks(snapshots: readonly LoadedSnapshot[], territories: Territories): PlannedCheck[] {
   const checks = plan();
   for (const { file, data } of snapshots) {
-    const at = `data/editions/${file}`;
+    const at = `data/${file}`;
     for (const resource of data.resources) {
       checks.add(resource.accessUrl, `${at}#${resource.id}`);
       for (const source of resource.sources) checks.add(source.url, `${at}#${resource.id}`);

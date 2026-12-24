@@ -76,7 +76,7 @@ export function applyKey(call, status, today) {
 }
 
 /** The same evidence accompanies a documented period on its record and in search results.
- * @param {import("../../src/types/edition.ts").Resource} resource
+ * @param {import("../../src/types/snapshot.ts").Resource} resource
  */
 export function documentedPeriods(resource) {
   return (resource.calls ?? []).map((call) => {

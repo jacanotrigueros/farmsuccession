@@ -6,7 +6,7 @@
  * This is the only implementation of the tree. Anything that needs to know what a page shows asks
  * here, so a reader and a validator can never disagree about what a territory inherits.
  */
-import type { EditionSnapshot } from "./types/edition.ts";
+import type { Snapshot } from "./types/snapshot.ts";
 import type { BriefTerritory } from "./types/research-brief.ts";
 import type { Hub, Territories } from "./types/territories.ts";
 
@@ -49,7 +49,7 @@ export function layerFromSpec(spec: string, territories: Territories): Layer {
  * The layer an edition file documents, which is how a file joins the tree. Its own `schemaId` says
  * which layer it is, so nothing has to be inferred from where the file sits.
  */
-export function snapshotLayer(data: EditionSnapshot): Layer {
+export function snapshotLayer(data: Snapshot): Layer {
   if (data.schemaId === "eu-snapshot") return { level: "EU" };
   if (data.schemaId === "country-snapshot") return { level: "COUNTRY", country: data.country };
   if (data.schemaId === "hub-snapshot") return { level: "HUB", country: data.country, hub: data.hub };

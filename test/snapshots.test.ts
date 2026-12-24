@@ -1,23 +1,20 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { identityFromPath, loadSnapshots, SCOPE_LEVELS_BY_SNAPSHOT } from "../src/editions.ts";
+import { identityFromPath, SCOPE_LEVELS_BY_SNAPSHOT } from "../src/snapshots.ts";
 
 test("a file's location says which territory and year it must be about", () => {
-  assert.deepEqual(identityFromPath("2026/eu.json"), { edition: "2026", schemaId: "eu-snapshot" });
-  assert.deepEqual(identityFromPath("2026/countries/es.json"), {
-    edition: "2026",
+  assert.deepEqual(identityFromPath("eu.json"), { schemaId: "eu-snapshot" });
+  assert.deepEqual(identityFromPath("countries/es.json"), {
     schemaId: "country-snapshot",
     country: "ES",
   });
-  assert.deepEqual(identityFromPath("2026/hubs/es/canarias.json"), {
-    edition: "2026",
+  assert.deepEqual(identityFromPath("hubs/es/canarias.json"), {
     schemaId: "hub-snapshot",
     country: "ES",
     hub: "canarias",
   });
-  assert.deepEqual(identityFromPath("2026/regions/es/galicia.json"), {
-    edition: "2026",
+  assert.deepEqual(identityFromPath("regions/es/galicia.json"), {
     schemaId: "regional-snapshot",
     country: "ES",
     region: "galicia",
@@ -25,8 +22,7 @@ test("a file's location says which territory and year it must be about", () => {
 });
 
 test("Windows path separators read the same as POSIX ones", () => {
-  assert.deepEqual(identityFromPath("2026\\regions\\es\\galicia.json"), {
-    edition: "2026",
+  assert.deepEqual(identityFromPath("regions\\es\\galicia.json"), {
     schemaId: "regional-snapshot",
     country: "ES",
     region: "galicia",
@@ -35,25 +31,17 @@ test("Windows path separators read the same as POSIX ones", () => {
 
 test("a file the layout does not define has no identity, rather than a guessed one", () => {
   for (const stray of [
-    "eu.json",
-    "notayear/eu.json",
-    "2026/regions/es.json",
-    "2026/regions/ES/galicia.json",
-    "2026/countries/esp.json",
+    "notes.json",
+    "2026/eu.json",
+    "regions/es.json",
+    "regions/ES/galicia.json",
+    "countries/esp.json",
     "2026/provinces/es/lugo.json",
-    "2026/regions/es/galicia.txt",
-    "2026/eu/extra.json",
+    "regions/es/galicia.txt",
+    "eu/extra.json",
   ]) {
-    assert.equal(identityFromPath(stray), null, `"${stray}" is not an edition file and must not pass as one`);
+    assert.equal(identityFromPath(stray), null, `"${stray}" is not a data file and must not pass as one`);
   }
-});
-
-test("an edition nobody has written fails loudly instead of reporting no problems", () => {
-  assert.throws(
-    () => loadSnapshots({ edition: "1999" }),
-    /1999: cannot be listed/u,
-    "a check that silently passes over a directory that is not there says nothing is wrong with data nobody wrote",
-  );
 });
 
 test("a resource may only be as wide as the file it sits in", () => {

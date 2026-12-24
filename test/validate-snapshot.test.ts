@@ -2,31 +2,31 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { compileDefinition } from "../src/schema.ts";
-import type { NotPublished, Call, EditionSnapshot, Metric, NewsItem, Resource } from "../src/types/edition.ts";
-import { checkSemantics } from "../src/validate-edition.ts";
+import type { Call, Snapshot, Metric, Resource } from "../src/types/snapshot.ts";
+import { checkSemantics } from "../src/validate-snapshot.ts";
 import { FAKE_EDITION_FILE, fakeCountryEdition, fakeEdition, fakeResource, fakeSource, fakeTerritories } from "./fixtures.ts";
 
 const TODAY = "2026-10-02";
 const territories = fakeTerritories();
 
 /** The errors of one file, as one string, so a test asserts on what a researcher would read. */
-function errorsOf(data: EditionSnapshot, file = FAKE_EDITION_FILE): string {
+function errorsOf(data: Snapshot, file = FAKE_EDITION_FILE): string {
   return checkSemantics(file, data, territories, TODAY)
     .errors.map((finding) => finding.message)
     .join(" | ");
 }
 
-function warningsOf(data: EditionSnapshot, file = FAKE_EDITION_FILE): string {
+function warningsOf(data: Snapshot, file = FAKE_EDITION_FILE): string {
   return checkSemantics(file, data, territories, TODAY)
     .warnings.map((finding) => finding.message)
     .join(" | ");
 }
 
 /** The fixture with one resource replaced, which is what most rules are about. */
-const withResource = (overrides: Partial<Resource>): EditionSnapshot => fakeEdition({ resources: [fakeResource(overrides)] });
-const withCall = (call: Partial<Call>): EditionSnapshot =>
+const withResource = (overrides: Partial<Resource>): Snapshot => fakeEdition({ resources: [fakeResource(overrides)] });
+const withCall = (call: Partial<Call>): Snapshot =>
   withResource({ calls: [{ name: "2026 call", state: "OPEN", sourceUrl: "https://example.test/land-bank", ...call }] });
-const withMetric = (metric: Partial<Metric>): EditionSnapshot =>
+const withMetric = (metric: Partial<Metric>): Snapshot =>
   withResource({
     metrics: [
       {
@@ -47,14 +47,13 @@ test("a file that agrees with itself reports nothing", () => {
 });
 
 test("the fixture every rule here is measured against is a file the schema accepts", () => {
-  const schema = compileDefinition("schema/edition.schema.json", "regionalSnapshot");
+  const schema = compileDefinition("schema/snapshot.schema.json", "regionalSnapshot");
   assert.deepEqual(schema.errors(fakeEdition()), [], "a semantic rule proved against a file the schema rejects proves nothing");
 });
 
 test("a file is about the territory its path, its fields and the catalogue all name", () => {
-  assert.match(errorsOf(fakeEdition(), "2025/regions/xa/north-isle.json"), /edition "2026" does not match directory "2025"/u);
   assert.match(errorsOf(fakeEdition({ region: "south-isle" })), /region "south-isle" does not match its location \(north-isle\)/u);
-  assert.match(errorsOf(fakeEdition({ country: "XB" }), "2026/regions/xb/north-isle.json"), /"XB" is not a jurisdiction/u);
+  assert.match(errorsOf(fakeEdition({ country: "XB" }), "regions/xb/north-isle.json"), /"XB" is not a jurisdiction/u);
   assert.match(errorsOf(fakeEdition({ officialName: "Northern Isle" })), /officialName "Northern Isle" must be "North Isle"/u);
   assert.match(errorsOf(fakeEdition({ metadata: { ...fakeEdition().metadata, language: "es" } })), /language "es" must be "en"/u);
 });
@@ -62,9 +61,9 @@ test("a file is about the territory its path, its fields and the catalogue all n
 test("a hub file must be a hub of several regions, and a region file must not name one", () => {
   const hub = { ...fakeEdition(), schemaId: "hub-snapshot", hub: "mainland", region: undefined, officialName: "Mainland" };
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- a deliberately wrong shape is what this rule exists to reject
-  assert.match(errorsOf(hub as unknown as EditionSnapshot, "2026/hubs/xa/mainland.json"), /groups a single region; write its resources/u);
+  assert.match(errorsOf(hub as unknown as Snapshot, "hubs/xa/mainland.json"), /groups a single region; write its resources/u);
   assert.match(
-    errorsOf(fakeEdition({ region: "archipelago", officialName: "Archipelago" }), "2026/regions/xa/archipelago.json"),
+    errorsOf(fakeEdition({ region: "archipelago", officialName: "Archipelago" }), "regions/xa/archipelago.json"),
     /is not a region of XA; it is a hub, use one of: north-isle, south-isle/u,
   );
 });
@@ -80,11 +79,9 @@ test("nothing may be dated after the day the file was written, or the day it was
   assert.match(errorsOf(withMetric({ asOf: "2026-11-01" })), /asOf 2026-11-01 is in the future/u);
   const late = withResource({ sources: [fakeSource({ consultedOn: "2026-09-30" })] });
   assert.match(errorsOf(late), /consultedOn 2026-09-30 is after published 2026-09-27/u);
-  const early = withResource({ sources: [fakeSource({ consultedOn: "2025-12-31" })] });
-  assert.match(errorsOf(early), /consultedOn 2025-12-31 is before edition 2026/u);
 });
 
-const verified = (checkedOn: string): EditionSnapshot =>
+const verified = (checkedOn: string): Snapshot =>
   withResource({ sources: [fakeSource({ consultedOn: "2026-09-20", verification: { checkedOn, method: "FETCH" } })] });
 
 test("a page is verified after it was read and before the file was published", () => {
@@ -212,24 +209,6 @@ test("a record applies a higher measure only where its source names it", () => {
   );
 });
 
-test("from 2027 a record goes out only when it answers its reader's questions or says the source is silent", () => {
-  const page = "https://example.test/land-bank";
-  const open = fakeResource({ kind: "OFFICIAL_PORTAL" });
-  const in2026 = fakeEdition({ resources: [open] });
-  assert.doesNotMatch(errorsOf(in2026), /leaves HOW_TO_ACCESS open/u, "the 2026 edition is completed in place, not blocked");
-  const in2027 = { ...in2026, edition: "2027" };
-  assert.match(
-    errorsOf(in2027),
-    /leaves HOW_TO_ACCESS open/u,
-    "a 2027 record that answers nothing is a link the reader still has to research",
-  );
-  const declared = {
-    ...in2027,
-    resources: [{ ...open, notPublished: [{ question: "HOW_TO_ACCESS", sourceUrl: page }] as [NotPublished] }],
-  };
-  assert.doesNotMatch(errorsOf(declared), /leaves HOW_TO_ACCESS open/u);
-});
-
 test("a record says a source is silent only about what it does not answer", () => {
   const page = "https://example.test/land-bank";
   assert.equal(errorsOf(withResource({ notPublished: [{ question: "CONTACT_CHANNEL", sourceUrl: page }] })), "");
@@ -336,21 +315,6 @@ test("a repeated quote in one source is worth a look", () => {
   assert.match(warningsOf(repeated), /repeats a quote/u);
 });
 
-test("the news of an edition is the news of its year, up to the day it was published", () => {
-  const item: NewsItem = {
-    id: "land-bank-opened",
-    date: "2026-05-04",
-    type: "LAUNCH",
-    headline: "The land bank starts taking offers",
-    summary: "The regional government opened the land bank to offers of land.",
-    sources: [fakeSource({ consultedOn: "2026-09-20" })],
-  };
-  assert.equal(errorsOf(fakeEdition({ news: [item] })), "");
-  assert.match(errorsOf(fakeEdition({ news: [{ ...item, date: "2025-05-04" }] })), /date 2025-05-04 is outside edition 2026/u);
-  assert.match(errorsOf(fakeEdition({ news: [{ ...item, date: "2026-09-30" }] })), /date 2026-09-30 is after published 2026-09-27/u);
-  assert.match(errorsOf(fakeEdition({ news: [item, item] })), /news "land-bank-opened": duplicate id/u);
-});
-
 test("country context observations keep their own date and consistent age denominators", () => {
   const sourceUrl = "https://example.test/statistics";
   const context = {
@@ -360,8 +324,8 @@ test("country context observations keep their own date and consistent age denomi
     succession: { year: 2023, holdings: 100, under25: 1, from25To34: 4, from35To39: 5, atLeast65: 40, sourceUrl },
   };
   const edition = fakeCountryEdition({ countryContext: context });
-  const file = "2026/countries/xa.json";
-  assert.deepEqual(compileDefinition("schema/edition.schema.json", "countrySnapshot").errors(edition), []);
+  const file = "countries/xa.json";
+  assert.deepEqual(compileDefinition("schema/snapshot.schema.json", "countrySnapshot").errors(edition), []);
   assert.equal(errorsOf(edition, file), "");
   assert.match(errorsOf({ ...edition, countryContext: { ...context, consultedOn: "2026-10-03" } }, file), /consultation date/u);
   assert.match(errorsOf({ ...edition, countryContext: { ...context, land: { ...context.land, year: 2027 } } }, file), /observation year/u);
@@ -369,4 +333,22 @@ test("country context observations keep their own date and consistent age denomi
     errorsOf({ ...edition, countryContext: { ...context, succession: { ...context.succession, atLeast65: 99 } } }, file),
     /age groups exceed/u,
   );
+});
+
+test("a call carries its own figures and conditions, held to the same evidence as the record's", () => {
+  const sourceUrl = fakeResource().sources[0]?.url;
+  const amount = {
+    measure: "AID_PER_BENEFICIARY_BASE" as const,
+    label: "Premium of this call",
+    value: 1,
+    unit: "EUR" as const,
+    asOf: "2026-09-01",
+    sourceUrl,
+  };
+  const call = (extra: object) => withResource({ calls: [{ name: "First call", state: "NOT_PUBLISHED", sourceUrl, ...extra }] });
+  assert.match(
+    errorsOf(call({ amounts: [{ ...amount, sourceUrl: "https://example.test/elsewhere" }] })),
+    /call "First call": metric .* not one of its sources/u,
+  );
+  assert.match(errorsOf(call({ terms: "Holdings of at least 87 hectares." })), /call "First call" terms states 87/u);
 });

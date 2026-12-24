@@ -7,7 +7,7 @@
  * build does not produce, and it carries no date of its own: the files say when each record was published.
  */
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { currentEdition, euTerritory, languageOf } from "../lib/corpus.ts";
+import { euTerritory, languageOf } from "../lib/corpus.ts";
 import { countryNameIn } from "../lib/language.ts";
 import { exportFiles, languagesOf, LICENCE_URL, SITE } from "../lib/open-data.ts";
 
@@ -24,7 +24,7 @@ const description =
 const dataset = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Dataset",
-  name: `FarmSuccession records, edition ${currentEdition}`,
+  name: "FarmSuccession records",
   description,
   url: `${SITE}/data/`,
   license: LICENCE_URL,
@@ -54,7 +54,7 @@ const dataset = JSON.stringify({
   <div class="wrap py-10">
     <article class="max-w-3xl">
       <section>
-        <h2 class="text-2xl font-bold">Files, edition {currentEdition}</h2>
+        <h2 class="text-2xl font-bold">Files</h2>
         <ul class="mt-4 space-y-1">
           <li>
             <a class="inline-flex min-h-(--spacing-target) items-center underline" href="/data/manifest.json">

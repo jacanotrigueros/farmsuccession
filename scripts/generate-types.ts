@@ -14,7 +14,7 @@ import { compile, type JSONSchema } from "json-schema-to-typescript";
 import { ROOT, isEntryPoint, runMain } from "../src/paths.ts";
 
 export const TARGETS = [
-  { schema: "schema/edition.schema.json", output: "src/types/edition.ts" },
+  { schema: "schema/snapshot.schema.json", output: "src/types/snapshot.ts" },
   { schema: "schema/territories.schema.json", output: "src/types/territories.ts" },
   { schema: "schema/research-brief.schema.json", output: "src/types/research-brief.ts" },
   { schema: "schema/tls-intermediates.schema.json", output: "src/types/tls-intermediates.ts" },
