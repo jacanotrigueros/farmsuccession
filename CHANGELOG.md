@@ -10,7 +10,7 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
-## Unreleased
+## 2.23.2 — 2026-12-24
 
 - Withdraw six records of Occitanie, Grand Est, Guadeloupe and Abruzzo whose only source reserves the use of its contents, and rest the DJA and DNA
   of Occitanie and the SRE01 of Abruzzo on other public sources, without the dates and amounts those sources do not give.
