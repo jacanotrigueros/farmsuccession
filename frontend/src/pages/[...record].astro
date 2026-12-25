@@ -58,8 +58,8 @@ import {
   type Resource,
   type Territory,
   nameOn,
-  currentFigures,
 } from "../lib/corpus.ts";
+import { figuresOf, leadChoice } from "../lib/leading.ts";
 import { goalOf, isAppliedFor, isPdf } from "../lib/goals.ts";
 import { guidesFor } from "../lib/guides/index.ts";
 import { namesPlace, shortTitleTail } from "../lib/place-name.ts";
@@ -107,7 +107,9 @@ const sourceNumber = new Map(resource.sources.map((source, index) => [source.url
 
 const news = newsAbout(resource.id);
 /** Published per-beneficiary figures lead; other measures follow. */
-const forYou = currentFigures(resource).filter((metric) => metric.measure.includes("_PER_BENEFICIARY_"));
+const builtOn = new Date().toISOString().slice(0, 10);
+const forYou = figuresOf(resource, builtOn).filter((metric) => metric.measure.includes("_PER_BENEFICIARY_"));
+const choice = forYou.some(({ callId }) => callId) ? leadChoice(resource) : undefined;
 const otherFigures = (resource.metrics ?? []).filter((metric) => !metric.measure.includes("_PER_BENEFICIARY_"));
 
 /** How much evidence there is, which is what the way down to it says rather than naming the section. */
@@ -626,7 +628,12 @@ const guides = guidesFor(resource.id);
           because a figure without a date is a rumour.
         */}
           {forYou.length > 0 && (
-            <section aria-labelledby="figures">
+            <section
+              aria-labelledby="figures"
+              data-lead={choice}
+              data-lead-section={choice ? "" : undefined}
+              hidden={!forYou.some(({ shown }) => shown)}
+            >
               <h2 id="figures" class="scroll-mt-6 text-2xl font-bold">
                 {text.howMuchTitle}
               </h2>
@@ -634,10 +641,16 @@ const guides = guidesFor(resource.id);
                 {forYou.map((metric) => {
                   const cited = sourceNumber.get(metric.sourceUrl);
                   return (
-                    <li class="rounded-r-lg border-s-4 border-accent bg-accent-tint p-5">
+                    <li
+                      class="rounded-r-lg border-s-4 border-accent bg-accent-tint p-5"
+                      data-lead-call={metric.callId}
+                      hidden={!metric.shown}
+                      data-pagefind-ignore={metric.shown ? undefined : ""}
+                    >
                       <span class="block text-2xl font-bold text-ink tabular-nums">{quantity(metric.value, metric.unit, locale)}</span>
                       <span class="mt-1 block">{metric.label}</span>
                       <span class="meta mt-1 block">
+                        {metric.closes && `${text.closesLabel}${text.labelSeparator}${dateIn(metric.closes, locale)} · `}
                         {text.asOf} <time datetime={metric.asOf}>{dateIn(metric.asOf, locale)}</time>{" "}
                         {cited && <SourceRef number={cited} language={language} />}
                       </span>
