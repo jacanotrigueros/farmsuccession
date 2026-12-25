@@ -10,11 +10,9 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
-## [Unreleased]
+## Unreleased
 
 - Figures of a country and of a record keep their earlier readings in `history`; a newer one no longer overwrites them.
-
-## Unreleased
 
 - Keep one set of data, corrected over time, instead of yearly editions: files are at `data/`, and the open data at
   `/data/<code>.json` (schema version 2). The `/data/2026/` addresses are no longer built.
