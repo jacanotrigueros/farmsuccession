@@ -18,6 +18,9 @@ was published before and when it was read.
 
 ## What it does not do
 
-Hand edits are not guarded, only what `ingest` writes.
+A hand edit is guarded by the ledger of figures, `test/published-figures.json`: it lists every reading published
+so far, and the tests fail while one of them is missing from the data. A new reading is added with
+`npm run figures:record`. Removing a line by hand is the way to correct a figure that was never true, and it shows
+in the review.
 It does not find newer figures: the Eurostat queries name their year, so a new year is only seen when
 somebody looks for it.

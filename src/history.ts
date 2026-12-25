@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+
 /**
  * Figures are history: a research answer may add a newer reading, never overwrite one. These find what
  * an answer would lose against the file it replaces.
@@ -89,3 +91,37 @@ export const lostReadings = (before: unknown, after: unknown): string[] => {
     ...lostMetrics(old, next),
   ];
 };
+
+/** The same content gives the same text, whatever order its keys were written in. */
+const canonical = (value: unknown): string =>
+  JSON.stringify(value, (_, inner: unknown) =>
+    typeof inner === "object" && inner !== null && !Array.isArray(inner)
+      ? Object.fromEntries(Object.entries(inner).toSorted(([a], [b]) => a.localeCompare(b)))
+      : inner,
+  );
+
+const digest = (value: unknown): string => createHash("sha256").update(canonical(value)).digest("hex").slice(0, 16);
+
+/** One line for every reading a data file holds, current or earlier, which is what the ledger of figures lists. */
+export function figureLines(content: unknown): string[] {
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- only figures are read; the gate judges the shape
+  const data = content as Dated;
+  const blocks = (["countryContext", "memberStates"] as const).flatMap((name) => {
+    const block = data[name];
+    if (!block) return [];
+    const { history = [], ...current } = block;
+    return [current as Record<string, unknown>]
+      .concat(history)
+      .map((reading) => `${name}|${String(reading.consultedOn)}|${digest(reading)}`);
+  });
+  const figures = (data.resources ?? []).flatMap((resource) =>
+    (resource.metrics ?? [])
+      .concat((resource.calls ?? []).flatMap((call) => call.amounts ?? []))
+      .flatMap((metric) =>
+        (metric.history ?? [])
+          .concat(metric)
+          .map((reading) => `${resource.id}|${metric.measure}|${reading.value}|${reading.asOf}|${reading.sourceUrl ?? ""}`),
+      ),
+  );
+  return [...new Set(blocks.concat(figures))].toSorted();
+}

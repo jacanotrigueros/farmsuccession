@@ -12,6 +12,8 @@ after the version was closed and is not a part of it.
 
 ## Unreleased
 
+- A ledger of published figures makes the tests fail if a reading disappears from the data, hand edits included.
+
 - Figures of a country and of a record keep their earlier readings in `history`; a newer one no longer overwrites them.
 
 - Keep one set of data, corrected over time, instead of yearly editions: files are at `data/`, and the open data at
