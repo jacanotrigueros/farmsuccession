@@ -29,11 +29,11 @@ export const plGuide = build("PL", "pl", [
     slug: "start-w-rolnictwie",
     title: "Start w rolnictwie",
     hint: "Premia, ziemia z zasobu państwa i doradztwo",
-    about: "Wysokość premii dla młodych rolników, warunki naboru, dzierżawa ziemi z zasobu Skarbu Państwa i doradztwo rolnicze.",
+    about: "Premia dla młodych rolników, warunki naboru, dzierżawa ziemi z zasobu Skarbu Państwa i doradztwo rolnicze.",
     stretches: [
       {
         ask: [
-          ["Ile wynosi premia dla młodych rolników?", "pl-arimr-premie-dla-mlodych-rolnikow"],
+          ["Na co jest premia dla młodych rolników?", "pl-arimr-premie-dla-mlodych-rolnikow"],
           ["Kto mógł wnioskować o premię w naborze 2026?", "pl-arimr-premie-dla-mlodych-rolnikow", "whoCanUseIt"],
           ["Jak kupić lub wydzierżawić ziemię z zasobu państwa?", "pl-kowr-sprzedaz-dzierzawa-ziemi"],
           ["Kto może wziąć udział w przetargu?", "pl-kowr-sprzedaz-dzierzawa-ziemi", "whoCanUseIt"],

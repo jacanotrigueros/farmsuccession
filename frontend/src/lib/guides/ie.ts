@@ -38,7 +38,10 @@ export const ieGuide = build("IE", "en", [
       {
         title: "Receiving the farm",
         ask: [
-          ["How much does agricultural relief reduce gift and inheritance tax?", "ie-agricultural-relief-gift-inheritance-tax"],
+          [
+            "How much does agricultural relief reduce the taxable value of a gift or inheritance?",
+            "ie-agricultural-relief-gift-inheritance-tax",
+          ],
           ["Who qualifies for agricultural relief?", "ie-agricultural-relief-gift-inheritance-tax", "whoCanUseIt"],
           ["Do young trained farmers pay stamp duty?", "ie-young-trained-farmer-stamp-duty-relief"],
           ["What is the stamp duty between relatives?", "ie-consanguinity-stamp-duty-relief"],
