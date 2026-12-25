@@ -95,7 +95,8 @@ export function territoriesOf(run: LedgerRun, result: LedgerResult): string[] {
 /** One run: what was checked, when, and what came back. One file of the series. */
 export type LedgerRun = {
   checkedAt: string;
-  edition: string;
+  /** Set only by runs recorded while the data was split into yearly editions. */
+  edition?: string;
   /** The territory spec the run covered, or "all" for a whole edition. */
   scope: string;
   totals: Totals;
@@ -132,12 +133,11 @@ export const fileNameOf = (run: Pick<LedgerRun, "checkedAt" | "scope">): string 
  * a collision means the same run being recorded twice, which is a bug worth hearing about.
  */
 export function recordRun(
-  run: { edition: string; scope: string; totals: Totals; reports: readonly CheckReport[]; checkedAt?: string },
+  run: { scope: string; totals: Totals; reports: readonly CheckReport[]; checkedAt?: string },
   checksDir = CHECKS_DIR,
 ): { run: LedgerRun; file: string } {
   const entry: LedgerRun = {
     checkedAt: run.checkedAt ?? new Date().toISOString(),
-    edition: run.edition,
     scope: run.scope,
     totals: run.totals,
     results: run.reports.map(resultOf),

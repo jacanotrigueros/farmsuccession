@@ -6,7 +6,7 @@
     "region": "grand-est"
   },
   "language": "fr",
-  "updatedOn": "2026-11-26",
+  "updatedOn": "2026-12-24",
   "context": [
     "Les fiches d'aides régionales lisibles sont publiées sur beeurope.grandest.fr.",
     "La page transmission de la Chambre régionale réunit le Point Info Transmission, le programme AITA et les contacts départementaux.",
@@ -54,11 +54,10 @@
       "name": "Aide à l’installation du nouvel agriculteur (AINA)",
       "url": "https://beeurope.grandest.fr/aides/aide-a-linstallation-du-nouvel-agriculteur-aina/",
       "kind": "FINANCIAL_SUPPORT",
-      "status": "ADMITTED",
-      "resourceId": "grand-est-aide-installation-nouvel-agriculteur",
-      "reason": "Fiche régionale avec objet, conditions d'âge et de diplôme et montants.",
+      "status": "NOT_PUBLISHABLE",
+      "reason": "Retirée de l'édition le 24/12/2026 : les mentions légales du site (https://beeurope.grandest.fr/mentions-legales/) réservent l'utilisation de ses contenus à une autorisation de la Région. La fiche peut revenir si cette autorisation est publiée ou obtenue.",
       "foundBy": "ge-installation",
-      "checkedOn": "2026-09-15"
+      "checkedOn": "2026-12-24"
     },
     {
       "id": "ge-point-info-transmission",
@@ -231,9 +230,9 @@
   "instrumentChecks": [
     {
       "expectedId": "fr-aide-regionale-installation",
-      "status": "FOUND",
-      "leadId": "ge-aina",
-      "checkedOn": "2026-09-20"
+      "status": "NOT_FOUND",
+      "checkedOn": "2026-12-24",
+      "reason": "La fiche reposait uniquement sur le site régional des fonds européens, dont les mentions légales réservent l'utilisation des contenus ; elle a été retirée de l'édition le 24/12/2026."
     },
     {
       "expectedId": "fr-transmission-accompagnement",
@@ -349,6 +348,11 @@
       "date": "2026-11-26",
       "by": "CLAUDE (claude-opus-5-5)",
       "summary": "Fiches retirées et pistes passées en NOT_PUBLISHABLE : aucune autorisation de réutilisation n’est enregistrée pour leurs sources (config/source-terms.json). Les fiches qui citaient aussi d’autres sources les gardent, sans la source retirée."
+    },
+    {
+      "date": "2026-12-24",
+      "by": "CLAUDE (claude-opus-5-6)",
+      "summary": "Relu les mentions légales du site régional des fonds européens : elles réservent l'utilisation de ses contenus. Les fiches qui en dépendaient ont été retirées ou réduites à ce que d'autres sources disent."
     }
   ]
 }

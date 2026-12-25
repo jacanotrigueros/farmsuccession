@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { ROOT } from "../src/paths.ts";
 
 const readme = readFileSync(path.join(ROOT, "README.md"), "utf8");
-const countries = path.join(ROOT, "data/editions/2026/countries");
+const countries = path.join(ROOT, "data/countries");
 
 test("the README claims the countries the edition holds", () => {
   const files = readdirSync(countries).filter((file) => file.endsWith(".json"));

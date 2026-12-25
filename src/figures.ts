@@ -1,5 +1,5 @@
 import { RESOURCE_TEXT_FIELDS } from "./reader-text.ts";
-import type { EditionSnapshot, Metric, Resource } from "./types/edition.ts";
+import type { Snapshot, Metric, Resource } from "./types/snapshot.ts";
 
 /**
  * The unit of a figure: every unit a metric can declare, plus the two that only ever appear in
@@ -230,11 +230,12 @@ function resourceEvidence(resources: readonly Resource[], extra: readonly Figure
     for (const source of resource.sources) {
       figures.push(...figuresIn(source.url), ...source.quotes.flatMap(figuresIn), ...dateFigures([source.consultedOn]));
     }
-    for (const metric of resource.metrics ?? []) {
+    const calls = resource.calls ?? [];
+    for (const metric of [...(resource.metrics ?? []), ...calls.flatMap((call) => call.amounts ?? [])]) {
       figures.push({ kind: "QUANTITY", value: metric.value, unit: metric.unit, text: `${metric.value} ${metric.unit}` });
       figures.push(...dateFigures([metric.asOf]));
     }
-    for (const call of resource.calls ?? []) figures.push(...figuresIn(call.name), ...dateFigures([call.opens, call.closes]));
+    for (const call of calls) figures.push(...figuresIn(call.name), ...dateFigures([call.opens, call.closes]));
   }
   return evidenceOf(figures);
 }
@@ -252,8 +253,20 @@ function reporter(problems: string[], where: string) {
   };
 }
 
-/** The edition year and the publication date are always allowed: every sentence of the file may say them. */
-const alwaysAllowed = (data: EditionSnapshot): Figure[] => [...figuresIn(data.edition), ...dateFigures([data.published])];
+/** The publication date and its year are always allowed: every sentence of the file may say them. */
+const alwaysAllowed = (data: Snapshot): Figure[] => [...figuresIn(data.published.slice(0, 4)), ...dateFigures([data.published])];
+
+/**
+ * The record as one of its calls sees it: the figures that hold for every call and the pages this call
+ * names, its window, its amounts and its `termsSources`. Nothing is common by omission, or last year's
+ * premium would vouch for this year's terms.
+ */
+function ownEvidenceOf(resource: Resource, call: NonNullable<Resource["calls"]>[number]): Resource {
+  const own = new Set([call.sourceUrl, ...(call.amounts ?? []).map(({ sourceUrl }) => sourceUrl), ...(call.termsSources ?? [])]);
+  const [first, ...rest] = resource.sources.filter(({ url }) => own.has(url));
+  // The call cites one of the sources, so the list is only empty in a record the gate already rejects.
+  return first ? { ...resource, calls: [call], sources: [first, ...rest] } : resource;
+}
 
 /**
  * Figures in a resource's own text that its own evidence does not state. An invented amount, deadline or
@@ -264,7 +277,7 @@ const alwaysAllowed = (data: EditionSnapshot): Figure[] => [...figuresIn(data.ed
  * quotes, metrics, dates and URLs of that record are what it is allowed to describe it with. Reaching for
  * another record's evidence would mean the paraphrase is about something else.
  */
-export function unsupportedResourceFigures(data: EditionSnapshot): string[] {
+export function unsupportedResourceFigures(data: Snapshot): string[] {
   const problems: string[] = [];
   const report = reporter(problems, "of the resource");
   const always = alwaysAllowed(data);
@@ -273,6 +286,15 @@ export function unsupportedResourceFigures(data: EditionSnapshot): string[] {
     for (const field of RESOURCE_TEXT_FIELDS) {
       const text = resource[field];
       if (text) report(`resource "${resource.id}": ${field}`, text, evidence);
+    }
+    for (const call of resource.calls ?? []) {
+      if (call.terms) {
+        report(
+          `resource "${resource.id}": call "${call.name}" terms`,
+          call.terms,
+          resourceEvidence([ownEvidenceOf(resource, call)], always),
+        );
+      }
     }
   }
   return problems;
@@ -291,7 +313,7 @@ export function unsupportedResourceFigures(data: EditionSnapshot): string[] {
  * `inherited` is therefore the layers above this one in the same edition — never a sibling region, another
  * hub or another country, which are different territories whose evidence proves nothing here.
  */
-export function unsupportedFileFigures(data: EditionSnapshot, inherited: readonly EditionSnapshot[]): string[] {
+export function unsupportedFileFigures(data: Snapshot, inherited: readonly Snapshot[]): string[] {
   const problems: string[] = [];
   const report = reporter(problems, "of this file or of a layer it inherits");
   const newsEvidence = data.news.flatMap((item) => [

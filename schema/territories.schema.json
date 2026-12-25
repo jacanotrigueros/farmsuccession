@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://farmsuccession.eu/schema/territories-1.0.0.json",
   "title": "Territories",
-  "description": "The territorial catalogue: the EU layer and, per jurisdiction, the navigation hubs and the regions (leaves) that edition files are written for. Territory is a canonical dimension, independent from the yearly editions. Three structural rules cannot be expressed here and are enforced in code: every region belongs to exactly one hub, a hub of a single region reuses that region's slug, and every hub member is a declared region of the same jurisdiction.",
+  "description": "The territorial catalogue: the EU layer and, per jurisdiction, the navigation hubs and the regions (leaves) that data files are written for. Territory is a canonical dimension, independent from the data files. Three structural rules cannot be expressed here and are enforced in code: every region belongs to exactly one hub, a hub of a single region reuses that region's slug, and every hub member is a declared region of the same jurisdiction.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "frozenOn", "principle", "jurisdictions"],
@@ -11,7 +11,7 @@
       "const": "1.0.0"
     },
     "frozenOn": {
-      "description": "Date the catalogue was last settled. Territory changes rarely and deliberately, unlike the yearly editions.",
+      "description": "Date the catalogue was last settled. Territory changes rarely and deliberately, unlike the data.",
       "type": "string",
       "format": "date"
     },
@@ -51,7 +51,7 @@
           "maxLength": 300
         },
         "lang": {
-          "description": "ISO 639-1 language the edition files of this jurisdiction are written in.",
+          "description": "ISO 639-1 language the data files of this jurisdiction are written in.",
           "type": "string",
           "pattern": "^[a-z]{2}$"
         },
@@ -135,7 +135,7 @@
     },
     "hub": {
       "title": "Hub",
-      "description": "A navigation grouping. A hub of several regions may carry its own edition layer, which all its members inherit; a hub of one region is that region and never carries records of its own.",
+      "description": "A navigation grouping. A hub of several regions may carry its own data layer, which all its members inherit; a hub of one region is that region and never carries records of its own.",
       "type": "object",
       "additionalProperties": false,
       "required": ["slug", "name", "members"],
@@ -146,7 +146,7 @@
           "pattern": "^[A-Z]{2}[A-Z0-9]{2}$"
         },
         "slug": {
-          "description": "Identifier of the hub, used in its URL and in the path of its edition file.",
+          "description": "Identifier of the hub, used in its URL and in the path of its data file.",
           "$ref": "#/$defs/slug"
         },
         "name": {
@@ -156,7 +156,7 @@
           "maxLength": 300
         },
         "lang": {
-          "description": "ISO 639-1 language of this territory's own edition and brief files, where it differs from the jurisdiction's: a Belgian region writes its own language.",
+          "description": "ISO 639-1 language of this territory's own data and brief files, where it differs from the jurisdiction's: a Belgian region writes its own language.",
           "type": "string",
           "pattern": "^[a-z]{2}$"
         },
@@ -190,7 +190,7 @@
           "pattern": "^[A-Z]{2}[A-Z0-9]{3}$"
         },
         "slug": {
-          "description": "Identifier of the region, used in its URL and in the path of its edition and brief files.",
+          "description": "Identifier of the region, used in its URL and in the path of its data and brief files.",
           "$ref": "#/$defs/slug"
         },
         "name": {
@@ -200,7 +200,7 @@
           "maxLength": 300
         },
         "lang": {
-          "description": "ISO 639-1 language of this territory's own edition and brief files, where it differs from the jurisdiction's: a Belgian region writes its own language.",
+          "description": "ISO 639-1 language of this territory's own data and brief files, where it differs from the jurisdiction's: a Belgian region writes its own language.",
           "type": "string",
           "pattern": "^[a-z]{2}$"
         },

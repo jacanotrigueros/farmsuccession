@@ -28,7 +28,7 @@ const recordLanguage = languageOf(place);
     .map((resource) => {
       // Show a dated closure when the record documents a single call. Several calls need the full context of the record page.
       const call = isFirstEstablishmentAid(resource) && resource.calls?.length === 1 ? resource.calls[0] : undefined;
-      const closedOn = call?.state === "CLOSED" ? resource.sources.find(({ url }) => url === call.sourceUrl)?.consultedOn : undefined;
+      const closedOn = call?.state === "CLOSED" ? call.consultedOn : undefined;
       return (
         <li>
           <a

@@ -18,7 +18,7 @@ export type ResearchBrief = {
    */
   context: string[];
   /**
-   * Official entry points to review in every edition.
+   * Official entry points to review in every pass.
    */
   portals: Portal[];
   /**
@@ -54,7 +54,7 @@ export type IsoDate = string;
 export type HttpsUrl = string;
 export type Slug = string;
 /**
- * A resource kind of the edition schema, or NEWS for a lead that is an event rather than a resource. Kept in step with the edition schema's ResourceKind by a test.
+ * A resource kind of the data schema, or NEWS for a lead that is an event rather than a resource. Kept in step with the data schema's ResourceKind by a test.
  */
 export type LeadKind =
   | "LAND_BANK"
@@ -68,7 +68,7 @@ export type LeadKind =
   | "OTHER"
   | "NEWS";
 /**
- * A resource kind of the edition schema, or NEWS for a lead that is an event rather than a resource. Kept in step with the edition schema's ResourceKind by a test.
+ * A resource kind of the data schema, or NEWS for a lead that is an event rather than a resource. Kept in step with the data schema's ResourceKind by a test.
  */
 export type LeadKind1 =
   | "LAND_BANK"
@@ -179,7 +179,7 @@ export interface Lead {
    */
   status: "TO_CHECK" | "ADMITTED" | "REJECTED" | "NOT_PUBLISHABLE";
   /**
-   * The published resource this lead became, in this territory's edition files or in a layer it inherits.
+   * The published resource this lead became, in this territory's data files or in a layer it inherits.
    */
   resourceId?: string;
   /**

@@ -3,12 +3,12 @@
 export type Slug = string;
 
 /**
- * The territorial catalogue: the EU layer and, per jurisdiction, the navigation hubs and the regions (leaves) that edition files are written for. Territory is a canonical dimension, independent from the yearly editions. Three structural rules cannot be expressed here and are enforced in code: every region belongs to exactly one hub, a hub of a single region reuses that region's slug, and every hub member is a declared region of the same jurisdiction.
+ * The territorial catalogue: the EU layer and, per jurisdiction, the navigation hubs and the regions (leaves) that data files are written for. Territory is a canonical dimension, independent from the data files. Three structural rules cannot be expressed here and are enforced in code: every region belongs to exactly one hub, a hub of a single region reuses that region's slug, and every hub member is a declared region of the same jurisdiction.
  */
 export interface Territories {
   schemaVersion: "1.0.0";
   /**
-   * Date the catalogue was last settled. Territory changes rarely and deliberately, unlike the yearly editions.
+   * Date the catalogue was last settled. Territory changes rarely and deliberately, unlike the data.
    */
   frozenOn: string;
   /**
@@ -31,7 +31,7 @@ export interface Jurisdiction {
    */
   name: string;
   /**
-   * ISO 639-1 language the edition files of this jurisdiction are written in.
+   * ISO 639-1 language the data files of this jurisdiction are written in.
    */
   lang: string;
   /**
@@ -82,7 +82,7 @@ export interface TerritorySource {
   purpose: string;
 }
 /**
- * A navigation grouping. A hub of several regions may carry its own edition layer, which all its members inherit; a hub of one region is that region and never carries records of its own.
+ * A navigation grouping. A hub of several regions may carry its own data layer, which all its members inherit; a hub of one region is that region and never carries records of its own.
  */
 export interface Hub {
   /**
@@ -90,7 +90,7 @@ export interface Hub {
    */
   nutsCode?: string;
   /**
-   * Identifier of the hub, used in its URL and in the path of its edition file.
+   * Identifier of the hub, used in its URL and in the path of its data file.
    */
   slug: string;
   /**
@@ -98,7 +98,7 @@ export interface Hub {
    */
   name: string;
   /**
-   * ISO 639-1 language of this territory's own edition and brief files, where it differs from the jurisdiction's: a Belgian region writes its own language.
+   * ISO 639-1 language of this territory's own data and brief files, where it differs from the jurisdiction's: a Belgian region writes its own language.
    */
   lang?: string;
   /**
@@ -121,7 +121,7 @@ export interface Region {
    */
   nutsCode?: string;
   /**
-   * Identifier of the region, used in its URL and in the path of its edition and brief files.
+   * Identifier of the region, used in its URL and in the path of its data and brief files.
    */
   slug: string;
   /**
@@ -129,7 +129,7 @@ export interface Region {
    */
   name: string;
   /**
-   * ISO 639-1 language of this territory's own edition and brief files, where it differs from the jurisdiction's: a Belgian region writes its own language.
+   * ISO 639-1 language of this territory's own data and brief files, where it differs from the jurisdiction's: a Belgian region writes its own language.
    */
   lang?: string;
   /**

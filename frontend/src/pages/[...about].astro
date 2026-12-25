@@ -11,8 +11,8 @@
 import OnThisPage from "../components/OnThisPage.astro";
 import PageHeader from "../components/PageHeader.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { currentEdition, href, hubTerritories, localeOf, regionsOf, view, utilityPages } from "../lib/corpus.ts";
-import { counted, editionNamed, words } from "../lib/words.ts";
+import { href, hubTerritories, localeOf, regionsOf, view, utilityPages } from "../lib/corpus.ts";
+import { counted, words } from "../lib/words.ts";
 import { asLanguage, dateIn } from "../lib/language.ts";
 import { founderStory } from "../lib/founder-story.ts";
 import { snippet } from "../lib/snippet.ts";
@@ -153,8 +153,7 @@ const historyPath = territory.layer.level === "EU" ? `/${text.historySlug}/` : `
               <li>{counted(quoteCount, text.statQuotes, locale)}</li>
             </ul>
             <p class="meta mt-2">
-              {editionNamed(currentEdition, language)} · {text.publishedOn}{" "}
-              <time datetime={territory.data.published}>{dateIn(territory.data.published, locale)}</time>
+              {text.publishedOn} <time datetime={territory.data.published}>{dateIn(territory.data.published, locale)}</time>
             </p>
           </>
         )}

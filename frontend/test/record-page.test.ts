@@ -3,10 +3,10 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 
-import { readCurrentEdition } from "../../src/current-edition.ts";
 import { recordSlug } from "../public/search-scope.js";
 
 import { words } from "../src/lib/words.ts";
+import { dataFiles } from "./data-files.ts";
 
 /**
  * What a record page owes a reader.
@@ -19,21 +19,10 @@ import { words } from "../src/lib/words.ts";
  */
 const DIST = path.join(import.meta.dirname, "..", "dist");
 const REPOSITORY = path.join(import.meta.dirname, "..", "..");
-const EDITIONS = path.join(REPOSITORY, "data", "editions");
 
 type Source = { url: string; title: string; consultedOn: string; quotes: string[] };
 type Resource = { id: string; name: string; sources: Source[]; calls?: unknown[] };
 type Snapshot = { schemaId: string; country?: string; region?: string; hub?: string; resources: Resource[] };
-
-const edition = readCurrentEdition();
-
-function snapshots(dir: string): Snapshot[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) return snapshots(full);
-    return entry.name.endsWith(".json") ? [JSON.parse(readFileSync(full, "utf8")) as Snapshot] : [];
-  });
-}
 
 /**
  * Where the site puts a record: under the country that recorded it, in that country's word for a record,
@@ -42,7 +31,7 @@ function snapshots(dir: string): Snapshot[] {
 const recordDirectory = (id: string, country?: string): string =>
   country ? path.join(country.toLowerCase(), recordSlug(country), id) : path.join("resources", id);
 
-const built = snapshots(path.join(EDITIONS, edition)).flatMap((snapshot) =>
+const built = dataFiles<Snapshot>().flatMap(({ data: snapshot }) =>
   snapshot.resources.map((resource) => ({
     resource,
     directory: recordDirectory(resource.id, snapshot.country),
@@ -56,7 +45,7 @@ const escaped = (text: string): string =>
 const pageOf = (directory: string): string => readFileSync(path.join(DIST, directory, "index.html"), "utf8");
 
 test("every record the data holds has a page of its own", () => {
-  assert.ok(built.length > 0, "no records in the newest edition: nothing to check");
+  assert.ok(built.length > 0, "no records in the data: nothing to check");
   for (const { resource, directory } of built) {
     assert.doesNotThrow(
       () => pageOf(directory),
@@ -110,13 +99,13 @@ test("a dated application period always says which page said so, and when it was
     const dates = html.slice(from, html.indexOf("</section>", from));
     assert.ok(
       dates.includes(words(language).recordedOn),
-      `${resource.id} states an application period without the date its source was read. A yearly edition cannot say whether something is open today; it can only say what a page said on a day.`,
+      `${resource.id} states an application period without the date its source was read. A published page cannot say whether something is open today; it can only say what a page said on a day.`,
     );
   }
 });
 
 test("no code from the schema reaches a reader", () => {
-  const schema: unknown = JSON.parse(readFileSync(path.join(REPOSITORY, "schema", "edition.schema.json"), "utf8"));
+  const schema: unknown = JSON.parse(readFileSync(path.join(REPOSITORY, "schema", "snapshot.schema.json"), "utf8"));
   const codes = new Set<string>();
   const collect = (node: unknown): void => {
     if (Array.isArray(node)) return void node.forEach(collect);

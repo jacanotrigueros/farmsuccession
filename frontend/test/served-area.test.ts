@@ -1,32 +1,20 @@
 import { countryNameIn } from "../src/lib/language.ts";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 
 import { decodeHTML } from "entities";
 
-import { readCurrentEdition } from "../../src/current-edition.ts";
-import type { EditionSnapshot } from "../../src/types/edition.ts";
+import type { Snapshot } from "../../src/types/snapshot.ts";
 import { resourcePlace } from "../public/resource-place.js";
 import { searchPath, recordSlug, regionSlug } from "../public/search-scope.js";
 import { words } from "../src/lib/words.ts";
+import { dataFiles } from "./data-files.ts";
 
 const ROOT = path.join(import.meta.dirname, "..", "..");
 const DIST = path.join(ROOT, "frontend", "dist");
-const EDITIONS = path.join(ROOT, "data", "editions");
-const edition = readCurrentEdition();
-function read(dir: string): EditionSnapshot[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const file = path.join(dir, entry.name);
-    return entry.isDirectory()
-      ? read(file)
-      : entry.name.endsWith(".json")
-        ? [JSON.parse(readFileSync(file, "utf8")) as EditionSnapshot]
-        : [];
-  });
-}
-const snapshots = read(path.join(EDITIONS, edition));
+const snapshots = dataFiles<Snapshot>().map(({ data }) => data);
 const htmlAt = (route: string) => readFileSync(path.join(DIST, route, "index.html"), "utf8");
 
 test("cards name the documented served area without replacing their containing territory", () => {

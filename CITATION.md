@@ -1,15 +1,14 @@
-# Cite the 2026 edition
+# Cite a data revision
 
-The citable object is **Farm Succession Atlas — 2026 edition, data revision
-2026-10-26**. Its 101 JSON files are frozen at the full Git commit
+The data is corrected continuously, so what is citable is one Git commit. The revision frozen
+for citation is **Farm Succession Atlas, data revision 2026-10-26**: 101 JSON files at the full commit
 [`dfe9b15be6618bc5868f7163c3e38e8efa809b12`](https://github.com/jacanotrigueros/farmsuccession/tree/dfe9b15be6618bc5868f7163c3e38e8efa809b12/data/editions/2026).
-The commit is the edition identifier; a site or software version is not a data
-edition.
+It was published under the path `data/editions/2026`, which that commit keeps.
 
 Suggested citation:
 
-> Cano, José Antonio (2026). _Farm Succession Atlas — 2026 edition_ (data
-> revision 2026-10-26). Git commit
+> Cano, José Antonio (2026). _Farm Succession Atlas_ (data revision
+> 2026-10-26). Git commit
 > `dfe9b15be6618bc5868f7163c3e38e8efa809b12`.
 > https://github.com/jacanotrigueros/farmsuccession/tree/dfe9b15be6618bc5868f7163c3e38e8efa809b12/data/editions/2026
 
@@ -32,14 +31,14 @@ hashes the exact bytes of every JSON file in `data/editions/2026`, in sorted
 path order. All 101 lines must report `OK`.
 
 The repository object also contains the territorial catalogue, JSON Schemas,
-research briefs and methodology that explain the edition. They support its use
+research briefs and methodology that explain the data. They support its use
 but are not part of the 101-file checksum set.
 
 ## Corrections, evidence and rights
 
 This object never changes. A later correction receives a different full commit
 identifier and checksum manifest; stable record identifiers make revisions
-comparable. The live site may therefore be newer than this frozen edition.
+comparable. The live site may therefore be newer than this frozen revision.
 
 A matching checksum establishes which bytes were retrieved. It does not assert
 that a programme remains available, replace the cited official source or turn
@@ -49,5 +48,5 @@ read and preserves the supporting quotations.
 The maintainer’s original material and licensable rights in the directory’s
 selection and arrangement are under [CC BY 4.0](LICENSE). Third-party quotations,
 documents, databases and dependencies retain their own rights and conditions.
-Citing an edition does not authorise reuse of those materials. Consult the
+Citing a revision does not authorise reuse of those materials. Consult the
 [reuse explanation](data/README.md) and original rights holders where needed.

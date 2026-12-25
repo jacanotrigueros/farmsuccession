@@ -6,7 +6,7 @@
     "region": "abruzzo"
   },
   "language": "it",
-  "updatedOn": "2026-09-28",
+  "updatedOn": "2026-12-24",
   "context": [
     "www.regione.abruzzo.it e www2.regione.abruzzo.it possono presentare una catena TLS incompleta per alcuni client automatici; in questa passata le pagine regionali sono state lette tramite web search e fonti di Amministrazione trasparente.",
     "La Banca della Terra d’Abruzzo è istituita da legge regionale e disciplinata da regolamento; non è stato verificato nel 2026 un inventario regionale corrente consultabile con una procedura di assegnazione accessibile ai richiedenti.",
@@ -69,11 +69,10 @@
       "name": "Bando SRE01 - Insediamento giovani agricoltori",
       "url": "https://www.regione.abruzzo.it/notizie/agricoltura-imprudente-altri-10-milioni-supportare-l-insediamento-di-giovani-agricoltori",
       "kind": "FINANCIAL_SUPPORT",
-      "status": "ADMITTED",
-      "reason": "La pagina ufficiale della Regione del 18 febbraio 2026 documenta apertura su SIAN, scadenza 10 aprile, budget di 10 milioni di euro, premio di 60.000 euro elevabile a 70.000 euro e destinatari under 41 al primo insediamento. L'atto di approvazione è disponibile anche in Amministrazione trasparente.",
-      "resourceId": "abruzzo-sre01-insediamento-giovani",
+      "status": "NOT_PUBLISHABLE",
+      "reason": "Tolta dall'edizione il 24/12/2026: le note legali del sito (https://www.regione.abruzzo.it/argomenti/na/note-legali) riservano la riproduzione dei contenuti e i link alle singole pagine all'autorizzazione della Regione.",
       "foundBy": "abr-insediamento",
-      "checkedOn": "2026-09-28"
+      "checkedOn": "2026-12-24"
     },
     {
       "id": "abr-banca-della-terra",
@@ -90,11 +89,10 @@
       "name": "Fondo per favorire il primo insediamento dei giovani nell'agricoltura",
       "url": "https://www.regione.abruzzo.it/new/node/1744",
       "kind": "FINANCIAL_SUPPORT",
-      "status": "ADMITTED",
-      "reason": "La Regione pubblica una pagina specifica del Fondo con scadenza 6 luglio 2026. Atti di concessione di settembre 2026 in Amministrazione trasparente identificano esplicitamente il Fondo per il primo insediamento e il DM 0575481 del 24 ottobre 2025, dimostrando che la misura è stata attuata. È distinta dal SRE01.",
-      "resourceId": "abruzzo-fondo-primo-insediamento-giovani",
+      "status": "NOT_PUBLISHABLE",
+      "reason": "Tolta dall'edizione il 24/12/2026: le note legali del sito (https://www.regione.abruzzo.it/argomenti/na/note-legali) riservano la riproduzione dei contenuti e i link alle singole pagine all'autorizzazione della Regione.",
       "foundBy": "abr-fondo-dm-2025",
-      "checkedOn": "2026-09-28"
+      "checkedOn": "2026-12-24"
     },
     {
       "id": "abr-srh03-formazione-2026",
@@ -115,15 +113,25 @@
       "reason": "La pagina comunale del 2023 invita i proprietari a iscrivere terreni al censimento regionale, ma non offre nel 2026 un inventario consultabile o una procedura corrente per i richiedenti di terreni; non basta per dimostrare un servizio locale operativo di accesso alla terra.",
       "foundBy": "abr-livello-locale-terra",
       "checkedOn": "2026-09-28"
+    },
+    {
+      "id": "abr-sre01-fira",
+      "name": "SRE01 – Insediamento giovani agricoltori (FiRA)",
+      "url": "https://www.fira.it/insediamento-giovani-agricoltori-regione-abruzzo-pubblica-il-nuovo-bando/",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ADMITTED",
+      "resourceId": "abruzzo-sre01-insediamento-giovani",
+      "reason": "La finanziaria regionale descrive importi, requisiti e domanda tramite SIAN; il sito non riserva questi usi.",
+      "checkedOn": "2026-12-24"
     }
   ],
   "instrumentChecks": [
     {
       "expectedId": "it-sre01-bando-regionale",
       "status": "FOUND",
-      "leadId": "abr-bando-insediamento",
-      "checkedOn": "2026-09-28",
-      "reason": "Bando SRE01 regionale verificato su pagina ufficiale e atto di approvazione; finestra 2026 chiusa il 10 aprile."
+      "leadId": "abr-sre01-fira",
+      "checkedOn": "2026-12-24",
+      "reason": "Intervento SRE01 descritto dalla finanziaria regionale FiRA; la pagina non indica le date della finestra."
     },
     {
       "expectedId": "it-banca-terra-regionale",
@@ -159,6 +167,11 @@
       "date": "2026-09-28",
       "by": "CHATGPT (GPT-5.6 Sol)",
       "summary": "Revisione completa con prompt 1.9.0: ammessi SRE01 e il distinto Fondo per il primo insediamento sulla base di fonti regionali e atti di concessione; Banca della Terra mantenuta fuori per mancata prova di accesso operativo 2026; SRH03 respinto come formazione generale; nessun servizio specifico di organizzazioni agricole verificato."
+    },
+    {
+      "date": "2026-12-24",
+      "by": "CLAUDE (claude-opus-5-6)",
+      "summary": "Rilette le note legali del sito della Regione: riservano riproduzione e link alle singole pagine. La scheda SRE01 si basa ora sulla sola pagina di FiRA; quella del Fondo è stata tolta."
     }
   ]
 }

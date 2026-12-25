@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0.0",
+  "schemaId": "regional-snapshot",
+  "country": "FI",
+  "region": "aland",
+  "officialName": "Ahvenanmaa",
+  "published": "2026-12-22",
+  "metaTitle": "Ahvenanmaa: Suomi",
+  "metaDescription": "Tietoa maatilan sukupolvenvaihdoksesta, aloitustuista, maatalousmaan vuokrauksesta, koulutuksesta ja neuvonnasta Suomessa.",
+  "summary": "Tälle sivulle on koottu Suomessa maatilan perustamiseen, jatkamiseen ja luovuttamiseen liittyviä viranomaisten ja muiden toimijoiden tietolähteitä. Euroopan unionin yhteiset tietolähteet esitetään erikseen.",
+  "coverage": {
+    "status": "PARTIAL",
+    "note": "Tietolähteet kattavat sukupolvenvaihdoksen verotusta, tilanpidon aloittamisen tukia, neuvontaa, ammatillista koulutusta, tilusjärjestelyjä ja valtion luonnonsuojelualueiden vuokrausta. Alueellisten palvelujen kartoitus on kesken. Ruokaviraston vanhaksi merkitsemää tilan hallinnan siirtoa koskevaa opasversiota ei ole sisällytetty.",
+    "methods": [
+      {
+        "method": "KNOWN_SOURCE",
+        "detail": "Tarkistettiin Ruokaviraston, Verohallinnon, Maanmittauslaitoksen, Metsähallituksen, oppilaitosten, neuvontajärjestöjen ja säätiön ennalta valitut suomen- ja ruotsinkieliset sivut."
+      }
+    ]
+  },
+  "metadata": {
+    "language": "fi",
+    "sourcePolicy": "PUBLIC_SOURCES_ONLY",
+    "generatedBy": [
+      {
+        "id": "territory-preparation",
+        "tool": "OTHER",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      },
+      {
+        "id": "claude-fi-2026-12-22",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "id": "fi-aland-farm-succession-advice",
+      "generatorId": "claude-fi-2026-12-22",
+      "name": "Ålands Hushållningssällskap – sukupolvenvaihdosneuvonta",
+      "metaTitle": "Maatilan sukupolvenvaihdosneuvonta Ahvenanmaalla",
+      "metaDescription": "Ålands Hushållningssällskapin neuvontapalvelut maatilan sukupolvenvaihdokseen, maataloustukiin ja tuotannon suunnitteluun.",
+      "kind": "SUCCESSION_SERVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Ålands Hushållningssällskap",
+      "operatorType": "NONPROFIT",
+      "accessUrl": "https://landsbygd.ax/alands-hushallningssallskap/radgivningstjanster/",
+      "languages": ["sv"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR", "TRANSFEROR", "GENERAL"],
+      "whatItOffers": "Ahvenanmaalainen neuvontapalvelu tarjoaa asiantuntija-apua maatilojen sukupolvenvaihdoksiin, maataloustukiin ja viljelyn suunnitteluun. Sivulla esitellään neuvonnan eri osa-alueita.",
+      "howToAccess": "Neuvojiin voi ottaa yhteyttä sivuston yhteystietojen kautta.",
+      "sources": [
+        {
+          "url": "https://landsbygd.ax/alands-hushallningssallskap/radgivningstjanster/",
+          "title": "Rådgivningstjänster",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "På Ålands Hushållningssällskap arbetar utbildade och registrerade rådgivare",
+            "Vi erbjuder rådgivning inom bland annat:",
+            "– Generationsväxling"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    }
+  ],
+  "news": [],
+  "limitations": []
+}
