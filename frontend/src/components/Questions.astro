@@ -5,10 +5,10 @@
  * the page answers no "can I apply?", which the record does for the reader's own day. The conditions, the steps and the quoted words are on the record's own page.
  */
 import StatusTag from "./StatusTag.astro";
-import { placeOf, recordHref } from "../lib/corpus.ts";
+import { currentFigures, placeOf, recordHref } from "../lib/corpus.ts";
 import type { Guide, Item } from "../lib/handover.ts";
 import { dateIn } from "../lib/language.ts";
-import type { Call } from "../lib/corpus.ts";
+import type { Call, Resource } from "../lib/corpus.ts";
 import { callStateLabel, quantity } from "../lib/vocabulary.ts";
 import { documentedPeriods, rankedPeriods } from "../../public/apply.js";
 import { words } from "../lib/words.ts";
@@ -19,8 +19,10 @@ const Heading = level;
 const { language } = guide;
 const text = words(language);
 /** What one person can receive. A budget for everybody is not that, and stays on the record. */
-const amounts = ({ kind, metrics = [] }: Item["resource"]) =>
-  kind === "FINANCIAL_SUPPORT" ? metrics.filter(({ measure }) => measure.startsWith("AID_PER_BENEFICIARY_")) : [];
+const amounts = (resource: Item["resource"]) =>
+  resource.kind === "FINANCIAL_SUPPORT"
+    ? currentFigures(resource as Resource).filter(({ measure }) => measure.startsWith("AID_PER_BENEFICIARY_"))
+    : [];
 const today = new Date().toISOString().slice(0, 10);
 /** The period to show: one that can still be used, or else the latest that ended. */
 const period = (resource: Item["resource"]) => {

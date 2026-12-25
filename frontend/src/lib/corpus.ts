@@ -32,6 +32,7 @@ const fromRepository = <T>(file: string): Promise<T> =>
   import(/* @vite-ignore */ pathToFileURL(path.join(__REPOSITORY_ROOT__, file)).href) as Promise<T>;
 
 const { loadSnapshots } = await fromRepository<typeof import("../../../src/snapshots.ts")>("src/snapshots.ts");
+const { currentFigures: figures } = await fromRepository<typeof import("../../../src/amounts.ts")>("src/amounts.ts");
 const { loadTerritories } = await fromRepository<typeof import("../../../src/territories.ts")>("src/territories.ts");
 const {
   ancestorLayers,
@@ -55,6 +56,7 @@ if (loaded.problems.length > 0) {
   throw new Error(`the site will not build over data the loader could not read: ${problems}`);
 }
 
+export const currentFigures = figures;
 export const territories: Territories = loadTerritories();
 
 const all: Territory[] = publicSnapshots(loaded.snapshots).map(({ file, data }) => ({ file, layer: snapshotLayer(data), data }));
