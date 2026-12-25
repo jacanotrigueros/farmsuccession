@@ -194,6 +194,7 @@ npm run measure -- figures | units | language [dataDir]
 npm run report         # rewrite research/findings.md; --check fails if one is stale
 npm run prompt -- eu | <iso> | <iso>/<region or hub> [--compact]
 npm run ingest -- <saved answer.md>
+npm run check:figure-years  # says which cited Eurostat figures have a newer year (network)
 npm run figures:record   # adds new readings to test/published-figures.json; it never removes one
 npm run measure:recency  # what a rule about recency would move, from the committed runs only
 ```

@@ -10,6 +10,7 @@ type Block = Record<string, unknown> & { consultedOn?: string; history?: Array<R
 type Dated = {
   countryContext?: Block;
   memberStates?: Block;
+  headline?: Block;
   resources?: Array<{ id: string; metrics?: Metric[]; calls?: Array<{ id: string; amounts?: Metric[] }> }>;
 };
 
@@ -106,7 +107,7 @@ const digest = (value: unknown): string => createHash("sha256").update(canonical
 export function figureLines(content: unknown): string[] {
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- only figures are read; the gate judges the shape
   const data = content as Dated;
-  const blocks = (["countryContext", "memberStates"] as const).flatMap((name) => {
+  const blocks = (["countryContext", "memberStates", "headline"] as const).flatMap((name) => {
     const block = data[name];
     if (!block) return [];
     const { history = [], ...current } = block;
@@ -123,5 +124,14 @@ export function figureLines(content: unknown): string[] {
           .map((reading) => `${resource.id}|${metric.measure}|${reading.value}|${reading.asOf}|${reading.sourceUrl ?? ""}`),
       ),
   );
-  return [...new Set(blocks.concat(figures))].toSorted();
+  // A repeated line is numbered, so that losing one of two equal figures is noticed too.
+  const seen = new Map<string, number>();
+  return blocks
+    .concat(figures)
+    .map((line) => {
+      const count = (seen.get(line) ?? 0) + 1;
+      seen.set(line, count);
+      return count === 1 ? line : `${line}|${count}`;
+    })
+    .toSorted();
 }
