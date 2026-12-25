@@ -25,6 +25,29 @@ export type ResourceKind =
 export type HttpsUrl = string;
 export type Slug = string;
 /**
+ * The rows as they were then.
+ *
+ * @minItems 1
+ */
+export type Countries = [
+  {
+    /**
+     * ISO 3166-1 alpha-2, uppercase (Greece is GR, not Eurostat's EL).
+     */
+    country: string;
+    succession: Succession;
+    land: Land;
+  },
+  ...{
+    /**
+     * ISO 3166-1 alpha-2, uppercase (Greece is GR, not Eurostat's EL).
+     */
+    country: string;
+    succession: Succession;
+    land: Land;
+  }[]
+];
+/**
  * A country: resources of national scope only. Regional and local resources belong to a region file.
  */
 export type CountrySnapshot = SnapshotBase & CountryIdentity;
@@ -665,6 +688,27 @@ export interface MemberStates {
       country: string;
       succession: Succession;
       land: Land;
+    }[]
+  ];
+  /**
+   * Earlier tables, each with the day it was read.
+   *
+   * @minItems 1
+   */
+  history?: [
+    {
+      /**
+       * The day that table was read.
+       */
+      consultedOn: string;
+      countries: Countries;
+    },
+    ...{
+      /**
+       * The day that table was read.
+       */
+      consultedOn: string;
+      countries: Countries;
     }[]
   ];
 }

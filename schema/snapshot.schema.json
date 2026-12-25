@@ -151,6 +151,26 @@
                 }
               },
               "description": "One row per EU member state; scripts/member-states.ts writes all 27."
+            },
+            "history": {
+              "description": "Earlier tables, each with the day it was read.",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["consultedOn", "countries"],
+                "properties": {
+                  "consultedOn": {
+                    "description": "The day that table was read.",
+                    "$ref": "#/$defs/isoDate"
+                  },
+                  "countries": {
+                    "description": "The rows as they were then.",
+                    "$ref": "#/$defs/euSnapshot/properties/memberStates/properties/countries"
+                  }
+                }
+              }
             }
           }
         }

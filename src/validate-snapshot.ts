@@ -344,6 +344,10 @@ function checkResource(data: Snapshot, resource: Resource, territories: Territor
     const label = `${where}: metric ${metric.measure} ("${metric.label}")`;
     if (!sourceUrls.has(metric.sourceUrl)) found.error(`${label} cites ${metric.sourceUrl}, which is not one of its sources`);
     if (metric.asOf > today) found.error(`${label} asOf ${metric.asOf} is in the future`);
+    const days = [...(metric.history ?? []).map(({ asOf }) => asOf), metric.asOf];
+    if (days.some((day, index) => index > 0 && day < days[index - 1]!)) {
+      found.error(`${label}: its history is not oldest first, or holds a figure newer than the current one`);
+    }
     const units = UNITS_BY_MEASURE[metric.measure];
     if (units && !units.includes(metric.unit)) found.error(`${label} is in ${metric.unit}; use ${units.join(" or ")}`);
     if (metric.measure === "OTHER") found.warn(`${label} uses OTHER; check whether a listed measure describes it`);

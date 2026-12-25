@@ -13,9 +13,11 @@ was published before and when it was read.
 - What it replaces moves to `history`: in a metric, `value`, `asOf` and `sourceUrl`; in `countryContext`,
   the whole block with the day it was read. Nothing is removed.
 - `ingest` refuses an answer that drops a reading. A correction of our own mistake is edited by hand.
-- The history is published in the open data. The pages show it once there is a second reading to compare.
+- The history of a record's figures is published in the open data; the history of country figures stays in the
+  data files. The pages show neither until there is a second reading to compare.
 
 ## What it does not do
 
+Hand edits are not guarded, only what `ingest` writes.
 It does not find newer figures: the Eurostat queries name their year, so a new year is only seen when
 somebody looks for it.

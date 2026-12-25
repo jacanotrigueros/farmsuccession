@@ -133,6 +133,14 @@ const countries = MEMBER_STATES.map((geo) => {
 
 const file = join("data", "eu.json");
 const eu = JSON.parse(await readFile(file, "utf8"));
-eu.memberStates = { consultedOn: new Date().toISOString().slice(0, 10), countries };
+const before = eu.memberStates;
+// A table that changed moves to the history with the day it was read: figures are never overwritten.
+const history = [
+  ...(before?.history ?? []),
+  ...(before && JSON.stringify(before.countries) !== JSON.stringify(countries)
+    ? [{ consultedOn: before.consultedOn, countries: before.countries }]
+    : []),
+];
+eu.memberStates = { consultedOn: new Date().toISOString().slice(0, 10), countries, ...(history.length > 0 && { history }) };
 await writeFile(file, `${JSON.stringify(eu, null, 2)}\n`);
 console.log(`${file}: ${countries.length} member states for ${year}`);
