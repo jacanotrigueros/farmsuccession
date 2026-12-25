@@ -13,9 +13,11 @@ after the version was closed and is not a part of it.
 ## Unreleased
 
 - A ledger of published figures makes the tests fail if a reading disappears from the data, hand edits included.
-
 - Figures of a country and of a record keep their earlier readings in `history`; a newer one no longer overwrites them.
 
+- The headline amount and dates follow the call that leads on the day the page is read, not the day it was built.
+
+- A record leads with the amounts and dates of the same calls: the open ones, else the next, else the last to close. Call figures of Portugal, Madeira and Poland are recorded in their calls.
 - Keep one set of data, corrected over time, instead of yearly editions: files are at `data/`, and the open data at
   `/data/<code>.json` (schema version 2). The `/data/2026/` addresses are no longer built.
 - A resource keeps its calls as a history. Each call can carry its own amounts and conditions, shown with its dates, and has a stable `id` and the
