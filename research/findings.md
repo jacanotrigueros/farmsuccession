@@ -605,7 +605,7 @@ Publishes 9 records:
 
 Considered and left out — 1 lead:
 
-- SBA: podpora rodinného podnikania — Succession advice for family businesses in general under a de minimis scheme; the page does not say that farm businesses can use it, and the next call is only planned for the second half of 2026.
+- SBA: podpora rodinného podnikania — Poradenstvo k nástupníctvu pre rodinné podniky vo všeobecnosti v rámci schémy de minimis; stránka neuvádza, že ho môžu využiť poľnohospodárske podniky, a ďalšiu výzvu plánuje až na druhý polrok 2026.
 
 What this file does not cover:
 
