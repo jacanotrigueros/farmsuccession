@@ -1,35 +1,45 @@
 /**
- * Which calls a record leads with, so that the amount and the dates a page shows come from the same ones:
- * those open on the day, else those about to open, else the last to close. Parallel calls all stay, each
- * amount named after its call, so none is read as holding for another.
+ * Which calls a record leads with, so that the amount and the dates a page shows come from the same ones. The rule
+ * is leadingCalls in public/apply.js, which the browser applies again on the reader's own day; the figures and dates
+ * of the other calls are on the page, out of sight, so that it has something newer to turn to.
  */
-import { APPLY_RANK, documentedPeriods, rankedPeriods } from "../../public/apply.js";
+import { leadingCalls } from "../../public/apply.js";
 import type { Resource } from "../../../src/types/snapshot.ts";
 
-export const leadingPeriods = (resource: Resource, today: string) => {
-  const ranked = rankedPeriods(
-    documentedPeriods(resource).filter(({ call }) => call.state !== "NOT_PUBLISHED"),
-    today,
-  );
-  const [first] = ranked;
-  if (!first) return [];
-  const rank = APPLY_RANK[first.key];
-  const best = ranked
-    .filter(({ key }) => APPLY_RANK[key] === rank)
-    .toSorted((a, b) => (b.call.closes ?? "").localeCompare(a.call.closes ?? ""));
-  return rank === APPLY_RANK.closed ? best.filter(({ call }) => call.closes === best[0]?.call.closes) : best;
+type Call = NonNullable<Resource["calls"]>[number];
+export type Figure = NonNullable<Resource["metrics"]>[number] & { closes?: string | undefined; callId?: string; shown: boolean };
+
+const callsOf = (resource: Resource): Call[] => (resource.calls ?? []) as Call[];
+
+export const leadingPeriods = (resource: Resource, today: string) =>
+  leadingCalls(callsOf(resource), today).map((call) => ({ call, checked: call.consultedOn }));
+
+/** The dates the browser needs to choose again, or nothing where there is only one call to choose. */
+export const leadChoice = (resource: Resource): string | undefined =>
+  callsOf(resource).length > 1
+    ? JSON.stringify(callsOf(resource).map(({ id, state, opens, closes }) => ({ id, state, opens, closes })))
+    : undefined;
+
+/** The figures of the record, then what one beneficiary can get in each call, saying which the page leads with. */
+export const figuresOf = (resource: Resource, today: string): Figure[] => {
+  const leading = leadingCalls(callsOf(resource), today);
+  const ordered = leading.concat(callsOf(resource).filter((call) => !leading.includes(call)));
+  return [
+    // oxlint-disable-next-line oxc/no-map-spread -- the recorded figure must not change
+    ...(resource.metrics ?? []).map((metric) => ({ ...metric, shown: true })),
+    ...ordered.flatMap((call) =>
+      (call.amounts ?? [])
+        .filter(({ measure }) => measure.includes("_PER_BENEFICIARY_"))
+        // oxlint-disable-next-line oxc/no-map-spread -- the recorded figure must not change
+        .map((metric) => ({
+          ...metric,
+          label: `${metric.label} · ${call.name}`,
+          closes: call.closes,
+          callId: call.id,
+          shown: leading.includes(call),
+        })),
+    ),
+  ];
 };
 
-/** The figures of the record, and what one beneficiary can get in the calls it leads with. */
-export const leadingFigures = (
-  resource: Resource,
-  today: string,
-): Array<NonNullable<Resource["metrics"]>[number] & { closes?: string | undefined }> => [
-  ...(resource.metrics ?? []),
-  ...leadingPeriods(resource, today).flatMap(({ call }) =>
-    ((call as NonNullable<Resource["calls"]>[number]).amounts ?? [])
-      .filter(({ measure }) => measure.includes("_PER_BENEFICIARY_"))
-      // oxlint-disable-next-line oxc/no-map-spread -- the recorded figure must not change
-      .map((metric) => ({ ...metric, label: `${metric.label} · ${call.name}`, closes: call.closes })),
-  ),
-];
+export const leadingFigures = (resource: Resource, today: string): Figure[] => figuresOf(resource, today).filter(({ shown }) => shown);

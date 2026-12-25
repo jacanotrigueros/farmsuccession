@@ -81,7 +81,7 @@ test("a page ships JavaScript only for what it actually carries", () => {
     const allowed = new Set<string>();
     if (html.includes('class="territory-picker')) allowed.add("/territory-picker.js");
     if (html.includes("data-search")) allowed.add("/search.js");
-    if (html.includes('class="apply')) allowed.add("/apply.js");
+    if (html.includes('class="apply') || html.includes("data-lead=")) allowed.add("/apply.js");
     if (html.includes("data-filter")) allowed.add("/filter.js");
     if (html.includes("data-report")) allowed.add("/report.js");
     if (html.includes("data-sortable")) allowed.add("/sort.js");
