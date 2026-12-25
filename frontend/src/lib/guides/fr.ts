@@ -50,8 +50,6 @@ export const frGuide = build("FR", "fr", [
         records: [
           ["Bourgogne-Franche-Comté", "bourgogne-franche-comte-dja"],
           ["Bretagne", "bretagne-agri-install"],
-          ["Grand Est", "grand-est-aide-installation-nouvel-agriculteur"],
-          ["Guadeloupe", "guadeloupe-feader-aide-installation"],
           ["Guyane", "guyane-feader-aide-installation"],
           ["Martinique", "martinique-feader-aide-demarrage"],
           ["Mayotte", "mayotte-feader-installation-jeune-agriculteur"],
