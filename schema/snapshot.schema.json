@@ -380,6 +380,35 @@
             }
           },
           "description": "Reported holdings by age of the manager from the farm structure survey."
+        },
+        "history": {
+          "description": "Figures the page showed before, each with the day it was read. A figure that changes moves here; none is removed. The page shows the current blocks.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["consultedOn"],
+            "minProperties": 2,
+            "properties": {
+              "consultedOn": {
+                "$ref": "#/$defs/isoDate",
+                "description": "The day this earlier figure was read."
+              },
+              "land": {
+                "description": "The land figure as it was shown then.",
+                "$ref": "#/$defs/countryContext/properties/land"
+              },
+              "economy": {
+                "description": "The economy figure as it was shown then.",
+                "$ref": "#/$defs/countryContext/properties/economy"
+              },
+              "succession": {
+                "description": "The succession figure as it was shown then.",
+                "$ref": "#/$defs/countryContext/properties/succession"
+              }
+            }
+          }
         }
       }
     },
@@ -879,6 +908,31 @@
         "sourceUrl": {
           "description": "The one source of this resource that publishes the figure.",
           "$ref": "#/$defs/httpsUrl"
+        },
+        "history": {
+          "description": "What this figure was before, oldest first. A new value or date moves the previous one here; none is removed.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["value", "asOf", "sourceUrl"],
+            "properties": {
+              "value": {
+                "type": "number",
+                "minimum": 0,
+                "description": "The earlier figure."
+              },
+              "asOf": {
+                "$ref": "#/$defs/isoDate",
+                "description": "The date it referred to."
+              },
+              "sourceUrl": {
+                "$ref": "#/$defs/httpsUrl",
+                "description": "The page that published it."
+              }
+            }
+          }
         }
       }
     },

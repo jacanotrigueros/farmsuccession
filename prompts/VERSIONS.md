@@ -195,3 +195,8 @@ Current version. The yearly editions are gone: a pass updates the one data file 
 territory. A record's calls are a history that is only added to, each with its own
 figures and conditions; a source says where in it the facts were found, and a record
 where its next call is announced.
+
+### 2.1.0 — figures keep their earlier readings
+
+A new figure used to replace the old one, so the change between two readings was lost. Metrics and
+`countryContext` now keep the earlier ones in `history`, and `ingest` refuses an answer that drops one.

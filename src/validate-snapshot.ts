@@ -92,6 +92,9 @@ export function checkSemantics(file: string, data: Snapshot, territories: Territ
   if (data.schemaId === "country-snapshot" && data.countryContext) {
     const { consultedOn, land, economy, succession } = data.countryContext;
     if (consultedOn > today) found.error("countryContext: consultation date is in the future");
+    if ((data.countryContext.history ?? []).some((earlier) => earlier.consultedOn > consultedOn)) {
+      found.error("countryContext: an earlier reading is dated after the current one");
+    }
     if ([land.year, economy.year, succession.year].some((year) => year > Number(consultedOn.slice(0, 4)))) {
       found.error("countryContext: observation year is after the consultation year");
     }
