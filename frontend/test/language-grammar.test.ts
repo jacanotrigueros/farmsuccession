@@ -241,3 +241,10 @@ test("every language calls itself by its own name", () => {
     );
   }
 });
+
+test("an Irish question page writes dates as Ireland does", () => {
+  const file = path.join(import.meta.dirname, "..", "dist", "ie", "support-for-young-farmers", "index.html");
+  const html = readFileSync(file, "utf8");
+  assert.match(html, /\d{1,2} [A-Z][a-z]+ 2026/u, `${file}: no date to check`);
+  assert.doesNotMatch(html, /[A-Z][a-z]+ \d{1,2}, 2026/u, `${file}: «May 15, 2026» beside a record that says 15 May 2026`);
+});
