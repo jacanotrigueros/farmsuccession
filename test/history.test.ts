@@ -13,9 +13,21 @@ const callAmount = (value: number) => ({
   resources: [{ id: "aid", calls: [{ id: "2026", amounts: [{ measure: "BUDGET_TOTAL", value, asOf: "2026-01-01" }] }] }],
 });
 
+const leaseFigure = (label: string, value: number, history: unknown[] = []) => ({
+  measure: "AID_PER_BENEFICIARY_MAX",
+  label,
+  value,
+  asOf: "2026-01-01",
+  history,
+});
+
+const fleetContext = (consultedOn: string, fleet: number, history?: unknown[]) => ({
+  countryContext: { consultedOn, fleet: { fleet }, economy: { value: 1 }, ...(history && { history }) },
+});
+
 describe("figures are history", () => {
   it("refuses a newer country figure that drops the one before it", () => {
-    assert.deepEqual(lostReadings(context(2023), context(2025)), ["countryContext: the land figure"]);
+    assert.deepEqual(lostReadings(context(2023), context(2025)), ["countryContext: the reading of 2024-01-01"]);
     const kept = [{ consultedOn: "2024-01-01", land: { year: 2023, hectares: 2023 } }];
     assert.deepEqual(lostReadings(context(2023), context(2025, kept)), []);
     assert.deepEqual(lostReadings(context(2025, kept), context(2025)), ["countryContext: an earlier reading"]);
@@ -38,5 +50,18 @@ describe("figures are history", () => {
 
   it("refuses overwriting the amount of a call", () => {
     assert.deepEqual(lostReadings(callAmount(30), callAmount(40)), ['aid call "2026": 30 as of 2026-01-01']);
+  });
+
+  it("refuses folding a figure into another of the same measure", () => {
+    const before = { resources: [{ id: "aid", metrics: [leaseFigure("short lease", 18), leaseFigure("long lease", 22)] }] };
+    const after = { resources: [{ id: "aid", metrics: [leaseFigure("long lease", 22, [{ value: 18, asOf: "2026-01-01" }])] }] };
+    assert.deepEqual(lostReadings(before, after), ["aid: 18 as of 2026-01-01"]);
+  });
+
+  it("refuses a new consultation date that does not keep the earlier reading whole", () => {
+    const partial = fleetContext("2026-06-01", 2, [{ consultedOn: "2026-01-01", fleet: { fleet: 1 } }]);
+    assert.deepEqual(lostReadings(fleetContext("2026-01-01", 1), partial), ["countryContext: the reading of 2026-01-01"]);
+    const whole = fleetContext("2026-06-01", 2, [{ consultedOn: "2026-01-01", fleet: { fleet: 1 }, economy: { value: 1 } }]);
+    assert.deepEqual(lostReadings(fleetContext("2026-01-01", 1), whole), []);
   });
 });

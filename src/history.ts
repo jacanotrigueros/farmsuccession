@@ -3,7 +3,7 @@
  * an answer would lose against the file it replaces.
  */
 type Reading = { value: number; asOf: string; sourceUrl?: string };
-type Metric = Reading & { measure: string; history?: Reading[] };
+type Metric = Reading & { measure: string; label?: string; history?: Reading[] };
 type Block = Record<string, unknown> & { consultedOn?: string; history?: Array<Record<string, unknown>> };
 type Dated = {
   countryContext?: Block;
@@ -13,28 +13,51 @@ type Dated = {
 
 const same = (left: unknown, right: unknown): boolean => JSON.stringify(left) === JSON.stringify(right);
 
-/** A block of figures that changed has to be kept with the day it had been read. */
+/**
+ * The blocks share one consultation date, so a block that changes, or a new date, takes the whole earlier reading
+ * to the history: otherwise the untouched blocks would look as if they had been read again.
+ */
 function lostBlocks(name: string, before: Block | undefined, after: Block | undefined): string[] {
   if (!before) return [];
   const kept = after?.history ?? [];
   const lost = (before.history ?? []).filter((entry) => !kept.some((other) => same(entry, other))).map(() => `${name}: an earlier reading`);
-  for (const [block, value] of Object.entries(before)) {
-    if (block === "history" || block === "consultedOn" || same(value, after?.[block])) continue;
-    if (!kept.some((entry) => entry.consultedOn === before.consultedOn && same(entry[block], value))) {
-      lost.push(`${name}: the ${block} figure`);
-    }
+  const figures = Object.entries(before).filter(([key]) => key !== "history");
+  const unchanged = figures.every(([key, value]) => same(value, after?.[key]));
+  if (!unchanged && !kept.some((entry) => figures.every(([key, value]) => same(entry[key], value)))) {
+    lost.push(`${name}: the reading of ${before.consultedOn}`);
   }
   return lost;
 }
 
-/** The readings of `old` that no figure of the same measure among `metrics` still holds. */
+const holds = (metric: Metric, was: Reading): boolean =>
+  [metric as Reading]
+    .concat(metric.history ?? [])
+    .some((is) => is.value === was.value && is.asOf === was.asOf && is.sourceUrl === was.sourceUrl);
+
+/**
+ * The readings of `old` that are no longer held. Each figure continues in one figure of its measure and no other
+ * figure can continue there too: the one with its label, or, if it was relabelled, one that holds its latest value.
+ */
 function lostAmounts(where: string, old: Metric[], metrics: Metric[]): string[] {
+  const free = new Set(metrics);
+  const next = new Map<Metric, Metric>();
+  const claim = (fits: (was: Metric, is: Metric) => boolean) => {
+    for (const was of old) {
+      if (next.has(was)) continue;
+      const found = [...free].find((is) => is.measure === was.measure && fits(was, is));
+      if (!found) continue;
+      next.set(was, found);
+      free.delete(found);
+    }
+  };
+  claim((was, is) => is.label === was.label && holds(is, was));
+  claim((was, is) => is.label === was.label);
+  claim((was, is) => holds(is, was));
   return old.flatMap((metric) => {
-    const readings = metrics
-      .filter(({ measure }) => measure === metric.measure)
-      .flatMap((next) => [next as Reading].concat(next.history ?? []));
-    return [...(metric.history ?? []), metric]
-      .filter((was) => !readings.some((is) => is.value === was.value && is.asOf === was.asOf && is.sourceUrl === was.sourceUrl))
+    const found = next.get(metric);
+    return (metric.history ?? [])
+      .concat(metric)
+      .filter((was) => !found || !holds(found, was))
       .map((was) => `${where}: ${was.value} as of ${was.asOf}`);
   });
 }
