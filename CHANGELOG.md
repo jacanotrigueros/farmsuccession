@@ -12,6 +12,7 @@ after the version was closed and is not a part of it.
 
 ## Unreleased
 
+- A record leads with the amounts and dates of the same calls: the open ones, else the next, else the last to close. Call figures of Portugal, Madeira and Poland are recorded in their calls.
 - Keep one set of data, corrected over time, instead of yearly editions: files are at `data/`, and the open data at
   `/data/<code>.json` (schema version 2). The `/data/2026/` addresses are no longer built.
 - A resource keeps its calls as a history. Each call can carry its own amounts and conditions, shown with its dates, and has a stable `id` and the

@@ -5,12 +5,12 @@
  * the page answers no "can I apply?", which the record does for the reader's own day. The conditions, the steps and the quoted words are on the record's own page.
  */
 import StatusTag from "./StatusTag.astro";
-import { currentFigures, placeOf, recordHref } from "../lib/corpus.ts";
+import { placeOf, recordHref } from "../lib/corpus.ts";
 import type { Guide, Item } from "../lib/handover.ts";
 import { dateIn } from "../lib/language.ts";
-import type { Call, Resource } from "../lib/corpus.ts";
+import type { Call } from "../lib/corpus.ts";
 import { callStateLabel, quantity } from "../lib/vocabulary.ts";
-import { documentedPeriods, rankedPeriods } from "../../public/apply.js";
+import { leadingFigures, leadingPeriods } from "../lib/leading.ts";
 import { words } from "../lib/words.ts";
 
 type Props = { items: readonly Item[]; guide: Guide; byRegion?: boolean; level?: "h2" | "h3" };
@@ -19,18 +19,13 @@ const Heading = level;
 const { language } = guide;
 const text = words(language);
 /** What one person can receive. A budget for everybody is not that, and stays on the record. */
+const today = new Date().toISOString().slice(0, 10);
 const amounts = (resource: Item["resource"]) =>
   resource.kind === "FINANCIAL_SUPPORT"
-    ? currentFigures(resource as Resource).filter(({ measure }) => measure.startsWith("AID_PER_BENEFICIARY_"))
+    ? leadingFigures(resource, today).filter(({ measure }) => measure.startsWith("AID_PER_BENEFICIARY_"))
     : [];
-const today = new Date().toISOString().slice(0, 10);
-/** The period to show: one that can still be used, or else the latest that ended. */
-const period = (resource: Item["resource"]) => {
-  if (resource.kind !== "FINANCIAL_SUPPORT") return undefined;
-  const ranked = rankedPeriods(documentedPeriods(resource), today);
-  const best = ranked.filter(({ key }) => key === ranked[0]?.key);
-  return best.toSorted((a, b) => (b.call.closes ?? b.checked).localeCompare(a.call.closes ?? a.checked))[0];
-};
+/** The period to show: one of those the amounts above come from. */
+const period = (resource: Item["resource"]) => (resource.kind === "FINANCIAL_SUPPORT" ? leadingPeriods(resource, today)[0] : undefined);
 /** The name a reader knows a norm or a page by: its title up to the first comma or colon. */
 const short = (title: string) => title.split(/[,:]/u)[0];
 ---
