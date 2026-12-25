@@ -13,6 +13,7 @@ after the version was closed and is not a part of it.
 ## Unreleased
 
 - `npm run check:figure-years` says which cited Eurostat figures have a newer year.
+- Name Italian, not English, as the language of the Italian services.
 
 - A ledger of published figures makes the tests fail if a reading disappears from the data, hand edits included.
 - Figures of a country and of a record keep their earlier readings in `history`; a newer one no longer overwrites them.
