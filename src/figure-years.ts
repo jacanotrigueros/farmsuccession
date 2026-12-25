@@ -6,7 +6,7 @@ const API = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data
 
 export type Query = { dataset: string; latestUrl: string; year: number };
 
-/** One query for each cited one, without its year and country, with the newest year any file cites for it. */
+/** One query for each cited one, without its year, so each country keeps its own, with the newest year any file cites for it. */
 export function citedQueries(texts: string[]): Query[] {
   const queries = new Map<string, Query>();
   for (const [address] of texts
@@ -16,7 +16,6 @@ export function citedQueries(texts: string[]): Query[] {
     const year = Number(url.searchParams.get("time"));
     if (!year) continue;
     url.searchParams.delete("time");
-    url.searchParams.delete("geo");
     url.searchParams.set("lastTimePeriod", "1");
     const latestUrl = url.href;
     const dataset = url.href.slice(API.length).split("?")[0] ?? "";
