@@ -34,31 +34,34 @@ const holds = (metric: Metric, was: Reading): boolean =>
     .concat(metric.history ?? [])
     .some((is) => is.value === was.value && is.asOf === was.asOf && is.sourceUrl === was.sourceUrl);
 
+/** A published figure and the figures of the new file in which it may continue. */
+type Series = { where: string; was: Metric; candidates: Metric[] };
+
 /**
- * The readings of `old` that are no longer held. Each figure continues in one figure of its measure and no other
- * figure can continue there too: the one with its label, or, if it was relabelled, one that holds its latest value.
+ * The readings that are no longer held. Each figure continues in one figure of its measure and no other figure of
+ * the file can continue there too: the one with its label, or, if it was relabelled, one that holds its latest value.
  */
-function lostAmounts(where: string, old: Metric[], metrics: Metric[]): string[] {
-  const free = new Set(metrics);
-  const next = new Map<Metric, Metric>();
+function lostAmounts(series: Series[]): string[] {
+  const taken = new Set<Metric>();
+  const next = new Map<Series, Metric>();
   const claim = (fits: (was: Metric, is: Metric) => boolean) => {
-    for (const was of old) {
-      if (next.has(was)) continue;
-      const found = [...free].find((is) => is.measure === was.measure && fits(was, is));
+    for (const one of series) {
+      if (next.has(one)) continue;
+      const found = one.candidates.find((is) => !taken.has(is) && is.measure === one.was.measure && fits(one.was, is));
       if (!found) continue;
-      next.set(was, found);
-      free.delete(found);
+      next.set(one, found);
+      taken.add(found);
     }
   };
   claim((was, is) => is.label === was.label && holds(is, was));
   claim((was, is) => is.label === was.label);
   claim((was, is) => holds(is, was));
-  return old.flatMap((metric) => {
-    const found = next.get(metric);
-    return (metric.history ?? [])
-      .concat(metric)
+  return series.flatMap((one) => {
+    const found = next.get(one);
+    return (one.was.history ?? [])
+      .concat(one.was)
       .filter((was) => !found || !holds(found, was))
-      .map((was) => `${where}: ${was.value} as of ${was.asOf}`);
+      .map((was) => `${one.where}: ${was.value} as of ${was.asOf}`);
   });
 }
 
@@ -66,12 +69,14 @@ function lostMetrics(before: Dated, after: Dated): string[] {
   return (before.resources ?? []).flatMap((resource) => {
     const next = after.resources?.find(({ id }) => id === resource.id);
     // A figure of the record may move into one of its calls; a figure of a call stays in that call.
-    const anywhere = [...(next?.metrics ?? []), ...(next?.calls ?? []).flatMap((call) => call.amounts ?? [])];
-    const ofRecord = lostAmounts(resource.id, resource.metrics ?? [], anywhere);
-    const ofCalls = (resource.calls ?? []).flatMap((call) =>
-      lostAmounts(`${resource.id} call "${call.id}"`, call.amounts ?? [], next?.calls?.find(({ id }) => id === call.id)?.amounts ?? []),
-    );
-    return ofRecord.concat(ofCalls);
+    const anywhere = (next?.metrics ?? []).concat((next?.calls ?? []).flatMap((call) => call.amounts ?? []));
+    const ofCalls = (resource.calls ?? []).flatMap((call) => {
+      const candidates = next?.calls?.find(({ id }) => id === call.id)?.amounts ?? [];
+      return (call.amounts ?? []).map((was) => ({ where: `${resource.id} call "${call.id}"`, was, candidates }));
+    });
+    const ofRecord = (resource.metrics ?? []).map((was) => ({ where: resource.id, was, candidates: anywhere }));
+    // The figures of calls first: they have fewer places to go.
+    return lostAmounts(ofCalls.concat(ofRecord));
   });
 }
 

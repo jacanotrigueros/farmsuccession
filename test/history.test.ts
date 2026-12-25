@@ -64,4 +64,11 @@ describe("figures are history", () => {
     const whole = fleetContext("2026-06-01", 2, [{ consultedOn: "2026-01-01", fleet: { fleet: 1 }, economy: { value: 1 } }]);
     assert.deepEqual(lostReadings(fleetContext("2026-01-01", 1), whole), []);
   });
+
+  it("refuses a record figure reusing the figure a call continues in", () => {
+    const kept = leaseFigure("call", 2);
+    const before = { resources: [{ id: "aid", metrics: [leaseFigure("programme", 2)], calls: [{ id: "2026", amounts: [kept] }] }] };
+    const after = { resources: [{ id: "aid", calls: [{ id: "2026", amounts: [kept] }] }] };
+    assert.deepEqual(lostReadings(before, after), ["aid: 2 as of 2026-01-01"]);
+  });
 });
