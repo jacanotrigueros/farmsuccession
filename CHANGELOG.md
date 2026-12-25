@@ -12,6 +12,9 @@ after the version was closed and is not a part of it.
 
 ## Unreleased
 
+- A ledger of published figures makes the tests fail if a reading disappears from the data, hand edits included.
+- Figures of a country and of a record keep their earlier readings in `history`; a newer one no longer overwrites them.
+
 - The headline amount and dates follow the call that leads on the day the page is read, not the day it was built.
 
 - A record leads with the amounts and dates of the same calls: the open ones, else the next, else the last to close. Call figures of Portugal, Madeira and Poland are recorded in their calls.

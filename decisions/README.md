@@ -102,3 +102,4 @@ on the way in, which is the only honest reason for a measurement to move.
 | [054](054-the-sources-are-watched-weekly.md)                      | Watch the sources weekly and ask only for what needs a person     |
 | [055](055-four-countries-are-prepared.md)                         | Prepare Ireland, Lithuania, Bulgaria and Slovenia                 |
 | [057](057-one-dataset-with-a-history-of-calls.md)                 | One set of data, with the calls of each resource as its history   |
+| [058](058-figures-keep-their-earlier-readings.md)                 | A figure keeps its earlier readings                               |

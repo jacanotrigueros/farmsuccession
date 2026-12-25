@@ -25,6 +25,29 @@ export type ResourceKind =
 export type HttpsUrl = string;
 export type Slug = string;
 /**
+ * The rows as they were then.
+ *
+ * @minItems 1
+ */
+export type Countries = [
+  {
+    /**
+     * ISO 3166-1 alpha-2, uppercase (Greece is GR, not Eurostat's EL).
+     */
+    country: string;
+    succession: Succession;
+    land: Land;
+  },
+  ...{
+    /**
+     * ISO 3166-1 alpha-2, uppercase (Greece is GR, not Eurostat's EL).
+     */
+    country: string;
+    succession: Succession;
+    land: Land;
+  }[]
+];
+/**
  * A country: resources of national scope only. Regional and local resources belong to a region file.
  */
 export type CountrySnapshot = SnapshotBase & CountryIdentity;
@@ -490,6 +513,41 @@ export interface Metric {
    * The one source of this resource that publishes the figure.
    */
   sourceUrl: string;
+  /**
+   * What this figure was before, oldest first. A new value or date moves the previous one here; none is removed.
+   *
+   * @minItems 1
+   */
+  history?: [
+    {
+      /**
+       * The earlier figure.
+       */
+      value: number;
+      /**
+       * The date it referred to.
+       */
+      asOf: string;
+      /**
+       * The page that published it.
+       */
+      sourceUrl: string;
+    },
+    ...{
+      /**
+       * The earlier figure.
+       */
+      value: number;
+      /**
+       * The date it referred to.
+       */
+      asOf: string;
+      /**
+       * The page that published it.
+       */
+      sourceUrl: string;
+    }[]
+  ];
 }
 /**
  * One reader question the cited source was read for and does not answer.
@@ -630,6 +688,27 @@ export interface MemberStates {
       country: string;
       succession: Succession;
       land: Land;
+    }[]
+  ];
+  /**
+   * Earlier tables, each with the day it was read.
+   *
+   * @minItems 1
+   */
+  history?: [
+    {
+      /**
+       * The day that table was read.
+       */
+      consultedOn: string;
+      countries: Countries;
+    },
+    ...{
+      /**
+       * The day that table was read.
+       */
+      consultedOn: string;
+      countries: Countries;
     }[]
   ];
 }
@@ -783,6 +862,158 @@ export interface CountryContext {
     flag?: "IMPUTED" | "PROVISIONAL";
   };
   succession: Succession;
+  /**
+   * Figures the page showed before, each with the day it was read. A figure that changes moves here; none is removed. The page shows the current blocks.
+   *
+   * @minItems 1
+   */
+  history?: [
+    {
+      /**
+       * The day this earlier figure was read.
+       */
+      consultedOn: string;
+      land?: Land1;
+      economy?: Economy;
+      succession?: Succession1;
+    },
+    ...{
+      /**
+       * The day this earlier figure was read.
+       */
+      consultedOn: string;
+      land?: Land1;
+      economy?: Economy;
+      succession?: Succession1;
+    }[]
+  ];
+}
+/**
+ * Utilised agricultural area from the farm structure survey.
+ */
+export interface Land1 {
+  /**
+   * Reference year of the reported observations.
+   */
+  year: number;
+  /**
+   * Published utilised agricultural area in hectares.
+   */
+  hectares: number;
+  sourceUrl: HttpsUrl;
+  /**
+   * Eurostat's status flag on the observation, when it has one: an estimate (imputed) or a provisional figure. Absent when the observation is final.
+   */
+  flag?: "IMPUTED" | "PROVISIONAL";
+  /**
+   * The EU-27's utilised agricultural area for the same year, so the countries can be read against Europe's total.
+   */
+  europe?: {
+    /**
+     * Reference year of the reported observation.
+     */
+    year: number;
+    /**
+     * Published utilised agricultural area of the EU-27 in hectares.
+     */
+    hectares: number;
+    sourceUrl: HttpsUrl;
+    /**
+     * Eurostat's status flag on the observation, when it has one.
+     */
+    flag?: "IMPUTED" | "PROVISIONAL";
+  };
+}
+/**
+ * The economy figure as it was shown then.
+ */
+export interface Economy {
+  /**
+   * Reference year of the reported observations.
+   */
+  year: number;
+  /**
+   * Gross value added of crop and animal production (NACE A01), in million euros. Forestry and fishing are left out: fishing is another project's subject.
+   */
+  sectorValueAdded: number;
+  /**
+   * Gross domestic product at market prices, in million euros.
+   */
+  gdp: number;
+  sectorSourceUrl: HttpsUrl;
+  gdpSourceUrl: HttpsUrl;
+  /**
+   * Eurostat's status flag on the observation, when it has one: an estimate (imputed) or a provisional figure. Absent when the observation is final.
+   */
+  flag?: "IMPUTED" | "PROVISIONAL";
+}
+/**
+ * Reported holdings by age of the manager from the farm structure survey.
+ */
+export interface Succession1 {
+  /**
+   * Reference year of the reported observations.
+   */
+  year: number;
+  /**
+   * Total agricultural holdings covered by the age table, across all ages.
+   */
+  holdings: number;
+  /**
+   * Holdings with a manager under 25.
+   */
+  under25: number;
+  /**
+   * Holdings with a manager aged 25 to 34.
+   */
+  from25To34: number;
+  /**
+   * Holdings with a manager aged 35 to 39.
+   */
+  from35To39: number;
+  /**
+   * Holdings with a manager aged 65 or over.
+   */
+  atLeast65: number;
+  sourceUrl: HttpsUrl;
+  /**
+   * Eurostat's status flag on the observation, when it has one: an estimate (imputed) or a provisional figure. Absent when the observation is final.
+   */
+  flag?: "IMPUTED" | "PROVISIONAL";
+  /**
+   * The same age table for the EU-27 aggregate and year, so a country's shares can be read against Europe's.
+   */
+  europe?: {
+    /**
+     * Reference year of the reported observations.
+     */
+    year: number;
+    /**
+     * Total agricultural holdings covered by the age table, across all ages.
+     */
+    holdings: number;
+    /**
+     * Holdings with a manager under 25.
+     */
+    under25: number;
+    /**
+     * Holdings with a manager aged 25 to 34.
+     */
+    from25To34: number;
+    /**
+     * Holdings with a manager aged 35 to 39.
+     */
+    from35To39: number;
+    /**
+     * Holdings with a manager aged 65 or over.
+     */
+    atLeast65: number;
+    sourceUrl: HttpsUrl;
+    /**
+     * Eurostat's status flag on the observation, when it has one: an estimate (imputed) or a provisional figure. Absent when the observation is final.
+     */
+    flag?: "IMPUTED" | "PROVISIONAL";
+  };
 }
 export interface HubIdentity {
   schemaId: "hub-snapshot";

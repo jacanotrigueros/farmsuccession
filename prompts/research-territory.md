@@ -1,6 +1,6 @@
 # FarmSuccession — research one territory
 
-Prompt version: 2.0.0
+Prompt version: 2.1.0
 
 You are researching **{{territoryName}}** ({{territoryLabel}}) for
 FarmSuccession. Today is {{today}}. The result is two JSON files that
@@ -386,6 +386,9 @@ breaks one is refused as a whole.
   page gives must not contradict it, and a continuous application with none is valid. `UPCOMING` needs an
   `opens` date after it. `NOT_PUBLISHED` carries no dates: if the page gives dates, use the state they
   show. `CLOSED` with a later published deadline needs the page to say it closed early.
+- **Figures.** A newer figure never overwrites one. A metric with a new value or date keeps the previous
+  `value`, `asOf` and `sourceUrl` in its `history`, oldest first; a changed `countryContext` block moves the
+  previous one to `countryContext.history`, with the day it was read.
 - **Dates.** `published` is refused when it is in the future or earlier than any
   `consultedOn` — write today's date. News dates are not after
   `published`. `lastEvidenceDate`

@@ -16,6 +16,10 @@ function lostCalls(target: string, answer: unknown): string[] {
   return callsIn(JSON.parse(readFileSync(target, "utf8"))).filter((call) => !kept.has(call));
 }
 
+/** The figures the file on disk holds and the answer overwrites. */
+const lostFigures = (target: string, answer: unknown): string[] =>
+  existsSync(target) ? lostReadings(JSON.parse(readFileSync(target, "utf8")), answer) : [];
+
 /**
  * Integrates an answer from an assistant that cannot run commands: `npm run ingest -- <answer.md>`.
  *
@@ -39,6 +43,7 @@ import { format, resolveConfig } from "prettier";
 import { layerFromBriefPath } from "./briefs.ts";
 import { identityFromPath } from "./snapshots.ts";
 import { errorMessage } from "./errors.ts";
+import { lostReadings } from "./history.ts";
 import { jsonDamage } from "./json-damage.ts";
 import { isEntryPoint, ROOT, runMain } from "./paths.ts";
 import { validateData, type ValidationResult } from "./validate.ts";
@@ -124,6 +129,11 @@ export async function ingest(markdown: string, options: { root: string; territor
   const lost = parsed.flatMap(({ file, data }) => lostCalls(path.join(root, file), data).map((call) => `${file}: ${call}`));
   if (lost.length > 0) {
     return { written: [], problems: lost.map((call) => `${call} is missing: a call is history and is never removed`) };
+  }
+
+  const overwritten = parsed.flatMap(({ file, data }) => lostFigures(path.join(root, file), data).map((figure) => `${file}: ${figure}`));
+  if (overwritten.length > 0) {
+    return { written: [], problems: overwritten.map((figure) => `${figure} is missing: an earlier figure moves to "history"`) };
   }
 
   // Everything is formatted before anything is written, for the same reason.

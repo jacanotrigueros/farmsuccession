@@ -92,6 +92,9 @@ export function checkSemantics(file: string, data: Snapshot, territories: Territ
   if (data.schemaId === "country-snapshot" && data.countryContext) {
     const { consultedOn, land, economy, succession } = data.countryContext;
     if (consultedOn > today) found.error("countryContext: consultation date is in the future");
+    if ((data.countryContext.history ?? []).some((earlier) => earlier.consultedOn > consultedOn)) {
+      found.error("countryContext: an earlier reading is dated after the current one");
+    }
     if ([land.year, economy.year, succession.year].some((year) => year > Number(consultedOn.slice(0, 4)))) {
       found.error("countryContext: observation year is after the consultation year");
     }
@@ -341,6 +344,10 @@ function checkResource(data: Snapshot, resource: Resource, territories: Territor
     const label = `${where}: metric ${metric.measure} ("${metric.label}")`;
     if (!sourceUrls.has(metric.sourceUrl)) found.error(`${label} cites ${metric.sourceUrl}, which is not one of its sources`);
     if (metric.asOf > today) found.error(`${label} asOf ${metric.asOf} is in the future`);
+    const days = [...(metric.history ?? []).map(({ asOf }) => asOf), metric.asOf];
+    if (days.some((day, index) => index > 0 && day < days[index - 1]!)) {
+      found.error(`${label}: its history is not oldest first, or holds a figure newer than the current one`);
+    }
     const units = UNITS_BY_MEASURE[metric.measure];
     if (units && !units.includes(metric.unit)) found.error(`${label} is in ${metric.unit}; use ${units.join(" or ")}`);
     if (metric.measure === "OTHER") found.warn(`${label} uses OTHER; check whether a listed measure describes it`);
