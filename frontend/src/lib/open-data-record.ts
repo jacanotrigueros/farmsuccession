@@ -9,7 +9,7 @@
  *
  * This module imports nothing from the corpus, so the tests can use it without building the site.
  */
-import type { Resource } from "../../../src/types/edition.ts";
+import type { Resource } from "../../../src/types/snapshot.ts";
 
 /** Reader-facing statements about the resource, exactly as the page shows them. */
 export const EXPORTED_FIELDS = [
@@ -36,6 +36,7 @@ export const EXPORTED_FIELDS = [
   "legalBasis",
   "implements",
   "calls",
+  "nextCallAt",
   "notPublished",
   "accessCostType",
   "languages",
@@ -58,7 +59,14 @@ export const WITHHELD_FIELDS = {
 type Undecided = Exclude<keyof Resource, ExportedField | keyof typeof WITHHELD_FIELDS>;
 export const everyFieldIsDecided: [Undecided] extends [never] ? true : never = true;
 
-export type ExportedSource = { url: string; title: string; consultedOn: string; checkedOn?: string; checkMethod?: string };
+export type ExportedSource = {
+  url: string;
+  title: string;
+  consultedOn: string;
+  locator?: string;
+  checkedOn?: string;
+  checkMethod?: string;
+};
 export type RecordContext = {
   /** The address of the record's own page. */
   url: string;
@@ -82,6 +90,7 @@ export function exportRecord(resource: Resource, context: RecordContext): Export
       url: source.url,
       title: source.title,
       consultedOn: source.consultedOn,
+      ...(source.locator && { locator: source.locator }),
       ...(source.verification && { checkedOn: source.verification.checkedOn, checkMethod: source.verification.method }),
     })),
   };

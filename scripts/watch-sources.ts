@@ -8,8 +8,8 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-import { loadSnapshots } from "../src/editions.ts";
-import { isEntryPoint, ROOT, runMain } from "../src/paths.ts";
+import { loadSnapshots } from "../src/snapshots.ts";
+import { isEntryPoint, runMain } from "../src/paths.ts";
 import { chromeRenderer } from "../src/sources/browser.ts";
 import { type CheckReport, type PlannedCheck, runByHost, runChecks, summarize } from "../src/sources/check.ts";
 import { collectSourceChecks } from "../src/sources/collect.ts";
@@ -17,7 +17,7 @@ import { looksLikeBotChallenge, looksLikeSoftNotFound, normalizeHtml, type Norma
 import { blocksOf, fingerprint, nearestPassage, signalsOf } from "../src/sources/evidence.ts";
 import { DEFAULT_USER_AGENT, fetchPage } from "../src/sources/fetch.ts";
 import { recordRun } from "../src/sources/ledger.ts";
-import { factsOf, liveSnapshots } from "../src/sources/records.ts";
+import { factsOf } from "../src/sources/records.ts";
 import { renderReport, REPORTS_DIR } from "../src/sources/report.ts";
 import { clearedIgnoringSpacing, mayRender, officialCopyOf, type Renderer, secondRoute } from "../src/sources/second-route.ts";
 import { installIntermediates } from "../src/sources/tls.ts";
@@ -194,12 +194,8 @@ export async function watch(phase: "first" | "report", collectOnly = false): Pro
   const { snapshots, problems } = loadSnapshots({});
   // A file that does not load would drop its pages from the watch without saying so.
   if (problems.length > 0) throw new Error(problems.map(({ file, message }) => `${file}: ${message}`).join("\n"));
-  const archived = readJson(path.join(ROOT, "frontend", "archives.json"));
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the file the site's archive build reads
-  const retired = ((archived as { archives: { edition: string }[] } | null)?.archives ?? []).map(({ edition }) => edition);
-  const live = liveSnapshots(snapshots, retired);
-  const planned = collectSourceChecks(live);
-  const facts = factsOf(live);
+  const planned = collectSourceChecks(snapshots);
+  const facts = factsOf(snapshots);
   const today = process.env.WATCH_DAY ?? new Date().toISOString().slice(0, 10);
 
   let rendered = 0;
@@ -253,7 +249,7 @@ export async function watch(phase: "first" | "report", collectOnly = false): Pro
   });
   const entries = toRead.flatMap((check) => finished.get(check.url) ?? []);
   const reports = entries.map((entry) => entry.report);
-  recordRun({ edition: "", scope: "watch", totals: summarize(reports), reports });
+  recordRun({ scope: "watch", totals: summarize(reports), reports });
   const readings = entries.map((entry) => entry.reading);
   const kept = (first?.readings ?? []).filter((reading) => settled.has(reading.url));
   const result: Collected = {

@@ -27,7 +27,7 @@ import {
   type Verdict,
 } from "../src/sources/ledger.ts";
 import { collectSourceChecks } from "../src/sources/collect.ts";
-import { EDITIONS_DIR, listEditionFiles, loadSnapshots } from "../src/editions.ts";
+import { DATA_DIR, listSnapshotFiles, loadSnapshots } from "../src/snapshots.ts";
 import { isEntryPoint, runMain } from "../src/paths.ts";
 
 const EXPLAIN: Record<Verdict, string> = {
@@ -168,20 +168,20 @@ function render(histories: readonly UrlHistory[], runs: ReturnType<typeof readRu
 }
 
 /**
- * What every territory of the edition cites, which is what its readings are coverage of. It is planned
+ * What every territory cites, which is what its readings are coverage of. It is planned
  * by the same function the checks are planned by, so the report cannot measure coverage of a different
  * list from the one that gets checked. A file that cannot load makes its citations unknown, not empty:
  * the report must refuse to measure them rather than reporting that territory as citing nothing.
  */
-export function citedByTerritory(editionsDir = EDITIONS_DIR, edition?: string): TerritoryPages[] {
+export function citedByTerritory(dataDir = DATA_DIR): TerritoryPages[] {
   const pages = new Map<string, Set<string>>();
-  const { snapshots, problems } = loadSnapshots({ editionsDir, edition });
+  const { snapshots, problems } = loadSnapshots({ dataDir });
   if (problems.length > 0) {
     throw new Error(
-      `cannot measure source coverage: edition files could not be loaded\n${problems.map(({ file, message }) => `${file}: ${message}`).join("\n")}`,
+      `cannot measure source coverage: data files could not be loaded\n${problems.map(({ file, message }) => `${file}: ${message}`).join("\n")}`,
     );
   }
-  for (const file of listEditionFiles(editionsDir, edition)) {
+  for (const file of listSnapshotFiles(dataDir)) {
     const territory = territoryOf(file);
     if (territory !== null) pages.set(territory, pages.get(territory) ?? new Set<string>());
   }

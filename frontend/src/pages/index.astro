@@ -14,16 +14,7 @@ import Needs from "../components/Needs.astro";
 import StandaloneNews from "../components/StandaloneNews.astro";
 import SearchBox from "../components/SearchBox.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import {
-  corpusStats,
-  countryTerritories,
-  currentEdition,
-  euTerritory,
-  EUROPE_PAGE,
-  hubTerritories,
-  languageOf,
-  regionTerritories,
-} from "../lib/corpus.ts";
+import { corpusStats, countryTerritories, euTerritory, EUROPE_PAGE, hubTerritories, languageOf, regionTerritories } from "../lib/corpus.ts";
 import { GOALS } from "../lib/goals.ts";
 import { ICON } from "../lib/icons.ts";
 import { formIndex, numberIn } from "../../public/locale.js";
@@ -32,7 +23,7 @@ import { searchUrl } from "../../public/search-scope.js";
 
 const europe = euTerritory();
 if (!europe) {
-  throw new Error(`no European layer in edition ${currentEdition}: the home page has nothing to be about`);
+  throw new Error(`no European layer: the home page has nothing to be about`);
 }
 
 const language = languageOf(europe);
@@ -69,7 +60,7 @@ const figures = [
       {stats.news > 0 && (
         <p class="meta flex items-center gap-1.5">
           <Icon name={ICON.date} aria-hidden="true" class="size-4 text-brand" />
-          {text.newsCount.replace("{n}", String(stats.news)).replace("{edition}", currentEdition)}
+          {text.newsCount.replace("{n}", String(stats.news))}
         </p>
       )}
       <h1 class="page-title mt-2 max-w-3xl text-3xl text-balance sm:text-4xl">{text.heroTitle}</h1>

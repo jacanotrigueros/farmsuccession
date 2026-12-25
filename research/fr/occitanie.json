@@ -6,7 +6,7 @@
     "region": "occitanie"
   },
   "language": "fr",
-  "updatedOn": "2026-11-26",
+  "updatedOn": "2026-12-24",
   "context": [
     "La Région Occitanie finance des structures labellisées pour conseiller les candidats à l'installation et les cédants sans repreneur.",
     "Les opérateurs de proximité comprennent les chambres départementales et les associations départementales pour le développement de l'emploi agricole et rural.",
@@ -131,11 +131,10 @@
       "name": "Portail Euro-pac",
       "url": "https://www.europe-en-occitanie.eu/Euro-pac",
       "kind": "OFFICIAL_PORTAL",
-      "status": "ADMITTED",
-      "resourceId": "occitanie-europac",
-      "reason": "Le portail reste le point officiel de dépôt des demandes FEADER régionales.",
+      "status": "NOT_PUBLISHABLE",
+      "reason": "Retirée de l'édition le 24/12/2026 : les mentions légales du site (https://www.europe-en-occitanie.eu/Mentions-legales-europe) réservent l'utilisation de ses contenus à une autorisation de la Région. La fiche peut revenir si cette autorisation est publiée ou obtenue.",
       "foundBy": "portal",
-      "checkedOn": "2026-09-29"
+      "checkedOn": "2026-12-24"
     },
     {
       "id": "occitanie-cefi",
@@ -162,22 +161,20 @@
       "name": "Dotation Jeune Agriculteur",
       "url": "https://www.europe-en-occitanie.eu/Dotation-Jeune-Agriculteur-FEADER-23-27",
       "kind": "FINANCIAL_SUPPORT",
-      "status": "ADMITTED",
-      "resourceId": "occitanie-dja",
-      "reason": "Fiche régionale et tableau 2026 ouverts ; dépôt continu et candidature via Euro-pac. La date de début d'éligibilité n'a pas été transposée en date d'ouverture.",
+      "status": "NOT_PUBLISHABLE",
+      "reason": "Retirée de l'édition le 24/12/2026 : les mentions légales du site (https://www.europe-en-occitanie.eu/Mentions-legales-europe) réservent l'utilisation de ses contenus à une autorisation de la Région. La fiche peut revenir si cette autorisation est publiée ou obtenue.",
       "foundBy": "occitanie-dja-dna-2026",
-      "checkedOn": "2026-09-29"
+      "checkedOn": "2026-12-24"
     },
     {
       "id": "occitanie-dna",
       "name": "Dotation Nouvel Agriculteur",
       "url": "https://www.europe-en-occitanie.eu/Dotation-Nouvel-Agriculteur-FEADER-23-27",
       "kind": "FINANCIAL_SUPPORT",
-      "status": "ADMITTED",
-      "resourceId": "occitanie-dna",
-      "reason": "La Région distingue les nouveaux installés de plus de 40 ans et publie le dépôt continu en 2026 sur Euro-pac.",
+      "status": "NOT_PUBLISHABLE",
+      "reason": "Retirée de l'édition le 24/12/2026 : les mentions légales du site (https://www.europe-en-occitanie.eu/Mentions-legales-europe) réservent l'utilisation de ses contenus à une autorisation de la Région. La fiche peut revenir si cette autorisation est publiée ou obtenue.",
       "foundBy": "occitanie-dja-dna-2026",
-      "checkedOn": "2026-09-29"
+      "checkedOn": "2026-12-24"
     },
     {
       "id": "occitanie-safer-foncier",
@@ -331,18 +328,29 @@
       "id": "occitanie-dja-source",
       "name": "1 - DJA / DNA : quelles compétences requises ? | DRAAF Occitanie",
       "url": "https://draaf.occitanie.agriculture.gouv.fr/1-dja-dna-quelles-competences-requises-a8794.html",
-      "kind": "OTHER",
+      "kind": "FINANCIAL_SUPPORT",
       "status": "ADMITTED",
       "resourceId": "occitanie-dna",
-      "checkedOn": "2026-11-24"
+      "checkedOn": "2026-12-24",
+      "reason": "Page sous licence Etalab 2.0 : elle donne les compétences requises pour la DNA et les contacts régionaux."
+    },
+    {
+      "id": "occitanie-dja-draaf",
+      "name": "1 - DJA / DNA : quelles compétences requises ? | DRAAF Occitanie",
+      "url": "https://draaf.occitanie.agriculture.gouv.fr/1-dja-dna-quelles-competences-requises-a8794.html",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ADMITTED",
+      "resourceId": "occitanie-dja",
+      "checkedOn": "2026-12-24",
+      "reason": "Page sous licence Etalab 2.0 : elle donne les compétences requises pour la DJA et les contacts régionaux."
     }
   ],
   "instrumentChecks": [
     {
       "expectedId": "fr-aide-regionale-installation",
       "status": "FOUND",
-      "leadId": "occitanie-dja",
-      "checkedOn": "2026-09-29"
+      "leadId": "occitanie-dja-draaf",
+      "checkedOn": "2026-12-24"
     },
     {
       "expectedId": "fr-transmission-accompagnement",
@@ -428,6 +436,11 @@
       "date": "2026-11-26",
       "by": "CLAUDE (claude-opus-5-5)",
       "summary": "Fiches retirées et pistes passées en NOT_PUBLISHABLE : aucune autorisation de réutilisation n’est enregistrée pour leurs sources (config/source-terms.json). Les fiches qui citaient aussi d’autres sources les gardent, sans la source retirée."
+    },
+    {
+      "date": "2026-12-24",
+      "by": "CLAUDE (claude-opus-5-6)",
+      "summary": "Relu les mentions légales du site régional des fonds européens : elles réservent l'utilisation de ses contenus. Les fiches qui en dépendaient ont été retirées ou réduites à ce que d'autres sources disent."
     }
   ]
 }

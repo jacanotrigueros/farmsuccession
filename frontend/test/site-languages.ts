@@ -3,9 +3,8 @@ import path from "node:path";
 
 const DATA = path.join(import.meta.dirname, "..", "..", "data");
 const read = (file: string) => JSON.parse(readFileSync(path.join(DATA, file), "utf8"));
-const edition = read("current-edition.json").edition as string;
 const { jurisdictions } = read("territories.json") as { jurisdictions: Record<string, { lang: string }> };
-const root = path.join(DATA, "editions", edition);
+const root = DATA;
 const json = (dir: string) => readdirSync(dir).filter((file) => file.endsWith(".json"));
 const hasRecords = (file: string) => (JSON.parse(readFileSync(file, "utf8")) as { resources: unknown[] }).resources.length > 0;
 const countries = json(path.join(root, "countries"))

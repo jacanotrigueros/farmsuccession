@@ -12,7 +12,7 @@
  * Exit code 1 when an address is gone, 0 otherwise.
  */
 import type { CheckOptions } from "./check-sources.ts";
-import { loadSnapshots } from "./editions.ts";
+import { loadSnapshots } from "./snapshots.ts";
 import { isEntryPoint, runMain } from "./paths.ts";
 import { type CheckReport, runChecks, summarize } from "./sources/check.ts";
 import { collectLinkChecks } from "./sources/collect.ts";
@@ -26,7 +26,7 @@ export type LinkCheckResult = { planned: number; reports: CheckReport[]; reportF
 export async function checkLinks(options: CheckOptions & { territoriesFile?: string } = {}): Promise<LinkCheckResult> {
   const out = options.out ?? consoleOutput;
   const territories = loadTerritories(options.territoriesFile);
-  const { snapshots, problems } = loadSnapshots({ editionsDir: options.editionsDir, edition: options.edition });
+  const { snapshots, problems } = loadSnapshots({ dataDir: options.dataDir });
   for (const problem of problems) out.error(`skipped ${problem.file}: ${problem.message}`);
 
   const planned = collectLinkChecks(snapshots, territories);
@@ -47,7 +47,7 @@ export async function checkLinks(options: CheckOptions & { territoriesFile?: str
 if (isEntryPoint(import.meta.url)) {
   runMain(async () => {
     installIntermediates();
-    const { reports } = await checkLinks({ edition: process.argv[2] });
+    const { reports } = await checkLinks({});
     return summarize(reports).fail ? 1 : 0;
   });
 }

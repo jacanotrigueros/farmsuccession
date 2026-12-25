@@ -10,7 +10,7 @@ import type { Guide, Item } from "../lib/handover.ts";
 import { dateIn } from "../lib/language.ts";
 import type { Call } from "../lib/corpus.ts";
 import { callStateLabel, quantity } from "../lib/vocabulary.ts";
-import { documentedPeriods, rankedPeriods } from "../../public/apply.js";
+import { figuresOf, leadChoice, leadingPeriods } from "../lib/leading.ts";
 import { words } from "../lib/words.ts";
 
 type Props = { items: readonly Item[]; guide: Guide; byRegion?: boolean; level?: "h2" | "h3" };
@@ -19,23 +19,35 @@ const Heading = level;
 const { language } = guide;
 const text = words(language);
 /** What one person can receive. A budget for everybody is not that, and stays on the record. */
-const amounts = ({ kind, metrics = [] }: Item["resource"]) =>
-  kind === "FINANCIAL_SUPPORT" ? metrics.filter(({ measure }) => measure.startsWith("AID_PER_BENEFICIARY_")) : [];
 const today = new Date().toISOString().slice(0, 10);
-/** The period to show: one that can still be used, or else the latest that ended. */
-const period = (resource: Item["resource"]) => {
-  if (resource.kind !== "FINANCIAL_SUPPORT") return undefined;
-  const ranked = rankedPeriods(documentedPeriods(resource), today);
-  const best = ranked.filter(({ key }) => key === ranked[0]?.key);
-  return best.toSorted((a, b) => (b.call.closes ?? b.checked).localeCompare(a.call.closes ?? a.checked))[0];
+const amounts = (resource: Item["resource"]) =>
+  resource.kind === "FINANCIAL_SUPPORT"
+    ? figuresOf(resource, today).filter(({ measure }) => measure.startsWith("AID_PER_BENEFICIARY_"))
+    : [];
+/** Every call's dates, with those the amounts above come from marked as the ones to show. */
+const periods = (resource: Item["resource"]) => {
+  if (resource.kind !== "FINANCIAL_SUPPORT") return [];
+  const leading = new Set(leadingPeriods(resource, today).map(({ call }) => call.id));
+  return (resource.calls ?? []).map((call) => ({
+    call: call as Call & { id: string },
+    checked: call.consultedOn,
+    shown: leading.has(call.id),
+  }));
 };
+const choice = (resource: Item["resource"]) => (resource.kind === "FINANCIAL_SUPPORT" ? leadChoice(resource) : undefined);
+const choosing = items.some(({ resource }) => choice(resource));
 /** The name a reader knows a norm or a page by: its title up to the first comma or colon. */
 const short = (title: string) => title.split(/[,:]/u)[0];
 ---
 
 <ul data-records class="mt-4 grid max-w-5xl gap-3">
   {items.map(({ question, resource, recordedIn, answer, warning }) => (
-    <li class="card card-link relative min-w-0 p-4 [overflow-wrap:anywhere] sm:p-5" data-kind={resource.kind} data-status={resource.status}>
+    <li
+      class="card card-link relative min-w-0 p-4 [overflow-wrap:anywhere] sm:p-5"
+      data-kind={resource.kind}
+      data-status={resource.status}
+      data-lead={choice(resource)}
+    >
       {byRegion && <p class="meta font-bold">{placeOf(recordedIn, text.euName, language)}</p>}
       <Heading data-record class="text-lg leading-snug font-bold">
         <a
@@ -49,18 +61,18 @@ const short = (title: string) => title.split(/[,:]/u)[0];
       {warning && <p class="mt-2 border-s-3 border-accent-line ps-3">{warning}</p>}
       {amounts(resource).length > 0 && (
         <ul class="mt-2" data-amounts>
-          {amounts(resource).map(({ label, value, unit }) => (
-            <li>
+          {amounts(resource).map(({ label, value, unit, callId, shown }) => (
+            <li data-lead-call={callId} hidden={!shown}>
               {label}
               {text.labelSeparator} <strong class="tabular-nums">{quantity(value, unit, localeOf(recordedIn))}</strong>
             </li>
           ))}
         </ul>
       )}
-      {[period(resource)].map(
+      {periods(resource).map(
         (found) =>
           found && (
-            <p class="mt-2" data-period>
+            <p class="mt-2" data-period data-lead-call={found.call.id} hidden={!found.shown}>
               <span class="font-bold">{found.call.name}</span>
               {found.call.opens && ` · ${text.opensLabel}${text.labelSeparator}${dateIn(found.call.opens, localeOf(recordedIn))}`}
               {found.call.closes && ` · ${text.closesLabel}${text.labelSeparator}${dateIn(found.call.closes, localeOf(recordedIn))}`}
@@ -90,3 +102,4 @@ const short = (title: string) => title.split(/[,:]/u)[0];
     </li>
   ))}
 </ul>
+{choosing && <script is:inline type="module" src="/apply.js" defer></script>}

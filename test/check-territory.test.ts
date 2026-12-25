@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { checkTerritory } from "../src/check-territory.ts";
 import { normalizeHtml } from "../src/sources/document.ts";
 import type { FetchedPage } from "../src/sources/fetch.ts";
-import type { EditionSnapshot } from "../src/types/edition.ts";
+import type { Snapshot } from "../src/types/snapshot.ts";
 import type { ResearchBrief } from "../src/types/research-brief.ts";
 import {
   FAKE_BRIEF_FILE,
@@ -51,22 +51,22 @@ function write(dir: string, file: string, content: unknown): void {
 }
 
 /** A repository holding one country and one region, with their briefs, as the gate expects to find them. */
-function repository(overrides: { edition?: EditionSnapshot; brief?: ResearchBrief; countryBrief?: ResearchBrief } = {}): {
-  editionsDir: string;
+function repository(overrides: { edition?: Snapshot; brief?: ResearchBrief; countryBrief?: ResearchBrief } = {}): {
+  dataDir: string;
   researchDir: string;
   territoriesFile: string;
   reportsDir: string;
 } {
   const root = mkdtempSync(path.join(tmpdir(), "farmsuccession-territory-"));
-  const editionsDir = path.join(root, "editions");
+  const dataDir = path.join(root, "editions");
   const researchDir = path.join(root, "research");
   const territoriesFile = path.join(root, "territories.json");
   writeFileSync(territoriesFile, JSON.stringify(fakeTerritories()));
-  write(editionsDir, FAKE_COUNTRY_FILE, fakeCountryEdition());
-  write(editionsDir, FAKE_EDITION_FILE, overrides.edition ?? fakeEdition());
+  write(dataDir, FAKE_COUNTRY_FILE, fakeCountryEdition());
+  write(dataDir, FAKE_EDITION_FILE, overrides.edition ?? fakeEdition());
   write(researchDir, FAKE_COUNTRY_BRIEF_FILE, overrides.countryBrief ?? fakeCountryBrief());
   write(researchDir, FAKE_BRIEF_FILE, overrides.brief ?? fakeBrief());
-  return { editionsDir, researchDir, territoriesFile, reportsDir: path.join(root, "reports") };
+  return { dataDir, researchDir, territoriesFile, reportsDir: path.join(root, "reports") };
 }
 
 const answered = fakeBrief({
@@ -80,7 +80,6 @@ const gate = async (
 ): Promise<{ passed: boolean; problems: string[]; reviews: string[]; lines: string[] }> => {
   const lines: string[] = [];
   const result = await checkTerritory({
-    edition: "2026",
     territory: options.territory ?? "xa/north-isle",
     ...dirs,
     today: TODAY,
@@ -136,7 +135,7 @@ test("a territory the catalogue does not know stops the gate instead of passing 
 test("a problem in another territory is not this territory's problem", async () => {
   // South Isle has no brief at all, which is a problem of South Isle and of nobody else.
   const dirs = repository({ brief: answered });
-  const other = path.join(dirs.editionsDir, "2026/regions/xa/south-isle.json");
+  const other = path.join(dirs.dataDir, "regions/xa/south-isle.json");
   mkdirSync(path.dirname(other), { recursive: true });
   writeFileSync(
     other,

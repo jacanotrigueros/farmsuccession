@@ -3,8 +3,8 @@
  * groups and the utilised agricultural area from Eurostat's farm structure survey, so Europe's page can compare
  * all of them and not only the countries this directory documents.
  *
- * `node scripts/member-states.ts <edition> <year>` reads the two Eurostat datasets once each, for all 27 member
- * states, and replaces `memberStates` in `data/editions/<edition>/eu.json`. Every row keeps the exact API query
+ * `node scripts/member-states.ts <year>` reads the two Eurostat datasets once each, for all 27 member
+ * states, and replaces `memberStates` in `data/eu.json`. Every row keeps the exact API query
  * it came from, so anyone can fetch the same number again.
  */
 import { readFile, writeFile } from "node:fs/promises";
@@ -101,8 +101,8 @@ const flagOf = (statuses: (string | undefined)[]) =>
       ? "IMPUTED"
       : undefined;
 
-const [edition, yearText] = process.argv.slice(2);
-if (!edition || !yearText) throw new Error("usage: node scripts/member-states.ts <edition> <year>");
+const [yearText] = process.argv.slice(2);
+if (!yearText) throw new Error("usage: node scripts/member-states.ts <year>");
 const year = Number(yearText);
 const geos = MEMBER_STATES.map((g) => `&geo=${g}`).join("");
 const agesUrl = (geo: string) =>
@@ -131,8 +131,17 @@ const countries = MEMBER_STATES.map((geo) => {
   };
 });
 
-const file = join("data", "editions", edition, "eu.json");
+const file = join("data", "eu.json");
 const eu = JSON.parse(await readFile(file, "utf8"));
-eu.memberStates = { consultedOn: new Date().toISOString().slice(0, 10), countries };
+const before = eu.memberStates;
+const today = new Date().toISOString().slice(0, 10);
+// A table that changed, or was read again, moves to the history with the day it was read: figures are never overwritten.
+const history = [
+  ...(before?.history ?? []),
+  ...(before && (before.consultedOn !== today || JSON.stringify(before.countries) !== JSON.stringify(countries))
+    ? [{ consultedOn: before.consultedOn, countries: before.countries }]
+    : []),
+];
+eu.memberStates = { consultedOn: today, countries, ...(history.length > 0 && { history }) };
 await writeFile(file, `${JSON.stringify(eu, null, 2)}\n`);
 console.log(`${file}: ${countries.length} member states for ${year}`);

@@ -76,13 +76,11 @@ export function applyKey(call, status, today) {
 }
 
 /** The same evidence accompanies a documented period on its record and in search results.
- * @param {import("../../src/types/edition.ts").Resource} resource
+ * @param {import("../../src/types/snapshot.ts").Resource} resource
  */
 export function documentedPeriods(resource) {
   return (resource.calls ?? []).map((call) => {
-    const checked = resource.sources.find(({ url }) => url === call.sourceUrl)?.consultedOn;
-    if (!checked) throw new Error(`${resource.id}: the application period "${call.name}" has no consulted source`);
-    return { call, checked };
+    return { call, checked: call.consultedOn };
   });
 }
 
@@ -97,6 +95,29 @@ export function rankedPeriods(periods, today) {
       return key ? [{ ...period, key }] : [];
     })
     .toSorted((a, b) => APPLY_RANK[a.key] - APPLY_RANK[b.key]);
+}
+
+/**
+ * The calls a record leads with on a day: those open, else those about to open, else the last to close.
+ * One whose period nobody published never leads. Parallel calls all stay.
+ * @template {{ state: string, opens?: string, closes?: string }} Call
+ * @param {Call[]} calls
+ * @param {string} today
+ * @returns {Call[]}
+ */
+export function leadingCalls(calls, today) {
+  const ranked = calls
+    .filter((call) => call.state !== "NOT_PUBLISHED")
+    .flatMap((call) => {
+      const key = applyKey(call, "", today);
+      return key ? [{ call, rank: APPLY_RANK[key] }] : [];
+    });
+  const rank = Math.min(...ranked.map((entry) => entry.rank));
+  const best = ranked
+    .filter((entry) => entry.rank === rank)
+    .map(({ call }) => call)
+    .toSorted((a, b) => (b.closes ?? "").localeCompare(a.closes ?? ""));
+  return rank === APPLY_RANK.closed ? best.filter((call) => call.closes === best[0]?.closes) : best;
 }
 
 /** The reader's own calendar day, which is what the documented dates are compared against. */
@@ -157,7 +178,28 @@ function refreshAnswers() {
   }
 }
 
-if (typeof document !== "undefined" && document.querySelector("section.apply[data-apply-answers]")) {
+// The headline figures and dates follow the call that leads on the reader's day. Every call's own are on the page
+// already: this only chooses which show, and the others stay in the list of periods.
+function refreshLeading() {
+  const today = localToday();
+  for (const block of document.querySelectorAll("[data-lead]")) {
+    if (!(block instanceof HTMLElement)) continue;
+    /** @type {{ id: string, state: string, opens?: string, closes?: string }[]} */
+    const calls = JSON.parse(block.dataset.lead ?? "[]");
+    const leading = new Set(leadingCalls(calls, today).map(({ id }) => id));
+    for (const item of block.querySelectorAll("[data-lead-call]")) {
+      if (item instanceof HTMLElement) item.hidden = !leading.has(item.dataset.leadCall ?? "");
+    }
+    if (block.hasAttribute("data-lead-section")) block.hidden = !block.querySelector("li:not([hidden])");
+  }
+}
+
+function refresh() {
   refreshAnswers();
-  onLocalDayChange(refreshAnswers);
+  refreshLeading();
+}
+
+if (typeof document !== "undefined" && document.querySelector("section.apply[data-apply-answers], [data-lead]")) {
+  refresh();
+  onLocalDayChange(refresh);
 }

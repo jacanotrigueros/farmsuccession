@@ -8,7 +8,7 @@ import { checkLinks } from "../src/check-links.ts";
 import { checkSources } from "../src/check-sources.ts";
 import { normalizeHtml } from "../src/sources/document.ts";
 import type { FetchedPage } from "../src/sources/fetch.ts";
-import type { EditionSnapshot } from "../src/types/edition.ts";
+import type { Snapshot } from "../src/types/snapshot.ts";
 import { FAKE_EDITION_FILE, fakeEdition, fakeResource, fakeSource, fakeTerritories } from "./fixtures.ts";
 
 /** A page holding `text`, answered as a real server would answer. */
@@ -24,15 +24,15 @@ function page(url: string, text: string, status = 200): FetchedPage {
 }
 
 /** A repository of one edition file, with somewhere for a report to land. */
-function repository(data: EditionSnapshot = fakeEdition()): { editionsDir: string; reportsDir: string; territoriesFile: string } {
+function repository(data: Snapshot = fakeEdition()): { dataDir: string; reportsDir: string; territoriesFile: string } {
   const root = mkdtempSync(path.join(tmpdir(), "farmsuccession-live-"));
-  const editionsDir = path.join(root, "editions");
-  const target = path.join(editionsDir, FAKE_EDITION_FILE);
+  const dataDir = path.join(root, "editions");
+  const target = path.join(dataDir, FAKE_EDITION_FILE);
   mkdirSync(path.dirname(target), { recursive: true });
   writeFileSync(target, JSON.stringify(data));
   const territoriesFile = path.join(root, "territories.json");
   writeFileSync(territoriesFile, JSON.stringify(fakeTerritories()));
-  return { editionsDir, reportsDir: path.join(root, "reports"), territoriesFile };
+  return { dataDir, reportsDir: path.join(root, "reports"), territoriesFile };
 }
 
 /** Collects what a command would have printed, instead of printing it. */
@@ -56,10 +56,10 @@ const OTHER_BODY =
 const NO_WAIT = { perHostDelayMs: 0, sleep: () => Promise.resolve() };
 
 test("the evidence check reads each cited page and finds its quotes again", async () => {
-  const { editionsDir, reportsDir } = repository();
+  const { dataDir, reportsDir } = repository();
   const { out, lines } = recorder();
   const result = await checkSources({
-    editionsDir,
+    dataDir,
     reportsDir,
     out,
     run: NO_WAIT,
@@ -74,10 +74,10 @@ test("the evidence check reads each cited page and finds its quotes again", asyn
 });
 
 test("a quote that is gone fails the run and names the record that cited it", async () => {
-  const { editionsDir, reportsDir } = repository();
+  const { dataDir, reportsDir } = repository();
   const { out, lines } = recorder();
   const result = await checkSources({
-    editionsDir,
+    dataDir,
     reportsDir,
     out,
     run: NO_WAIT,
@@ -88,14 +88,14 @@ test("a quote that is gone fails the run and names the record that cited it", as
     ["FAIL"],
   );
   assert.match(lines.join("\n"), /MISSING: "The land bank lists plots offered for rent."/u);
-  assert.match(lines.join("\n"), /cited by: 2026\/regions\/xa\/north-isle.json#north-isle-land-bank/u);
+  assert.match(lines.join("\n"), /cited by: regions\/xa\/north-isle.json#north-isle-land-bank/u);
 });
 
 test("a portal that could not be read is unchecked, and does not fail the run", async () => {
-  const { editionsDir, reportsDir } = repository();
+  const { dataDir, reportsDir } = repository();
   const { out } = recorder();
   const result = await checkSources({
-    editionsDir,
+    dataDir,
     reportsDir,
     out,
     run: NO_WAIT,
@@ -108,9 +108,9 @@ test("a portal that could not be read is unchecked, and does not fail the run", 
 });
 
 test("the full result is written where a person can go through it afterwards", async () => {
-  const { editionsDir, reportsDir } = repository();
+  const { dataDir, reportsDir } = repository();
   const { out } = recorder();
-  const result = await checkSources({ editionsDir, reportsDir, out, run: NO_WAIT, fetcher: (url) => Promise.resolve(page(url, BODY)) });
+  const result = await checkSources({ dataDir, reportsDir, out, run: NO_WAIT, fetcher: (url) => Promise.resolve(page(url, BODY)) });
   const written: unknown = JSON.parse(readFileSync(result.reportFile, "utf8"));
   assert.ok(written !== null && typeof written === "object");
   const report = written as { checkedAt: string; totals: { pass: number }; reports: Array<{ url: string }> };
@@ -131,10 +131,10 @@ test("the link check asks about every address, including ones carrying no quotes
       }),
     ],
   });
-  const { editionsDir, reportsDir, territoriesFile } = repository(data);
+  const { dataDir, reportsDir, territoriesFile } = repository(data);
   const { out } = recorder();
   const result = await checkLinks({
-    editionsDir,
+    dataDir,
     reportsDir,
     territoriesFile,
     out,
@@ -156,10 +156,10 @@ test("the link check asks about every address, including ones carrying no quotes
 });
 
 test("an address that is gone fails the link check", async () => {
-  const { editionsDir, reportsDir, territoriesFile } = repository();
+  const { dataDir, reportsDir, territoriesFile } = repository();
   const { out } = recorder();
   const result = await checkLinks({
-    editionsDir,
+    dataDir,
     reportsDir,
     territoriesFile,
     out,
@@ -176,11 +176,9 @@ test("an address that is gone fails the link check", async () => {
 const rewritten = (url: string) => Promise.resolve(page(url, OTHER_BODY));
 
 test("a quote the page only shows once a script has run is found by drawing the page", async () => {
-  const { editionsDir, reportsDir } = repository(
-    fakeEdition({ resources: [fakeResource({ sources: [fakeSource({ quotes: [QUOTE] })] })] }),
-  );
+  const { dataDir, reportsDir } = repository(fakeEdition({ resources: [fakeResource({ sources: [fakeSource({ quotes: [QUOTE] })] })] }));
   const run = { sleep: async () => {}, perHostDelayMs: 0 };
-  const common = { editionsDir, reportsDir, fetcher: rewritten, run, out: recorder().out };
+  const common = { dataDir, reportsDir, fetcher: rewritten, run, out: recorder().out };
 
   const unread = await checkSources(common);
   // A run is a file named by its millisecond and never overwritten, so the second one keeps its own folder.

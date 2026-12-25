@@ -26,7 +26,7 @@ const canonical = (value: unknown): string =>
   );
 
 test("a record lists each of its calls once", () => {
-  const records = files(path.join(ROOT, "data", "editions")).flatMap(
+  const records = files(path.join(ROOT, "data")).flatMap(
     (file) => (JSON.parse(readFileSync(file, "utf8")) as { resources?: Resource[] }).resources ?? [],
   );
   const withCalls = records.filter(({ calls }) => (calls?.length ?? 0) > 1);

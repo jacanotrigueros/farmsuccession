@@ -24,7 +24,7 @@ const files = (dir: string): string[] =>
 type Resource = { id: string; accessCostType?: string; sources: { quotes: string[] }[] };
 
 test("a record marked free quotes its source saying so", () => {
-  const free = files(path.join(ROOT, "data", "editions")).flatMap((file) =>
+  const free = files(path.join(ROOT, "data")).flatMap((file) =>
     ((JSON.parse(readFileSync(file, "utf8")) as { resources?: Resource[] }).resources ?? []).filter(
       (resource) => resource.accessCostType === "FREE",
     ),

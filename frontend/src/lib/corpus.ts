@@ -13,7 +13,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 import type { Layer } from "../../../src/layers.ts";
-import type { Call, ContactPoint, EditionSnapshot, Metric, NewsItem, Resource, Source } from "../../../src/types/edition.ts";
+import type { Call, ContactPoint, Snapshot, Metric, NewsItem, Resource, Source } from "../../../src/types/snapshot.ts";
 import type { Territories } from "../../../src/types/territories.ts";
 import { recordSlug, regionSlug } from "../../public/search-scope.js";
 import { countryNameIn } from "./language.ts";
@@ -31,8 +31,7 @@ import { publicSnapshots } from "./publication.ts";
 const fromRepository = <T>(file: string): Promise<T> =>
   import(/* @vite-ignore */ pathToFileURL(path.join(__REPOSITORY_ROOT__, file)).href) as Promise<T>;
 
-const { loadSnapshots } = await fromRepository<typeof import("../../../src/editions.ts")>("src/editions.ts");
-const { readCurrentEdition } = await fromRepository<typeof import("../../../src/current-edition.ts")>("src/current-edition.ts");
+const { loadSnapshots } = await fromRepository<typeof import("../../../src/snapshots.ts")>("src/snapshots.ts");
 const { loadTerritories } = await fromRepository<typeof import("../../../src/territories.ts")>("src/territories.ts");
 const {
   ancestorLayers,
@@ -42,22 +41,15 @@ const {
   snapshotLayer,
 } = await fromRepository<typeof import("../../../src/layers.ts")>("src/layers.ts");
 
-export type { Layer, Resource, EditionSnapshot, NewsItem, Source, Call, Metric, ContactPoint };
+export type { Layer, Resource, Snapshot, NewsItem, Source, Call, Metric, ContactPoint };
 
-/** One territory of one edition: its file, its place in the tree, and what it publishes. */
-export type Territory = { file: string; layer: Layer; data: EditionSnapshot };
+/** One territory: its file, its place in the tree, and what it publishes. */
+export type Territory = { file: string; layer: Layer; data: Snapshot };
 
 /** A resource as a reader meets it, which includes where it came from: its own territory, or one above. */
 export type ViewedResource = { resource: Resource; from: Territory; inherited: boolean };
 
-/**
- * The edition the site publishes as current: the one `data/current-edition.json` declares, not the newest
- * folder. It is also the only one loaded: an edition being prepared next to it is held by the gate like any
- * other, but it neither slows this build nor can break it, and never reaches a reader.
- */
-export const currentEdition: string = readCurrentEdition();
-
-const loaded = loadSnapshots({ edition: currentEdition });
+const loaded = loadSnapshots();
 if (loaded.problems.length > 0) {
   const problems = loaded.problems.map(({ file, message }) => `${file} ${message}`).join("; ");
   throw new Error(`the site will not build over data the loader could not read: ${problems}`);
@@ -68,25 +60,23 @@ export const territories: Territories = loadTerritories();
 const all: Territory[] = publicSnapshots(loaded.snapshots).map(({ file, data }) => ({ file, layer: snapshotLayer(data), data }));
 
 if (all.length === 0) {
-  throw new Error(
-    `data/current-edition.json declares ${currentEdition}, but no public file of that edition exists: the site would be empty`,
-  );
+  throw new Error("no public data file exists: the site would be empty");
 }
 
-export const territoriesOf = (edition = currentEdition): Territory[] => all.filter(({ file }) => file.startsWith(`${edition}/`));
+export const territoriesOf = (): Territory[] => all;
 
-const atLevel = (level: Layer["level"], edition = currentEdition): Territory[] =>
-  territoriesOf(edition)
+const atLevel = (level: Layer["level"]): Territory[] =>
+  territoriesOf()
     .filter(({ layer }) => layer.level === level)
     .toSorted((a, b) => a.data.officialName.localeCompare(b.data.officialName));
 
-export const euTerritory = (edition = currentEdition): Territory | undefined => atLevel("EU", edition)[0];
-export const countryTerritories = (edition = currentEdition): Territory[] => atLevel("COUNTRY", edition);
-export const hubTerritories = (edition = currentEdition): Territory[] => atLevel("HUB", edition);
-export const regionTerritories = (edition = currentEdition): Territory[] => atLevel("REGION", edition);
+export const euTerritory = (): Territory | undefined => atLevel("EU")[0];
+export const countryTerritories = (): Territory[] => atLevel("COUNTRY");
+export const hubTerritories = (): Territory[] => atLevel("HUB");
+export const regionTerritories = (): Territory[] => atLevel("REGION");
 
-export const regionsOf = (iso: string, edition = currentEdition): Territory[] =>
-  regionTerritories(edition).filter(({ layer }) => layer.level === "REGION" && layer.country === iso);
+export const regionsOf = (iso: string): Territory[] =>
+  regionTerritories().filter(({ layer }) => layer.level === "REGION" && layer.country === iso);
 
 const publicCountries = new Set(countryTerritories().flatMap(({ layer }) => (layer.level === "COUNTRY" ? [layer.country] : [])));
 
@@ -98,12 +88,8 @@ export function leafLayers(layer: Layer): Layer[] {
 }
 
 /** The territory a path names, so a page can find its own data from its route. */
-export function territoryAt(
-  level: Layer["level"],
-  of: { country?: string; slug?: string },
-  edition = currentEdition,
-): Territory | undefined {
-  return territoriesOf(edition).find(({ layer }) => {
+export function territoryAt(level: Layer["level"], of: { country?: string; slug?: string }): Territory | undefined {
+  return territoriesOf().find(({ layer }) => {
     if (layer.level !== level) return false;
     if (layer.level === "EU") return true;
     if (layer.level === "COUNTRY") return layer.country === of.country;
@@ -119,7 +105,7 @@ export function territoryAt(
  * assembled rather than read from one file.
  */
 export function view(territory: Territory): { layers: Territory[]; resources: ViewedResource[] } {
-  const above = new Map(territoriesOf(territory.file.slice(0, 4)).map((other) => [layerKey(other.layer), other]));
+  const above = new Map(territoriesOf().map((other) => [layerKey(other.layer), other]));
   const inherited = ancestorLayers(territory.layer, territories)
     .map((layer) => above.get(layerKey(layer)))
     .filter((found): found is Territory => found !== undefined);
@@ -224,33 +210,32 @@ export const localeOf = (territory: Territory): string =>
 export type RecordedResource = { resource: Resource; territory: Territory };
 
 /**
- * Every record of an edition, each with the territory that documented it.
+ * Every record, each with the territory that documented it.
  *
  * A record is inherited by every territory below the one that holds it, and giving it a page under each of
  * them would mean the same evidence at thirty addresses, none of them the real one. It has one page, under
  * the territory that recorded it, and the territory pages that inherit it all link there.
  */
-export const records = (edition = currentEdition): RecordedResource[] =>
-  territoriesOf(edition).flatMap((territory) => territory.data.resources.map((resource) => ({ resource, territory })));
+export const records = (): RecordedResource[] =>
+  territoriesOf().flatMap((territory) => territory.data.resources.map((resource) => ({ resource, territory })));
 
-/** One record of the edition by its id, with the territory that recorded it. */
-export const recordById = (id: string, edition = currentEdition): RecordedResource | undefined =>
-  records(edition).find(({ resource }) => resource.id === id);
+/** One record by its id, with the territory that recorded it. */
+export const recordById = (id: string): RecordedResource | undefined => records().find(({ resource }) => resource.id === id);
 
 /**
  * The records that apply the measure `id` in their territory, each as its own source says (the record's
  * `implements`). A region applying a national measure is found under that national record, not again
  * under the European one: the chain is read one step at a time.
  */
-export const implementationsOf = (id: string, edition = currentEdition): RecordedResource[] =>
-  records(edition).filter(({ resource }) => resource.implements?.some(({ resourceId }) => resourceId === id));
+export const implementationsOf = (id: string): RecordedResource[] =>
+  records().filter(({ resource }) => resource.implements?.some(({ resourceId }) => resourceId === id));
 
 /**
  * Where a record lives: one address, naming the record and nothing else.
  *
- * The identifier is unique across the edition and already begins with its territory, so the path would
+ * The identifier is unique across the data and already begins with its territory, so the path would
  * only repeat what the slug says, and a reader arriving from a search engine lands on the same address
- * however they got there. It also survives a record changing layer between editions, which a territorial
+ * however they got there. It also survives a record changing layer over time, which a territorial
  * path would not.
  */
 export function recordHref(id: string, recordedIn: Territory): string {
@@ -259,20 +244,20 @@ export function recordHref(id: string, recordedIn: Territory): string {
 }
 
 /**
- * This edition's news about one record, wherever it was reported.
+ * The news about one record, wherever it was reported.
  *
  * An event about a national programme can perfectly well be recorded in a region's file — a regional
- * office announcing a closing date, say — so this looks across the whole edition rather than only in the
+ * office announcing a closing date, say — so this looks across all the data rather than only in the
  * file the record itself lives in.
  */
-export const newsAbout = (id: string, edition = currentEdition): NewsItem[] =>
-  territoriesOf(edition)
+export const newsAbout = (id: string): NewsItem[] =>
+  territoriesOf()
     .flatMap(({ data }) => data.news)
     .filter((item) => item.resourceIds?.includes(id))
     .toSorted((a, b) => b.date.localeCompare(a.date));
 
 /** The corpus in numbers, counted from the files rather than written down anywhere. */
-export function corpusStats(edition = currentEdition): {
+export function corpusStats(): {
   records: number;
   countries: number;
   territories: number;
@@ -282,13 +267,13 @@ export function corpusStats(edition = currentEdition): {
   verified: number;
   files: number;
 } {
-  const here = territoriesOf(edition);
+  const here = territoriesOf();
   const resources = here.flatMap(({ data }) => data.resources);
   const sources = resources.flatMap(({ sources: own }) => own);
   return {
     records: resources.length,
-    countries: countryTerritories(edition).length,
-    territories: regionTerritories(edition).length,
+    countries: countryTerritories().length,
+    territories: regionTerritories().length,
     sources: new Set(sources.map(({ url }) => url)).size,
     quotes: sources.reduce((total, { quotes }) => total + quotes.length, 0),
     news: here.reduce((total, { data }) => total + data.news.length, 0),

@@ -1,9 +1,9 @@
 /**
  * The measurements behind the decisions in `decisions/`:
  *
- *   npm run measure -- figures  [editionsDir]
- *   npm run measure -- units    [editionsDir]
- *   npm run measure -- language [editionsDir]
+ *   npm run measure -- figures  [dataDir]
+ *   npm run measure -- units    [dataDir]
+ *   npm run measure -- language [dataDir]
  *
  * Every number quoted in a decision record comes from here, so a threshold can be re-argued against a
  * corpus instead of against preference. It reports distributions and never a verdict: what to do with
@@ -12,7 +12,7 @@
  * It reads the same functions the checks use — `figuresIn`, `foreignWordCounts`, `readerTexts` — rather
  * than its own copies, so a measurement cannot drift away from the rule it justifies.
  */
-import { EDITIONS_DIR, type LoadedSnapshot, loadSnapshots } from "../src/editions.ts";
+import { DATA_DIR, type LoadedSnapshot, loadSnapshots } from "../src/snapshots.ts";
 import { type Figure, figuresIn } from "../src/figures.ts";
 import { isEntryPoint, runMain } from "../src/paths.ts";
 import { readerTexts } from "../src/reader-text.ts";
@@ -156,15 +156,15 @@ const MEASUREMENTS = ["figures", "units", "language"] as const;
 type Measurement = (typeof MEASUREMENTS)[number];
 const isMeasurement = (value: string): value is Measurement => MEASUREMENTS.some((name) => name === value);
 
-export function measure(what: string, editionsDir = EDITIONS_DIR): number {
+export function measure(what: string, dataDir = DATA_DIR): number {
   if (!isMeasurement(what)) {
-    console.error(`usage: npm run measure -- ${MEASUREMENTS.join(" | ")} [editionsDir]`);
+    console.error(`usage: npm run measure -- ${MEASUREMENTS.join(" | ")} [dataDir]`);
     return 2;
   }
-  const { snapshots, problems } = loadSnapshots({ editionsDir });
+  const { snapshots, problems } = loadSnapshots({ dataDir });
   for (const problem of problems) console.error(`skipped ${problem.file}: ${problem.message}`);
   const texts = textsOf(snapshots);
-  console.log(`${snapshots.length} edition file(s) in ${editionsDir}, ${texts.length} text(s) to measure`);
+  console.log(`${snapshots.length} edition file(s) in ${dataDir}, ${texts.length} text(s) to measure`);
   if (what === "figures") measureFigures(texts);
   if (what === "units") measureUnits(texts, snapshots);
   if (what === "language") measureLanguage(texts);

@@ -7,7 +7,7 @@
  *
  * Both plan before they fetch, so a page cited by twenty records is read once.
  */
-import type { LoadedSnapshot } from "../editions.ts";
+import type { LoadedSnapshot } from "../snapshots.ts";
 import type { Territories } from "../types/territories.ts";
 import type { PlannedCheck } from "./check.ts";
 
@@ -39,6 +39,8 @@ export function collectSourceChecks(snapshots: readonly LoadedSnapshot[]): Plann
   for (const { file, data } of snapshots) {
     for (const resource of data.resources) {
       for (const source of resource.sources) checks.add(source.url, `${file}#${resource.id}`, source.quotes);
+      // No quotes: the page is watched for the next call and is evidence of nothing.
+      if (resource.nextCallAt) checks.add(resource.nextCallAt, `${file}#${resource.id}`, []);
     }
     for (const item of data.news) {
       for (const source of item.sources) checks.add(source.url, `${file}#news:${item.id}`, source.quotes);
@@ -59,9 +61,10 @@ const urlsIn = (text: string): string[] => (text.match(HTTPS_URL) ?? []).map((ur
 export function collectLinkChecks(snapshots: readonly LoadedSnapshot[], territories: Territories): PlannedCheck[] {
   const checks = plan();
   for (const { file, data } of snapshots) {
-    const at = `data/editions/${file}`;
+    const at = `data/${file}`;
     for (const resource of data.resources) {
       checks.add(resource.accessUrl, `${at}#${resource.id}`);
+      if (resource.nextCallAt) checks.add(resource.nextCallAt, `${at}#${resource.id}`);
       for (const source of resource.sources) checks.add(source.url, `${at}#${resource.id}`);
     }
     for (const item of data.news) {

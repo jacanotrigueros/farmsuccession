@@ -17,7 +17,6 @@ import { recencyMeasurement } from "../scripts/measure-recency.ts";
  */
 const run = (checkedAt: string, url: string, status: string) => ({
   checkedAt,
-  edition: "2026",
   scope: "all",
   totals: { checked: 1, pass: status === "PASS" ? 1 : 0, fail: status === "FAIL" ? 1 : 0, unchecked: status === "UNCHECKED" ? 1 : 0 },
   results: [{ url, status, httpStatus: status === "PASS" ? 200 : 404, ...(status === "PASS" ? {} : { note: "" }) }],

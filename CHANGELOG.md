@@ -15,6 +15,31 @@ after the version was closed and is not a part of it.
 - Name Italian, not English, as the language of the Italian services.
 - Add short questions, each answered by a record, for taking over or handing on a farm in the 26 countries that had none.
 
+- A ledger of published figures makes the tests fail if a reading disappears from the data, hand edits included.
+- Figures of a country and of a record keep their earlier readings in `history`; a newer one no longer overwrites them.
+
+- The headline amount and dates follow the call that leads on the day the page is read, not the day it was built.
+
+- A record leads with the amounts and dates of the same calls: the open ones, else the next, else the last to close. Call figures of Portugal, Madeira and Poland are recorded in their calls.
+- Keep one set of data, corrected over time, instead of yearly editions: files are at `data/`, and the open data at
+  `/data/<code>.json` (schema version 2). The `/data/2026/` addresses are no longer built.
+- A resource keeps its calls as a history. Each call can carry its own amounts and conditions, shown with its dates, and has a stable `id` and the
+  day it was read (`consultedOn`); a recorded call is never dropped. The page announcing the next call is watched.
+- A source can say where in the page a fact was found, and a resource where its next call is announced.
+
+## 2.23.2 — 2026-12-24
+
+- Record the two Portuguese young farmer calls open from 10 December 2026 to 10 February 2027, with their new conditions,
+  and correct three other Portuguese records.
+- Withdraw six records of Occitanie, Grand Est, Guadeloupe and Abruzzo whose only source reserves the use of its contents, and rest the DJA and DNA
+  of Occitanie and the SRE01 of Abruzzo on other public sources, without the dates and amounts those sources do not give.
+- State amounts read on official pages for records of Calabria, Pays de la Loire, Denmark, Estonia, Finland, Hungary,
+  Latvia, Lithuania, Slovenia and Sweden.
+- Correct who may apply and the state of the Calabrian first installation call, the age wording in Abruzzo and the next
+  Hungarian application window.
+- Rest the Galician records on the official gazette and other public pages instead of the Xunta's electronic office, whose notice
+  only allows links to its home page.
+
 ## 2.23.1 — 2026-12-23
 
 - Say that the agricultural advice of Namur and Hainaut serves its own province, not all of Wallonia.

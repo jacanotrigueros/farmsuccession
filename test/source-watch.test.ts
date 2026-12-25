@@ -10,7 +10,7 @@ import { normalizeHtml } from "../src/sources/document.ts";
 import type { FetchedPage, Fetcher } from "../src/sources/fetch.ts";
 import { blocksOf, fingerprint, nearestPassage, signalsOf } from "../src/sources/evidence.ts";
 import { clearedIgnoringSpacing } from "../src/sources/second-route.ts";
-import { isPressing, liveSnapshots, overduePeriods, type RecordFacts } from "../src/sources/records.ts";
+import { isPressing, overduePeriods, type RecordFacts } from "../src/sources/records.ts";
 import { officialCopyOf, type Renderer, secondRoute } from "../src/sources/second-route.ts";
 import { type Api, findIssue, publish, stateIn, tickedPages } from "../src/sources/watch-issue.ts";
 import {
@@ -30,7 +30,7 @@ import {
 const FIRST_QUOTE = "The land bank lists plots offered for rent.";
 const SECOND_QUOTE = "Applications close at the end of the month.";
 const PADDING = "Owners register land they are not working, and the office answers requests in order of arrival. ".repeat(3);
-const check: PlannedCheck = { url: "https://example.org/page", quotes: [FIRST_QUOTE, SECOND_QUOTE], citedBy: ["2026/eu.json#one"] };
+const check: PlannedCheck = { url: "https://example.org/page", quotes: [FIRST_QUOTE, SECOND_QUOTE], citedBy: ["eu.json#one"] };
 
 const html = (text: string): string => `<title>A page</title><p>${text} ${PADDING}</p>`;
 const page = (status: number | null, text: string): FetchedPage => ({
@@ -104,7 +104,7 @@ const monday = (status: Reading["status"], more: Partial<Reading> = {}) => ({
 });
 const tuesday = { today: "2026-12-15" };
 const record: RecordFacts = {
-  ref: "2026/eu.json#one",
+  ref: "eu.json#one",
   name: "An aid",
   status: "ACTIVE",
   periods: [{ state: "OPEN", closes: "2026-12-01", name: "2026" }],
@@ -242,15 +242,6 @@ test("a retry takes up the pages an earlier attempt finished, and ignores what i
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
-});
-
-test("an edition that has been retired is not watched", () => {
-  const snapshots = [{ file: "2026/eu.json" }, { file: "2027/eu.json" }] as unknown as Parameters<typeof liveSnapshots>[0];
-  assert.deepEqual(
-    liveSnapshots(snapshots, ["2026"]).map(({ file }) => file),
-    ["2027/eu.json"],
-  );
-  assert.equal(liveSnapshots(snapshots, []).length, 2);
 });
 
 test("a long report is cut between blocks", () => {

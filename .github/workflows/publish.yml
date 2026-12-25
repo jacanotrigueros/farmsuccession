@@ -1,7 +1,7 @@
 # Build the site from the data and publish it to GitHub Pages.
 #
 # Started by hand, like everything here. Publishing is an editorial act — somebody decides that what
-# the repository says today is what the public should read today — and an edition that republished
+# the repository says today is what the public should read today — and a build that republished
 # itself on every merge would make that decision by accident.
 #
 # Two things have to be true before the first run, and neither belongs in a file:
@@ -44,11 +44,8 @@ jobs:
           echo "This publishes master; this run asked for $REF_NAME." >&2
           exit 1
 
-      # The whole history, because a retired edition is rebuilt from the release tag that published it
-      # (decisions/038), and a shallow checkout has no tags.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
-          fetch-depth: 0
           persist-credentials: false
 
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
@@ -71,11 +68,6 @@ jobs:
         env:
           PUBLIC_GOATCOUNTER_ENDPOINT: ${{ vars.GOATCOUNTER_ENDPOINT }}
         run: npm run build --prefix frontend
-
-      # Every edition listed in frontend/archives.json, frozen under /<edition>/ as it was published.
-      # With none listed this prints one line and changes nothing.
-      - name: Keep earlier editions readable
-        run: npm run build:archives --prefix frontend
 
       - name: Name the domain, when there is one
         if: vars.SITE_DOMAIN != ''

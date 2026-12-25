@@ -31,7 +31,7 @@
       }
     },
     "portals": {
-      "description": "Official entry points to review in every edition.",
+      "description": "Official entry points to review in every pass.",
       "type": "array",
       "items": {
         "$ref": "#/$defs/portal"
@@ -146,7 +146,7 @@
     },
     "leadKind": {
       "title": "LeadKind",
-      "description": "A resource kind of the edition schema, or NEWS for a lead that is an event rather than a resource. Kept in step with the edition schema's ResourceKind by a test.",
+      "description": "A resource kind of the data schema, or NEWS for a lead that is an event rather than a resource. Kept in step with the data schema's ResourceKind by a test.",
       "enum": [
         "LAND_BANK",
         "SUCCESSION_SERVICE",
@@ -348,7 +348,7 @@
           "enum": ["TO_CHECK", "ADMITTED", "REJECTED", "NOT_PUBLISHABLE"]
         },
         "resourceId": {
-          "description": "The published resource this lead became, in this territory's edition files or in a layer it inherits.",
+          "description": "The published resource this lead became, in this territory's data files or in a layer it inherits.",
           "$ref": "#/$defs/slug"
         },
         "reason": {

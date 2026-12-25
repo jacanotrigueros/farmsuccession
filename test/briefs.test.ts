@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import { briefPathFor, checkBrief, instrumentCoverageProblems, layerFromBriefPath } from "../src/briefs.ts";
 import { compileSchema } from "../src/schema.ts";
-import type { LoadedSnapshot } from "../src/editions.ts";
+import type { LoadedSnapshot } from "../src/snapshots.ts";
 import type { Layer } from "../src/layers.ts";
 import type { ResearchBrief } from "../src/types/research-brief.ts";
 import {
