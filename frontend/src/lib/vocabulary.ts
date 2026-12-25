@@ -2899,7 +2899,7 @@ const LANGUAGE_NAMES = {
     eu: "basco",
     fr: "francese",
     gl: "galiziano",
-    it: "inglese",
+    it: "italiano",
     nl: "olandese",
     pt: "portoghese",
     el: "greco",
