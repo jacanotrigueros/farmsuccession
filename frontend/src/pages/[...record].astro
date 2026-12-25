@@ -639,6 +639,7 @@ const guides = guidesFor(resource.id);
                       <span class="block text-2xl font-bold text-ink tabular-nums">{quantity(metric.value, metric.unit, locale)}</span>
                       <span class="mt-1 block">{metric.label}</span>
                       <span class="meta mt-1 block">
+                        {metric.closes && `${text.closesLabel}${text.labelSeparator}${dateIn(metric.closes, locale)} · `}
                         {text.asOf} <time datetime={metric.asOf}>{dateIn(metric.asOf, locale)}</time>{" "}
                         {cited && <SourceRef number={cited} language={language} />}
                       </span>

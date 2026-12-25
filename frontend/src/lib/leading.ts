@@ -21,12 +21,15 @@ export const leadingPeriods = (resource: Resource, today: string) => {
 };
 
 /** The figures of the record, and what one beneficiary can get in the calls it leads with. */
-export const leadingFigures = (resource: Resource, today: string): NonNullable<Resource["metrics"]> => [
+export const leadingFigures = (
+  resource: Resource,
+  today: string,
+): Array<NonNullable<Resource["metrics"]>[number] & { closes?: string | undefined }> => [
   ...(resource.metrics ?? []),
   ...leadingPeriods(resource, today).flatMap(({ call }) =>
     ((call as NonNullable<Resource["calls"]>[number]).amounts ?? [])
       .filter(({ measure }) => measure.includes("_PER_BENEFICIARY_"))
       // oxlint-disable-next-line oxc/no-map-spread -- the recorded figure must not change
-      .map((metric) => ({ ...metric, label: `${metric.label} · ${call.name}` })),
+      .map((metric) => ({ ...metric, label: `${metric.label} · ${call.name}`, closes: call.closes })),
   ),
 ];

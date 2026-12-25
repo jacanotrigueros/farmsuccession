@@ -24,8 +24,8 @@ const amounts = (resource: Item["resource"]) =>
   resource.kind === "FINANCIAL_SUPPORT"
     ? leadingFigures(resource, today).filter(({ measure }) => measure.startsWith("AID_PER_BENEFICIARY_"))
     : [];
-/** The period to show: one of those the amounts above come from. */
-const period = (resource: Item["resource"]) => (resource.kind === "FINANCIAL_SUPPORT" ? leadingPeriods(resource, today)[0] : undefined);
+/** The periods to show: the same ones the amounts above come from, each with its own dates. */
+const periods = (resource: Item["resource"]) => (resource.kind === "FINANCIAL_SUPPORT" ? leadingPeriods(resource, today) : []);
 /** The name a reader knows a norm or a page by: its title up to the first comma or colon. */
 const short = (title: string) => title.split(/[,:]/u)[0];
 ---
@@ -54,7 +54,7 @@ const short = (title: string) => title.split(/[,:]/u)[0];
           ))}
         </ul>
       )}
-      {[period(resource)].map(
+      {periods(resource).map(
         (found) =>
           found && (
             <p class="mt-2" data-period>
