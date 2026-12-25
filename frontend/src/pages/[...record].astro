@@ -58,6 +58,7 @@ import {
   type Resource,
   type Territory,
   nameOn,
+  currentFigures,
 } from "../lib/corpus.ts";
 import { goalOf, isAppliedFor, isPdf } from "../lib/goals.ts";
 import { guidesFor } from "../lib/guides/index.ts";
@@ -106,7 +107,7 @@ const sourceNumber = new Map(resource.sources.map((source, index) => [source.url
 
 const news = newsAbout(resource.id);
 /** Published per-beneficiary figures lead; other measures follow. */
-const forYou = (resource.metrics ?? []).filter((metric) => metric.measure.includes("_PER_BENEFICIARY_"));
+const forYou = currentFigures(resource).filter((metric) => metric.measure.includes("_PER_BENEFICIARY_"));
 const otherFigures = (resource.metrics ?? []).filter((metric) => !metric.measure.includes("_PER_BENEFICIARY_"));
 
 /** How much evidence there is, which is what the way down to it says rather than naming the section. */
