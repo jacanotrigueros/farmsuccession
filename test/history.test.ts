@@ -75,8 +75,8 @@ describe("figures are history", () => {
 });
 
 void it("the ledger counts equal figures and reads the headline figures", () => {
-  const metric = { measure: "BUDGET_TOTAL", value: 5, asOf: "2026-01-01" };
-  const lines = figureLines({ headline: { fishingVessels: 1 }, resources: [{ id: "a", metrics: [metric, { ...metric }] }] });
+  const equal = { measure: "BUDGET_TOTAL", value: 5, asOf: "2026-01-01" };
+  const lines = figureLines({ headline: { fishingVessels: 1 }, resources: [{ id: "a", metrics: [equal, { ...equal }] }] });
   assert.equal(lines.filter((line) => line.startsWith("a|BUDGET_TOTAL|5|")).length, 2);
   assert.equal(lines.filter((line) => line.startsWith("headline|")).length, 1);
 });
