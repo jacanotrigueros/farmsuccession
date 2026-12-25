@@ -2,7 +2,7 @@
 
 A directory of official resources for taking over or starting a farm in Europe: land banks, succession and transfer services, establishment aid, training and advice. Every fact links to a public source and the date it was read. The site is [farmsuccession.eu](https://farmsuccession.eu).
 
-The 2026 edition covers the EU framework and national editions of all 27 EU member states. Coverage differs from one territory to another. It is a directory, not a replacement for the official services. [What the research found](research/findings-2026.md) gives the figures and gaps, [CITATION.md](CITATION.md) how to cite and verify the frozen edition, and [decisions](decisions/README.md) why each rule is the way it is.
+The directory covers the EU framework and all 27 EU member states. Coverage differs from one territory to another. It is a directory, not a replacement for the official services. [What the research found](research/findings.md) gives the figures and gaps, [CITATION.md](CITATION.md) how to cite and verify a frozen data revision, and [decisions](decisions/README.md) why each rule is the way it is.
 
 ## Start here
 
@@ -31,7 +31,7 @@ npm run check --prefix frontend
 npm run dev --prefix frontend
 ```
 
-Edition files are in `data/editions/`. Their evidence and unresolved leads are in `research/`. Use `npm run prompt -- 2026 es/galicia` to generate a research brief with the current schemas and context. Use `npm run report` to regenerate the research findings after editing the edition.
+Data files are in `data/`, one per territory. Their evidence and unresolved leads are in `research/`. Use `npm run prompt -- es/galicia` to generate a research brief with the current schemas and context. Use `npm run report` to regenerate the research findings after editing the edition.
 
 The Astro build writes into `frontend/dist/`. The site is published by hand from `master`. The public address is contact@farmsuccession.eu, and [PRIVACY.md](PRIVACY.md) says what the site measures.
 

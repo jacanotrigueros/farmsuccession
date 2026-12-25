@@ -1,4 +1,4 @@
-import type { CountrySnapshot, RegionalSnapshot, Resource, Source } from "../src/types/edition.ts";
+import type { CountrySnapshot, RegionalSnapshot, Resource, Source } from "../src/types/snapshot.ts";
 import type { Lead, Query, ResearchBrief } from "../src/types/research-brief.ts";
 import type { Territories } from "../src/types/territories.ts";
 
@@ -75,7 +75,7 @@ export function fakeResource(overrides: Partial<Resource> = {}): Resource {
 
 /**
  * A fictional region file for North Isle of Terra Nostra, the catalogue `fakeTerritories` describes.
- * Its path is `2026/regions/xa/north-isle.json`, which is what the semantic rules compare it against.
+ * Its path is `regions/xa/north-isle.json`, which is what the semantic rules compare it against.
  */
 export function fakeEdition(overrides: Partial<RegionalSnapshot> = {}): RegionalSnapshot {
   return {
@@ -83,7 +83,6 @@ export function fakeEdition(overrides: Partial<RegionalSnapshot> = {}): Regional
     schemaVersion: "1.0.0",
     country: "XA",
     region: "north-isle",
-    edition: "2026",
     officialName: "North Isle",
     published: "2026-09-27",
     summary: "What North Isle documents for people taking over or starting a holding.",
@@ -101,7 +100,7 @@ export function fakeEdition(overrides: Partial<RegionalSnapshot> = {}): Regional
 }
 
 /** The path `fakeEdition` belongs at, so a test that is not about the path does not restate it. */
-export const FAKE_EDITION_FILE = "2026/regions/xa/north-isle.json";
+export const FAKE_EDITION_FILE = "regions/xa/north-isle.json";
 
 /**
  * The country file North Isle inherits from, for the rules about what a reader of a region sees. Its
@@ -131,7 +130,7 @@ export function fakeCountryEdition(overrides: Partial<CountrySnapshot> = {}): Co
   };
 }
 
-export const FAKE_COUNTRY_FILE = "2026/countries/xa.json";
+export const FAKE_COUNTRY_FILE = "countries/xa.json";
 
 /** The lead that became the resource `fakeEdition` publishes, which is what ties the two fixtures. */
 export function fakeLead(overrides: Partial<Lead> = {}): Lead {

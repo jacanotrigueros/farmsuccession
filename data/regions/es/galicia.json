@@ -1,0 +1,933 @@
+{
+  "schemaVersion": "1.0.0",
+  "schemaId": "regional-snapshot",
+  "country": "ES",
+  "region": "galicia",
+  "metaTitle": "Ayudas a jóvenes y Banco de Terras en Galicia",
+  "metaDescription": "Consulta las ayudas de primera instalación, cómo buscar parcelas en el Banco de Tierras, cómo ceder una explotación y dónde formarte en Galicia.",
+  "officialName": "Galicia",
+  "published": "2026-12-24",
+  "summary": "Galicia combina un Banco de Tierras con acceso real a parcelas, un Banco de Explotaciones que pone en contacto a titulares que abandonan la actividad con personas interesadas en incorporarse, ayudas 2026 a la primera instalación de jóvenes, formación oficial y tutorización pública. La ayuda MR617D para quien cede una explotación tiene convocatoria para 2027, con un plazo del 15 de diciembre de 2026 al 31 de marzo de 2027.",
+  "coverage": {
+    "status": "PARTIAL",
+    "note": "Revisión 1.9.0 de las cinco familias españolas y de niveles locales. Se revisaron Banco de Tierras, Banco de Explotaciones, MR404A/MR404B, formación AGACAL, Escola de Pastores y Nó Rural; se corrigió la operatividad de MR617D y se incorporó la tutorización pública de jóvenes. No se verificó un servicio específico de incorporación/relevo de una organización agraria o cooperativa ni un banco de tierras local independiente del autonómico. El 15 de diciembre de 2026 se releyó MR617D: la convocatoria 2027 se publicó en el DOG el 14 de diciembre. El 24 de diciembre de 2026 se retiraron las referencias a la sede electrónica de la Xunta, cuyo aviso legal limita los enlaces a su página principal; las fichas se apoyan en el DOG, la Consellería, Agader y el BOE.",
+    "methods": [
+      {
+        "method": "OFFICIAL_PORTAL",
+        "detail": "AGADER/SITEGAL"
+      },
+      {
+        "method": "OFFICIAL_GAZETTE",
+        "detail": "DOG 2026 de MR404A y 2024 de MR404B; bases MR617D de diciembre de 2025 y convocatoria MR617D 2027"
+      },
+      {
+        "method": "OFFICIAL_PORTAL",
+        "detail": "AGACAL: Aptitude Empresarial Agraria y programación 2026"
+      },
+      {
+        "method": "WEB_SEARCH",
+        "detail": "Nó Rural, organizaciones agrarias/cooperativas y bancos de tierras municipales/provinciales"
+      }
+    ]
+  },
+  "metadata": {
+    "language": "es",
+    "sourcePolicy": "PUBLIC_SOURCES_ONLY",
+    "generatedBy": [
+      {
+        "id": "claude-1",
+        "tool": "CLAUDE",
+        "model": "claude-opus-5",
+        "promptVersion": "1.9.0"
+      },
+      {
+        "id": "chatgpt-1",
+        "tool": "CHATGPT",
+        "model": "GPT-5.6 Sol",
+        "promptVersion": "1.9.0"
+      },
+      {
+        "id": "chatgpt-3",
+        "tool": "CHATGPT",
+        "model": "gpt-6.1-sol",
+        "promptVersion": "1.13.0",
+        "processedAt": "2026-11-20"
+      },
+      {
+        "id": "chatgpt-4",
+        "tool": "CHATGPT",
+        "model": "gpt-6.2-sol",
+        "promptVersion": "1.13.0",
+        "processedAt": "2026-11-24"
+      },
+      {
+        "id": "claude-2",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-5",
+        "promptVersion": "1.13.0",
+        "processedAt": "2026-12-15"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "id": "galicia-banco-tierras",
+      "name": "Banco de Tierras de Galicia",
+      "metaTitle": "Banco de Tierras de Galicia (Banco de Terras)",
+      "metaDescription": "Busca parcelas en SITEGAL y solicita su arrendamiento en el Banco de Terras de Galicia, o incorpora las tuyas gratis para que se cedan en alquiler.",
+      "kind": "LAND_BANK",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Agencia Gallega de Desarrollo Rural (AGADER)",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Instrumento público de intermediación de tierra. SITEGAL permite consultar y solicitar las parcelas incorporadas al Banco. Permite registrar una demanda de parcelas para recibir avisos por correo electrónico cuando se oferten terrenos con las características indicadas; esa demanda no constituye una solicitud de arrendamiento. La Ley 11/2021 recoge una deducción del 100 % en el ITP y AJD en transmisiones, arrendamientos y cesiones temporales en que intervenga el Banco.",
+      "whoCanUseIt": "Cualquier persona titular puede incorporar sus parcelas para su arrendamiento. Pueden buscar tierras las personas que las necesiten para usos agrícolas, ganaderos, forestales, de conservación de la naturaleza y patrimonio u otros usos de interés social. La deducción es incompatible con otros beneficios aplicables a la adjudicación o mediación y exige mantener el destino agrario durante al menos cinco años, con las excepciones que prevé la ley.",
+      "howToAccess": "Consultar SITEGAL, que permite preparar la solicitud y presentarla por vía telemática, o imprimirla para su entrega presencial o por correo postal cuando no exista obligación de comunicación electrónica. Antes de solicitar una parcela, comprobar en SITEGAL si tiene un plazo propio. Las personas no obligadas pueden recibir asistencia en las Oficinas Agrarias Comarcales de la Xunta de Galicia y en las oficinas de Agader en Santiago de Compostela.",
+      "accessUrl": "https://info-sitegal.xunta.gal/es/paxina/banco-de-terras/ferramenta-sitegal",
+      "assetTypes": ["PLOTS"],
+      "sectors": ["AGRICULTURE", "LIVESTOCK", "FORESTRY"],
+      "languages": ["es", "gl"],
+      "targetProfiles": ["LANDOWNER", "LAND_SEEKER", "NEW_ENTRANT", "GENERAL"],
+      "lastEvidenceDate": "2026-06-30",
+      "metrics": [
+        {
+          "measure": "LAND_LISTINGS",
+          "label": "Parcelas en el Banco de Tierras",
+          "value": 20405,
+          "unit": "PARCELS",
+          "asOf": "2026-06-30",
+          "sourceUrl": "https://agader.xunta.gal/es/banco-de-tierras/datos-principales"
+        },
+        {
+          "measure": "LAND_AREA",
+          "label": "Superficie en el Banco de Tierras",
+          "value": 7271.84,
+          "unit": "HECTARES",
+          "asOf": "2026-06-30",
+          "sourceUrl": "https://agader.xunta.gal/es/banco-de-tierras/datos-principales"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://agader.xunta.gal/es/banco-de-tierras/datos-principales",
+          "title": "Datos principales | AGADER",
+          "consultedOn": "2026-09-28",
+          "quotes": [
+            "datos del total de parcelas, titularidad y precios medios de arrendamiento del Banco de Tierras, actualizados a 30 de junio de 2026",
+            "Galicia 20.405 7.271,84 0,36"
+          ],
+          "verification": {
+            "checkedOn": "2026-11-24",
+            "method": "FETCH"
+          }
+        },
+        {
+          "url": "https://info-sitegal.xunta.gal/es/paxina/banco-de-terras/ferramenta-sitegal",
+          "title": "Herramienta web SITEGAL | SITEGAL",
+          "consultedOn": "2026-11-20",
+          "quotes": [
+            "El Sistema de Información de Terras de Galicia (SITEGAL) es la herramienta web en la que se pueden consultar y solicitar las parcelas que están incorporadas al Banco de Terras de Galicia.",
+            "ponerlas la disposición de todas aquellas personas que necesiten tierra para usos agrícolas, ganaderos, forestales, de conservación de la naturaleza y patrimonio u otros usos de interés social.",
+            "cualquier persona titular puede incorporar libre y gratuitamente sus parcelas al Banco de Terras para que este las ceda en arrendamiento.",
+            "Una vez finalice de introducir la solicitud de incorporación podrá descargar un formulario que deberá remitir a Agader presentándolo en un registro de la Xunta de Galicia (incluida sede electrónica) o equivalente de otra administración.",
+            "Para presentar la solicitud a través de sitegal deberá identificarse con el certificado digital, llave365 o DNI electrónico.",
+            "Una vez cubierta la solicitud le permitirá imprimir el formulario en .pdf para que la firme y la entregue en un registro de forma presencial o por correo postal, o conectarse directamente con la sede electrónica de la Xunta de Galicia para entregarla por vía telemática.",
+            "Aquellas personas que estén obligadas a comunicarse por vía electrónica con la administración deberán usar esta última vía",
+            "En el caso de personas no obligadas a comunicarse electrónicamente, se puede tener asistencia para la creación de las solicitudes en las Oficinas Agrarias Comarcales de la Xunta de Galicia y en las oficinas de Agader en Santiago de Compostela, para ser asistido en la generación de solicitudes.",
+            "Si no encuentra ninguna parcela de su interés, sitegal le permite introducir una “demanda de parcelas” indicando la localización y características de las parcelas en las que estaría interesado.",
+            "En caso de que se oferte alguna parcela con las características indicadas sitegal enviará avisos al correo electrónico.",
+            "La demanda de parcelas no constituye una solicitud de arrendamiento, es una herramienta de ayuda para localizar parcelas",
+            "En la solicitud tendrá que identificar la parcela, ya sea en el mapa o bien con la identificación numérica del SIXPAC",
+            "establecer el precio a lo que quiere que se arrende la hinca",
+            "y aportar unos datos mínimos de contacto."
+          ],
+          "verification": {
+            "checkedOn": "2026-11-24",
+            "method": "FETCH"
+          }
+        },
+        {
+          "url": "https://boe.es/eli/es-ga/l/2021/05/14/11/con",
+          "title": "BOE-A-2021-10669 Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.",
+          "consultedOn": "2026-11-24",
+          "quotes": [
+            "Las transmisiones en propiedad, el arrendamiento o la cesión temporal de terrenos en que intervenga el Banco de Tierras de Galicia",
+            "deducción en la cuota tributaria del 100 %",
+            "Este beneficio fiscal será incompatible con cualquier otro",
+            "durante un período mínimo de cinco años, del destino agrario del terreno"
+          ],
+          "verification": {
+            "checkedOn": "2026-11-24",
+            "method": "FETCH"
+          }
+        },
+        {
+          "url": "https://agader.xunta.gal/es/banco-de-tierras",
+          "title": "Banco de Tierras | AGADER",
+          "consultedOn": "2026-12-22",
+          "quotes": ["puede ponerse en contacto con el Banco de Tierras a través del teléfono: 881 997 193"],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "notes": "La incorporación de parcelas por sus titulares es libre y gratuita; esto no significa que su arrendamiento sea gratuito. Para ofrecer una parcela hay que identificarla, fijar el precio de arrendamiento y aportar datos de contacto, y después remitir a Agader el formulario generado. Para solicitar arrendamientos mediante SITEGAL es necesario identificarse con certificado digital, llave365 o DNI electrónico.",
+      "generatorId": "chatgpt-4",
+      "contactPoints": [
+        {
+          "channel": "PHONE",
+          "label": "Banco de Tierras de Galicia (Agader)",
+          "value": "881 997 193",
+          "sourceUrl": "https://agader.xunta.gal/es/banco-de-tierras"
+        }
+      ]
+    },
+    {
+      "id": "galicia-banco-explotaciones",
+      "name": "Banco de Explotaciones de Galicia",
+      "metaDescription": "El Banco de Explotaciones pone en contacto a titulares que abandonan la actividad con quienes quieren continuar su explotación. Consulta el visor.",
+      "kind": "SUCCESSION_SERVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Consellería do Medio Rural, Xunta de Galicia",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Instrumento público de intermediación que facilita el contacto entre titulares de explotaciones agroforestales que abandonan la actividad y personas interesadas en incorporarse. Dispone de un visor público para localizar las explotaciones disponibles.",
+      "whoCanUseIt": "Titulares de explotaciones que quieren transmitirlas y personas interesadas en continuar una explotación incluida en el Banco.",
+      "howToAccess": "Consultar el visor público de explotaciones disponibles en la página de la Consellería. Según la Ley 11/2021, la intermediación se solicita a la Agencia Gallega de Desarrollo Rural. Se puede proponer un precio de compra, arrendamiento o aprovechamiento, de forma voluntaria.",
+      "accessUrl": "https://mediorural.xunta.gal/es/temas/explotaciones/banco-de-explotaciones",
+      "assetTypes": ["WHOLE_HOLDINGS"],
+      "languages": ["gl", "es"],
+      "targetProfiles": ["TRANSFEROR", "SUCCESSOR", "NEW_ENTRANT"],
+      "notPublished": [
+        {
+          "question": "ACCESS_COST",
+          "sourceUrl": "https://boe.es/eli/es-ga/l/2021/05/14/11/con"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mediorural.xunta.gal/es/temas/explotaciones/banco-de-explotaciones",
+          "title": "Banco de Explotaciones | Consellería do Medio Rural",
+          "consultedOn": "2026-09-28",
+          "quotes": [
+            "actúa como un instrumento público de intermediación",
+            "dispón dun visor de acceso público para localizar as explotacións dispoñibles para a súa transmisión en Galicia",
+            "oficinasrurais.medio-rural@xunta.gal"
+          ],
+          "verification": {
+            "checkedOn": "2026-11-24",
+            "method": "BROWSER"
+          }
+        },
+        {
+          "url": "https://boe.es/eli/es-ga/l/2021/05/14/11/con",
+          "title": "BOE-A-2021-10669 Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.",
+          "consultedOn": "2026-11-24",
+          "quotes": [
+            "presentarán su solicitud ante la Agencia Gallega de Desarrollo Rural",
+            "podrán ofrecer un precio de compra, arrendamiento, permuta o cualquier otro negocio jurídico de cesión o aprovechamiento",
+            "sin que esto último sea un requisito obligatorio."
+          ],
+          "verification": {
+            "checkedOn": "2026-11-24",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "generatorId": "chatgpt-4",
+      "contactPoints": [
+        {
+          "channel": "EMAIL",
+          "label": "Oficinas Rurais, Consellería do Medio Rural",
+          "value": "oficinasrurais.medio-rural@xunta.gal",
+          "sourceUrl": "https://mediorural.xunta.gal/es/temas/explotaciones/banco-de-explotaciones"
+        }
+      ]
+    },
+    {
+      "id": "galicia-cooperacion-sucesion-explotaciones",
+      "name": "Cooperación para la sucesión de explotaciones agrarias (MR617D)",
+      "metaTitle": "Ayudas a la sucesión de explotaciones en Galicia (MR617D)",
+      "metaDescription": "Hasta 30.000 euros para quien cede su explotación con un proyecto de cooperación. Convocatoria 2027, con solicitudes hasta el 31 de marzo de 2027.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Consellería do Medio Rural, Xunta de Galicia",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Ayuda en cinco anualidades, con un máximo de 30.000 euros en total, a agricultores o ganaderos que cesen en su actividad y cedan su explotación mediante un proyecto de cooperación ligado al Banco de Explotaciones.",
+      "whoCanUseIt": "Personas físicas jefas de explotación que puedan jubilarse al transmitirla o tengan incapacidad permanente, no superen los 70 años y cedan la explotación mediante un proyecto de cooperación a una persona que no sea familiar de primer grado. Quien recibe la explotación, si es persona física, debe ser mayor de 18 años y no superar los 55 en la fecha en que se publica la convocatoria; si es persona jurídica, al menos la mitad de sus socios debe cumplir esa edad.",
+      "howToAccess": "Presentar la solicitud por la sede electrónica de la Xunta. La convocatoria 2027 publica un plazo del 15 de diciembre de 2026 al 31 de marzo de 2027. La explotación debe estar en el Banco de Explotaciones, o haber pedido su inclusión un mes antes del fin del plazo, y la persona sucesora debe haber pedido intermediación (MR617C) antes de que termine. La convocatoria está condicionada a que haya crédito en los presupuestos de 2027.",
+      "accessUrl": "https://www.xunta.gal/dog/Publicados/2026/20261214/AnuncioG0426-021226-0001_es.html",
+      "instrumentType": "GRANT",
+      "purposes": ["RETIREMENT_SUCCESSION", "TRANSFER"],
+      "languages": ["gl", "es"],
+      "targetProfiles": ["TRANSFEROR", "SUCCESSOR"],
+      "metrics": [
+        {
+          "measure": "AID_PER_BENEFICIARY_MAX",
+          "label": "Importe máximo total previsto en cinco anualidades",
+          "value": 30000,
+          "unit": "EUR",
+          "asOf": "2026-12-14",
+          "sourceUrl": "https://www.xunta.gal/dog/Publicados/2026/20261214/AnuncioG0426-021226-0001_es.html"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.xunta.gal/dog/Publicados/2026/20261214/AnuncioG0426-021226-0001_es.html",
+          "title": "Diario Oficial de Galicia — convocatoria 2027 de la ayuda a la cooperación para la sucesión de explotaciones",
+          "consultedOn": "2026-12-24",
+          "quotes": [
+            "la ayuda podrá alcanzar en el total de todas las anualidades la cuantía de 30.000 euros",
+            "queda condicionada su eficacia a que exista crédito adecuado y suficiente en los presupuestos de la Comunidad Autónoma de Galicia",
+            "Non tener más de 70 años.",
+            "no podrá ser familiar de primer grado de la persona cedente",
+            "Tener inscrita la explotación agraria en el Banco de Explotaciones o realizar una solicitud de inclusión de la explotación al Banco de Explotaciones con un mes de antelación a la fecha de fin del plazo",
+            "antes del fin del plazo de presentación de solicitudes de ayuda",
+            "El plazo de presentación de solicitudes se iniciará el día siguiente al de la publicación de esta orden en el Diario Oficial de Galicia y finalizará el día 31 de marzo de 2027.",
+            "Ser mayor de 18 años y no superar los 55 años en la fecha de publicación de la correspondiente convocatoria, en el caso de personas físicas.",
+            "por lo menos el 50 % de las personas asociadas deberán cumplir el requisito de edad exigido a las personas físicas"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-24",
+            "method": "BROWSER"
+          }
+        },
+        {
+          "url": "https://www.xunta.gal/dog/Publicados/2025/20251222/AnuncioG0426-111225-0005_gl.html",
+          "title": "Diario Oficial de Galicia — bases da axuda á cooperación para a sucesión de explotacións",
+          "consultedOn": "2026-09-29",
+          "quotes": ["a axuda poderá acadar no total de todas as anualidades a contía de 30.000 €"],
+          "verification": {
+            "checkedOn": "2026-11-24",
+            "method": "FETCH"
+          }
+        },
+        {
+          "url": "https://mediorural.xunta.gal/es/temas/explotaciones/banco-de-explotaciones",
+          "title": "Banco de Explotaciones - Consellería de Medio Rural de Galicia",
+          "consultedOn": "2026-11-24",
+          "quotes": ["oficinasrurais.medio-rural@xunta.gal"]
+        }
+      ],
+      "notes": "La convocatoria 2027 se publicó en el DOG el 14 de diciembre de 2026, con tramitación anticipada del gasto.",
+      "generatorId": "claude-2",
+      "contactPoints": [
+        {
+          "channel": "EMAIL",
+          "label": "Oficinas Rurais, Consellería do Medio Rural",
+          "value": "oficinasrurais.medio-rural@xunta.gal",
+          "sourceUrl": "https://mediorural.xunta.gal/es/temas/explotaciones/banco-de-explotaciones"
+        }
+      ],
+      "calls": [
+        {
+          "id": "2027",
+          "name": "Convocatoria 2027",
+          "state": "OPEN",
+          "opens": "2026-12-15",
+          "closes": "2027-03-31",
+          "sourceUrl": "https://www.xunta.gal/dog/Publicados/2026/20261214/AnuncioG0426-021226-0001_es.html",
+          "consultedOn": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "galicia-establecimiento-jovenes-agricultores",
+      "name": "Ayudas al establecimiento de personas agricultoras jóvenes (MR404A)",
+      "metaTitle": "Ayudas a jóvenes agricultores en Galicia (MR404A)",
+      "metaDescription": "Ayuda MR404A para persoas agricultoras mozas que se instalan por primera vez. En 2026, la convocatoria cerrada fijó de 30.000 a 70.000 euros.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Consellería do Medio Rural, Xunta de Galicia",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Ayuda a la primera instalación de jóvenes como jefes de explotación. En 2026 la cuantía base fue de 30.000 euros y podía incrementarse hasta 70.000 euros por criterios de mujer, zona de montaña o Red Natura 2000, producción ecológica y titularidad compartida.",
+      "whoCanUseIt": "Personas físicas de 18 a 40 años que se instalan por primera vez como jefas de una explotación agraria y cuentan con la capacidad y competencias profesionales adecuadas.",
+      "howToAccess": "Presentar la solicitud durante la convocatoria anual. La de 2026 dio un mes desde el día siguiente a su publicación en el DOG, el 9 de marzo de 2026, y está cerrada.",
+      "accessUrl": "https://www.xunta.gal/dog/Publicados/2026/20260309/AnuncioG0426-260226-0004_es.html",
+      "instrumentType": "GRANT",
+      "purposes": ["FIRST_ESTABLISHMENT"],
+      "languages": ["gl", "es"],
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT"],
+      "metrics": [
+        {
+          "measure": "AID_PER_BENEFICIARY_BASE",
+          "label": "Importe base de la ayuda 2026",
+          "value": 30000,
+          "unit": "EUR",
+          "asOf": "2026-03-09",
+          "sourceUrl": "https://www.xunta.gal/dog/Publicados/2026/20260309/AnuncioG0426-260226-0004_es.html"
+        },
+        {
+          "measure": "AID_PER_BENEFICIARY_MAX",
+          "label": "Importe máximo de la ayuda 2026",
+          "value": 70000,
+          "unit": "EUR",
+          "asOf": "2026-03-09",
+          "sourceUrl": "https://www.xunta.gal/dog/Publicados/2026/20260309/AnuncioG0426-260226-0004_es.html"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.xunta.gal/dog/Publicados/2026/20260309/AnuncioG0426-260226-0004_es.html",
+          "title": "DOG 45/2026 - Extracto MR404A",
+          "consultedOn": "2026-12-24",
+          "quotes": [
+            "en el marco del Plan estratégico de la política agraria común de España 2023-2027",
+            "El importe de la ayuda será de 30.000 euros",
+            "podrá incrementarse hasta los 70.000 euros",
+            "explotación localizada en zonas con limitaciones naturales de montaña o en la Red Natura 2000",
+            "persona física que tenga entre 18 y 40 años de edad, cuente con la capacidad y competencias profesionales adecuadas y se instale en una explotación agraria por vez primera como jefe de dicha explotación.",
+            "El plazo de presentación de solicitudes será de un (1) mes, que se contará desde el día siguiente al de la publicación de la orden en el Diario Oficial de Galicia."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-24",
+            "method": "BROWSER"
+          }
+        }
+      ],
+      "generatorId": "chatgpt-1",
+      "implements": [
+        {
+          "resourceId": "es-medidas-pac-relevo-generacional",
+          "named": "Plan estratégico de la política agraria común de España 2023-2027",
+          "sourceUrl": "https://www.xunta.gal/dog/Publicados/2026/20260309/AnuncioG0426-260226-0004_es.html"
+        }
+      ],
+      "calls": [
+        {
+          "id": "2026",
+          "name": "Convocatoria 2026",
+          "state": "CLOSED",
+          "opens": "2026-03-10",
+          "sourceUrl": "https://www.xunta.gal/dog/Publicados/2026/20260309/AnuncioG0426-260226-0004_es.html",
+          "consultedOn": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "galicia-establecimiento-nuevos-agricultores",
+      "name": "Ayudas al establecimiento de nuevas personas agricultoras (MR404B)",
+      "metaTitle": "Ayudas a nuevos agricultores en Galicia (MR404B)",
+      "metaDescription": "Ayuda para persoas agricultoras novas de 41 a 55 años en Galicia. La última convocatoria verificada, de 2024, fijó de 25.000 a 55.000 euros.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "UNKNOWN",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Consellería do Medio Rural, Xunta de Galicia",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Ayuda a la primera instalación de personas de 41 a 55 años como jefas de explotación dentro del Plan Estratégico de la PAC 2023-2027.",
+      "whoCanUseIt": "Personas de 41 a 55 años que se establecen por primera vez como jefas de explotación y cumplen los requisitos del procedimiento.",
+      "accessUrl": "https://www.xunta.gal/dog/Publicados/2024/20240122/AnuncioG0426-020124-0005_gl.html",
+      "instrumentType": "GRANT",
+      "purposes": ["FIRST_ESTABLISHMENT"],
+      "languages": ["gl", "es"],
+      "targetProfiles": ["NEW_ENTRANT"],
+      "sources": [
+        {
+          "url": "https://www.xunta.gal/dog/Publicados/2024/20240122/AnuncioG0426-020124-0005_gl.html",
+          "title": "DOG n.º 15 de 22 de enero de 2024: bases de las ayudas a la mejora de las estructuras de producción de las explotaciones agrarias",
+          "consultedOn": "2026-12-24",
+          "quotes": [
+            "o Plan estratéxico da PAC 2023-2027 (PEPAC) de España",
+            "As solicitudes presentaranse obrigatoriamente por medios electrónicos a través do formulario normalizado",
+            "O importe da axuda será de 25.000 euros, que poderá incrementarse ata os 55.000 euros",
+            "Ter entre 41 e 55 anos de idade, ambos incluídos.",
+            "O prazo de presentación de solicitudes será de 2 meses, que se contará desde o día seguinte ao da publicación da orde no Diario Oficial de Galicia."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-24",
+            "method": "BROWSER"
+          }
+        },
+        {
+          "url": "https://www.xunta.gal/dog/Publicados/2024/20240314/AnuncioG0426-110324-0013_gl.html",
+          "title": "DOG n.º 53 de 14 de marzo de 2024: orden que modifica el plazo de las ayudas de 2024",
+          "consultedOn": "2026-12-24",
+          "quotes": [
+            "ORDE do 11 de marzo de 2024",
+            "o prazo de presentación de solicitudes será de 3 meses desde a data de publicación da Orde do 2 xaneiro de 2024 (DOG do 22 de xaneiro)",
+            "códigos de procedemento MR404A, MR404B"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-24",
+            "method": "BROWSER"
+          }
+        }
+      ],
+      "notes": "No se ha verificado una convocatoria posterior a 2024; por eso la operatividad actual queda como «Estado no confirmado».",
+      "generatorId": "chatgpt-1",
+      "howToAccess": "Cuando se abra una convocatoria, presentar por vía electrónica el formulario normalizado correspondiente. La convocatoria de 2024, publicada en el DOG el 22 de enero, dio primero dos meses; una orden de 11 de marzo amplió el plazo a tres. Está cerrada.",
+      "metrics": [
+        {
+          "measure": "AID_PER_BENEFICIARY_BASE",
+          "label": "Importe base para nuevas personas agricultoras en 2024",
+          "value": 25000,
+          "unit": "EUR",
+          "asOf": "2024-01-22",
+          "sourceUrl": "https://www.xunta.gal/dog/Publicados/2024/20240122/AnuncioG0426-020124-0005_gl.html"
+        },
+        {
+          "measure": "AID_PER_BENEFICIARY_MAX",
+          "label": "Importe máximo para nuevas personas agricultoras en 2024",
+          "value": 55000,
+          "unit": "EUR",
+          "asOf": "2024-01-22",
+          "sourceUrl": "https://www.xunta.gal/dog/Publicados/2024/20240122/AnuncioG0426-020124-0005_gl.html"
+        }
+      ],
+      "implements": [
+        {
+          "resourceId": "es-medidas-pac-relevo-generacional",
+          "named": "PEPAC",
+          "sourceUrl": "https://www.xunta.gal/dog/Publicados/2024/20240122/AnuncioG0426-020124-0005_gl.html"
+        }
+      ],
+      "calls": [
+        {
+          "id": "2024",
+          "name": "Última convocatoria verificada (2024)",
+          "state": "CLOSED",
+          "opens": "2024-01-23",
+          "sourceUrl": "https://www.xunta.gal/dog/Publicados/2024/20240122/AnuncioG0426-020124-0005_gl.html",
+          "consultedOn": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "galicia-curso-aptitud-empresarial-agraria",
+      "name": "Curso de Aptitud Empresarial Agraria",
+      "metaTitle": "Curso de Aptitud Empresarial Agraria en Galicia",
+      "metaDescription": "AGACAL ofrece cursos de aptitude empresarial agraria en Galicia. Consulta las ediciones semipresenciales de 2026 y el formulario de inscripción.",
+      "kind": "TRAINING",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Axencia Galega da Calidade Alimentaria (AGACAL)",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Formación oficial de aptitud empresarial agraria. AGACAL publicó ediciones semipresenciales en enero, marzo y septiembre de 2026 y mantiene un modelo de inscripción que puede presentarse en cualquier momento.",
+      "whoCanUseIt": "Personas que necesitan capacitación empresarial agraria, especialmente quienes quieren incorporarse profesionalmente al sector y acceder a ayudas de primera instalación.",
+      "howToAccess": "Presentar el modelo de inscripción de AGACAL. La formación se desarrolla mediante plataforma de teleformación con los componentes prácticos previstos para cada orientación.",
+      "accessUrl": "https://agacal.xunta.gal/es/formacion/formacion-continua",
+      "languages": ["gl", "es"],
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT"],
+      "notPublished": [
+        {
+          "question": "ACCESS_COST",
+          "sourceUrl": "https://agacal.xunta.gal/es/formacion/formacion-continua"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://agacal.xunta.gal/es/formacion/formacion-continua",
+          "title": "Cursos de Aptitude Empresarial Agraria e outros | AGACAL",
+          "consultedOn": "2026-09-30",
+          "quotes": [
+            "Setembro 2026 Relación de Cursos semipresenciais AEA - Edicións 127, 128, 129, 130 e 131",
+            "poderán formular, en calquera momento, a súa petición",
+            "Esta acción formativa impártese na modalidade semipresencial."
+          ],
+          "verification": {
+            "checkedOn": "2026-11-24",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "generatorId": "chatgpt-1",
+      "trainingFormats": ["HYBRID"]
+    },
+    {
+      "id": "galicia-programa-tutorizacion-incorporacion",
+      "name": "Programa de tutorización para la incorporación de personas agricultoras jóvenes",
+      "metaTitle": "Tutoría para jóvenes agricultores de Galicia (MR404A)",
+      "metaDescription": "Las oficinas rurales acompañan a jóvenes que se establecen en Galicia. La ficha explica la tutorización obligatoria para beneficiarios del MR404A.",
+      "kind": "ADVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Consellería do Medio Rural, oficinas rurales",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Acompañamiento técnico durante la incorporación de jóvenes agricultores. La convocatoria MR404A obliga a participar y establece que el proceso de incorporación sea tutelado por personal técnico agrario de la oficina rural correspondiente.",
+      "whoCanUseIt": "Personas beneficiarias de la ayuda MR404A que realizan su proceso de incorporación.",
+      "howToAccess": "Se accede como parte del proceso MR404A; la tutorización corresponde al personal técnico agrario de las oficinas rurales del área comarcal donde se localiza la explotación.",
+      "accessUrl": "https://www.xunta.gal/dog/Publicados/2026/20260309/AnuncioG0426-260226-0003_gl.html",
+      "languages": ["gl", "es"],
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT"],
+      "notPublished": [
+        {
+          "question": "ACCESS_COST",
+          "sourceUrl": "https://www.xunta.gal/dog/Publicados/2026/20260309/AnuncioG0426-260226-0003_gl.html"
+        },
+        {
+          "question": "CONTACT_CHANNEL",
+          "sourceUrl": "https://www.xunta.gal/dog/Publicados/2026/20260309/AnuncioG0426-260226-0003_gl.html"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.xunta.gal/dog/Publicados/2026/20260309/AnuncioG0426-260226-0003_gl.html",
+          "title": "DOG 45/2026 - Orde MR404A",
+          "consultedOn": "2026-09-28",
+          "quotes": [
+            "Participar no programa de titorización a persoas agricultoras mozas que presta a Consellería do Medio Rural",
+            "deberá ser tutelado polo persoal técnico agrario das oficinas rurais"
+          ],
+          "verification": {
+            "checkedOn": "2026-11-24",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "generatorId": "chatgpt-1"
+    },
+    {
+      "id": "galicia-no-rural",
+      "name": "Nó Rural, pactos territoriales por el relevo agrario",
+      "metaTitle": "Nó Rural: relevo de explotaciones agrarias en Galicia",
+      "metaDescription": "Nó Rural identifica explotaciones próximas al cese y acompaña a titulares que quieren darles continuidad. Consulta cómo participar en la encuesta.",
+      "kind": "NETWORK",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "SUBREGIONAL",
+        "area": "Territorios de los seis grupos de desarrollo rural socios"
+      },
+      "operator": "Nó Rural, proyecto de cooperación de seis grupos de desarrollo rural",
+      "operatorType": "NONPROFIT",
+      "whatItOffers": "Proyecto territorial de relevo agrario que en 2026 identifica explotaciones próximas al cese y ofrece acompañamiento para facilitar su continuidad. La encuesta a titulares alimenta una base destinada a conectar procesos de relevo con posibles personas sucesoras. También ofrece orientación y acompañamiento para aplicar los instrumentos de la Lei de recuperación da terra agraria de Galicia; su página explica los polígonos agroforestales, las permutas de especial interés agrario y las aldeas modelo.",
+      "whoCanUseIt": "Titulares próximos a la jubilación en los territorios de los GDR participantes y personas interesadas en incorporación o relevo agrario.",
+      "howToAccess": "Completar la encuesta de relevo o contactar con Nó Rural o con cualquiera de los seis grupos de desarrollo rural participantes. La página de recuperación de tierras ofrece el correo info@norural.gal para preguntas y consultas.",
+      "accessUrl": "https://norural.gal/",
+      "contactPoints": [
+        {
+          "channel": "EMAIL",
+          "label": "Nó Rural",
+          "value": "info@norural.gal",
+          "sourceUrl": "https://norural.gal/recuperacion-da-terra-agraria/"
+        }
+      ],
+      "languages": ["gl"],
+      "targetProfiles": ["TRANSFEROR", "SUCCESSOR", "YOUNG_FARMER", "NEW_ENTRANT"],
+      "sources": [
+        {
+          "url": "https://norural.gal/no-rural-lanza-unha-enquisa-para-identificar-a-agricultores-e-gandeiros-proximos-a-xubilacion-que-desexen-buscar-a-remuda-o-fronte-da-explotacion/",
+          "title": "Nó Rural lanza una encuesta para titulares próximos a la jubilación",
+          "consultedOn": "2026-09-28",
+          "quotes": [
+            "ofrecerlles un acompañamento que facilite a chegada de persoas emprendedoras",
+            "permitirá conectar ás persoas agricultoras e gandeiras"
+          ],
+          "verification": {
+            "checkedOn": "2026-11-24",
+            "method": "BROWSER"
+          }
+        },
+        {
+          "url": "https://norural.gal/quenes-somos/",
+          "title": "Quenes somos | Nó Rural",
+          "consultedOn": "2026-09-28",
+          "quotes": ["Os seis GDR que constituen este proxecto e que polo tanto definen o ámbito de actuación do mesmo son"],
+          "verification": {
+            "checkedOn": "2026-11-24",
+            "method": "BROWSER"
+          }
+        },
+        {
+          "url": "https://norural.gal/",
+          "title": "Nó Rural",
+          "consultedOn": "2026-09-29",
+          "quotes": [
+            "Nó Rural lanza unha enquisa para identificar a agricultores e gandeiros próximos á xubilación que desexen buscar a remuda ó fronte da explotación"
+          ],
+          "verification": {
+            "checkedOn": "2026-11-24",
+            "method": "BROWSER"
+          }
+        },
+        {
+          "url": "https://norural.gal/recuperacion-da-terra-agraria/",
+          "title": "RECUPERACIÓN DA TERRA AGRARIA – nó rural · Pactos territoriais polo relevo agrario",
+          "consultedOn": "2026-11-21",
+          "quotes": [
+            "Iniciativa para a orientación e acompañamento na aplicación dos instrumentos da LEI DE RECUPERACIÓN DA TERRA AGRARIA DE GALICIA",
+            "POLÍGONOS AGROFORESTAIS",
+            "PERMUTAS DE ESPECIAL INTERESE AGRARIO",
+            "ALDEAS MODELO",
+            "Se queres facernos calquera pregunta ou consulta, escríbenos podes escribirnos ao noso correo: info@norural.gal e responderémosche canto antes, grazas!"
+          ],
+          "verification": {
+            "checkedOn": "2026-11-24",
+            "method": "BROWSER"
+          }
+        }
+      ],
+      "notes": "La investigación no demuestra todavía un mercado estable de explotaciones con matching automático; el servicio actual es identificación y acompañamiento territorial.",
+      "generatorId": "chatgpt-3"
+    },
+    {
+      "id": "galicia-escuela-pastores",
+      "name": "Escuela de Pastores de Galicia",
+      "metaDescription": "La Escola de Pastores forma a futuros ganaderos en Galicia. La primera edición combinó 250 horas de aptitud agraria y 320 de prácticas.",
+      "kind": "TRAINING",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Consellería do Medio Rural (AGACAL), con Ovica y entidades colaboradoras",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Primera edición de formación especializada en pastoreo y ganadería extensiva, con 250 horas de Aptitud Empresarial Agraria y 320 horas prácticas en explotaciones. La parte práctica se programó entre marzo-julio y septiembre-octubre de 2026.",
+      "whoCanUseIt": "La primera edición seleccionó 25 alumnos entre 44 personas interesadas.",
+      "accessUrl": "https://mediorural.xunta.gal/gl/recursos/novas/maria-jose-gomez-enxalza-escola-de-pastores-como-exemplo-da-aposta-pola-formacion-da",
+      "languages": ["gl", "es"],
+      "targetProfiles": ["NEW_ENTRANT", "YOUNG_FARMER"],
+      "lastEvidenceDate": "2026-07-21",
+      "notPublished": [
+        {
+          "question": "HOW_TO_ACCESS",
+          "sourceUrl": "https://mediorural.xunta.gal/gl/recursos/novas/maria-jose-gomez-enxalza-escola-de-pastores-como-exemplo-da-aposta-pola-formacion-da"
+        },
+        {
+          "question": "TRAINING_FORMAT",
+          "sourceUrl": "https://mediorural.xunta.gal/gl/recursos/novas/maria-jose-gomez-enxalza-escola-de-pastores-como-exemplo-da-aposta-pola-formacion-da"
+        },
+        {
+          "question": "ACCESS_COST",
+          "sourceUrl": "https://mediorural.xunta.gal/gl/recursos/novas/maria-jose-gomez-enxalza-escola-de-pastores-como-exemplo-da-aposta-pola-formacion-da"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mediorural.xunta.gal/gl/recursos/novas/medio-rural-presenta-hoxe-nova-escola-de-pastores-impulsada-en-colaboracion-coa",
+          "title": "Presentación de la Escola de Pastores",
+          "consultedOn": "2026-09-28",
+          "quotes": ["impartirá no período de marzo a xullo e de setembro a outubro"],
+          "verification": {
+            "checkedOn": "2026-11-24",
+            "method": "BROWSER"
+          }
+        },
+        {
+          "url": "https://mediorural.xunta.gal/gl/recursos/novas/maria-jose-gomez-enxalza-escola-de-pastores-como-exemplo-da-aposta-pola-formacion-da",
+          "title": "Seguimiento de la primera edición de la Escola de Pastores",
+          "consultedOn": "2026-09-28",
+          "quotes": [
+            "Esta primeira edición conta con 25 alumnos e alumnas",
+            "250 horas de formación teórica",
+            "320 horas de formación práctica",
+            "Esta primeira edición conta con 25 alumnos e alumnas, seleccionados entre 44 persoas interesadas"
+          ],
+          "verification": {
+            "checkedOn": "2026-11-24",
+            "method": "BROWSER"
+          }
+        }
+      ],
+      "notes": "La cohorte 2026 sigue en ejecución, pero no se ha localizado una inscripción abierta para una segunda edición.",
+      "generatorId": "chatgpt-1"
+    },
+    {
+      "id": "galicia-espacios-agrarios-experimentacion",
+      "name": "Espacios agrarios de experimentación de Galicia",
+      "metaDescription": "La ley gallega prevé espacios para formarse y probar un modelo de negocio agrario. Consulta qué funciones y procedimiento establece para crearlos.",
+      "kind": "POLICY",
+      "status": "UNKNOWN",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Agencia Gallega de Desarrollo Rural",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Los artículos 122 a 125 de la Ley 11/2021 prevén espacios de formación y ensayo de modelos de negocio agrario. El Consejo Rector de la Agencia puede declarar espacios y la Agencia elabora un plan de actuaciones para ponerlos en marcha.",
+      "accessUrl": "https://boe.es/eli/es-ga/l/2021/05/14/11/con",
+      "notPublished": [
+        {
+          "question": "HOW_TO_ACCESS",
+          "sourceUrl": "https://boe.es/eli/es-ga/l/2021/05/14/11/con"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://boe.es/eli/es-ga/l/2021/05/14/11/con",
+          "title": "BOE-A-2021-10669 Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.",
+          "consultedOn": "2026-11-24",
+          "quotes": [
+            "las personas jóvenes o emprendedoras puedan recibir formación y probar su modelo de negocio",
+            "La Agencia Gallega de Desarrollo Rural podrá declarar, mediante acuerdo de su Consejo Rector",
+            "redactará un plan de actuaciones para la puesta en marcha de las actividades del espacio agrario de experimentación",
+            "Artículo 122. Espacios agrarios de experimentación.",
+            "Artículo 125. Funcionamiento de los espacios agrarios de experimentación."
+          ],
+          "verification": {
+            "checkedOn": "2026-11-24",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "whoCanUseIt": "Personas jóvenes o emprendedoras que desean incorporarse progresivamente a la agricultura.",
+      "generatorId": "chatgpt-4"
+    },
+    {
+      "id": "galicia-deduccion-cesiones-proyectos-recuperacion",
+      "name": "Deducción por cesión temporal de fincas a proyectos de recuperación agraria",
+      "metaTitle": "Deducción por ceder fincas a proyectos agrarios en Galicia",
+      "metaDescription": "Deducción del 100 % en transmisiones patrimoniales para cesiones a determinados proyectos de recuperación de tierras. Consulta qué supuestos recoge la ley.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Xunta de Galicia",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "La Ley 11/2021 establece una deducción del 100 % en transmisiones patrimoniales onerosas para arrendamientos o cesiones temporales de fincas rústicas que se incorporen a polígonos agroforestales, aldeas modelo o agrupaciones de gestión conjunta.",
+      "accessUrl": "https://boe.es/eli/es-ga/l/2021/05/14/11/con",
+      "notPublished": [
+        {
+          "question": "WHO_CAN_USE",
+          "sourceUrl": "https://boe.es/eli/es-ga/l/2021/05/14/11/con"
+        },
+        {
+          "question": "HOW_TO_ACCESS",
+          "sourceUrl": "https://boe.es/eli/es-ga/l/2021/05/14/11/con"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://boe.es/eli/es-ga/l/2021/05/14/11/con",
+          "title": "BOE-A-2021-10669 Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.",
+          "consultedOn": "2026-11-24",
+          "quotes": [
+            "una deducción en la cuota del 100 %, en la modalidad de transmisiones patrimoniales onerosas",
+            "para los arrendamientos o cesiones temporales de fincas rústicas",
+            "para su incorporación a polígonos agroforestales, proyectos de aldeas modelo o agrupaciones de gestión conjunta"
+          ],
+          "verification": {
+            "checkedOn": "2026-11-24",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "generatorId": "chatgpt-4"
+    },
+    {
+      "id": "galicia-deduccion-transmision-explotacion-agraria",
+      "name": "Deducción por transmisión inter vivos de elementos de una explotación agraria",
+      "metaTitle": "Deducción por transmitir una explotación agraria en Galicia",
+      "metaDescription": "La ley gallega contempla una deducción del 100 % al transmitir en vida la propiedad o el usufructo de elementos de una explotación agraria.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Xunta de Galicia",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "La Ley 11/2021 contempla una deducción del 100 % de la cuota en transmisiones del pleno dominio o usufructo de elementos afectos a una explotación, de forma individual o al transmitir la explotación completa.",
+      "accessUrl": "https://boe.es/eli/es-ga/l/2021/05/14/11/con",
+      "sources": [
+        {
+          "url": "https://boe.es/eli/es-ga/l/2021/05/14/11/con",
+          "title": "BOE-A-2021-10669 Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.",
+          "consultedOn": "2026-11-24",
+          "quotes": [
+            "Se aplicará una deducción del 100 % de la cuota del impuesto",
+            "del pleno dominio o del usufructo de elementos afectos a una explotación agraria",
+            "Que los elementos adquiridos se mantengan afectos a la explotación agraria durante un plazo de cinco años desde su adquisición",
+            "Que la adquisición se formalice en escritura pública."
+          ],
+          "verification": {
+            "checkedOn": "2026-11-24",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "whoCanUseIt": "Las condiciones incluyen el mantenimiento de los elementos afectos durante cinco años, con las excepciones y requisitos que recoge la modalidad aplicable.",
+      "generatorId": "chatgpt-4",
+      "howToAccess": "Formalizar la adquisición en escritura pública."
+    }
+  ],
+  "news": [
+    {
+      "id": "galicia-2026-convocatoria-jovenes-agricultores",
+      "date": "2026-03-10",
+      "type": "CALL_OPENED",
+      "headline": "Abre la convocatoria 2026 de ayudas al establecimiento de jóvenes agricultores",
+      "summary": "La convocatoria MR404A de 2026 se publicó en el DOG el 9 de marzo y dio un mes para solicitar la ayuda, desde el día siguiente a su publicación.",
+      "resourceIds": ["galicia-establecimiento-jovenes-agricultores"],
+      "sources": [
+        {
+          "url": "https://www.xunta.gal/dog/Publicados/2026/20260309/AnuncioG0426-260226-0004_es.html",
+          "title": "DOG 45/2026 - Extracto MR404A",
+          "consultedOn": "2026-12-24",
+          "quotes": [
+            "El plazo de presentación de solicitudes será de un (1) mes, que se contará desde el día siguiente al de la publicación de la orden en el Diario Oficial de Galicia."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-24",
+            "method": "BROWSER"
+          }
+        }
+      ],
+      "generatorId": "chatgpt-1"
+    },
+    {
+      "id": "galicia-2026-no-rural-enquisa-relevo",
+      "date": "2026-07-09",
+      "type": "OTHER",
+      "headline": "Nó Rural lanza una encuesta para identificar titulares próximos a la jubilación que buscan relevo",
+      "summary": "El proyecto abrió una vía de identificación y acompañamiento de explotaciones que necesitan continuidad.",
+      "resourceIds": ["galicia-no-rural"],
+      "sources": [
+        {
+          "url": "https://norural.gal/no-rural-lanza-unha-enquisa-para-identificar-a-agricultores-e-gandeiros-proximos-a-xubilacion-que-desexen-buscar-a-remuda-o-fronte-da-explotacion/",
+          "title": "Encuesta de relevo de Nó Rural",
+          "consultedOn": "2026-09-28",
+          "quotes": ["Ferrol, 9 de xullo de 2026"],
+          "verification": {
+            "checkedOn": "2026-11-24",
+            "method": "BROWSER"
+          }
+        }
+      ],
+      "generatorId": "chatgpt-1"
+    },
+    {
+      "id": "galicia-2026-convocatoria-sucesion-explotaciones-2027",
+      "date": "2026-12-15",
+      "type": "CALL_OPENED",
+      "headline": "Abre la convocatoria 2027 de ayudas a la sucesión de explotaciones",
+      "summary": "La convocatoria MR617D, publicada en el DOG el 14 de diciembre de 2026, fija un plazo del 15 de diciembre de 2026 al 31 de marzo de 2027.",
+      "resourceIds": ["galicia-cooperacion-sucesion-explotaciones"],
+      "sources": [
+        {
+          "url": "https://www.xunta.gal/dog/Publicados/2026/20261214/AnuncioG0426-021226-0001_es.html",
+          "title": "Diario Oficial de Galicia — convocatoria 2027 de la ayuda a la cooperación para la sucesión de explotaciones",
+          "consultedOn": "2026-12-24",
+          "quotes": [
+            "El plazo de presentación de solicitudes se iniciará el día siguiente al de la publicación de esta orden en el Diario Oficial de Galicia y finalizará el día 31 de marzo de 2027."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-24",
+            "method": "BROWSER"
+          }
+        }
+      ],
+      "generatorId": "claude-2"
+    }
+  ],
+  "limitations": [
+    "No se verificó una convocatoria de MR404B posterior a 2024.",
+    "No se encontró un banco de tierras municipal, comarcal o provincial independiente del Banco de Tierras autonómico en la pasada de 28 de septiembre de 2026.",
+    "No se verificó un servicio propio de una organización profesional agraria o cooperativa específicamente accesible para incorporación, primera instalación, sucesión o transmisión. La tutorización incorporada es un servicio público de la Xunta.",
+    "La Escuela de Pastores tiene una cohorte 2026 en ejecución, pero no se ha verificado una convocatoria de una segunda edición."
+  ]
+}

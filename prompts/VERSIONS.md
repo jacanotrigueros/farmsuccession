@@ -181,10 +181,17 @@ told.
 
 ### 1.14.0 — verified sources
 
-Current version. Each source records when its quotes were last found on the live page and how it was
+Each source records when its quotes were last found on the live page and how it was
 read. The per-file review state is removed. A record may give its plan's
 intervention codes, the acts it rests on and the areas each channel serves, each
 quoted, and the higher measure it applies, named as its source names it
 (decision 041). Every record answers the questions a reader of its kind brings, or says
 the source does not publish the answer; from 2027 a record with an open question is
 rejected.
+
+### 2.0.0 — one dataset, with call history
+
+Current version. The yearly editions are gone: a pass updates the one data file of a
+territory. A record's calls are a history that is only added to, each with its own
+figures and conditions; a source says where in it the facts were found, and a record
+where its next call is announced.

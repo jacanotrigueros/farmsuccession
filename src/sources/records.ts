@@ -2,7 +2,7 @@
  * What the records themselves say, for the report to set beside what a page says, and for the one
  * thing that needs no page at all: a period a record holds open that the calendar has closed.
  */
-import type { LoadedSnapshot } from "../editions.ts";
+import type { LoadedSnapshot } from "../snapshots.ts";
 
 export type Period = { state: string; opens?: string; closes?: string; name: string };
 export type RecordFacts = { ref: string; name: string; status: string; periods: Period[] };
@@ -14,15 +14,7 @@ const periodOf = ({ state, opens, closes, name }: Period): Period => ({
   ...(closes === undefined ? {} : { closes }),
 });
 
-/**
- * The editions still in front of readers. One listed in `frontend/archives.json` is frozen as it was
- * published (decisions/038): re-reading it would ask for corrections nobody may make.
- */
-export function liveSnapshots(snapshots: readonly LoadedSnapshot[], retired: readonly string[]): LoadedSnapshot[] {
-  return snapshots.filter(({ file }) => !retired.includes(file.slice(0, 4)));
-}
-
-/** Records by the same reference the checks use: `<edition file>#<id>`. */
+/** Records by the same reference the checks use: `<data file>#<id>`. */
 export function factsOf(snapshots: readonly LoadedSnapshot[]): Map<string, RecordFacts> {
   const facts = new Map<string, RecordFacts>();
   for (const { file, data } of snapshots) {

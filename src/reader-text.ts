@@ -1,4 +1,4 @@
-import type { EditionSnapshot } from "./types/edition.ts";
+import type { Snapshot } from "./types/snapshot.ts";
 
 /**
  * Schema codes and field names written into text a reader sees ("the status stays UNKNOWN",
@@ -40,7 +40,7 @@ const CODE = new RegExp(`(?<![\\p{L}\\d_])(?:${CODES.join("|")})(?![\\p{L}\\d_])
 export const RESOURCE_TEXT_FIELDS = ["name", "whatItOffers", "whoCanUseIt", "howToAccess", "notes"] as const;
 
 /** Every text of an edition file the site shows as prose, each with a label for the message. */
-export function readerTexts(data: EditionSnapshot): Array<[label: string, text: string]> {
+export function readerTexts(data: Snapshot): Array<[label: string, text: string]> {
   const texts: Array<[string, string | undefined]> = [];
   for (const resource of data.resources) {
     for (const field of RESOURCE_TEXT_FIELDS) texts.push([`resource "${resource.id}": ${field}`, resource[field]]);
@@ -54,7 +54,7 @@ export function readerTexts(data: EditionSnapshot): Array<[label: string, text: 
   return texts.filter((entry): entry is [string, string] => entry[1] !== undefined);
 }
 
-export function schemaCodesInText(data: EditionSnapshot): string[] {
+export function schemaCodesInText(data: Snapshot): string[] {
   const problems: string[] = [];
   for (const [label, text] of readerTexts(data)) {
     const found = [...new Set(text.match(CODE) ?? [])];
@@ -70,13 +70,13 @@ const KEBAB = /(?<![\p{L}\d_./-])[a-z\d]+(?:-[a-z\d]+)+(?![\p{L}\d_/-])/gu;
 /**
  * Internal references in reader-facing text: a resource or news id, a territory slug, or a
  * repository path. Drafts really carried these — "se representa en
- * data/editions/2026/hubs/es/pais-vasco.json" — and a reader sees names and pages, never how the
+ * data/hubs/es/pais-vasco.json" — and a reader sees names and pages, never how the
  * data is filed. Name the instrument or the territory instead.
  *
  * `identifiers` holds the ids and hyphenated slugs to look for, compared exactly, so an ordinary
  * hyphenated word is never mistaken for one.
  */
-export function internalReferencesInText(data: EditionSnapshot, identifiers: ReadonlySet<string>): string[] {
+export function internalReferencesInText(data: Snapshot, identifiers: ReadonlySet<string>): string[] {
   const problems: string[] = [];
   for (const [label, text] of readerTexts(data)) {
     const prose = text.replaceAll(/https?:\/\/\S+/gu, " ");

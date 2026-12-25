@@ -1,30 +1,18 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 
 import { decodeHTML } from "entities";
 
-import { readCurrentEdition } from "../../src/current-edition.ts";
-import type { EditionSnapshot } from "../../src/types/edition.ts";
+import type { Snapshot } from "../../src/types/snapshot.ts";
 import { regionSlug } from "../public/search-scope.js";
 import { dateIn } from "../src/lib/language.ts";
+import { dataFiles } from "./data-files.ts";
 
 const ROOT = path.join(import.meta.dirname, "..", "..");
 const DIST = path.join(ROOT, "frontend", "dist");
-const editions = path.join(ROOT, "data", "editions");
-const edition = readCurrentEdition();
-function read(dir: string): EditionSnapshot[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const file = path.join(dir, entry.name);
-    return entry.isDirectory()
-      ? read(file)
-      : entry.name.endsWith(".json")
-        ? [JSON.parse(readFileSync(file, "utf8")) as EditionSnapshot]
-        : [];
-  });
-}
-const snapshots = read(path.join(editions, edition));
+const snapshots = dataFiles<Snapshot>().map(({ data }) => data);
 
 test("standalone news remains news and reaches its own territory with its full evidence", () => {
   let checked = 0;

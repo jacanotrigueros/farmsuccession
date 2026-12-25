@@ -76,13 +76,11 @@ export function applyKey(call, status, today) {
 }
 
 /** The same evidence accompanies a documented period on its record and in search results.
- * @param {import("../../src/types/edition.ts").Resource} resource
+ * @param {import("../../src/types/snapshot.ts").Resource} resource
  */
 export function documentedPeriods(resource) {
   return (resource.calls ?? []).map((call) => {
-    const checked = resource.sources.find(({ url }) => url === call.sourceUrl)?.consultedOn;
-    if (!checked) throw new Error(`${resource.id}: the application period "${call.name}" has no consulted source`);
-    return { call, checked };
+    return { call, checked: call.consultedOn };
   });
 }
 

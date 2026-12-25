@@ -10,7 +10,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 import { ROOT } from "./paths.ts";
-import type { EditionSnapshot } from "./types/edition.ts";
+import type { Snapshot } from "./types/snapshot.ts";
 
 export const PROMPTS_DIR = path.join(ROOT, "prompts");
 export const PROMPT_PATH = path.join(PROMPTS_DIR, "research-territory.md");
@@ -56,7 +56,7 @@ export function knownPromptVersions(promptPath = PROMPT_PATH, versionsDir = PROM
  * against its own instructions, which includes any version newer than the current prompt. A file
  * written by a person followed no prompt and needs none.
  */
-export function checkPromptVersion(data: EditionSnapshot, known: readonly string[]): string[] {
+export function checkPromptVersion(data: Snapshot, known: readonly string[]): string[] {
   const problems: string[] = [];
   for (const generator of data.metadata.generatedBy) {
     const { tool, promptVersion } = generator;

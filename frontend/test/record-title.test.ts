@@ -1,41 +1,27 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 
 import { decodeHTML } from "entities";
 
-import { readCurrentEdition } from "../../src/current-edition.ts";
-import type { EditionSnapshot } from "../../src/types/edition.ts";
+import type { Snapshot } from "../../src/types/snapshot.ts";
 import { recordSlug } from "../public/search-scope.js";
 import { namesPlace, SHORT_TITLE, shortTitleTail } from "../src/lib/place-name.ts";
 import { recordSubdivisions, titleWithCodes, TITLE_ROOM } from "../src/lib/subdivision.ts";
 import { words } from "../src/lib/words.ts";
+import { dataFiles } from "./data-files.ts";
 
 const ROOT = path.join(import.meta.dirname, "..", "..");
 /** The official subdivision codes the territory catalogue gives each region. */
 const catalogue = JSON.parse(readFileSync(path.join(ROOT, "data", "territories.json"), "utf8")) as {
   jurisdictions: Record<string, { regions?: { slug: string; subdivisions?: { name: string; code: string }[] }[] }>;
 };
-const subdivisionsIn = (snapshot: EditionSnapshot): { name: string; code: string }[] =>
+const subdivisionsIn = (snapshot: Snapshot): { name: string; code: string }[] =>
   snapshot.schemaId === "regional-snapshot"
     ? (catalogue.jurisdictions[snapshot.country]?.regions?.find(({ slug }) => slug === snapshot.region)?.subdivisions ?? [])
     : [];
-function snapshots(dir: string): EditionSnapshot[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const file = path.join(dir, entry.name);
-    return entry.isDirectory()
-      ? snapshots(file)
-      : entry.name.endsWith(".json")
-        ? [JSON.parse(readFileSync(file, "utf8")) as EditionSnapshot]
-        : [];
-  });
-}
-const editions = path.join(ROOT, "data", "editions");
-const edition = readCurrentEdition();
-const entries = snapshots(path.join(editions, edition)).flatMap((snapshot) =>
-  snapshot.resources.map((resource) => ({ snapshot, resource })),
-);
+const entries = dataFiles<Snapshot>().flatMap(({ data: snapshot }) => snapshot.resources.map((resource) => ({ snapshot, resource })));
 /** The official name of each country, as its own snapshot gives it. */
 const countryOf = (code: string): string | undefined =>
   entries.find(({ snapshot }) => snapshot.schemaId === "country-snapshot" && snapshot.country.toLowerCase() === code)?.snapshot

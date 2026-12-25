@@ -37,7 +37,7 @@ now closed in the schema with an `if`/`else` per kind, each branch carrying the
 reason in its own `description`.
 
 A rule that needs a sentence lives in
-[`src/validate-edition.ts`](../src/validate-edition.ts), where the message says
+[`src/validate-snapshot.ts`](../src/validate-snapshot.ts), where the message says
 it. The unit-per-measure table stays there for that reason.
 
 The root description of the edition schema used to claim these rules "cannot be

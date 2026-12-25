@@ -11,7 +11,7 @@
  * the topic chooser can expose a kind directly. Advice stays distinct from training and now has its
  * own primary entry, without changing the existing index grouping or mixing courses with guidance.
  */
-import type { Resource } from "../../../src/types/edition.ts";
+import type { Resource } from "../../../src/types/snapshot.ts";
 
 export type Goal = { id: string; kinds: ReadonlyArray<Resource["kind"]> };
 

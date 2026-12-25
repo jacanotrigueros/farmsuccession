@@ -38,7 +38,6 @@ import PageIndex from "../components/PageIndex.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import {
   subdivisionsOf,
-  currentEdition,
   EUROPE_PAGE,
   href,
   pageOf,
@@ -84,7 +83,7 @@ import {
   sectorLabel,
   stateLabel,
 } from "../lib/vocabulary.ts";
-import { counted, editionNamed, words } from "../lib/words.ts";
+import { counted, words } from "../lib/words.ts";
 
 export function getStaticPaths() {
   return records().map(({ resource, territory }: RecordedResource) => ({
@@ -183,7 +182,7 @@ const documentedCall = (resource.calls ?? [])
   .at(-1);
 
 /**
- * A call is named the way its source names it. The longest name in this edition is 69 characters, which
+ * A call is named the way its source names it. The longest name in the data is 69 characters, which
  * still leaves a readable sentence after it; a longer one would leave none, and is reduced to the year
  * it carries rather than cut in the middle of what somebody else wrote.
  */
@@ -370,8 +369,8 @@ const facts: Array<{ label: string; value: string; icon: string; datetime?: stri
       ]
     : []),
   {
-    label: editionNamed(currentEdition, language),
-    value: `${text.publishedOn} ${dateIn(territory.data.published, locale)}`,
+    label: text.publishedOn,
+    value: dateIn(territory.data.published, locale),
     datetime: territory.data.published,
     icon: ICON.date,
   },

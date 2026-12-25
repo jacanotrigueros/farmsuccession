@@ -87,7 +87,7 @@ on the way in, which is the only honest reason for a measurement to move.
 | [035](035-a-measurement-defends-025.md)                           | A measurement defends 025, and says when to come back             |
 | [036](036-help-readers-choose-before-listing-everything.md)       | Help readers choose before listing everything                     |
 | [037](037-public-reports-use-explicit-form-delivery.md)           | Formspree delivery: shared forms and pending account activation   |
-| [038](038-a-retired-edition-stays-readable.md)                    | A retired edition stays readable, as it was published             |
+| [038](038-a-retired-edition-stays-readable.md)                    | A retired edition stays readable (superseded by 057)              |
 | [039](039-country-context-uses-comparable-observations.md)        | Country context uses comparable observations                      |
 | [040](040-a-plan-code-is-quoted-never-inferred.md)                | A plan code, an act and an office area are quoted, never inferred |
 | [041](041-a-measure-links-the-records-that-apply-it.md)           | A measure links the records that apply it, as their sources say   |
@@ -101,3 +101,4 @@ on the way in, which is the only honest reason for a measurement to move.
 | [049](049-filter-search-by-documented-open-calls.md)              | Filter search by documented open calls                            |
 | [054](054-the-sources-are-watched-weekly.md)                      | Watch the sources weekly and ask only for what needs a person     |
 | [055](055-four-countries-are-prepared.md)                         | Prepare Ireland, Lithuania, Bulgaria and Slovenia                 |
+| [057](057-one-dataset-with-a-history-of-calls.md)                 | One set of data, with the calls of each resource as its history   |

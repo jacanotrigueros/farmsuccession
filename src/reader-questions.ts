@@ -6,7 +6,8 @@
  * answer, or when it says the source was read and does not publish one (`notPublished`, or a call with
  * state NOT_PUBLISHED for dates): "the official page does not say" is itself an answer a reader can act on.
  */
-import type { Resource } from "./types/edition.ts";
+import { statesAmountPerBeneficiary } from "./amounts.ts";
+import type { Resource } from "./types/snapshot.ts";
 
 export type Question =
   | "WHO_CAN_USE"
@@ -36,7 +37,7 @@ export const QUESTIONS: Record<Resource["kind"], readonly Question[]> = {
 const GIVEN: Record<Question, (resource: Resource, appliedBy: number) => boolean> = {
   WHO_CAN_USE: (resource) => resource.whoCanUseIt !== undefined,
   HOW_TO_ACCESS: (resource) => resource.howToAccess !== undefined,
-  AMOUNT_PER_BENEFICIARY: (resource) => (resource.metrics ?? []).some(({ measure }) => /_PER_BENEFICIARY_/u.test(measure)),
+  AMOUNT_PER_BENEFICIARY: (resource) => statesAmountPerBeneficiary(resource),
   CALL_DATES: (resource) => (resource.calls ?? []).some(({ state }) => state !== "NOT_PUBLISHED"),
   CONTACT_CHANNEL: (resource) => (resource.contactPoints ?? []).length > 0,
   ACCESS_COST: (resource) => resource.accessCostType !== undefined && resource.accessCostType !== "UNKNOWN",

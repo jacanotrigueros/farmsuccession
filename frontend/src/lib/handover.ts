@@ -55,7 +55,7 @@ export type Guide = {
   language: string;
   officialName: string;
   pages: Page[];
-  /** Who to ask about taking over, when the edition has a record of one. */
+  /** Who to ask about taking over, when the data has a record of one. */
   help?: string;
   words: GuideWords;
 };
@@ -63,7 +63,7 @@ export type Guide = {
 /** What a country's questions are written with: its files, a question bound to a record, and its silent regions. */
 export function reader(country: string) {
   const found = countryTerritories().find(({ data }) => data.schemaId === "country-snapshot" && data.country === country);
-  if (!found) throw new Error(`the edition holds no file for ${country}`);
+  if (!found) throw new Error(`the data holds no file for ${country}`);
   const territory: Territory = found;
   const regions = regionsOf(country);
   const territories = [territory, ...regions];
