@@ -10,7 +10,7 @@
  */
 import path from "node:path";
 
-import type { LoadedSnapshot } from "./editions.ts";
+import type { LoadedSnapshot } from "./snapshots.ts";
 import { errorMessage } from "./errors.ts";
 import { listJsonFiles, readJson } from "./json-files.ts";
 import { type Layer, layerCountry, layerHub, layerKey, layerRegion, snapshotLayer, viewLayers } from "./layers.ts";

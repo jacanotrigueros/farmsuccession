@@ -34,12 +34,11 @@ const report = (url: string, status: CheckReport["status"], httpStatus: number |
   elapsedMs: 1,
   notes: note ? [note] : [],
   quotes: [],
-  citedBy: ["2026/regions/fr/occitanie.json#x"],
+  citedBy: ["regions/fr/occitanie.json#x"],
 });
 
 const run = (checkedAt: string, reports: CheckReport[]): LedgerRun => ({
   checkedAt,
-  edition: "2026",
   scope: "fr/occitanie",
   totals: {
     pass: reports.filter((one) => one.status === "PASS").length,
@@ -60,7 +59,6 @@ test("a run writes a file of its own and can never overwrite another", () => {
   const file = ledger();
   recordRun(
     {
-      edition: "2026",
       scope: "fr/occitanie",
       totals: { pass: 1, fail: 0, unchecked: 0 },
       reports: [report("https://a.example/", "PASS", 200)],
@@ -70,7 +68,6 @@ test("a run writes a file of its own and can never overwrite another", () => {
   );
   recordRun(
     {
-      edition: "2026",
       scope: "fr/bretagne",
       totals: { pass: 0, fail: 0, unchecked: 1 },
       reports: [report("https://b.example/", "UNCHECKED", null, "no response")],
@@ -105,7 +102,6 @@ test("a run writes a file of its own and can never overwrite another", () => {
     () =>
       recordRun(
         {
-          edition: "2026",
           scope: "fr/occitanie",
           totals: { pass: 0, fail: 0, unchecked: 0 },
           reports: [],
@@ -239,7 +235,6 @@ test("the report says what has to be acted on, and says nothing when nothing has
   for (const day of ["2026-10-08T20:00:00.000Z", "2026-10-09T09:00:00.000Z"]) {
     recordRun(
       {
-        edition: "2026",
         scope: "fr/occitanie",
         totals: { pass: 1, fail: 1, unchecked: 0 },
         reports: [report("https://ok.example/", "PASS", 200), report("https://gone.example/", "FAIL", 404, "HTTP 404")],
@@ -264,10 +259,10 @@ test("the report says what has to be acted on, and says nothing when nothing has
  * reconstruction.
  */
 test("a territory is read from where its pages are cited, not from how the run was invoked", () => {
-  assert.equal(territoryOf("2026/eu.json#x"), "eu");
-  assert.equal(territoryOf("2026/countries/es.json#es-cultiva"), "es");
-  assert.equal(territoryOf("2026/regions/es/aragon.json#aragon-ayuda"), "es/aragon");
-  assert.equal(territoryOf("2026/hubs/es/canarias.json#news:x"), "es/canarias");
+  assert.equal(territoryOf("eu.json#x"), "eu");
+  assert.equal(territoryOf("countries/es.json#es-cultiva"), "es");
+  assert.equal(territoryOf("regions/es/aragon.json#aragon-ayuda"), "es/aragon");
+  assert.equal(territoryOf("hubs/es/canarias.json#news:x"), "es/canarias");
   assert.equal(territoryOf("whatever.json#x"), null, "a reference nobody recognises was filed under a territory anyway");
 });
 
@@ -275,14 +270,13 @@ test("a sweep of the whole edition still records whose pages it read", () => {
   const file = ledger();
   const shared: CheckReport = {
     ...report("https://shared.example/", "PASS", 200),
-    citedBy: ["2026/countries/es.json#a", "2026/regions/es/aragon.json#b"],
+    citedBy: ["countries/es.json#a", "regions/es/aragon.json#b"],
   };
   const { run: recorded } = recordRun(
     {
-      edition: "2026",
       scope: "all",
       totals: { pass: 2, fail: 0, unchecked: 0 },
-      reports: [shared, { ...report("https://only-pt.example/", "PASS", 200), citedBy: ["2026/regions/pt/algarve.json#c"] }],
+      reports: [shared, { ...report("https://only-pt.example/", "PASS", 200), citedBy: ["regions/pt/algarve.json#c"] }],
       checkedAt: "2026-10-09T09:00:00.000Z",
     },
     file,
@@ -338,12 +332,11 @@ test("a page no record cites any more is evidence, not work", () => {
   for (const day of ["2026-10-08T20:00:00.000Z", "2026-10-09T09:00:00.000Z"]) {
     recordRun(
       {
-        edition: "2026",
         scope: "es/navarra",
         totals: { pass: 0, fail: 2, unchecked: 0 },
         reports: [
-          { ...report("https://feed.example/", "FAIL", 200, "1 of 1 quote(s) not found"), citedBy: ["2026/regions/es/navarra.json#a"] },
-          { ...report("https://still.example/", "FAIL", 404, "HTTP 404"), citedBy: ["2026/regions/es/navarra.json#b"] },
+          { ...report("https://feed.example/", "FAIL", 200, "1 of 1 quote(s) not found"), citedBy: ["regions/es/navarra.json#a"] },
+          { ...report("https://still.example/", "FAIL", 404, "HTTP 404"), citedBy: ["regions/es/navarra.json#b"] },
         ],
         checkedAt: day,
       },
@@ -365,10 +358,9 @@ test("the report names the territories nobody has read, which no single run can"
   const file = ledger();
   recordRun(
     {
-      edition: "2026",
       scope: "es/aragon",
       totals: { pass: 1, fail: 0, unchecked: 0 },
-      reports: [{ ...report("https://aragon.example/", "PASS", 200), citedBy: ["2026/regions/es/aragon.json#a"] }],
+      reports: [{ ...report("https://aragon.example/", "PASS", 200), citedBy: ["regions/es/aragon.json#a"] }],
       checkedAt: "2026-10-09T09:00:00.000Z",
     },
     file,
@@ -390,7 +382,6 @@ test("mixed histories distinguish a missing reading from a failed citation and e
   const urls = ["https://unread.example/", "https://failed.example/", "https://retired.example/"];
   recordRun(
     {
-      edition: "2026",
       scope: "all",
       totals: { pass: 3, fail: 0, unchecked: 0 },
       reports: urls.map((url) => report(url, "PASS", 200)),
@@ -400,7 +391,6 @@ test("mixed histories distinguish a missing reading from a failed citation and e
   );
   recordRun(
     {
-      edition: "2026",
       scope: "all",
       totals: { pass: 0, fail: 2, unchecked: 1 },
       reports: [report(urls[0]!, "UNCHECKED", 403), report(urls[1]!, "FAIL", 404), report(urls[2]!, "FAIL", 404)],

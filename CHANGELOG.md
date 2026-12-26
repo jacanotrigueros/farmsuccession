@@ -10,6 +10,24 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.24.0 — 2026-12-26
+
+- `npm run check:figure-years` says which cited Eurostat figures have a newer year.
+- Name Italian, not English, as the language of the Italian services.
+- Add short questions, each answered by a record, for taking over or handing on a farm in the 26 countries that had none.
+
+- A ledger of published figures makes the tests fail if a reading disappears from the data, hand edits included.
+- Figures of a country and of a record keep their earlier readings in `history`; a newer one no longer overwrites them.
+
+- The headline amount and dates follow the call that leads on the day the page is read, not the day it was built.
+
+- A record leads with the amounts and dates of the same calls: the open ones, else the next, else the last to close. Call figures of Portugal, Madeira and Poland are recorded in their calls.
+- Keep one set of data, corrected over time, instead of yearly editions: files are at `data/`, and the open data at
+  `/data/<code>.json` (schema version 2). The `/data/2026/` addresses are no longer built.
+- A resource keeps its calls as a history. Each call can carry its own amounts and conditions, shown with its dates, and has a stable `id` and the
+  day it was read (`consultedOn`); a recorded call is never dropped. The page announcing the next call is watched.
+- A source can say where in the page a fact was found, and a resource where its next call is announced.
+
 ## 2.23.2 — 2026-12-24
 
 - Record the two Portuguese young farmer calls open from 10 December 2026 to 10 February 2027, with their new conditions,

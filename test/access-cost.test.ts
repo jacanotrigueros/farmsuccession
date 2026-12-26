@@ -13,7 +13,7 @@ import { ROOT } from "../src/paths.ts";
  * the founder settled it on 25 Nov 2026: FREE needs a quote, in any of the languages the sources are in.
  */
 const SAYS_FREE =
-  /gratu[iíï]t|gratis|sin coste|sin costo|sin cargo|no requiere el pago|precio público: no|sense cost|kostenlos|kostenfrei|unentgeltlich|ohne kosten|gebührenfrei|free of charge|\bfree\b|at no cost|no cost|kosteloo?s|kosteloze|zonder kosten|senza costi|nessun costo|sem custos|isent[oa] de|sans frais|aucun frais|pas de frais/iu;
+  /gratu[iíï]t|gratis|sin coste|sin costo|sin cargo|no requiere el pago|precio público: no|sense cost|kostenlos|kostenfrei|unentgeltlich|ohne kosten|gebührenfrei|free of charge|\bfree\b|at no cost|no cost|kosteloo?s|kosteloze|zonder kosten|senza costi|nessun costo|sem custos|isent[oa] de|sans frais|aucun frais|pas de frais|kostnadsfri|avgiftsfri/iu;
 
 const files = (dir: string): string[] =>
   readdirSync(dir).flatMap((name) => {
@@ -24,7 +24,7 @@ const files = (dir: string): string[] =>
 type Resource = { id: string; accessCostType?: string; sources: { quotes: string[] }[] };
 
 test("a record marked free quotes its source saying so", () => {
-  const free = files(path.join(ROOT, "data", "editions")).flatMap((file) =>
+  const free = files(path.join(ROOT, "data")).flatMap((file) =>
     ((JSON.parse(readFileSync(file, "utf8")) as { resources?: Resource[] }).resources ?? []).filter(
       (resource) => resource.accessCostType === "FREE",
     ),

@@ -3,8 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { readCurrentEdition } from "../../src/current-edition.ts";
-import { loadSnapshots } from "../../src/editions.ts";
+import { loadSnapshots } from "../../src/snapshots.ts";
 import { snapshotLayer } from "../../src/layers.ts";
 import { loadTerritories } from "../../src/territories.ts";
 import { fakeCountryEdition, fakeEdition, fakeResource } from "../../test/fixtures.ts";
@@ -14,14 +13,13 @@ import { publicSnapshots } from "../src/lib/publication.ts";
 import { territorySearchNames } from "../src/lib/search-names.ts";
 import { counted, words } from "../src/lib/words.ts";
 
-test("an edition needs its country file and a domestic resource before offering the country", () => {
-  const country = { file: "2026/countries/ro.json", data: fakeCountryEdition({ country: "RO", resources: [] }) };
-  const leaf = { file: "2026/regions/ro/cluj.json", data: fakeEdition({ country: "RO", region: "cluj", resources: [] }) };
+test("a country needs its country file and a domestic resource before offering the country", () => {
+  const country = { file: "countries/ro.json", data: fakeCountryEdition({ country: "RO", resources: [] }) };
+  const leaf = { file: "regions/ro/cluj.json", data: fakeEdition({ country: "RO", region: "cluj", resources: [] }) };
   const documented = { ...leaf, data: { ...leaf.data, resources: [fakeResource()] } };
   assert.deepEqual(publicSnapshots([country, leaf]), []);
   assert.deepEqual(publicSnapshots([documented]), []);
   assert.deepEqual(publicSnapshots([country, documented]), [country, documented]);
-  assert.deepEqual(publicSnapshots([country, { ...documented, data: { ...documented.data, edition: "2027" } }]), []);
 });
 
 test("a search scope does not request a Pagefind bundle for an empty language", async () => {
@@ -29,7 +27,7 @@ test("a search scope does not request a Pagefind bundle for an empty language", 
   const { bundleLanguages } = await import("../src/lib/catalogue-order.ts");
   const empty = fakeCountryEdition({ country: "RO", resources: [] });
   const withResources = { ...empty, resources: [fakeResource()] };
-  const territory = (data: typeof empty) => ({ file: "2026/countries/ro.json", data, layer: snapshotLayer(data) });
+  const territory = (data: typeof empty) => ({ file: "countries/ro.json", data, layer: snapshotLayer(data) });
   const lang = () => "ro";
   assert.deepEqual(bundleLanguages([territory(empty)], lang), []);
   assert.deepEqual(bundleLanguages([territory(empty), territory(withResources)], lang), ["ro"]);
@@ -68,14 +66,12 @@ test("Hungarian aliases apply to the three Romanian leaves without changing the 
 
 test("prepared countries stay out of public routes, selectors and search filters", () => {
   const { snapshots } = loadSnapshots({});
-  const current = readCurrentEdition();
-  const thisYear = snapshots.filter(({ data }) => data.edition === current);
   const withLocalResources = new Set(
-    thisYear.flatMap(({ data }) => (data.schemaId !== "eu-snapshot" && data.resources.length > 0 ? [data.country] : [])),
+    snapshots.flatMap(({ data }) => (data.schemaId !== "eu-snapshot" && data.resources.length > 0 ? [data.country] : [])),
   );
   const dist = new URL("../dist/", import.meta.url);
   const read = (path: string) => readFileSync(new URL(path, dist), "utf8");
-  const excluded = thisYear.filter(({ data }) => data.schemaId === "country-snapshot" && !withLocalResources.has(data.country));
+  const excluded = snapshots.filter(({ data }) => data.schemaId === "country-snapshot" && !withLocalResources.has(data.country));
   for (const { data } of excluded) {
     if (data.schemaId !== "country-snapshot") continue;
     const prefix = `${data.country.toLowerCase()}/`;

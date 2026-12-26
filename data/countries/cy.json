@@ -1,0 +1,307 @@
+{
+  "schemaVersion": "1.0.0",
+  "schemaId": "country-snapshot",
+  "country": "CY",
+  "officialName": "Κύπρος",
+  "published": "2026-12-23",
+  "metaTitle": "Κύπρος: διαδοχή στη γεωργία",
+  "metaDescription": "Πληροφορίες για τη διαδοχή σε γεωργική εκμετάλλευση, την πρόσβαση σε γη, τη στήριξη νέων γεωργών και την εκπαίδευση στην Κύπρο.",
+  "summary": "Πληροφορίες για το ξεκίνημα στη γεωργία, την ανάληψη ή παράδοση μιας εκμετάλλευσης και την αναζήτηση γης. Οι πηγές της Ευρωπαϊκής Ένωσης εμφανίζονται χωριστά.",
+  "news": [],
+  "limitations": [
+    "Τα ποσά και οι προθεσμίες των σχεδίων αλλάζουν: ελέγξτε την επίσημη σελίδα πριν υποβάλετε αίτηση.",
+    "Η περιοχή όπου η Κυπριακή Δημοκρατία δεν ασκεί αποτελεσματικό έλεγχο δεν καλύπτεται."
+  ],
+  "countryContext": {
+    "consultedOn": "2026-12-22",
+    "land": {
+      "year": 2023,
+      "hectares": 129850,
+      "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_lus?lang=en&time=2023&so_eur=TOTAL&crops=UAA&unit=HA&geo=CY",
+      "europe": {
+        "year": 2023,
+        "hectares": 156217050,
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_lus?lang=en&time=2023&so_eur=TOTAL&crops=UAA&unit=HA&geo=EU27_2020",
+        "flag": "IMPUTED"
+      }
+    },
+    "economy": {
+      "year": 2024,
+      "sectorValueAdded": 364.8,
+      "gdp": 36298.1,
+      "sectorSourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a64?lang=en&time=2024&unit=CP_MEUR&nace_r2=A01&na_item=B1G&geo=CY",
+      "gdpSourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=en&time=2024&unit=CP_MEUR&na_item=B1GQ&geo=CY"
+    },
+    "succession": {
+      "year": 2023,
+      "holdings": 32020,
+      "under25": 30,
+      "from25To34": 600,
+      "from35To39": 660,
+      "atLeast65": 16740,
+      "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_agesex?lang=en&time=2023&so_eur=TOTAL&sex=T&unit=HLD&age=TOTAL&age=Y_LT25&age=Y25-34&age=Y35-39&age=Y_GE65&geo=CY",
+      "europe": {
+        "year": 2023,
+        "holdings": 8771680,
+        "under25": 49740,
+        "from25To34": 437990,
+        "from35To39": 446920,
+        "atLeast65": 3064730,
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_agesex?lang=en&time=2023&so_eur=TOTAL&sex=T&unit=HLD&age=TOTAL&age=Y_LT25&age=Y25-34&age=Y35-39&age=Y_GE65&geo=EU27_2020",
+        "flag": "IMPUTED"
+      }
+    }
+  },
+  "coverage": {
+    "status": "PARTIAL",
+    "note": "Τεκμηριώνονται η συμβουλευτική του Τμήματος Γεωργίας, η πρώτη εγκατάσταση νέων γεωργών και υπηρεσίες του Κτηματολογίου. Δεν έχουν ελεγχθεί ιδιωτικοί φορείς εκπαίδευσης, χρηματοδότηση και τοπικά προγράμματα.",
+    "methods": [
+      {
+        "method": "KNOWN_SOURCE",
+        "detail": "Σελίδες του Τμήματος Γεωργίας και του Τμήματος Κτηματολογίου και Χωρομετρίας."
+      },
+      {
+        "method": "WEB_SEARCH",
+        "detail": "Δύο περάσματα αναζήτησης για διαδοχή, γη, ενισχύσεις και εκπαίδευση."
+      }
+    ]
+  },
+  "metadata": {
+    "language": "el",
+    "sourcePolicy": "PUBLIC_SOURCES_ONLY",
+    "generatedBy": [
+      {
+        "id": "territory-preparation",
+        "tool": "OTHER",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      },
+      {
+        "id": "claude-cy-2026-12-22",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "id": "cy-agricultural-extension",
+      "generatorId": "claude-cy-2026-12-22",
+      "name": "Γεωργικές Εφαρμογές: συμβουλές και εκπαίδευση γεωργών",
+      "metaTitle": "Γεωργικές Εφαρμογές στην Κύπρο",
+      "metaDescription": "Συμβουλές, ενημέρωση και εκπαίδευση γεωργών και κτηνοτρόφων από τον Κλάδο Γεωργικών Εφαρμογών της Κύπρου.",
+      "kind": "ADVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Τμήμα Γεωργίας",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.moa.gov.cy/moa/da/da.nsf/agextension_el/agextension_el?opendocument=",
+      "languages": ["el"],
+      "accessCostType": "UNKNOWN",
+      "whatItOffers": "Ετήσιο πρόγραμμα με ατομικές επισκέψεις σε εκμεταλλεύσεις, διαλέξεις, εκπαιδεύσεις, επιδείξεις και εκπαιδευτικές επισκέψεις για γεωργούς και κτηνοτρόφους, σε συνεργασία με τα Επαρχιακά Γεωργικά Γραφεία.",
+      "targetProfiles": ["GENERAL"],
+      "howToAccess": "Μέσω του Κλάδου Γεωργικών Εφαρμογών και των Επαρχιακών Γεωργικών Γραφείων του Τμήματος Γεωργίας.",
+      "sources": [
+        {
+          "url": "https://www.moa.gov.cy/moa/da/da.nsf/agextension_el/agextension_el?opendocument=",
+          "title": "Γεωργικές Εφαρμογές",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "παρέχουν συμβουλές ενημερώσεις και εκπαιδεύσεις σε γεωργούς και κτηνοτρόφους",
+            "το πρόγραμμα για τους νέους γεωργούς"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cy-young-farmers-first-establishment",
+      "generatorId": "claude-cy-2026-12-22",
+      "name": "Πρώτη εγκατάσταση νέων γεωργών (ΣΣ ΚΑΠ 2023-2027, παρέμβαση ΑΑ 5)",
+      "metaTitle": "Πρώτη εγκατάσταση νέων γεωργών στην Κύπρο",
+      "metaDescription": "Ειδική παρέμβαση του Στρατηγικού Σχεδίου ΚΑΠ της Κύπρου για την πρώτη εγκατάσταση νέων γεωργών.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Τμήμα Γεωργίας",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.moa.gov.cy/moa/da/da.nsf/All/D397F0CB0ECBE87BC2258C9F0034CFB9",
+      "languages": ["el"],
+      "accessCostType": "NOT_APPLICABLE",
+      "whatItOffers": "Ενίσχυση της πρώτης εγκατάστασης νέων γεωργών με προϋπολογισμό προκήρυξης €7,5 εκατ. Η ίδια ανακοίνωση προκηρύσσει το Μεγάλο Επενδυτικό Μέτρο, με επιχορηγήσεις έως €600.000 για νέους γεωργούς.",
+      "instrumentType": "GRANT",
+      "purposes": ["FIRST_ESTABLISHMENT"],
+      "targetProfiles": ["YOUNG_FARMER"],
+      "whoCanUseIt": "Η ανακοίνωση αναφέρει ότι δικαιούχοι των παρεμβάσεων είναι μόνο εγγεγραμμένοι γεωργοί στο Μητρώο Γεωργών και Γεωργικών Εκμεταλλεύσεων. Οι ειδικοί όροι βρίσκονται στο έγγραφο πολιτικής της παρέμβασης.",
+      "howToAccess": "Η σελίδα δημοσιεύει τα έγγραφα πολιτικής για προετοιμασία και δεν αναφέρει περίοδο υποβολής αιτήσεων.",
+      "implements": [
+        {
+          "resourceId": "eu-cap-young-farmers",
+          "named": "πρώτης εγκατάστασης νέων γεωργών",
+          "sourceUrl": "https://www.moa.gov.cy/moa/da/da.nsf/All/D397F0CB0ECBE87BC2258C9F0034CFB9"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.moa.gov.cy/moa/da/da.nsf/All/D397F0CB0ECBE87BC2258C9F0034CFB9",
+          "title": "Προκήρυξη Μεγάλου Επενδυτικού Στρατηγικού Σχεδίου ΚΑΠ 2023-2027",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "πρώτης εγκατάστασης νέων γεωργών",
+            "με προϋπολογισμό €7,5 εκατ.",
+            "μέχρι €600.000 για νέους γεωργούς",
+            "εγγεγραμμένοι γεωργοί στο Μητρώο Γεωργών και Γεωργικών Εκμεταλλεύσεων",
+            "Στρατηγικού Σχεδίου της Κοινής Αγροτικής Πολιτικής (ΚΑΠ) για την περίοδο 2023-2027"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-23",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cy-state-land-disposal",
+      "generatorId": "claude-cy-2026-12-22",
+      "name": "Διάθεση κρατικής γης: παραχώρηση και εκμίσθωση",
+      "metaTitle": "Διάθεση κρατικής γης στην Κύπρο",
+      "metaDescription": "Αίτηση προς το Κτηματολόγιο Κύπρου για παραχώρηση, εκμίσθωση, ανταλλαγή ή αποξένωση κρατικής γης.",
+      "kind": "OTHER",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Τμήμα Κτηματολογίου και Χωρομετρίας",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://portal.dls.moi.gov.cy/application_forms/diathesi-kratikis-gis/",
+      "languages": ["el"],
+      "accessCostType": "FEE_REQUIRED",
+      "whatItOffers": "Διαδικασία με την οποία το Υπουργικό Συμβούλιο μπορεί να εγκρίνει την παραχώρηση, εκμίσθωση, ανταλλαγή ή αποξένωση κρατικής γης. Η διαδικασία δεν αφορά μόνο γεωργική γη.",
+      "targetProfiles": ["GENERAL", "LAND_SEEKER"],
+      "howToAccess": "Αίτηση με εκτυπωμένο σχέδιο των τεμαχίων και αντίγραφο ταυτότητας προς το Επαρχιακό Κτηματολογικό Γραφείο. Η αποδοχή της αίτησης κοστίζει €50, με πρόσθετα τέλη ανά τεμάχιο.",
+      "sources": [
+        {
+          "url": "https://portal.dls.moi.gov.cy/application_forms/diathesi-kratikis-gis/",
+          "title": "ΔΙΑΘΕΣΗ ΚΡΑΤΙΚΗΣ ΓΗΣ",
+          "consultedOn": "2026-12-22",
+          "quotes": ["παραχώρηση, εκμίσθωση, ανταλλαγή ή αποξένωση", "α) €50,00 Αποδοχή Αίτησης"],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cy-inheritance-registration",
+      "generatorId": "claude-cy-2026-12-22",
+      "name": "Εγγραφή ακίνητης περιουσίας από κληρονομία",
+      "metaTitle": "Κληρονομία ακίνητης περιουσίας στην Κύπρο",
+      "metaDescription": "Πώς εγγράφεται στους κληρονόμους η ακίνητη περιουσία στις ελεύθερες περιοχές της Κύπρου, με και χωρίς διαχείριση.",
+      "kind": "SUCCESSION_SERVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Τμήμα Κτηματολογίου και Χωρομετρίας",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://portal.dls.moi.gov.cy/application_forms/klironomia/",
+      "languages": ["el"],
+      "accessCostType": "UNKNOWN",
+      "whatItOffers": "Οδηγίες, έντυπα και δικαιολογητικά για την εγγραφή της περιουσίας αποβιώσαντος στο όνομα των κληρονόμων ή κληροδόχων. Αφορά κάθε ακίνητη περιουσία, άρα και αγροτική γη.",
+      "targetProfiles": ["SUCCESSOR", "LANDOWNER"],
+      "howToAccess": "Αίτηση από έναν κληρονόμο ή αντιπρόσωπο, ή από τον διαχειριστή όταν υπάρχει διάταγμα διαχείρισης, με τα δικαιολογητικά που απαριθμεί η σελίδα.",
+      "sources": [
+        {
+          "url": "https://portal.dls.moi.gov.cy/application_forms/klironomia/",
+          "title": "ΚΛΗΡΟΝΟΜΙΑ ΣΕ ΕΛΕΥΘΕΡΕΣ ΠΕΡΙΟΧΕΣ",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Η περιουσία αυτή πρέπει να εγγραφεί στο όνομα των κληρονόμων ή κληροδόχων",
+            "Η αίτηση υποβάλλεται από έναν εκ των κληρονόμων"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cy-lease-right-transfer",
+      "generatorId": "claude-cy-2026-12-22",
+      "name": "Μεταβίβαση ή υπομίσθωση εγγεγραμμένης μίσθωσης",
+      "metaTitle": "Μεταβίβαση μίσθωσης στην Κύπρο",
+      "metaDescription": "Πότε και πώς μεταβιβάζεται το εμπράγματο δικαίωμα εγγεγραμμένης μίσθωσης στην Κύπρο και με ποια τέλη.",
+      "kind": "OTHER",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Τμήμα Κτηματολογίου και Χωρομετρίας",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://portal.dls.moi.gov.cy/application_forms/metavivasi-misthosis-ebragmatou-dikaiomatos/",
+      "languages": ["el"],
+      "accessCostType": "FEE_REQUIRED",
+      "whatItOffers": "Το δικαίωμα από εγγεγραμμένη μίσθωση μπορεί να μεταβιβαστεί ή να υπομισθωθεί όταν η σύμβαση δεν το απαγορεύει, ή με συγκατάθεση του εκμισθωτή ή διάταγμα δικαστηρίου.",
+      "targetProfiles": ["TRANSFEROR", "SUCCESSOR"],
+      "howToAccess": "Κατάθεση της αίτησης N.306 με τα πιστοποιητικά στο Επαρχιακό Κτηματολογικό Γραφείο. Για δωρεά ή πώληση από γονείς προς τέκνα το τέλος είναι €50.",
+      "sources": [
+        {
+          "url": "https://portal.dls.moi.gov.cy/application_forms/metavivasi-misthosis-ebragmatou-dikaiomatos/",
+          "title": "ΜΕΤΑΒΙΒΑΣΗ ΜΙΣΘΩΣΗΣ/ΕΜΠΡΑΓΜΑΤΟΥ ΔΙΚΑΙΩΜΑΤΟΣ",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "μπορεί να μεταβιβαστεί ή να υπομισθωθεί",
+            "Δωρεά ή πώληση από γονείς προς τέκνα ή δωρεά μεταξύ συζύγων ή συγγενών μέχρι και του τρίτου βαθμού συγγενείας €50,00",
+            "Αίτηση N.306"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cy-government-land-management",
+      "generatorId": "claude-cy-2026-12-22",
+      "name": "Διαχείριση κρατικών γαιών: μισθώσεις και δικαιώματα χρήσης",
+      "metaTitle": "Διαχείριση κρατικών γαιών στην Κύπρο",
+      "metaDescription": "Ο τομέας του Κτηματολογίου Κύπρου που εξετάζει αιτήσεις παραχώρησης, εκμίσθωσης και χρήσης κρατικής γης.",
+      "kind": "OFFICIAL_PORTAL",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Τμήμα Κτηματολογίου και Χωρομετρίας",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://portal.dls.moi.gov.cy/en/to-tmima/kladoi/diacheirisi-kratikon-gaion/",
+      "languages": ["en"],
+      "accessCostType": "UNKNOWN",
+      "whatItOffers": "Πληροφορίες για τον τομέα που εξετάζει αιτήσεις παραχώρησης, εκμίσθωσης και ανταλλαγής κρατικής γης και παρακολουθεί τις συμφωνίες μίσθωσης, με στοιχεία επικοινωνίας.",
+      "targetProfiles": ["GENERAL", "LAND_SEEKER"],
+      "sources": [
+        {
+          "url": "https://portal.dls.moi.gov.cy/en/to-tmima/kladoi/diacheirisi-kratikon-gaion/",
+          "title": "MANAGEMENT OF STATE LANDS",
+          "consultedOn": "2026-12-22",
+          "quotes": ["The Sector examines applications concerning the granting or leasing of government land"],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    }
+  ]
+}

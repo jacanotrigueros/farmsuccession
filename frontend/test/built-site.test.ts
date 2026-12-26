@@ -5,7 +5,6 @@ import { test } from "node:test";
 
 import { decodeHTML } from "entities";
 
-import { readCurrentEdition } from "../../src/current-edition.ts";
 import { reportEndpoint } from "../reporting.config.mjs";
 import { goatCounterEndpoint } from "../goatcounter.config.mjs";
 import { recordSlug, regionSlug, searchPath, searchSlug } from "../public/search-scope.js";
@@ -13,6 +12,7 @@ import { publicCountryCodes, publicJurisdictions } from "./public-corpus.ts";
 import { countryNameIn, LANGUAGES } from "../src/lib/language.ts";
 import { words } from "../src/lib/words.ts";
 import { siteLanguages } from "./site-languages.ts";
+import { dataFiles } from "./data-files.ts";
 
 /**
  * What the built pages may and may not contain. These are the promises the site makes to a reader on a
@@ -81,7 +81,7 @@ test("a page ships JavaScript only for what it actually carries", () => {
     const allowed = new Set<string>();
     if (html.includes('class="territory-picker')) allowed.add("/territory-picker.js");
     if (html.includes("data-search")) allowed.add("/search.js");
-    if (html.includes('class="apply')) allowed.add("/apply.js");
+    if (html.includes('class="apply') || html.includes("data-lead=")) allowed.add("/apply.js");
     if (html.includes("data-filter")) allowed.add("/filter.js");
     if (html.includes("data-report")) allowed.add("/report.js");
     if (html.includes("data-sortable")) allowed.add("/sort.js");
@@ -307,16 +307,10 @@ test("the 2014-2016 history stays reachable from each project page", () => {
  * every quote was found again on the official page.
  */
 test("a record shows its plan code and the act it rests on, labelled in the page's language", () => {
-  const editions = [readCurrentEdition()];
-  const files = readdirSync(path.join(REPOSITORY, "data", "editions", editions[0]!), { recursive: true, encoding: "utf8" })
-    .filter((file) => file.endsWith(".json"))
-    .map(
-      (file) =>
-        JSON.parse(readFileSync(path.join(REPOSITORY, "data", "editions", editions[0]!, file), "utf8")) as {
-          metadata: { language: string };
-          resources: Array<{ id: string; interventionCodes?: Array<{ code: string }>; legalBasis?: Array<{ title: string }> }>;
-        },
-    );
+  const files = dataFiles<{
+    metadata: { language: string };
+    resources: Array<{ id: string; interventionCodes?: Array<{ code: string }>; legalBasis?: Array<{ title: string }> }>;
+  }>().map(({ data }) => data);
   const find = (field: "interventionCodes" | "legalBasis") => {
     for (const file of files) {
       const record = file.resources.find((resource) => resource[field]);
@@ -340,15 +334,9 @@ test("a record shows its plan code and the act it rests on, labelled in the page
 });
 
 test("a measure and the records that apply it link to each other, so neither page stands alone", () => {
-  const editions = [readCurrentEdition()];
-  const links = readdirSync(path.join(REPOSITORY, "data", "editions", editions[0]!), { recursive: true, encoding: "utf8" })
-    .filter((file) => file.endsWith(".json"))
-    .flatMap((file) => {
-      const data = JSON.parse(readFileSync(path.join(REPOSITORY, "data", "editions", editions[0]!, file), "utf8")) as {
-        resources: Array<{ id: string; implements?: Array<{ resourceId: string }> }>;
-      };
-      return data.resources.flatMap(({ id, implements: applied }) => (applied ?? []).map(({ resourceId }) => ({ id, resourceId })));
-    });
+  const links = dataFiles<{ resources: Array<{ id: string; implements?: Array<{ resourceId: string }> }> }>().flatMap(({ data }) =>
+    data.resources.flatMap(({ id, implements: applied }) => (applied ?? []).map(({ resourceId }) => ({ id, resourceId }))),
+  );
   assert.ok(links.length > 0, "no record applies a higher measure, so nothing shows that the pages render the link");
   const pageOf = (id: string): string => {
     const page = pages.find(({ file }) => file.split(path.sep).includes(id));
@@ -364,14 +352,11 @@ test("a measure and the records that apply it link to each other, so neither pag
 });
 
 test("a record says when each source was verified, and never that it awaits review", () => {
-  const editions = [readCurrentEdition()];
-  const edition = editions[0];
-  assert.ok(edition, "no edition to render");
   for (const { file, html } of pages) {
     assert.ok(!html.includes('data-review="pending"'), `${file}: a page still says a review is pending`);
   }
 
-  const austria = JSON.parse(readFileSync(path.join(REPOSITORY, "data", "editions", edition, "countries", "at.json"), "utf8")) as {
+  const austria = JSON.parse(readFileSync(path.join(REPOSITORY, "data", "countries", "at.json"), "utf8")) as {
     resources: Array<{ id: string; sources: Array<{ verification?: { checkedOn: string; method: string } }> }>;
   };
   const record = austria.resources.find(({ sources }) => sources.some(({ verification }) => verification));
@@ -398,6 +383,32 @@ const HANDOVER_SLUGS: Record<string, string[]> = {
     "jubilacion-agricultor",
     "titularidad-compartida",
   ],
+  AT: ["hof-uebergeben-uebernehmen", "foerderung-junglandwirte"],
+  BE: ["inheriting-a-farm"],
+  BG: ["prehvarlyane-i-zapochvane-na-stopanstvo"],
+  CY: ["klironomia-misthosi-kai-ekkinisi"],
+  CZ: ["puda-pro-zacinajici-zemedelce", "zahajeni-zemedelske-cinnosti"],
+  DE: ["hof-uebergeben-nachfolge-finden", "foerderung-hofnachfolge-existenzgruendung"],
+  DK: ["generationsskifte-i-landbruget", "start-som-ung-landmand"],
+  EE: ["talu-uleandmine-ja-parimine", "toetus-ja-laen-alustavale-talunikule"],
+  FI: ["maatilan-sukupolvenvaihdos", "tuki-nuorelle-viljelijalle"],
+  FR: ["transmettre-ou-reprendre-une-ferme", "aides-installation-agricole"],
+  GR: ["gi-kai-ekkinisi-sti-georgia"],
+  HR: ["prijenos-opg-a", "potpore-mladim-poljoprivrednicima"],
+  HU: ["gazdasagatadas-es-foldvasarlas"],
+  IE: ["transferring-a-farm", "tax-on-transferring-a-farm", "support-for-young-farmers"],
+  IT: ["comprare-terra-o-subentrare", "primo-insediamento-giovani-agricoltori"],
+  LT: ["zemes-pardavimas-dovanojimas-paveldejimas", "parama-jauniesiems-ukininkams"],
+  LU: ["reprendre-ou-transmettre-une-exploitation"],
+  LV: ["saimniecibas-nodosana-un-mantosana", "zeme-un-atbalsts-jaunajiem-lauksaimniekiem"],
+  MT: ["taking-over-farmland-and-starting"],
+  NL: ["boerderij-overdragen-of-overnemen", "steun-jonge-landbouwers"],
+  PL: ["przekazanie-i-nabycie-gospodarstwa", "start-w-rolnictwie"],
+  PT: ["apoios-jovens-agricultores", "terras-para-comecar"],
+  RO: ["vanzarea-si-preluarea-terenului-agricol", "sprijin-tineri-fermieri"],
+  SE: ["overlata-eller-arva-en-gard", "borja-som-ung-jordbrukare"],
+  SI: ["prenos-in-nakup-kmetije", "podpore-za-mlade-kmete"],
+  SK: ["podnik-a-poda", "zacat-v-polnohospodarstve"],
 };
 
 /**
@@ -592,17 +603,7 @@ test("a region that documented nothing of its own is not offered as a page to in
  */
 test("every date in the sitemap is a date the data gives", () => {
   const xml = readFileSync(path.join(DIST, "sitemap.xml"), "utf8");
-  const editions = path.join(REPOSITORY, "data", "editions");
-  const dates = new Set(
-    (function walk(dir: string): string[] {
-      return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-        const full = path.join(dir, entry.name);
-        if (entry.isDirectory()) return walk(full);
-        const data = JSON.parse(readFileSync(full, "utf8")) as { published?: string };
-        return data.published ? [data.published] : [];
-      });
-    })(editions),
-  );
+  const dates = new Set(dataFiles<{ published: string }>().map(({ data }) => data.published));
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- page-dates.json is written by scripts/page-dates.ts
   const about = JSON.parse(readFileSync(path.join(DIST, "..", "page-dates.json"), "utf8")) as Record<string, { date: string }>;
   for (const { date } of Object.values(about)) dates.add(date);
@@ -611,7 +612,7 @@ test("every date in the sitemap is a date the data gives", () => {
   const stated = [...xml.matchAll(/<lastmod>([^<]*)<\/lastmod>/gu)].map(([, date]) => date ?? "");
   assert.ok(stated.length > 0, "the sitemap carries no dates at all");
   for (const date of stated) {
-    assert.ok(dates.has(date), `the sitemap says a page changed on ${date}, which no edition file says about anything`);
+    assert.ok(dates.has(date), `the sitemap says a page changed on ${date}, which no data file says about anything`);
   }
 });
 
@@ -686,12 +687,9 @@ test("a territory page says in its title what the page is about", () => {
   // A region or hub may carry a search title of its own, written from how people there search for it
   // ("Ayudas, tierras y formación agraria en Andalucía"); that title is its subject.
   const ownTitles = new Set(
-    readdirSync(path.join(REPOSITORY, "data", "editions"), { recursive: true, encoding: "utf8" })
-      .filter((file) => /(regions|hubs)[\\/].+\.json$/u.test(file))
-      .map(
-        (file) => (JSON.parse(readFileSync(path.join(REPOSITORY, "data", "editions", file), "utf8")) as { metaTitle?: string }).metaTitle,
-      )
-      .filter((title): title is string => title !== undefined),
+    dataFiles<{ metaTitle?: string }>()
+      .filter(({ file }) => /^(regions|hubs)\//u.test(file))
+      .flatMap(({ data }) => data.metaTitle ?? []),
   );
   assert.ok(ownTitles.size > 0, "no region carries its own search title: that path is not exercised");
   for (const { file, html } of territories) {

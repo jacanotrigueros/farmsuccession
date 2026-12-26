@@ -1,0 +1,416 @@
+{
+  "schemaVersion": "1.0.0",
+  "schemaId": "country-snapshot",
+  "country": "SK",
+  "officialName": "Slovenská republika",
+  "published": "2026-12-23",
+  "metaTitle": "Slovenská republika: nástupníctvo a začínajúci farmári",
+  "metaDescription": "Oficiálne zdroje o prevzatí farmy, prístupe k poľnohospodárskej pôde, podporách, vzdelávaní a poradenstve na Slovensku.",
+  "summary": "Prehľad dokumentovaných zdrojov pre začínajúcich poľnohospodárov a osoby, ktoré chcú prevziať alebo odovzdať poľnohospodársky podnik na Slovensku. Zdroje Európskej únie sú uvedené samostatne.",
+  "news": [],
+  "limitations": [
+    "Výška podpôr, podmienky a termíny sa môžu meniť; aktuálne informácie si overte na oficiálnych stránkach.",
+    "Zatiaľ nie sú podrobne zdokumentované všetky regionálne služby, jednotlivé výzvy pre mladých poľnohospodárov ani služby určené výlučne na generačnú výmenu."
+  ],
+  "countryContext": {
+    "consultedOn": "2026-12-22",
+    "land": {
+      "year": 2023,
+      "hectares": 1808140,
+      "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_lus?lang=en&time=2023&so_eur=TOTAL&crops=UAA&unit=HA&geo=SK",
+      "europe": {
+        "year": 2023,
+        "hectares": 156217050,
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_lus?lang=en&time=2023&so_eur=TOTAL&crops=UAA&unit=HA&geo=EU27_2020",
+        "flag": "IMPUTED"
+      }
+    },
+    "economy": {
+      "year": 2024,
+      "sectorValueAdded": 1417.2,
+      "gdp": 132031.6,
+      "sectorSourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a64?lang=en&time=2024&unit=CP_MEUR&nace_r2=A01&na_item=B1G&geo=SK",
+      "gdpSourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=en&time=2024&unit=CP_MEUR&na_item=B1GQ&geo=SK"
+    },
+    "succession": {
+      "year": 2023,
+      "holdings": 17520,
+      "under25": 270,
+      "from25To34": 1690,
+      "from35To39": 1350,
+      "atLeast65": 4040,
+      "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_agesex?lang=en&time=2023&so_eur=TOTAL&sex=T&unit=HLD&age=TOTAL&age=Y_LT25&age=Y25-34&age=Y35-39&age=Y_GE65&geo=SK",
+      "europe": {
+        "year": 2023,
+        "holdings": 8771680,
+        "under25": 49740,
+        "from25To34": 437990,
+        "from35To39": 446920,
+        "atLeast65": 3064730,
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_fsi_agesex?lang=en&time=2023&so_eur=TOTAL&sex=T&unit=HLD&age=TOTAL&age=Y_LT25&age=Y25-34&age=Y35-39&age=Y_GE65&geo=EU27_2020",
+        "flag": "IMPUTED"
+      }
+    }
+  },
+  "coverage": {
+    "status": "PARTIAL",
+    "note": "Prehľad zahŕňa priame podpory, informácie o projektových výzvach, odborné vzdelávanie, poradenské služby, regionálne kontakty a právne predpisy upravujúce predaj podniku a nájom pôdy. Úplná ponuka služieb v jednotlivých krajoch ani aktuálna dostupnosť poradenských produktov neboli overené.",
+    "methods": [
+      {
+        "method": "KNOWN_SOURCE",
+        "detail": "Preskúmané boli stránky Pôdohospodárskej platobnej agentúry, Inštitútu znalostného pôdohospodárstva a inovácií, Národnej siete rozvoja vidieka SR, Slovenskej poľnohospodárskej a potravinárskej komory a právne predpisy na portáli Slov-Lex."
+      },
+      {
+        "method": "WEB_SEARCH",
+        "detail": "Vyhľadávanie v slovenčine sa zameralo na generačnú výmenu, prevzatie poľnohospodárskeho podniku, nájom pôdy, podporu mladých poľnohospodárov, odborné vzdelávanie a poradenstvo pre začínajúcich poľnohospodárov."
+      }
+    ]
+  },
+  "metadata": {
+    "language": "sk",
+    "sourcePolicy": "PUBLIC_SOURCES_ONLY",
+    "generatedBy": [
+      {
+        "id": "territory-preparation",
+        "tool": "OTHER",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      },
+      {
+        "id": "claude-sk-2026-12-22",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-22"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "id": "sk-direct-payments",
+      "generatorId": "claude-sk-2026-12-22",
+      "name": "Priame podpory v poľnohospodárstve",
+      "metaTitle": "Priame podpory pre poľnohospodárov",
+      "metaDescription": "Prehľad priamych podpôr PPA vrátane základnej podpory príjmu a komplementárnej podpory príjmu pre mladých poľnohospodárov.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Pôdohospodárska platobná agentúra",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.apa.sk/priame-podpory",
+      "languages": ["sk"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT", "GENERAL"],
+      "whatItOffers": "Stránka obsahuje prehľad priamych podpôr a podmienok ich poskytovania. Zahŕňa základnú podporu príjmu v záujme udržateľnosti a komplementárnu podporu príjmu pre mladých poľnohospodárov.",
+      "sources": [
+        {
+          "url": "https://www.apa.sk/priame-podpory",
+          "title": "Priame podpory",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "základná podpora príjmu v záujme udržateľnosti (BISS);",
+            "komplementárna podpora príjmu pre mladého poľnohospodára (MP);",
+            "prvýkrát založí poľnohospodársky podnik ako vedúci predstaviteľ podniku",
+            "Komplementárna podpora príjmu pre mladých poľnohospodárov"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-23",
+            "method": "FETCH"
+          }
+        }
+      ],
+      "implements": [
+        {
+          "resourceId": "eu-cap-young-farmers",
+          "named": "Komplementárna podpora príjmu pre mladých poľnohospodárov",
+          "sourceUrl": "https://www.apa.sk/priame-podpory"
+        }
+      ]
+    },
+    {
+      "id": "sk-cap-project-calls",
+      "generatorId": "claude-sk-2026-12-22",
+      "name": "Projektové výzvy Strategického plánu SPP",
+      "metaTitle": "Projektové výzvy SPP a podávanie žiadostí",
+      "metaDescription": "Informácie PPA o projektových výzvach spoločnej poľnohospodárskej politiky, elektronickej registrácii a podpore žiadateľov.",
+      "kind": "OFFICIAL_PORTAL",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Pôdohospodárska platobná agentúra",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.apa.sk/projektove-podpory/spp-2023-2027-vyzvy",
+      "languages": ["sk"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["GENERAL"],
+      "whatItOffers": "Informačná stránka k projektovým výzvam spoločnej poľnohospodárskej politiky, elektronickému podávaniu žiadostí prostredníctvom systému APP a metodickej a technickej podpore žiadateľov.",
+      "howToAccess": "Na registráciu do systému APP sa používa portál ISPP a elektronický občiansky preukaz.",
+      "sources": [
+        {
+          "url": "https://www.apa.sk/projektove-podpory/spp-2023-2027-vyzvy",
+          "title": "SPP 2023-2027 - výzvy",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "SPP 2023-2027 - výzvy",
+            "Metodická podpora (napr. vytvorenie a podanie žiadosti)",
+            "je potrebné vlastniť občiansky preukaz s elektronickým čipom"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sk-lifelong-agricultural-training",
+      "generatorId": "claude-sk-2026-12-22",
+      "name": "Celoživotné vzdelávanie v pôdohospodárstve",
+      "metaTitle": "Celoživotné vzdelávanie poľnohospodárov",
+      "metaDescription": "Odborné vzdelávanie IZPI v oblasti poľnohospodárskej politiky, podnikania na vidieku, legislatívy a podpory mladých farmárov.",
+      "kind": "TRAINING",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Inštitút znalostného pôdohospodárstva a inovácií",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://izpi.sk/sk/celozivotne-vzdelavanie",
+      "languages": ["sk"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT", "GENERAL"],
+      "whatItOffers": "Odborné vzdelávacie programy pre pracovníkov pôdohospodárstva. Medzi ich témy patrí spoločná poľnohospodárska politika, podnikanie na vidieku, podpora mladých farmárov a poľnohospodárska legislatíva.",
+      "sources": [
+        {
+          "url": "https://izpi.sk/sk/celozivotne-vzdelavanie",
+          "title": "Celoživotné vzdelávanie",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Vzdelávacie aktivity pokrývajú najmä tematické okruhy Spoločnej poľnohospodárskej politiky EÚ",
+            "rozvoja malého a stredného podnikania na vidieku",
+            "podpory malých a mladých farmárov, ako aj problematiku pôdohospodárskej legislatívy a práva."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sk-training-calendar",
+      "generatorId": "claude-sk-2026-12-22",
+      "name": "Kalendár školení IZPI",
+      "metaTitle": "Kalendár odborných školení IZPI",
+      "metaDescription": "Termíny odborných školení IZPI vrátane vzdelávania v oblasti bezpečnosti práce, odpadového hospodárstva a požiarnej ochrany.",
+      "kind": "TRAINING",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Inštitút znalostného pôdohospodárstva a inovácií",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://izpi.sk/sk/kalendar-skoleni",
+      "languages": ["sk"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["GENERAL"],
+      "whatItOffers": "Kalendár odborného vzdelávania s termínmi a opismi jednotlivých školení. Zverejnená ponuka zahŕňa odbornú prípravu v oblasti bezpečnosti práce, požiarnej ochrany a odpadového hospodárstva.",
+      "howToAccess": "Podrobnosti sú dostupné prostredníctvom odkazov na jednotlivé školenia v kalendári.",
+      "sources": [
+        {
+          "url": "https://izpi.sk/sk/kalendar-skoleni",
+          "title": "Kalendár školení",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Aktualizačná odborná príprava bezpečnostných technikov",
+            "Základná odborná príprava technikov požiarnej ochrany",
+            "Poskytnúť informácie o aktuálnych zmenách v legislatíve odpadového hospodárstva"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sk-new-entrant-advisory-catalogue",
+      "generatorId": "claude-sk-2026-12-22",
+      "name": "Poradenstvo v oblasti začínajúceho poľnohospodára",
+      "metaTitle": "Poradenstvo pre začínajúcich poľnohospodárov",
+      "metaDescription": "Poradenský produkt IZPI pre začínajúcich poľnohospodárov v rastlinnej výrobe s prehľadom poradcov a ich územnej pôsobnosti.",
+      "kind": "ADVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Inštitút znalostného pôdohospodárstva a inovácií",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://izpi.sk/sk/katalog-poradenskych-produktov-platny-od-112023/?id=1&p=121&poradenstvo-v-oblasti-zacinajuceho-polnohospodara=",
+      "languages": ["sk"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["NEW_ENTRANT"],
+      "whatItOffers": "Katalóg pre výzvu 71/PRV/2024 opisuje poradenský produkt pre začínajúcich poľnohospodárov v rastlinnej výrobe. Uvádza aj poradcov a územia, na ktorých pôsobia. Zverejnený katalóg sám osebe nepotvrdzuje aktuálnu dostupnosť financovaného poradenstva.",
+      "howToAccess": "Stránka obsahuje profily poradcov s možnosťou kontaktovania.",
+      "sources": [
+        {
+          "url": "https://izpi.sk/sk/katalog-poradenskych-produktov-platny-od-112023/?id=1&p=121&poradenstvo-v-oblasti-zacinajuceho-polnohospodara=",
+          "title": "Katalóg poradenských produktov - platný pre výzvu 71/PRV/2024",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Katalóg poradenských produktov - platný pre výzvu 71/PRV/2024",
+            "Rastlinná výroba / Poradenstvo v oblasti začínajúceho poľnohospodára",
+            "Poradcovia pre daný produkt a ich teritórium pôsobnosti"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sk-regional-agricultural-chambers",
+      "generatorId": "claude-sk-2026-12-22",
+      "name": "Regionálne poľnohospodárske a potravinárske komory",
+      "metaTitle": "Regionálne komory SPPK – kontakty",
+      "metaDescription": "Prehľad regionálnych poľnohospodárskych a potravinárskych komôr s možnosťou vyhľadania kontaktov na ich predstaviteľov.",
+      "kind": "OFFICIAL_PORTAL",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Slovenská poľnohospodárska a potravinárska komora",
+      "operatorType": "UNKNOWN",
+      "accessUrl": "https://www.sppk.sk/clanok/27",
+      "languages": ["sk"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["GENERAL"],
+      "whatItOffers": "Kontaktný prehľad regionálnych poľnohospodárskych a potravinárskych komôr umožňujúci vyhľadať kontaktné údaje ich predstaviteľov.",
+      "howToAccess": "Kliknutím na príslušnú regionálnu komoru sa zobrazia kontakty na jej predstaviteľov.",
+      "sources": [
+        {
+          "url": "https://www.sppk.sk/clanok/27",
+          "title": "Regionálne poľnohospodárske a potravinárske komory",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Regionálne poľnohospodárske a potravinárske komory",
+            "Kontakty na predsedov, podpredsedov a riaditeľov sa Vám zobrazia pri kliknutí na konkrétnu regionálnu komoru."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sk-commercial-code-business-sale",
+      "generatorId": "claude-sk-2026-12-22",
+      "name": "Obchodný zákonník – predaj podniku",
+      "metaTitle": "Predaj podniku podľa Obchodného zákonníka",
+      "metaDescription": "Právna úprava zmluvy o predaji podniku, jej formy a prechodu práv a záväzkov na kupujúceho podľa slovenského Obchodného zákonníka.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Slov-Lex",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://static.slov-lex.sk/static/SK/ZZ/1991/513/20261217.html",
+      "languages": ["sk"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["SUCCESSOR", "TRANSFEROR"],
+      "whatItOffers": "Všeobecná právna úprava predaja podniku, ktorá zahŕňa požiadavky na formu zmluvy a prechod práv a záväzkov zahrnutých do predaja. Nejde o osobitný predpis pre poľnohospodárske podniky.",
+      "sources": [
+        {
+          "url": "https://static.slov-lex.sk/static/SK/ZZ/1991/513/20261217.html",
+          "title": "Obchodný zákonník",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Zmluvou o predaji podniku",
+            "Zmluva vyžaduje písomnú formu a osvedčené podpisy predávajúceho a kupujúceho.",
+            "Na kupujúceho prechádzajú všetky práva a záväzky, na ktoré sa predaj vzťahuje."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sk-agricultural-land-lease-act",
+      "generatorId": "claude-sk-2026-12-22",
+      "name": "Zákon o nájme poľnohospodárskych pozemkov a podniku",
+      "metaTitle": "Zákon o nájme poľnohospodárskej pôdy",
+      "metaDescription": "Právny rámec nájmu poľnohospodárskej pôdy vrátane ustanovení týkajúcich sa prenajímania pozemkov mladým poľnohospodárom.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Slov-Lex",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://static.slov-lex.sk/static/SK/ZZ/2003/504/20260101.print.html",
+      "languages": ["sk"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "LAND_SEEKER", "LANDOWNER", "SUCCESSOR", "TRANSFEROR"],
+      "whatItOffers": "Zákon upravuje nájom poľnohospodárskych pozemkov a obsahuje ustanovenia o prenajímaní pozemkov fondom mladým poľnohospodárom a ďalším skupinám záujemcov. Prenájom podlieha zákonným podmienkam a dostupnosti pozemkov.",
+      "sources": [
+        {
+          "url": "https://static.slov-lex.sk/static/SK/ZZ/2003/504/20260101.print.html",
+          "title": "Zákon o nájme poľnohospodárskych pozemkov, poľnohospodárskeho podniku a lesných pozemkov a o zmene niektorých zákonov",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Fond rozdelí obvod nájomnej zmluvy, ak o nájom prejaví záujem aj mladý poľnohospodár",
+            "ak existujú pozemky, ktoré možno podľa tohto zákona prenajať"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sk-land-fund-special-lease-regulation",
+      "generatorId": "claude-sk-2026-12-22",
+      "name": "Nariadenie vlády o nakladaní s nehnuteľnosťami Slovenským pozemkovým fondom",
+      "metaTitle": "Podmienky nájmu pôdy od Slovenského pozemkového fondu",
+      "metaDescription": "Nariadenie vlády upravujúce podmienky nakladania s nehnuteľnosťami fondom vrátane osobitného nájmu pre mladých poľnohospodárov.",
+      "kind": "POLICY",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Slov-Lex",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://static.slov-lex.sk/static/SK/ZZ/2010/238/20180701.portal",
+      "languages": ["sk"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "LAND_SEEKER"],
+      "whatItOffers": "Nariadenie upravuje podrobnosti nakladania s nehnuteľnosťami Slovenským pozemkovým fondom. Obsahuje osobitné podmienky nájmu pozemkov pre mladých poľnohospodárov vrátane požiadaviek na spôsob poľnohospodárskeho využitia pôdy.",
+      "howToAccess": "Pri osobitnom nájme nariadenie odkazuje na vzor žiadosti zverejňovaný fondom a stanovuje požadované prílohy.",
+      "sources": [
+        {
+          "url": "https://static.slov-lex.sk/static/SK/ZZ/2010/238/20180701.portal",
+          "title": "Nariadenie vlády Slovenskej republiky, ktorým sa ustanovujú podrobnosti o podmienkach prenajímania, predaja, zámeny a nadobúdania nehnuteľností Slovenským pozemkovým fondom",
+          "consultedOn": "2026-12-22",
+          "quotes": [
+            "Fond prenajme pozemok mladému poľnohospodárovi",
+            "len ak sa nájomca v zmluve zaviaže vykonávať",
+            "k žiadosti, ktorej vzor uverejní fond na svojom webovom sídle"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-22",
+            "method": "FETCH"
+          }
+        }
+      ]
+    }
+  ]
+}

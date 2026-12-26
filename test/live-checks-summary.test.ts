@@ -28,7 +28,6 @@ test("the freshness paragraph is the committed ledger, not a hand-maintained cou
 
 const run = (day: string): LedgerRun => ({
   checkedAt: `${day}T12:00:00Z`,
-  edition: "2026",
   scope: "eu",
   totals: { pass: 1, fail: 0, unchecked: 1 },
   results: [

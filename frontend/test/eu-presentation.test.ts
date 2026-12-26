@@ -7,16 +7,14 @@
  * English inside every other language's page, which is what the translations exist to prevent.
  */
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
-import { readCurrentEdition } from "../../src/current-edition.ts";
 import { LANGUAGES } from "../src/lib/language.ts";
 import { EU_PRESENTATION, NATIONAL_PRESENTATION } from "../src/lib/eu-presentation.ts";
 
 const REPOSITORY = path.resolve(import.meta.dirname, "..", "..");
-const edition = readCurrentEdition();
-const europe = JSON.parse(readFileSync(path.join(REPOSITORY, "data", "editions", edition, "eu.json"), "utf8")) as {
+const europe = JSON.parse(readFileSync(path.join(REPOSITORY, "data", "eu.json"), "utf8")) as {
   resources: { id: string; whatItOffers: string }[];
 };
 const translations = LANGUAGES.filter((language) => language !== "en");
@@ -39,9 +37,7 @@ test("no translated card is left for a record Europe no longer publishes", () =>
 });
 
 test("a national record listed on pages in another language has a card for each, translating its current English", () => {
-  const belgium = JSON.parse(
-    readFileSync(path.join(REPOSITORY, "data", "editions", edition, "countries", "be.json"), "utf8"),
-  ) as typeof europe;
+  const belgium = JSON.parse(readFileSync(path.join(REPOSITORY, "data", "countries", "be.json"), "utf8")) as typeof europe;
   for (const { id, whatItOffers } of belgium.resources) {
     const entry = NATIONAL_PRESENTATION[id];
     assert.ok(entry, `${id}: Belgium's regions write Dutch and French; add its card to eu-presentation.ts`);

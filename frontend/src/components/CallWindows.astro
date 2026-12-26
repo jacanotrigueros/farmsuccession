@@ -7,7 +7,7 @@
  * resource, which is where a public grant service puts it.
  *
  * What it must never do is answer that question by looking at today's date. A period's state was judged
- * against the day its source was read; this site is published once a year and cannot know what the page
+ * against the day its source was read; a published page cannot know what the page
  * says this afternoon. So the state is named as what it was at the date of consultation — "Estado en la
  * fecha de consulta: Cerrada", and the date under it — and the caveat above the list says it once for
  * all of them.
@@ -16,13 +16,17 @@
  * closing date beside it had passed, under a headline saying the period had ended: two answers to one question.
  * The dates and the day they were read say what the source said; the headline answers from them.
  *
+ * Calls are a history: the latest comes first, and each carries the figures and conditions that held for
+ * that call only.
+ *
  * One card per period, with the two dates named rather than run together in a sentence: a reader
  * checking whether they have missed a deadline is looking for one date, and "Cierre" above it finds it
  * faster than reading a line to the end.
  */
 import type { Call, Source } from "../lib/corpus.ts";
+import SourceRef from "./SourceRef.astro";
 import { dateIn } from "../lib/language.ts";
-import { callStateLabel } from "../lib/vocabulary.ts";
+import { callStateLabel, quantity } from "../lib/vocabulary.ts";
 import { words } from "../lib/words.ts";
 
 type Props = { calls: readonly Call[]; sources: readonly Source[]; language: string; locale?: string };
@@ -33,7 +37,10 @@ const text = words(language);
 const datesAnswer = ({ state, opens, closes }: Call) =>
   (state === "OPEN" && closes !== undefined) || (state === "UPCOMING" && (opens ?? closes) !== undefined);
 
-const consulted = new Map(sources.map((source) => [source.url, source.consultedOn]));
+/** An open call with no closing date counts as running on the day it was read. */
+const when = ({ state, opens, closes, consultedOn }: Call) => closes ?? (state === "OPEN" ? consultedOn : (opens ?? ""));
+const latestFirst = calls.toSorted((a, b) => when(b).localeCompare(when(a)));
+const sourceNumber = new Map(sources.map((source, index) => [source.url, index + 1]));
 ---
 
 {calls.length === 0 ? (
@@ -42,8 +49,8 @@ const consulted = new Map(sources.map((source) => [source.url, source.consultedO
   <>
     <p class="meta max-w-3xl">{text.periodsExplained}</p>
     <ul class="mt-5 grid gap-4">
-      {calls.map((call) => {
-        const read = consulted.get(call.sourceUrl);
+      {latestFirst.map((call) => {
+        const read = call.consultedOn;
         return (
           <li class="card p-5">
             <h3 class="font-bold">{call.name}</h3>
@@ -53,11 +60,9 @@ const consulted = new Map(sources.map((source) => [source.url, source.consultedO
                 {text.labelSeparator} <strong>{callStateLabel(call.state, language)}</strong>
               </p>
             )}
-            {read && (
-              <p class="meta">
-                {text.recordedOn} <time datetime={read}>{dateIn(read, locale)}</time>
-              </p>
-            )}
+            <p class="meta">
+              {text.recordedOn} <time datetime={read}>{dateIn(read, locale)}</time>
+            </p>
             {(call.opens || call.closes) && (
               <dl class="mt-3 flex flex-wrap gap-x-8 gap-y-2">
                 {call.opens && (
@@ -78,6 +83,23 @@ const consulted = new Map(sources.map((source) => [source.url, source.consultedO
                 )}
               </dl>
             )}
+            {call.amounts && (
+              <ul class="mt-3 grid gap-2">
+                {call.amounts.map((metric) => {
+                  const cited = sourceNumber.get(metric.sourceUrl);
+                  return (
+                    <li>
+                      <strong class="tabular-nums">{quantity(metric.value, metric.unit, locale)}</strong> {metric.label}
+                      <span class="meta block">
+                        {text.asOf} <time datetime={metric.asOf}>{dateIn(metric.asOf, locale)}</time>{" "}
+                        {cited && <SourceRef number={cited} language={language} />}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            {call.terms && <p class="mt-3 max-w-3xl">{call.terms}</p>}
             <a class="mt-3 inline-flex min-h-(--spacing-target) items-center underline" href={call.sourceUrl} rel="noopener">
               {text.sourceShort}
             </a>

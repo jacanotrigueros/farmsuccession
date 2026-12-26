@@ -24,7 +24,7 @@ const DIST = path.join(import.meta.dirname, "..", "dist");
  * to keep in one place.
  */
 Object.assign(globalThis, { __REPOSITORY_ROOT__: path.join(import.meta.dirname, "..", "..") });
-const { pageOf, href, recordHref, records, territoriesOf } = await import("../src/lib/corpus.ts");
+const { pageOf, recordHref, records, territoriesOf } = await import("../src/lib/corpus.ts");
 const SITE = "https://farmsuccession.eu";
 
 /**

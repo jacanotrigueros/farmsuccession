@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { loadSnapshots, snapshotCountry } from "../src/editions.ts";
+import { loadSnapshots, snapshotCountry } from "../src/snapshots.ts";
 import { countryCodes, jurisdiction, loadTerritories, region, validateTerritories } from "../src/territories.ts";
 import type { Territories } from "../src/types/territories.ts";
 import { fakeTerritories } from "./fixtures.ts";

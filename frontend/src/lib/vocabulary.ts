@@ -10,7 +10,7 @@
  * `satisfies` against the generated types is what makes this safe: a value added to `schema/` and
  * regenerated breaks this file at type-check time, instead of printing a code at a reader.
  */
-import type { Call, ContactPoint, EditionSnapshot, Metric, NewsItem, Resource, Scope } from "../../../src/types/edition.ts";
+import type { Call, ContactPoint, Snapshot, Metric, NewsItem, Resource, Scope } from "../../../src/types/snapshot.ts";
 import type { Forms } from "./words.ts";
 import { asLanguage, listIn, moneyIn, type Language } from "./language.ts";
 import { counted } from "../../public/locale.js";
@@ -830,7 +830,7 @@ export const reachLabel = vocabulary<Scope["level"]>({
 });
 
 /** How far the research of a territory went, which the note under it then qualifies. */
-export const coverageLabel = vocabulary<EditionSnapshot["coverage"]["status"]>({
+export const coverageLabel = vocabulary<Snapshot["coverage"]["status"]>({
   en: {
     NOT_STARTED: "Not researched yet",
     PARTIAL: "Not every source checked yet",
@@ -2899,7 +2899,7 @@ const LANGUAGE_NAMES = {
     eu: "basco",
     fr: "francese",
     gl: "galiziano",
-    it: "inglese",
+    it: "italiano",
     nl: "olandese",
     pt: "portoghese",
     el: "greco",

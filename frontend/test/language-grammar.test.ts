@@ -5,8 +5,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 
 import { localeOf } from "../public/locale.js";
-import { dateIn, moneyIn, numberIn } from "../src/lib/language.ts";
-import { quantity, stateLabel } from "../src/lib/vocabulary.ts";
+import { dateIn, moneyIn, numberIn, LANGUAGES } from "../src/lib/language.ts";
+import { languageName, quantity, stateLabel } from "../src/lib/vocabulary.ts";
 import { counted, formIndex, words } from "../src/lib/words.ts";
 
 const forms = {
@@ -229,4 +229,22 @@ test("a sentence that takes a count does not name the thing counted a second tim
     says("resultsFor", [text.resultsFor], text.result);
     says("filteredResults", [text.filteredResults], text.result);
   }
+});
+
+test("every language calls itself by its own name", () => {
+  for (const language of LANGUAGES) {
+    const own = new Intl.DisplayNames([language], { type: "language" }).of(language) ?? "";
+    assert.equal(
+      languageName(language, language).toLowerCase(),
+      own.toLowerCase(),
+      `${language}: a record page names the language a service is offered in; the Italian records said «inglese» for nine days because the table held the wrong word`,
+    );
+  }
+});
+
+test("an Irish question page writes dates as Ireland does", () => {
+  const file = path.join(import.meta.dirname, "..", "dist", "ie", "support-for-young-farmers", "index.html");
+  const html = readFileSync(file, "utf8");
+  assert.match(html, /\d{1,2} [A-Z][a-z]+ 2026/u, `${file}: no date to check`);
+  assert.doesNotMatch(html, /[A-Z][a-z]+ \d{1,2}, 2026/u, `${file}: «May 15, 2026» beside a record that says 15 May 2026`);
 });

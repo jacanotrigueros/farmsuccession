@@ -1,32 +1,23 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 
 import { decodeHTML } from "entities";
 
-import { readCurrentEdition } from "../../src/current-edition.ts";
-import type { Call, Resource } from "../../src/types/edition.ts";
+import type { Call, Resource } from "../../src/types/snapshot.ts";
 import { APPLY_RANK, applyKey } from "../public/apply.js";
 import { recordSlug } from "../public/search-scope.js";
 import { dateIn } from "../src/lib/language.ts";
 import { callStateLabel, noKnownCallLabel, stateLabel } from "../src/lib/vocabulary.ts";
 import { words } from "../src/lib/words.ts";
+import { dataFiles } from "./data-files.ts";
 
 const ROOT = path.join(import.meta.dirname, "..", "..");
 const DIST = path.join(ROOT, "frontend", "dist");
-const EDITIONS = path.join(ROOT, "data", "editions");
-const edition = readCurrentEdition();
 
 type Snapshot = { country?: string; metadata: { language: string }; resources: Resource[] };
-function snapshots(dir: string): Snapshot[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const file = path.join(dir, entry.name);
-    return entry.isDirectory() ? snapshots(file) : entry.name.endsWith(".json") ? [JSON.parse(readFileSync(file, "utf8")) as Snapshot] : [];
-  });
-}
-
-const records = snapshots(path.join(EDITIONS, edition)).flatMap((snapshot) =>
+const records = dataFiles<Snapshot>().flatMap(({ data: snapshot }) =>
   snapshot.resources.map((resource) => ({ resource, country: snapshot.country, language: snapshot.metadata.language })),
 );
 const htmlOf = (resource: Resource, country?: string): string =>

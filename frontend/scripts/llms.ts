@@ -11,7 +11,7 @@ const DIST = path.join(import.meta.dirname, "..", "dist");
 
 // The corpus module expects the constant Vite replaces on the site; see scripts/sitemap.ts.
 Object.assign(globalThis, { __REPOSITORY_ROOT__: path.join(import.meta.dirname, "..", "..") });
-const { countryTerritories, currentEdition, href, languageOf, records } = await import("../src/lib/corpus.ts");
+const { countryTerritories, href, languageOf, records } = await import("../src/lib/corpus.ts");
 const { countryNameIn } = await import("../src/lib/language.ts");
 const { kindBlurb, kindLabel } = await import("../src/lib/vocabulary.ts");
 
@@ -71,7 +71,7 @@ const text = [
   "## What the site contains",
   "",
   `A record for each public resource: what it is, who runs it, who it is for, how to reach it, the status and dates`,
-  `published by its source, and links to the sources read, with the date of each reading. Edition ${currentEdition}.`,
+  `published by its source, and links to the sources read, with the date of each reading.`,
   "",
   "Kinds of resource:",
   "",
