@@ -13,7 +13,7 @@ import { ROOT } from "../src/paths.ts";
  * the founder settled it on 25 Nov 2026: FREE needs a quote, in any of the languages the sources are in.
  */
 const SAYS_FREE =
-  /gratu[iíï]t|gratis|sin coste|sin costo|sin cargo|no requiere el pago|precio público: no|sense cost|kostenlos|kostenfrei|unentgeltlich|ohne kosten|gebührenfrei|free of charge|\bfree\b|at no cost|no cost|kosteloo?s|kosteloze|zonder kosten|senza costi|nessun costo|sem custos|isent[oa] de|sans frais|aucun frais|pas de frais|kostnadsfri|avgiftsfri/iu;
+  /gratu[iíï]t|gratis|sin coste|sin costo|sin cargo|no requiere el pago|precio público: no|sense cost|kostenlos|kostenfrei|unentgeltlich|ohne kosten|gebührenfrei|free of charge|\bfree\b|at no cost|no cost|kosteloo?s|kosteloze|zonder kosten|senza costi|nessun costo|sem custos|isent[oa] de|sans frais|aucun frais|pas de frais|kostnadsfri|avgiftsfri|térítésmentes|ingyen/iu;
 
 const files = (dir: string): string[] =>
   readdirSync(dir).flatMap((name) => {

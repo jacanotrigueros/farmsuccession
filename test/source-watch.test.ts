@@ -422,3 +422,20 @@ test("publication retries skip posted parts and commit the memory only after the
   );
   assert.deepEqual(await stateIn(api, issue), state);
 });
+
+test("an unread page whose records publish no call and no figure only has to be shown to exist", () => {
+  const unread = reading("UNCHECKED");
+  const facts = new Map(unread.citedBy.map((ref) => [ref, { ref, name: ref, status: "ACTIVE", periods: [], figures: false }]));
+  const text = reportBlocks(judgeWeek(null, [unread], emptyState(), tuesday), { ...context, facts }).join("\n\n");
+  assert.match(text, /To check by hand: existence only \(1\)/u);
+  assert.doesNotMatch(text, /To check by hand: calls or figures/u);
+});
+
+test("a page ticked as existing comes back when one of its records gains a figure", () => {
+  const unread = reading("UNCHECKED");
+  const asExisting = judgeWeek(null, [unread], emptyState(), { today: "2026-12-15", existenceOnly: () => true });
+  const print = manualPrint(asExisting.manual[0] ?? unread);
+  const ticked = [{ url: check.url, day: "2026-12-16", print }];
+  assert.equal(judgeWeek(null, [unread], emptyState(), { today: "2026-12-22", ticked, existenceOnly: () => true }).handled.length, 1);
+  assert.equal(judgeWeek(null, [unread], emptyState(), { today: "2026-12-22", ticked }).manual.length, 1);
+});

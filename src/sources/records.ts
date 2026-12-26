@@ -5,7 +5,7 @@
 import type { LoadedSnapshot } from "../snapshots.ts";
 
 export type Period = { state: string; opens?: string; closes?: string; name: string };
-export type RecordFacts = { ref: string; name: string; status: string; periods: Period[] };
+export type RecordFacts = { ref: string; name: string; status: string; periods: Period[]; figures?: boolean };
 
 const periodOf = ({ state, opens, closes, name }: Period): Period => ({
   state,
@@ -21,7 +21,9 @@ export function factsOf(snapshots: readonly LoadedSnapshot[]): Map<string, Recor
     for (const resource of data.resources) {
       const ref = `${file}#${resource.id}`;
       const periods = (resource.calls ?? []).map(periodOf);
-      facts.set(ref, { ref, name: resource.name, status: resource.status, periods });
+      // Calls and figures are what a full reading is for; anything else only has to be shown to exist.
+      const figures = periods.length > 0 || "metrics" in resource;
+      facts.set(ref, { ref, name: resource.name, status: resource.status, periods, figures });
     }
   }
   return facts;
@@ -55,3 +57,6 @@ export function isPressing(facts: RecordFacts | undefined, today: string): boole
       (period.closes !== undefined && Math.abs(daysBetween(today, period.closes)) <= 60),
   );
 }
+
+/** Calls and figures need their quotes read again; a record without them only has to be shown to exist. */
+export const needsFullReading = (facts: RecordFacts | undefined): boolean => facts?.figures !== false;

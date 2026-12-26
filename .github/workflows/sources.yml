@@ -12,9 +12,9 @@ on:
   workflow_dispatch:
     inputs:
       phase:
-        description: "report: write the week's report now. first: only take a reading."
+        description: "report: write the week's report now. first: only take a reading. browsers: only the browser check."
         type: choice
-        options: [report, first]
+        options: [report, first, browsers]
         default: report
   schedule:
     - cron: "17 5 * * 1"
@@ -34,7 +34,7 @@ jobs:
       evidence: ${{ steps.evidence.outputs.name }}
       phase: ${{ steps.evidence.outputs.phase }}
     runs-on: ubuntu-latest
-    if: github.event_name == 'workflow_dispatch' || github.event.repository.visibility == 'public'
+    if: (github.event_name == 'workflow_dispatch' && inputs.phase != 'browsers') || github.event.repository.visibility == 'public' && github.event_name == 'schedule'
     timeout-minutes: 350
     env:
       PHASE: ${{ inputs.phase || (github.event.schedule == '17 5 * * 1' && 'first' || 'report') }}
@@ -145,6 +145,38 @@ jobs:
         with:
           name: source-watch-report-${{ github.run_id }}-${{ github.run_attempt }}
           path: reports/watch/*.md
+          if-no-files-found: ignore
+
+  # The published site in the three browser engines. It runs with the week's report and by hand.
+  browsers:
+    if: (github.event_name == 'workflow_dispatch' && inputs.phase != 'first') || github.event.schedule == '17 5 * * 2' && github.event.repository.visibility == 'public'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chromium firefox webkit
+
+      - run: npm run check:browsers
+
+      - name: Keep a picture of what failed
+        if: failure()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: browser-failures-${{ github.run_id }}
+          path: reports/browsers/*.png
           if-no-files-found: ignore
 
   # A job of its own: one that timed out or was cancelled cannot report itself.
