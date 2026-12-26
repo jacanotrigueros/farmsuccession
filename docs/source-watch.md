@@ -14,6 +14,19 @@ hand: Actions → Source watch → Run workflow. `report` writes a report now; w
 earlier day of the same UTC week nothing in it is confirmed. A saved reading is reused only while
 the URL and its set of quotes still match the current records.
 
+## The browser check
+
+With Tuesday's report, and with a `report` or `browsers` run by hand, a second job opens the published site in
+Chromium, Firefox and WebKit (Safari's engine), at phone and desktop width: the home, the search,
+every country page and one record of each. It fails on a page that does not answer, has no heading,
+is wider than the screen, has a broken image or a script error, and keeps a picture of it. Locally:
+`npx playwright install` once, then `npm run check:browsers`.
+
+## Two depths of reading
+
+A record with a call or a figure needs its quotes read again. A record without them only has to be
+shown to still exist. The report lists the pages to check by hand in those two groups.
+
 ## How a page is read
 
 1. A plain request, as `npm run check:sources` does.

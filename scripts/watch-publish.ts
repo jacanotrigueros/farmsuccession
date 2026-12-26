@@ -3,7 +3,7 @@ import { appendFileSync, readFileSync, renameSync, rmSync, writeFileSync } from 
 import path from "node:path";
 
 import { isEntryPoint, ROOT, runMain } from "../src/paths.ts";
-import { isPressing, overduePeriods, type RecordFacts } from "../src/sources/records.ts";
+import { isPressing, needsFullReading, overduePeriods, type RecordFacts } from "../src/sources/records.ts";
 import { didPublish, findIssue, githubApi, publish, stateIn, tickedPages } from "../src/sources/watch-issue.ts";
 import {
   emptyState,
@@ -59,7 +59,8 @@ export async function publishWatch(): Promise<void> {
     } else {
       const since = new Date(Date.parse(today) - 28 * 86_400_000).toISOString();
       const ticked = api === null || issue === null ? [] : await tickedPages(api, issue, since, id);
-      const week = judgeWeek(first, readings, state, { today, ticked, pressing });
+      const existenceOnly = (reading: Reading): boolean => !reading.citedBy.some((ref) => needsFullReading(records.get(ref)));
+      const week = judgeWeek(first, readings, state, { today, ticked, pressing, existenceOnly });
       const overdue = overduePeriods(records, today);
       const blocks = reportBlocks(week, { day: today, confirmed: (first?.readings.length ?? 0) > 0, facts: records, overdue, warnings });
       writeFileSync(path.join(WATCH_DIR, "report.md"), `${blocks.join("\n\n")}\n`);
