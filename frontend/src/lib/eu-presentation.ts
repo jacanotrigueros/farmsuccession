@@ -922,7 +922,7 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
     nl: {
       name: "EWA: vrouwelijke ondernemers in de agrifood",
       offers:
-        "Drie trajecten: een onlinecursus in eigen tempo, een nationale groep in de eigen taal met mentorschap en een pan-Europese groep voor oprichters die willen opschalen. Het richt zich op agrifoodbedrijven, niet op het overnemen van een boerderij.",
+        "Drie trajecten: een onlinecursus in eigen tempo, een nationale groep in de lokale taal met mentorschap en een pan-Europese groep voor oprichters die willen opschalen. Het richt zich op agrifoodbedrijven, niet op het overnemen van een boerderij.",
     },
     ro: {
       name: "EWA: femei antreprenoare în sectorul agroalimentar",
@@ -930,7 +930,7 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
         "Trei trasee: un curs online în ritm propriu, un grup național în limba locală cu mentorat și un grup paneuropean pentru fondatoare care pregătesc extinderea. Se adresează afacerilor agroalimentare, nu preluării unei ferme.",
     },
     pl: {
-      name: "EWA: kobiety przedsiębiorcze w sektorze rolno-spożywczym",
+      name: "EWA: przedsiębiorczynie w sektorze rolno-spożywczym",
       offers:
         "Trzy ścieżki: kurs online we własnym tempie, krajowa grupa w lokalnym języku z mentoringiem oraz ogólnoeuropejska grupa dla założycielek przygotowujących rozwój firmy. Program dotyczy firm rolno-spożywczych, a nie przejmowania gospodarstwa.",
     },
@@ -952,27 +952,27 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
     et: {
       name: "EWA: naisettevõtjad põllumajandus- ja toidusektoris",
       offers:
-        "Kolm suunda: omas tempos läbitav veebikursus, kohalikus keeles riiklik rühm koos mentorlusega ja üleeuroopaline rühm kasvuks valmistuvatele asutajatele. Programm on mõeldud toidusektori ettevõtetele, mitte talu ülevõtmiseks.",
+        "Kolm suunda: omas tempos läbitav veebikursus, kohalikus keeles riiklik rühm koos mentorlusega ja üleeuroopaline rühm kasvuks valmistuvatele asutajatele. Programm on mõeldud põllumajandus- ja toidusektori ettevõtetele, mitte talu ülevõtmiseks.",
     },
     fi: {
       name: "EWA: naisyrittäjät maatalous- ja elintarvikealalla",
       offers:
-        "Kolme polkua: omaan tahtiin suoritettava verkkokurssi, paikallisella kielellä toimiva kansallinen ryhmä mentoroinnilla sekä yleiseurooppalainen ryhmä kasvuun valmistautuville perustajille. Se on tarkoitettu elintarvikealan yrityksille, ei maatilan jatkamiseen.",
+        "Kolme polkua: omaan tahtiin suoritettava verkkokurssi, paikallisella kielellä toimiva kansallinen ryhmä mentoroinnilla sekä yleiseurooppalainen ryhmä kasvuun valmistautuville perustajille. Se on tarkoitettu maatalous- ja elintarvikealan yrityksille, ei maatilan haltuunottoon.",
     },
     da: {
-      name: "EWA: kvindelige iværksættere i fødevaresektoren",
+      name: "EWA: kvindelige iværksættere i landbrugs- og fødevaresektoren",
       offers:
-        "Tre spor: et onlinekursus i eget tempo, et nationalt hold på det lokale sprog med mentorordning og et paneuropæisk hold for stiftere, der forbereder vækst. Det er rettet mod fødevarevirksomheder, ikke mod at overtage en gård.",
+        "Tre spor: et onlinekursus i eget tempo, et nationalt hold på det lokale sprog med mentorordning og et paneuropæisk hold for stiftere, der forbereder vækst. Det er rettet mod landbrugs- og fødevarevirksomheder, ikke mod at overtage en gård.",
     },
     lv: {
       name: "EWA: uzņēmējas lauksaimniecības un pārtikas nozarē",
       offers:
-        "Trīs virzieni: tiešsaistes kurss savā tempā, valsts grupa vietējā valodā ar mentoringu un Eiropas mēroga grupa dibinātājām, kas gatavojas izaugsmei. Programma domāta pārtikas nozares uzņēmumiem, nevis saimniecības pārņemšanai.",
+        "Trīs virzieni: tiešsaistes kurss savā tempā, valsts grupa vietējā valodā ar mentoringu un Eiropas mēroga grupa dibinātājām, kas gatavojas izaugsmei. Programma domāta lauksaimniecības un pārtikas nozares uzņēmumiem, nevis saimniecības pārņemšanai.",
     },
     sv: {
       name: "EWA: kvinnliga företagare inom jordbruk och livsmedel",
       offers:
-        "Tre spår: en onlinekurs i egen takt, en nationell grupp på det lokala språket med mentorskap och en alleuropeisk grupp för grundare som förbereder tillväxt. Programmet riktar sig till livsmedelsföretag, inte till att ta över en gård.",
+        "Tre spår: en onlinekurs i egen takt, en nationell grupp på det lokala språket med mentorskap och en alleuropeisk grupp för grundare som förbereder tillväxt. Programmet riktar sig till jordbruks- och livsmedelsföretag, inte till att ta över en gård.",
     },
     cs: {
       name: "EWA: podnikatelky v zemědělství a potravinářství",
@@ -987,7 +987,7 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
     lt: {
       name: "EWA: verslininkės žemės ūkio ir maisto sektoriuje",
       offers:
-        "Trys kryptys: nuotolinis kursas savo tempu, nacionalinė grupė vietos kalba su mentoryste ir visos Europos grupė augimui besiruošiančioms steigėjoms. Programa skirta maisto sektoriaus įmonėms, o ne ūkiui perimti.",
+        "Trys kryptys: nuotolinis kursas savo tempu, nacionalinė grupė vietos kalba su mentoryste ir visos Europos grupė augimui besiruošiančioms steigėjoms. Programa skirta žemės ūkio ir maisto sektoriaus įmonėms, o ne ūkiui perimti.",
     },
     sl: {
       name: "EWA: podjetnice v kmetijsko-živilskem sektorju",
