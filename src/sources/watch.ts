@@ -325,8 +325,16 @@ export function reportBlocks(week: Week, context: ReportContext): string[] {
       .slice(0, MAX_NEWS)
       .map((reading) => newsItem(reading, context)),
   );
-  section(
-    "To check by hand",
+  const full = (reading: Reading): boolean => reading.citedBy.some((ref) => context.facts.get(ref)?.figures !== false);
+  const byHand = (title: string, intro: string, readings: readonly Reading[]): void => {
+    section(
+      title,
+      intro,
+      ordered(readings, context).map((reading) => manualItem(reading, context, week.state.unread[reading.url] ?? context.day)),
+    );
+  };
+  byHand(
+    "To check by hand: calls or figures",
     [
       "No machine could read these. **They do not count as verified.** Those with periods come first. For each one:",
       "",
@@ -336,7 +344,12 @@ export function reportBlocks(week: Week, context: ReportContext): string[] {
       "",
       "The box is for your own follow-up: it changes no data.",
     ].join("\n"),
-    ordered(week.manual, context).map((reading) => manualItem(reading, context, week.state.unread[reading.url] ?? context.day)),
+    week.manual.filter((reading) => full(reading)),
+  );
+  byHand(
+    "To check by hand: existence only",
+    "No machine could read these either. Their records publish no call and no figure: open the link and, if it is still the same programme, service or land bank, tick the box. **They do not count as verified** until then.",
+    week.manual.filter((reading) => !full(reading)),
   );
   section(
     "Failed only once",

@@ -422,3 +422,11 @@ test("publication retries skip posted parts and commit the memory only after the
   );
   assert.deepEqual(await stateIn(api, issue), state);
 });
+
+test("an unread page whose records publish no call and no figure only has to be shown to exist", () => {
+  const unread = reading("UNCHECKED");
+  const facts = new Map(unread.citedBy.map((ref) => [ref, { ref, name: ref, status: "ACTIVE", periods: [], figures: false }]));
+  const text = reportBlocks(judgeWeek(null, [unread], emptyState(), tuesday), { ...context, facts }).join("\n\n");
+  assert.match(text, /To check by hand: existence only \(1\)/u);
+  assert.doesNotMatch(text, /To check by hand: calls or figures/u);
+});
