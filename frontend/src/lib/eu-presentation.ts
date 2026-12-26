@@ -891,6 +891,115 @@ export const EU_PRESENTATION: Readonly<Record<string, Presentation>> = {
         "Планирана обсерватория на ЕС за подобряване на прозрачността на пазарите на земеделска земя и достъпа до земя. През 2026 г. Европейската комисия обяви покана за сформиране на експертна група по въпросите на земеделската земя, която подготвя създаването на обсерваторията, наред с пилотен проект.",
     },
   },
+  "eu-eit-food-empowering-women-in-agrifood": {
+    translates:
+      "Three tracks: a self-paced online course, a national cohort in the local language with mentorship, and a pan-European cohort for founders preparing to scale. It is aimed at agrifood businesses, not at taking over a farm.",
+    es: {
+      name: "EWA: mujeres emprendedoras en el sector agroalimentario",
+      offers:
+        "Tres itinerarios: un curso en línea a tu ritmo, un grupo nacional en el idioma local con mentoría y un grupo paneuropeo para fundadoras que preparan el crecimiento. Se dirige a empresas agroalimentarias, no a hacerse cargo de una explotación.",
+    },
+    de: {
+      name: "EWA: Gründerinnen in der Agrar- und Lebensmittelwirtschaft",
+      offers:
+        "Drei Wege: ein Online-Kurs im eigenen Tempo, eine nationale Gruppe in der Landessprache mit Mentoring und eine europaweite Gruppe für Gründerinnen vor dem Wachstum. Es richtet sich an Unternehmen der Agrar- und Lebensmittelwirtschaft, nicht an die Hofübernahme.",
+    },
+    fr: {
+      name: "EWA : femmes entrepreneures dans l’agroalimentaire",
+      offers:
+        "Trois parcours : un cours en ligne à son rythme, une promotion nationale dans la langue locale avec mentorat et une promotion paneuropéenne pour les fondatrices qui préparent leur croissance. Il vise des entreprises agroalimentaires, non la reprise d’une exploitation.",
+    },
+    it: {
+      name: "EWA: imprenditrici nell’agroalimentare",
+      offers:
+        "Tre percorsi: un corso online da seguire con i propri tempi, un gruppo nazionale nella lingua locale con mentoring e un gruppo paneuropeo per fondatrici che preparano la crescita. È rivolto a imprese agroalimentari, non al subentro in un’azienda agricola.",
+    },
+    pt: {
+      name: "EWA: mulheres empreendedoras no setor agroalimentar",
+      offers:
+        "Três percursos: um curso em linha ao próprio ritmo, um grupo nacional na língua local com mentoria e um grupo pan-europeu para fundadoras que preparam o crescimento. Destina-se a empresas agroalimentares, não a assumir uma exploração.",
+    },
+    nl: {
+      name: "EWA: vrouwelijke ondernemers in de agrifood",
+      offers:
+        "Drie trajecten: een onlinecursus in eigen tempo, een nationale groep in de lokale taal met mentorschap en een pan-Europese groep voor oprichters die willen opschalen. Het richt zich op agrifoodbedrijven, niet op het overnemen van een boerderij.",
+    },
+    ro: {
+      name: "EWA: femei antreprenoare în sectorul agroalimentar",
+      offers:
+        "Trei trasee: un curs online în ritm propriu, un grup național în limba locală cu mentorat și un grup paneuropean pentru fondatoare care pregătesc extinderea. Se adresează afacerilor agroalimentare, nu preluării unei ferme.",
+    },
+    pl: {
+      name: "EWA: przedsiębiorczynie w sektorze rolno-spożywczym",
+      offers:
+        "Trzy ścieżki: kurs online we własnym tempie, krajowa grupa w lokalnym języku z mentoringiem oraz ogólnoeuropejska grupa dla założycielek przygotowujących rozwój firmy. Program dotyczy firm rolno-spożywczych, a nie przejmowania gospodarstwa.",
+    },
+    el: {
+      name: "EWA: γυναίκες επιχειρηματίες στον αγροδιατροφικό τομέα",
+      offers:
+        "Τρεις διαδρομές: διαδικτυακό μάθημα με τον δικό σας ρυθμό, εθνική ομάδα στην τοπική γλώσσα με καθοδήγηση και πανευρωπαϊκή ομάδα για ιδρύτριες που ετοιμάζονται να αναπτυχθούν. Απευθύνεται σε αγροδιατροφικές επιχειρήσεις, όχι στην ανάληψη αγροκτήματος.",
+    },
+    hu: {
+      name: "EWA: vállalkozó nők az agrár-élelmiszeriparban",
+      offers:
+        "Három képzési út: saját tempóban végezhető online kurzus, nemzeti csoport a helyi nyelven mentorálással, és páneurópai csoport a növekedésre készülő alapítóknak. Agrár-élelmiszeripari vállalkozásoknak szól, nem gazdaság átvételéhez.",
+    },
+    hr: {
+      name: "EWA: poduzetnice u poljoprivredno-prehrambenom sektoru",
+      offers:
+        "Tri puta: internetski tečaj vlastitim tempom, nacionalna skupina na lokalnom jeziku uz mentorstvo i paneuropska skupina za osnivačice koje pripremaju rast. Namijenjen je poljoprivredno-prehrambenim poduzećima, a ne preuzimanju gospodarstva.",
+    },
+    et: {
+      name: "EWA: naisettevõtjad põllumajandus- ja toidusektoris",
+      offers:
+        "Kolm suunda: omas tempos läbitav veebikursus, kohalikus keeles riiklik rühm koos mentorlusega ja üleeuroopaline rühm kasvuks valmistuvatele asutajatele. Programm on mõeldud põllumajandus- ja toidusektori ettevõtetele, mitte talu ülevõtmiseks.",
+    },
+    fi: {
+      name: "EWA: naisyrittäjät maatalous- ja elintarvikealalla",
+      offers:
+        "Kolme polkua: omaan tahtiin suoritettava verkkokurssi, paikallisella kielellä toimiva kansallinen ryhmä mentoroinnilla sekä yleiseurooppalainen ryhmä kasvuun valmistautuville perustajille. Se on tarkoitettu maatalous- ja elintarvikealan yrityksille, ei maatilan haltuunottoon.",
+    },
+    da: {
+      name: "EWA: kvindelige iværksættere i landbrugs- og fødevaresektoren",
+      offers:
+        "Tre spor: et onlinekursus i eget tempo, et nationalt hold på det lokale sprog med mentorordning og et paneuropæisk hold for stiftere, der forbereder vækst. Det er rettet mod landbrugs- og fødevarevirksomheder, ikke mod at overtage en gård.",
+    },
+    lv: {
+      name: "EWA: uzņēmējas lauksaimniecības un pārtikas nozarē",
+      offers:
+        "Trīs virzieni: tiešsaistes kurss savā tempā, valsts grupa vietējā valodā ar mentoringu un Eiropas mēroga grupa dibinātājām, kas gatavojas izaugsmei. Programma domāta lauksaimniecības un pārtikas nozares uzņēmumiem, nevis saimniecības pārņemšanai.",
+    },
+    sv: {
+      name: "EWA: kvinnliga företagare inom jordbruk och livsmedel",
+      offers:
+        "Tre spår: en onlinekurs i egen takt, en nationell grupp på det lokala språket med mentorskap och en alleuropeisk grupp för grundare som förbereder tillväxt. Programmet riktar sig till jordbruks- och livsmedelsföretag, inte till att ta över en gård.",
+    },
+    cs: {
+      name: "EWA: podnikatelky v zemědělství a potravinářství",
+      offers:
+        "Tři cesty: online kurz vlastním tempem, národní skupina v místním jazyce s mentoringem a celoevropská skupina pro zakladatelky, které připravují růst. Je určen zemědělsko-potravinářským firmám, ne převzetí farmy.",
+    },
+    sk: {
+      name: "EWA: podnikateľky v poľnohospodárstve a potravinárstve",
+      offers:
+        "Tri cesty: online kurz vlastným tempom, národná skupina v miestnom jazyku s mentoringom a celoeurópska skupina pre zakladateľky, ktoré pripravujú rast. Je určený poľnohospodársko-potravinárskym firmám, nie prevzatiu farmy.",
+    },
+    lt: {
+      name: "EWA: verslininkės žemės ūkio ir maisto sektoriuje",
+      offers:
+        "Trys kryptys: nuotolinis kursas savo tempu, nacionalinė grupė vietos kalba su mentoryste ir visos Europos grupė augimui besiruošiančioms steigėjoms. Programa skirta žemės ūkio ir maisto sektoriaus įmonėms, o ne ūkiui perimti.",
+    },
+    sl: {
+      name: "EWA: podjetnice v kmetijsko-živilskem sektorju",
+      offers:
+        "Tri poti: spletni tečaj v lastnem tempu, nacionalna skupina v lokalnem jeziku z mentorstvom in vseevropska skupina za ustanoviteljice, ki pripravljajo rast. Namenjen je kmetijsko-živilskim podjetjem, ne prevzemu kmetije.",
+    },
+    bg: {
+      name: "EWA: жени предприемачи в агрохранителния сектор",
+      offers:
+        "Три направления: онлайн курс със собствено темпо, национална група на местния език с менторство и общоевропейска група за основателки, които подготвят растеж. Насочена е към агрохранителни предприятия, а не към поемане на стопанство.",
+    },
+  },
 };
 
 /**
