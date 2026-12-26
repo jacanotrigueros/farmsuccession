@@ -10,6 +10,39 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.25.0 — 2026-12-26
+
+- Record where the si additions came from.
+- Record where the ee additions came from.
+- Record where the se additions came from.
+- Record where the nl additions came from.
+- Record where the gr additions came from.
+- Record where the lt additions came from.
+- Record where the ro additions came from.
+- Record where the ie additions came from.
+- Record where the lu additions came from.
+- Record where the hr additions came from.
+- Record where the mt additions came from.
+- Quote every part of the Hungarian transfer records.
+- Add the state agency's agricultural land initiatives.
+- Log a search for a kind with no record.
+- Log a search for a kind with no record.
+- Log a search for a kind with no record.
+- Log a search for a kind with no record.
+- Log a search for a kind with no record.
+- Log a search for a kind with no record.
+- Log a search for a kind with no record.
+- Log a search for a kind with no record.
+- Log a search for a kind with no record.
+- Log a search for a kind with no record.
+- Quote the call code on the farm transfer adviser record.
+- Record a lead on family farm succession.
+- Record a state land page this project may not quote.
+- Add the farm transfer adviser role.
+- Add the chamber's help with farm transfer.
+- Sample record pages and recheck a page that gains a figure.
+- Check browsers weekly and split the pages to read by hand.
+
 ## 2.24.0 — 2026-12-26
 
 - `npm run check:figure-years` says which cited Eurostat figures have a newer year.
