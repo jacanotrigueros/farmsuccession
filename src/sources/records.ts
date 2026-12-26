@@ -57,3 +57,6 @@ export function isPressing(facts: RecordFacts | undefined, today: string): boole
       (period.closes !== undefined && Math.abs(daysBetween(today, period.closes)) <= 60),
   );
 }
+
+/** Calls and figures need their quotes read again; a record without them only has to be shown to exist. */
+export const needsFullReading = (facts: RecordFacts | undefined): boolean => facts?.figures !== false;

@@ -10,6 +10,12 @@ import path from "node:path";
 
 import { chromium, firefox, webkit, type Page } from "playwright";
 
+// The site's own route words. A plain script the browser also loads, so it carries no type declarations.
+// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- repository code with one exported function used here
+const { recordSlug } = (await import(new URL("../frontend/public/search-scope.js", import.meta.url).href)) as {
+  recordSlug: (country: string) => string;
+};
+
 const SITE = new URL(process.argv[2] ?? "https://farmsuccession.eu");
 const VIEWPORTS = { phone: { width: 360, height: 740 }, desktop: { width: 1280, height: 900 } };
 const SHOTS = path.join("reports", "browsers");
@@ -20,12 +26,16 @@ async function sample(): Promise<string[]> {
   if (!response.ok) throw new Error(`the sitemap answered ${response.status}: there is nothing to sample`);
   const paths = [...(await response.text()).matchAll(/<loc>([^<]+)<\/loc>/gu)].map((match) => new URL(match[1] ?? "", SITE).pathname);
   const countries = paths.filter((entry) => /^\/[a-z]{2}\/$/u.test(entry));
-  const records = countries.flatMap((country) => {
-    const own = paths.filter((entry) => entry.startsWith(country) && entry.split("/").length === 5 && !entry.includes("/regions/"));
-    return own.length === 0 ? [] : [own[0] ?? country];
+  // A record's address is /{country}/{word for resources}/{id}/; regions and other listings have other words.
+  const records = countries.map((country) => {
+    // European records sit at the root, not under the European page.
+    const home = country === "/eu/" ? "/" : country;
+    const prefix = `${home}${recordSlug(country.slice(1, 3).toUpperCase())}/`;
+    const own = paths.find((entry) => entry.startsWith(prefix) && entry !== prefix);
+    if (own === undefined) throw new Error(`the sitemap names no record page under ${prefix}: the sample would prove nothing`);
+    return own;
   });
-  if (countries.length === 0 || records.length === 0)
-    throw new Error("the sitemap names no country or record page: the sample would prove nothing");
+  if (countries.length === 0) throw new Error("the sitemap names no country page: the sample would prove nothing");
   return ["/", "/search/", ...countries, ...records];
 }
 

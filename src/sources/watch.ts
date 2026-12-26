@@ -8,9 +8,11 @@
  */
 import type { CheckReport, CheckStatus, PlannedCheck } from "./check.ts";
 import { fingerprint } from "./evidence.ts";
-import { isPressing, type Overdue, type RecordFacts } from "./records.ts";
+import { needsFullReading, isPressing, type Overdue, type RecordFacts } from "./records.ts";
 
 export type Reading = {
+  /** No record on the page publishes a call or a figure. */
+  existenceOnly?: boolean;
   url: string;
   status: CheckStatus;
   note: string;
@@ -90,7 +92,9 @@ export function matchingFirst(first: WeekReading | null, planned: readonly Plann
   };
 }
 
-export const manualPrint = (reading: Reading): string => fingerprint(JSON.stringify([reading.quotePrint, quotePrint(reading.missing)]));
+// The depth is part of the mark: a page ticked as existing comes back when a record on it gains a figure.
+export const manualPrint = (reading: Reading): string =>
+  fingerprint(JSON.stringify([reading.quotePrint, quotePrint(reading.missing), ...(reading.existenceOnly === true ? ["existence"] : [])]));
 
 export const repeatedNews = (earlier: Reading | undefined, current: Reading): string[] =>
   current.news.filter(
@@ -128,9 +132,14 @@ export function judgeWeek(
   first: WeekReading | null,
   second: readonly Reading[],
   state: State,
-  options: { today: string; ticked?: readonly Tick[]; pressing?: (reading: Reading) => boolean },
+  options: {
+    today: string;
+    ticked?: readonly Tick[];
+    pressing?: (reading: Reading) => boolean;
+    existenceOnly?: (reading: Reading) => boolean;
+  },
 ): Week {
-  const { today, ticked = [], pressing = () => false } = options;
+  const { today, ticked = [], pressing = () => false, existenceOnly = () => false } = options;
   const before = new Map((first?.readings ?? []).map((reading) => [reading.url, reading]));
   const week: Week = {
     changed: [],
@@ -157,13 +166,14 @@ export function judgeWeek(
       // Unread is not repaired: what was reported stays reported.
       if (reported.length > 0) week.state.seen[reading.url] = reported;
       week.state.unread[reading.url] = state.unread[reading.url] ?? today;
-      const print = manualPrint(reading);
+      const held = existenceOnly(reading) ? { ...reading, existenceOnly: true } : reading;
+      const print = manualPrint(held);
       const tick = [state.handled[reading.url], ...ticked.filter((item) => item.url === reading.url)]
         .filter((item) => item?.print === print && daysBetween(item.day, today) >= 0)
         .toSorted((a, b) => (b?.day ?? "").localeCompare(a?.day ?? ""))[0];
       const still = tick !== undefined && daysBetween(tick.day, today) < HANDLED_DAYS;
       if (still) week.state.handled[reading.url] = tick;
-      (still && !pressing(reading) ? week.handled : week.manual).push(reading);
+      (still && !pressing(reading) ? week.handled : week.manual).push(held);
     } else {
       const shared =
         earlier?.status === "FAIL" && earlier.pageFailure === undefined && reading.pageFailure === undefined
@@ -325,7 +335,7 @@ export function reportBlocks(week: Week, context: ReportContext): string[] {
       .slice(0, MAX_NEWS)
       .map((reading) => newsItem(reading, context)),
   );
-  const full = (reading: Reading): boolean => reading.citedBy.some((ref) => context.facts.get(ref)?.figures !== false);
+  const full = (reading: Reading): boolean => reading.citedBy.some((ref) => needsFullReading(context.facts.get(ref)));
   const byHand = (title: string, intro: string, readings: readonly Reading[]): void => {
     section(
       title,
