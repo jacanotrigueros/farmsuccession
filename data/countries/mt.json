@@ -3,7 +3,7 @@
   "schemaId": "country-snapshot",
   "country": "MT",
   "officialName": "Malta",
-  "published": "2026-12-23",
+  "published": "2026-12-26",
   "metaTitle": "Malta: succession and new farmers",
   "metaDescription": "Information on farm succession, access to agricultural land, support for new farmers and training in Malta.",
   "summary": "Information for starting to farm, taking over or handing on a holding and looking for land. European Union sources are shown separately.",
@@ -82,6 +82,13 @@
         "model": "claude-sonnet-5-6",
         "promptVersion": "1.14.0",
         "processedAt": "2026-12-22"
+      },
+      {
+        "id": "claude-mt-2026-12-26",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-26"
       }
     ]
   },
@@ -256,6 +263,37 @@
             "checkedOn": "2026-12-23",
             "method": "FETCH"
           }
+        }
+      ]
+    },
+    {
+      "id": "mt-ram-agricultural-land-initiatives",
+      "generatorId": "claude-mt-2026-12-26",
+      "name": "RAM agricultural land initiatives",
+      "metaTitle": "Agricultural land through Riżorsi Agrikoli Malta",
+      "metaDescription": "Announcement by Riżorsi Agrikoli Malta of a temporary land transfer incentive and a pilot lease of government agricultural land.",
+      "kind": "LAND_BANK",
+      "status": "UNKNOWN",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Riżorsi Agrikoli Malta",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://ram.gov.mt/news/government-launches-dual-initiatives-to-strengthen-maltas-agricultural-sector/",
+      "languages": ["en"],
+      "accessCostType": "UNKNOWN",
+      "whatItOffers": "The Agency’s announcement describes a payment to people who temporarily transfer agricultural land to the Agency, and a pilot project leasing vacant government agricultural land to young farmers and new entrants.",
+      "targetProfiles": ["NEW_ENTRANT", "LANDOWNER"],
+      "howToAccess": "Ask Riżorsi Agrikoli Malta whether applications are open; the announcement gives no dates.",
+      "sources": [
+        {
+          "url": "https://ram.gov.mt/news/government-launches-dual-initiatives-to-strengthen-maltas-agricultural-sector/",
+          "title": "Government Launches Dual Initiatives to Strengthen Malta’s Agricultural Sector",
+          "consultedOn": "2026-12-26",
+          "quotes": [
+            "The first is a financial incentive scheme offering €1,500 per tumolo over three years to encourage the temporary transfer of agricultural land",
+            "granting renewable leases of vacant government agricultural land to young farmers and new entrants"
+          ]
         }
       ]
     }
