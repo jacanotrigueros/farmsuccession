@@ -10,6 +10,12 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.25.1 — 2026-12-26
+
+- Date the Canary Islands evidence from the updated page.
+- Drop two quotes the closed Lombardy call no longer shows.
+- Update the Canary Islands page date quote.
+
 ## 2.25.0 — 2026-12-26
 
 - Record where the si additions came from.
