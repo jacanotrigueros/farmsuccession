@@ -10,7 +10,7 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
-## Unreleased
+## 2.24.0 — 2026-12-26
 
 - `npm run check:figure-years` says which cited Eurostat figures have a newer year.
 - Name Italian, not English, as the language of the Italian services.
