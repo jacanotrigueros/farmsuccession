@@ -1754,3 +1754,7 @@ The data is untouched: this is the edition of 13 October, read correctly.
 ### Not here yet
 
 - A published site, and therefore anything to visit.
+
+### Changed
+
+- Sachsen-Anhalt: withdraw the content taken from the ministry's pages, whose legal notice requires prior consent; the young farmers' grant stays, described from the district office page and the official leaflet.
