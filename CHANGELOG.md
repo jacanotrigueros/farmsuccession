@@ -12,6 +12,8 @@ after the version was closed and is not a part of it.
 
 ## 2.26.0 — 2026-12-27
 
+- New records from the European inventory: Czech school farms and insurance support, the European women in agrifood programme, Austrian succession pension and land transfer rules, the Dutch agricultural land tax exemption, a Danish expert report, the Spanish agri-food training strategy, a French part-time farming network, and records for Belgium, Estonia, Finland, Greece, Hungary, Ireland, Luxembourg, Slovakia, Slovenia and Spanish regions.
+- Corrections to conditions, contacts and quotes in existing records.
 - Sachsen-Anhalt: withdraw the content taken from the ministry's pages, whose legal notice requires prior consent; the young farmers' grant stays, described from the district office page and the official leaflet.
 
 ## 2.25.1 — 2026-12-26
