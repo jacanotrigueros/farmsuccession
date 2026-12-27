@@ -19,4 +19,9 @@ export const EUROPE: EuropeScope = {
     signal: /junglandwirt|junge[nr]? landwirt|nachfolg|hofuber|existenzgrund|niederlassung/u,
   },
   greece: { subjects: ["νέων γεωργών"], topic: /γεωργ/u, signal: /^.{0,40}(προσκληση|προκηρυξη)/u },
+  france: {
+    keywords: ["jeune agriculteur", "installation agricole", "transmission exploitation agricole"],
+    topic: /agri|exploitation|fermier/u,
+    signal: /jeune|installation|transmission|reprise|cession/u,
+  },
 };

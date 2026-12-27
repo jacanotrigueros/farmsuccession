@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { germany, greece, netherlands } from "../src/sources/europe.ts";
+import { france, germany, greece, netherlands } from "../src/sources/europe.ts";
 import { EUROPE } from "../src/sources/radar-scope.ts";
 
 const answering =
@@ -11,6 +11,7 @@ const answering =
 const keys = (found: { calls: { number: string }[] }) => found.calls.map((call) => call.number);
 const none = new Set<string>();
 const scheme = (id: string, title: string, created: string) => ({ id, title, created, intro: "", url: `/s/${id}` });
+const aid = (slug: string, name: string) => ({ slug, name, url: `/aides/${slug}/`, time_create: "2026-12-01T10:00:00+01:00" });
 const act = (ada: string, subject: string) => ({ ada, subject, issueDate: Date.parse("2026-12-01") });
 
 test("a new Dutch scheme in scope is proposed once", async () => {
@@ -52,4 +53,22 @@ test("an answer in another shape stops the run instead of reading as nothing new
   await assert.rejects(netherlands(EUROPE.netherlands, "2026-11-01", none, answering("[]")), /unexpected shape/u);
   await assert.rejects(germany(EUROPE.germany, "2026-11-01", none, answering("<html></html>")), /unexpected shape/u);
   await assert.rejects(greece(EUROPE.greece, "2026-11-01", none, answering("{}")), /unexpected shape/u);
+});
+
+test("France asks for a token with the key and proposes what is new and in scope", async () => {
+  const name = "Dotation jeunes agriculteurs";
+  const send: typeof fetch = (url, init) => {
+    const address = url instanceof Request ? url.url : url.toString();
+    if (address.endsWith("/api/connexion/")) {
+      assert.equal(new Headers(init?.headers).get("X-AUTH-TOKEN"), "k");
+      return Promise.resolve(Response.json({ token: "t" }));
+    }
+    assert.equal(new Headers(init?.headers).get("Authorization"), "Bearer t");
+    return Promise.resolve(Response.json({ "hydra:member": [aid("a", name), aid("b", "Rénover une mairie")], "hydra:totalItems": 2 }));
+  };
+  const found = await france(EUROPE.france, "2026-11-01", none, "k", send);
+  assert.deepEqual(keys(found), ["fr:a"]);
+  assert.equal(found.calls[0]?.url, "https://aides-territoires.beta.gouv.fr/aides/a/");
+  assert.deepEqual(keys(await france(EUROPE.france, "2026-11-01", new Set(["fr:a"]), "k", send)), []);
+  await assert.rejects(france(EUROPE.france, "2026-11-01", none, "k", answering("{}")), /no token/u);
 });

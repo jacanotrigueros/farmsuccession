@@ -1,11 +1,16 @@
 /**
- * The registers outside Spain that a machine can read without a key (docs/review-month.md names the rest).
+ * The registers outside Spain that a machine can read (docs/review-month.md names the rest). Only France asks for a key.
  * Like the Spanish radar they only propose. An answer in another shape stops that register's run.
  */
 import { type Candidate, plain, relevant, type Scope } from "./bdns.ts";
 
 export type Match = Pick<Scope, "topic" | "signal">;
-export type EuropeScope = { netherlands: Match; germany: Match; greece: Match & { subjects: readonly string[] } };
+export type EuropeScope = {
+  netherlands: Match;
+  germany: Match;
+  greece: Match & { subjects: readonly string[] };
+  france: Match & { keywords: readonly string[] };
+};
 export type Found = { calls: Candidate[]; warnings: string[] };
 
 const RVO = "https://www.rvo.nl";
@@ -105,6 +110,65 @@ export async function greece(
         if (!known.has(number) && relevant(plain(title), scope)) {
           const url = `https://diavgeia.gov.gr/decision/view/${encodeURIComponent(ada)}`;
           calls.set(number, { number, url, title, registered: new Date(issueDate).toISOString().slice(0, 10), body: "Diavgeia" });
+        }
+      }
+    }
+  }
+  return { calls: [...calls.values()], warnings: [] };
+}
+
+const AIDES = "https://aides-territoires.beta.gouv.fr";
+
+/**
+ * Aides-Territoires (France). The key only buys a token that lasts a day, so each run asks for its own.
+ * The data is under Licence Ouverte 2.0.
+ */
+export async function france(
+  scope: EuropeScope["france"],
+  since: string,
+  known: ReadonlySet<string>,
+  key: string,
+  send: typeof fetch = fetch,
+): Promise<Found> {
+  const login = await send(`${AIDES}/api/connexion/`, {
+    method: "POST",
+    headers: { "X-AUTH-TOKEN": key, "Content-Type": "application/json" },
+    body: "{}",
+    signal: AbortSignal.timeout(60_000),
+  });
+  if (!login.ok) throw new Error(`Aides-Territoires refused the key with ${login.status}`);
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the token is checked below
+  const { token } = (await login.json()) as { token?: unknown };
+  if (typeof token !== "string") throw new Error("Aides-Territoires answered no token");
+  const calls = new Map<string, Candidate>();
+  for (const keyword of scope.keywords) {
+    for (let page = 1, read = 0, total = 1; read < total; page += 1) {
+      if (page > 20) throw new Error(`Aides-Territoires: more than 20 pages for "${keyword}"; narrow the query`);
+      const query = new URLSearchParams({ keyword, published_after: since, page: String(page) });
+      // oxlint-disable-next-line no-await-in-loop -- one request at a time to one public register
+      const response = await send(`${AIDES}/api/aids/?${query.toString()}`, {
+        headers: { Authorization: `Bearer ${token}`, Accept: "application/ld+json" },
+        signal: AbortSignal.timeout(60_000),
+      });
+      if (!response.ok) throw new Error(`Aides-Territoires answered ${response.status}`);
+      // oxlint-disable-next-line no-await-in-loop, typescript/no-unsafe-type-assertion -- the shape is checked below
+      const answer = (await response.json()) as { "hydra:member"?: unknown; "hydra:totalItems"?: unknown };
+      const members = answer["hydra:member"];
+      const count = answer["hydra:totalItems"];
+      if (!Array.isArray(members) || typeof count !== "number" || (members.length === 0 && read < count)) {
+        throw new Error("Aides-Territoires answered in an unexpected shape");
+      }
+      total = count;
+      read += members.length;
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- each field is checked below
+      for (const { slug, name, url, time_create: created } of members as Record<string, unknown>[]) {
+        if (typeof slug !== "string" || typeof name !== "string" || typeof url !== "string" || typeof created !== "string") {
+          throw new Error("Aides-Territoires answered an aid without its slug, name, address or date");
+        }
+        const number = `fr:${slug}`;
+        if (!known.has(number) && relevant(plain(name), scope)) {
+          const address = new URL(url, AIDES).href;
+          calls.set(number, { number, url: address, title: name, registered: created.slice(0, 10), body: "Aides-Territoires" });
         }
       }
     }
