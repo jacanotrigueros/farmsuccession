@@ -10,15 +10,15 @@ export const callPage = (number: string): string => `https://www.infosubvencione
 
 /** `number` is the register's own number, or an identifier with its country in front where `url` is given. */
 export type Candidate = { number: string; title: string; registered: string; body: string; url?: string };
-/** `queries` are sent to the register, any word matching; a title has to match both patterns to be proposed. */
-export type Scope = { queries: readonly string[]; topic: RegExp; signal: RegExp };
+/** `queries` are sent to the register, any word matching; a title has to match both patterns, and not `exclude`, to be proposed. */
+export type Scope = { queries: readonly string[]; topic: RegExp; signal: RegExp; exclude?: RegExp };
 type Page = { content?: unknown; totalPages?: unknown };
 type Entry = Record<"numeroConvocatoria" | "descripcion" | "fechaRecepcion" | "nivel2", unknown>;
 
 export const plain = (text: string): string => text.normalize("NFD").replaceAll(/\p{M}/gu, "").toLowerCase();
 
-export const relevant = (title: string, scope: Pick<Scope, "topic" | "signal">): boolean =>
-  scope.topic.test(plain(title)) && scope.signal.test(plain(title));
+export const relevant = (title: string, scope: Pick<Scope, "topic" | "signal" | "exclude">): boolean =>
+  scope.topic.test(plain(title)) && scope.signal.test(plain(title)) && !(scope.exclude?.test(plain(title)) ?? false);
 
 const spanishDay = (day: string): string => day.split("-").toReversed().join("/");
 

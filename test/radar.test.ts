@@ -22,6 +22,7 @@ test("a title is proposed only when it is about farming and about entering or ha
   assert.ok(relevant(WANTED, SCOPE));
   assert.ok(relevant("Bases de ayudas para personas agricultoras jóvenes", SCOPE));
   assert.ok(!relevant("Premio de poesía para jóvenes", SCOPE));
+  assert.ok(!relevant("Sector Agrícola, incorporación de jóvenes cumpliendo medidas judiciales", SCOPE));
   assert.ok(!relevant("Ayuda por el coste de fertilizantes para agricultores", SCOPE));
 });
 
