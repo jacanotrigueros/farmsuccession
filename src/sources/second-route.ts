@@ -112,8 +112,11 @@ export function clearedIgnoringSpacing(report: CheckReport, document: Normalized
   return missing === 0 ? { ...report, status: "PASS", quotes, notes: [note] } : { ...report, quotes, notes: [...report.notes, note] };
 }
 
-export async function secondRoute(check: PlannedCheck, report: CheckReport, fetcher: CopyFetcher, render: Renderer): Promise<CheckReport> {
-  if (report.status === "PASS") return report;
+/** The published address itself failed (404, 410, a not-found page): no other copy of the text makes the link work. */
+const deadLink = (report: CheckReport): boolean => report.status === "FAIL" && report.quotes.length === 0;
+
+export async function secondRoute(check: PlannedCheck, report: CheckReport, fetcher: CopyFetcher, render?: Renderer): Promise<CheckReport> {
+  if (report.status === "PASS" || deadLink(report)) return report;
   const copy = officialCopyOf(check.url);
   if (copy !== null) {
     const page = await fetcher(copy.url, copy.language);
@@ -121,7 +124,7 @@ export async function secondRoute(check: PlannedCheck, report: CheckReport, fetc
       ? clearedBy(check, report, page.document, "the Publications Office copy")
       : report;
   }
-  if (!mayRender(report)) return report;
+  if (render === undefined || !mayRender(report)) return report;
   const html = await render(check.url);
   if (html === null) return report;
   const document = normalizeHtml(html);

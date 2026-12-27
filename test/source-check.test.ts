@@ -114,6 +114,16 @@ test("a redirect is noted, not failed, because the evidence may well be there", 
 /** No pause at all: how long the retry waits is the caller's business, not part of the rule. */
 const noPause = (): Promise<void> => Promise.resolve();
 
+test("a gateway that cannot serve right now is retried once", async () => {
+  let calls = 0;
+  const unavailable = (url: string) => {
+    calls += 1;
+    return Promise.resolve({ httpStatus: 503, finalUrl: url, contentType: null, document: null, error: null, elapsedMs: 1 });
+  };
+  await fetchWithRetry(URL_UNDER_CHECK, unavailable, () => Promise.resolve(), 0);
+  assert.equal(calls, 2);
+});
+
 test("only a request that got no answer is retried", async () => {
   let attempts = 0;
   const timeout = (): Promise<FetchedPage> => {

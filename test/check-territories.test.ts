@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { planShards, selectSpecs, specOf } from "../scripts/check-territories.ts";
+import { planShards, selectSpecs, specOf, touchedSpecs } from "../scripts/check-territories.ts";
 
 const FILES = ["eu.json", "countries/es.json", "regions/es/galicia.json"];
 
@@ -38,5 +38,12 @@ test("shards keep a country whole and balance the weight", () => {
   assert.deepEqual(
     planShards([], () => 0),
     [],
+  );
+});
+
+test("a changed brief touches its territory as much as a changed data file", () => {
+  assert.deepEqual(
+    touchedSpecs(["research/es/galicia.json", "research/es/country.json", "data/eu.json", "data/regions/es/gone.json"], FILES),
+    ["es/galicia", "es", "eu"],
   );
 });
