@@ -6,9 +6,12 @@ for. Start a session with this page and the latest comments, not with the whole 
 ## All year, without a model
 
 - **Source watch** (Monday and Tuesday): issue labelled `source-watch`. Read "Act now"; leave the rest.
-- **Call radar** (Wednesday): issue labelled `call-radar`, new calls in Spain's grants register (BDNS).
-  It covers Spain only and matches words in a title, so it misses some calls and proposes some that do
-  not belong.
+- **Call radar** (daily): issue labelled `call-radar`, new entries in the registers a machine can read without
+  a key: Spain (BDNS), the Netherlands (RVO), Germany (Förderdatenbank, ten latest only) and Greece (Diavgeia,
+  acts headed as a call). No other country is watched by the radar: there a new call is found in the review month.
+  Not added: France (Aides-Territoires needs a token), Italy (incentivi.gov.it had an invalid certificate on
+  2026-12-27), Slovakia (ITMS21+ was offline that day; try again), Finland (no working request found).
+  A register that cannot be read fails the run.
 - A call past its closing date stops reading as open on the site by itself (`frontend/public/apply.js`).
 
 A failed run is mailed by GitHub; a schedule that stops is not. To hear of that too, create a free

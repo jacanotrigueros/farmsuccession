@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { citedCalls, memoryIn, radar } from "../scripts/radar-calls.ts";
+import { citedCalls, memoryIn, radar, REGISTERS } from "../scripts/radar-calls.ts";
 import { newCalls, relevant } from "../src/sources/bdns.ts";
 import { SCOPE } from "../src/sources/radar-scope.ts";
 import type { Api } from "../src/sources/watch-issue.ts";
@@ -54,8 +54,21 @@ test("the radar remembers on its issue what it has proposed", async () => {
     return Promise.resolve({ number: 7 });
   };
   const send = answering([call("5", WANTED)]);
-  await radar(api, "2026-12-30", new Set(), send);
-  await radar(api, "2027-01-06", new Set(), send);
+  await radar(api, "2026-12-30", new Set(), send, REGISTERS.slice(0, 1));
+  await radar(api, "2027-01-06", new Set(), send, REGISTERS.slice(0, 1));
   assert.equal(posted.length, 1);
   assert.deepEqual(memoryIn(body), { until: "2027-01-06", seen: ["5"] });
+});
+
+test("a register that cannot be read fails the run, keeps the others and does not move the date", async () => {
+  let body = "";
+  const api: Api = (method, path, sent) => {
+    if (method === "GET") return Promise.resolve(body ? [{ number: 7, body, user: { login: "github-actions[bot]" } }] : []);
+    if (!path.endsWith("/comments") && sent && "body" in sent) body = String(sent.body);
+    return Promise.resolve({ number: 7 });
+  };
+  const broken = { name: "Broken", find: () => Promise.reject(new Error("down")) };
+  const run = radar(api, "2026-12-30", new Set(), answering([call("5", WANTED)]), [...REGISTERS.slice(0, 1), broken]);
+  await assert.rejects(run, /Broken: down/u);
+  assert.deepEqual(memoryIn(body), { until: "2026-12-07", seen: ["5"] });
 });
