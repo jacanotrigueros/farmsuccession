@@ -1,0 +1,29 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import { selectSpecs, specOf } from "../scripts/check-territories.ts";
+
+const FILES = ["eu.json", "countries/es.json", "regions/es/galicia.json"];
+
+test("a data file is checked under the name check:territory knows it by", () => {
+  assert.deepEqual(FILES.map(specOf), ["eu", "es", "es/galicia"]);
+  assert.equal(specOf("hubs/es/canarias.json"), "es/canarias");
+  assert.throws(() => specOf("territories.json"), /not a territory data file/u);
+});
+
+const changed = () => ["regions/es/galicia.json", "regions/es/gone.json", "territories.json"];
+
+test("changed takes only the data files that changed and still exist", () => {
+  assert.deepEqual(selectSpecs(["changed"], FILES, changed), ["es/galicia"]);
+});
+
+test("all takes every data file and named territories are taken as given", () => {
+  assert.deepEqual(
+    selectSpecs(["all"], FILES, () => []),
+    ["eu", "es", "es/galicia"],
+  );
+  assert.deepEqual(
+    selectSpecs(["es", "es/galicia"], FILES, () => []),
+    ["es", "es/galicia"],
+  );
+});
