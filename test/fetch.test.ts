@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { charsetOf, type FetchedPage, fetchPage, readLimited } from "../src/sources/fetch.ts";
+import { charsetOf, embeddedPdfUrl, type FetchedPage, fetchPage, readLimited } from "../src/sources/fetch.ts";
 
 /**
  * A response the way a server would send one. `url` is the address after redirects, which a Response
@@ -72,4 +72,30 @@ test("a content type no quote could be checked against is read as no document", 
 test("the final address is recorded, because a redirect may lead somewhere else", async () => {
   const page = await fetching(() => respond("<p>Ayudas</p>", { url: "https://example.test/aid/2026" }));
   assert.equal(page.finalUrl, "https://example.test/aid/2026");
+});
+
+const WRAPPER = '<iframe src="https://example.test//Pdf/web/viewer.html?file=https://example.test/getpdf/1"></iframe>';
+
+test("only an embedded viewer's file on the same host is followed", () => {
+  assert.equal(embeddedPdfUrl(WRAPPER, "https://example.test/page"), "https://example.test/getpdf/1");
+  assert.equal(embeddedPdfUrl(WRAPPER, "https://other.test/page"), null);
+  assert.equal(embeddedPdfUrl("<p>Text</p>", "https://example.test/page"), null);
+});
+
+test("a viewer page is read through its file, and stays unread when the file cannot be", async () => {
+  let calls = 0;
+  const read = await fetching(() =>
+    calls++ === 0
+      ? respond(WRAPPER, { headers: { "content-type": "text/html" } })
+      : respond("The licence passes", { headers: { "content-type": "text/plain" }, url: "https://example.test/getpdf/1" }),
+  );
+  assert.equal(read.document?.text, "The licence passes");
+  assert.equal(read.finalUrl, "https://example.test/page");
+
+  calls = 0;
+  const unread = await fetching(() =>
+    calls++ === 0 ? respond(WRAPPER, { headers: { "content-type": "text/html" } }) : respond("", { status: 404 }),
+  );
+  assert.equal(unread.document, null);
+  assert.match(unread.error ?? "", /embedded PDF could not be read: HTTP 404/u);
 });
