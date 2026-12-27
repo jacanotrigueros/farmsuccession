@@ -130,13 +130,6 @@ jobs:
           done
           exit 1
 
-      # GitHub cannot warn about a schedule it has switched off; a monitor outside it notices the silence.
-      - name: Tell the outside monitor the watch ran
-        env:
-          HEARTBEAT_URL: ${{ secrets.HEARTBEAT_URL }}
-        run: |
-          if [ -n "$HEARTBEAT_URL" ]; then curl -fsS --max-time 30 "$HEARTBEAT_URL" > /dev/null; fi
-
       - name: Keep the first reading for tomorrow
         if: needs.watch.outputs.phase == 'first'
         uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
@@ -157,6 +150,13 @@ jobs:
           name: source-watch-report-${{ github.run_id }}-${{ github.run_attempt }}
           path: reports/watch/*.md
           if-no-files-found: ignore
+
+      # GitHub cannot warn about a schedule it has switched off; a monitor outside it notices the silence.
+      - name: Tell the outside monitor the watch ran
+        env:
+          HEARTBEAT_URL: ${{ secrets.HEARTBEAT_URL }}
+        run: |
+          if [ -n "$HEARTBEAT_URL" ]; then curl -fsS --max-time 30 "$HEARTBEAT_URL" > /dev/null; fi
 
   # The published site in the three browser engines. It runs with the week's report and by hand.
   browsers:
