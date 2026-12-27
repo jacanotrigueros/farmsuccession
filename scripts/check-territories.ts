@@ -2,9 +2,12 @@
  * `npm run check:territories -- changed | all | <territory>...`: `check:territory` over several
  * territories, run by `.github/workflows/sources.yml`. `changed` takes the data files committed in the
  * last eight days. Every territory is checked even after one fails, and any failure fails the run.
+ *
+ * With `--plan` it checks nothing: it splits those territories into shards, whole countries each, for
+ * the workflow to run side by side.
  */
 import { execFileSync } from "node:child_process";
-import { appendFileSync } from "node:fs";
+import { appendFileSync, readFileSync } from "node:fs";
 
 import { installedRenderer } from "../src/check-sources.ts";
 import { checkTerritory } from "../src/check-territory.ts";
@@ -40,17 +43,67 @@ export function selectSpecs(args: readonly string[], files: readonly string[], c
   return [...args];
 }
 
+/** How many shards run side by side, under the twenty jobs GitHub runs at once on a free account. */
+export const SHARDS = 8;
+
+export interface Shard {
+  name: string;
+  territories: string;
+}
+
+/**
+ * Splits territories into at most `count` shards of similar weight. A country is never split, so the
+ * pause between two requests to one host still holds.
+ */
+export function planShards(specs: readonly string[], weight: (spec: string) => number, count = SHARDS): Shard[] {
+  const countries = new Map<string, { specs: string[]; weight: number }>();
+  for (const spec of specs) {
+    const code = spec.split("/")[0] ?? spec;
+    const country = countries.get(code) ?? { specs: [], weight: 0 };
+    country.specs.push(spec);
+    country.weight += weight(spec);
+    countries.set(code, country);
+  }
+  const bins = Array.from({ length: Math.min(count, countries.size) }, () => ({
+    codes: [] as string[],
+    specs: [] as string[],
+    weight: 0,
+  }));
+  for (const [code, country] of [...countries].toSorted(([, a], [, b]) => b.weight - a.weight)) {
+    const bin = bins.reduce((lightest, next) => (next.weight < lightest.weight ? next : lightest));
+    bin.codes.push(code);
+    bin.specs.push(...country.specs);
+    bin.weight += country.weight;
+  }
+  return bins.map((bin) => ({ name: bin.codes.join(" "), territories: bin.specs.join(" ") }));
+}
+
+/** How many pages a data file cites, which is what a check of it spends its time on. */
+function citedPages(file: string): number {
+  return new Set(readFileSync(`${ROOT}/data/${file}`, "utf8").match(/"url":\s*"[^"]+"/gu)).size;
+}
+
 if (isEntryPoint(import.meta.url)) {
   runMain(async () => {
     const args = process.argv
       .slice(2)
       .flatMap((arg) => arg.split(/\s+/u))
       .filter(Boolean);
+    const plan = args[0] === "--plan";
+    if (plan) args.shift();
     if (args.length === 0) {
-      console.error("usage: npm run check:territories -- changed | all | <territory>...");
+      console.error("usage: npm run check:territories -- [--plan] changed | all | <territory>...");
       return 2;
     }
-    const specs = selectSpecs(args, listSnapshotFiles(), changedFiles);
+    const files = listSnapshotFiles();
+    const specs = selectSpecs(args, files, changedFiles);
+    if (plan) {
+      const weights = new Map(files.map((file) => [specOf(file), citedPages(file)]));
+      const shards = JSON.stringify(planShards(specs, (spec) => weights.get(spec) ?? 0));
+      console.log(shards);
+      if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `shards=${shards}\n`);
+      return 0;
+    }
     for (const intermediate of installIntermediates()) {
       console.log(`trusting intermediate "${intermediate.subject}" for ${intermediate.servedIncompleteBy.join(", ")}`);
     }

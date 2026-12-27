@@ -184,14 +184,16 @@ jobs:
           if-no-files-found: ignore
 
   # The strict gate, over the territories whose data changed. It runs with Monday's reading and by hand,
-  # after the watch so that a host is not read by both at once.
-  territories:
+  # after the watch so that a host is not read by both at once, in shards of whole countries.
+  territories-plan:
     needs: watch
     if: ${{ !cancelled() && ((github.event_name == 'workflow_dispatch' && inputs.phase == 'territories') || (github.event.schedule == '17 5 * * 1' && github.event.repository.visibility == 'public')) }}
     permissions:
       contents: read
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 10
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -206,10 +208,41 @@ jobs:
 
       - run: npm ci
 
+      - name: Split the territories by country
+        id: plan
+        env:
+          TERRITORIES: ${{ inputs.territories || 'changed' }}
+        run: npm run check:territories -- --plan "$TERRITORIES"
+
+  territories:
+    name: territories (${{ matrix.shard.name }})
+    needs: territories-plan
+    if: ${{ !cancelled() && needs.territories-plan.result == 'success' && needs.territories-plan.outputs.shards != '[]' }}
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.territories-plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - run: npm ci
+
       - name: Check the territories
         env:
           CHROME_PATH: google-chrome
-          TERRITORIES: ${{ inputs.territories || 'changed' }}
+          TERRITORIES: ${{ matrix.shard.territories }}
         run: npm run check:territories -- "$TERRITORIES"
 
   # A job of its own: one that timed out or was cancelled cannot report itself.

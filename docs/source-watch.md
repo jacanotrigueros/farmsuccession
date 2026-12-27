@@ -19,7 +19,8 @@ the URL and its set of quotes still match the current records.
 With Monday's reading, `check:territory` runs over every territory whose data file was committed in the
 last eight days. To run it by hand: Run workflow, phase `territories`, and in `territories` write
 `changed`, `all` or names such as `es es/galicia`. The run fails if any territory fails, and its summary
-names them. It reads public pages and writes nothing. Locally: `npm run check:territories -- changed`.
+names them. It reads public pages and writes nothing. The territories are split by country into up to
+eight jobs that run side by side; each job's summary names its own failures. Locally: `npm run check:territories -- changed`.
 
 ## The browser check
 
