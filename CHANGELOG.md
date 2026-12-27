@@ -10,6 +10,10 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## Unreleased
+
+- Sachsen-Anhalt: withdraw the content taken from the ministry's pages, whose legal notice requires prior consent; the young farmers' grant stays, described from the district office page and the official leaflet.
+
 ## 2.25.1 — 2026-12-26
 
 - Date the Canary Islands evidence from the updated page.
@@ -1754,7 +1758,3 @@ The data is untouched: this is the edition of 13 October, read correctly.
 ### Not here yet
 
 - A published site, and therefore anything to visit.
-
-### Changed
-
-- Sachsen-Anhalt: withdraw the content taken from the ministry's pages, whose legal notice requires prior consent; the young farmers' grant stays, described from the district office page and the official leaflet.
