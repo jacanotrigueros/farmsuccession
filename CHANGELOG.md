@@ -12,6 +12,7 @@ after the version was closed and is not a part of it.
 
 ## Unreleased
 
+- Read the PDF that a viewer page embeds, as legislation.mt does.
 - Run the territory check from the source watch, on changed territories each Monday and by hand, split by country into parallel jobs.
 - List unanswered instruments as pending in the weekly territory check, and require them in pull requests.
 - Never let another copy of a text clear a dead link, and retry once on 502, 503 and 504.
