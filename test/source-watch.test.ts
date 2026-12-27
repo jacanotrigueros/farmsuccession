@@ -455,3 +455,10 @@ test("what cannot wait is set apart from what can wait for a review month", () =
   assert.match(report(existence), /### Can wait for the review month: reworded, no call or figure \(1\)/u);
   assert.doesNotMatch(report(existence), /Act now/u);
 });
+
+test("a word broken at the end of a PDF line is found, and another word is not", () => {
+  const document = { title: null, text: "tous finan- cements confondus, dit- porteur", raw: "" };
+  assert.equal(clearedIgnoringSpacing(failing("tous financements confondus"), document).status, "PASS");
+  assert.equal(clearedIgnoringSpacing(failing("dit-porteur"), document).status, "PASS");
+  assert.equal(clearedIgnoringSpacing(failing("tous engagements confondus"), document).status, "FAIL");
+});

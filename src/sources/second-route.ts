@@ -95,16 +95,19 @@ const squash = (text: string): string =>
     .replaceAll(/\s+/gu, "")
     .toLowerCase();
 
+/** A word a PDF breaks at the end of a line comes out as "finan- cements". */
+const rejoin = (text: string): string => text.replaceAll(/(?<=\p{L})-\s+(?=\p{Ll})/gu, "");
+
 /**
- * A quote that differs from the page only in its spaces is still on the page: a PDF that splits "profit"
- * into "profi t" is a reading artefact, not an edit. Nothing but whitespace is ignored, so a changed
- * word, figure or date still counts as missing.
+ * A quote that differs from the page only in its spaces, or in a hyphen that breaks a word across two lines,
+ * is still on the page: a reading artefact, not an edit. A changed word, figure or date still counts as missing.
  */
 export function clearedIgnoringSpacing(report: CheckReport, document: NormalizedDocument): CheckReport {
   if (report.status === "PASS" || report.quotes.length === 0) return report;
-  const page = squash(document.text);
+  const pages = [squash(document.text), squash(rejoin(document.text))];
+  const found = (quote: string): boolean => pages.some((page) => page.includes(squash(quote)));
   const quotes = report.quotes.map((match) =>
-    match.foundIn === null && page.includes(squash(match.quote)) ? { ...match, foundIn: "text" as const } : match,
+    match.foundIn === null && found(match.quote) ? { ...match, foundIn: "text" as const } : match,
   );
   const missing = quotes.filter((match) => match.foundIn === null).length;
   if (missing === report.quotes.filter((match) => match.foundIn === null).length) return report;
