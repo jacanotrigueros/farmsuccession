@@ -60,14 +60,18 @@ plain fetches, official copies, Chrome and issue publication.
 
 ## What the report holds, and what to do
 
-| Section           | Means                                                                           | Do                                        |
-| ----------------- | ------------------------------------------------------------------------------- | ----------------------------------------- |
-| New changes       | The same quote was missing or the same page failure recurred on two days        | Check the evidence and correct the record |
-| Periods past due  | A record still says open or upcoming after its date                             | Look for an extension or a new call       |
-| Something new     | Dated or priced lines, or documents, seen on both days and new to the reference | Look for a new call, deadline or rate     |
-| Read by hand      | No route could read it. **Not verified**                                        | Search the quotes; tick the box           |
-| Failed once       | One reading says nothing                                                        | Nothing                                   |
-| Already announced | Still not corrected                                                             | Correct the record                        |
+| Section                  | Means                                                                                  | Do                                        |
+| ------------------------ | -------------------------------------------------------------------------------------- | ----------------------------------------- |
+| Act now: changed or gone | Confirmed on two days: a page is gone, or a quote behind a call or figure is not there | Check the evidence and correct the record |
+| Act now: periods past    | A record still says open or upcoming after its date                                    | Look for an extension or a new call       |
+| Act now: new content     | New dated or priced lines on a page behind a near period                               | Look for a new call, deadline or rate     |
+| Can wait                 | The same, on records with no call, figure or near period                               | Leave it for the review month             |
+| Read by hand             | No route could read it. **Not verified**                                               | Search the quotes; tick the box           |
+| Failed once              | One reading says nothing                                                               | Nothing                                   |
+| Already announced        | Still not corrected                                                                    | Correct the record                        |
+
+A reworded quote can change who may apply without changing a figure, so "can wait" is an order of
+work, never a finding that the meaning held.
 
 Pages of records with a period close are listed first. A ticked page rests for four weeks from the
 date of the report containing the checkbox. A near period or a change to the quote list brings it

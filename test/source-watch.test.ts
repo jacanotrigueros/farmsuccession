@@ -445,3 +445,13 @@ test("a dead link stays failed whatever another copy of the text says", async ()
   const second = await secondRoute(check, gone, noFetch, renders(`${FIRST_QUOTE} ${SECOND_QUOTE}`));
   assert.equal(second.status, "FAIL");
 });
+
+test("what cannot wait is set apart from what can wait for a review month", () => {
+  const changed = reading("FAIL");
+  const report = (facts: ReadonlyMap<string, RecordFacts>): string =>
+    reportBlocks(judgeWeek(monday("FAIL"), [changed], emptyState(), tuesday), { ...context, facts }).join("\n\n");
+  assert.match(report(context.facts), /### Act now: changed or gone \(1\)/u);
+  const existence = new Map([[record.ref, { ...record, periods: [], figures: false }]]);
+  assert.match(report(existence), /### Can wait for the review month: reworded, no call or figure \(1\)/u);
+  assert.doesNotMatch(report(existence), /Act now/u);
+});
