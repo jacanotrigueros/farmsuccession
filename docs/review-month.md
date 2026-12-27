@@ -11,7 +11,9 @@ for. Start a session with this page and the latest comments, not with the whole 
   not belong.
 - A call past its closing date stops reading as open on the site by itself (`frontend/public/apply.js`).
 
-If a schedule stops, or a run fails, GitHub or the outside monitor says so. Run it again from Actions.
+A failed run is mailed by GitHub; a schedule that stops is not. To hear of that too, create a free
+check in a heartbeat monitor such as healthchecks.io, expecting a ping at least every seven days, and
+save its address as the repository secret `HEARTBEAT_URL`. Without the secret nothing is sent.
 
 ## In the month, in this order
 
