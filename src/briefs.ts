@@ -229,15 +229,21 @@ function instrumentProblems(brief: ResearchBrief, today: string): string[] {
  * for each, so that no regional pass quietly skips an instrument that usually exists at that level.
  */
 export function instrumentCoverageProblems(regionBrief: ResearchBrief, countryBrief: ResearchBrief | undefined): string[] {
-  const expected = countryBrief?.expectedInstruments ?? [];
+  return [...unansweredInstruments(regionBrief, countryBrief), ...orphanInstrumentChecks(regionBrief, countryBrief)];
+}
+
+/** The instruments the country brief expects and this region has not answered: research still owed. */
+export function unansweredInstruments(regionBrief: ResearchBrief, countryBrief: ResearchBrief | undefined): string[] {
   const answered = new Set((regionBrief.instrumentChecks ?? []).map((check) => check.expectedId));
-  const known = new Set(expected.map((instrument) => instrument.id));
-  return [
-    ...expected
-      .filter((instrument) => !answered.has(instrument.id))
-      .map((instrument) => `expected instrument "${instrument.id}" (${instrument.name}) has no instrumentChecks answer`),
-    ...[...answered]
-      .filter((id) => !known.has(id))
-      .map((id) => `instrument check "${id}" matches no expectedInstruments id of the country brief`),
-  ];
+  return (countryBrief?.expectedInstruments ?? [])
+    .filter((instrument) => !answered.has(instrument.id))
+    .map((instrument) => `expected instrument "${instrument.id}" (${instrument.name}) has no instrumentChecks answer`);
+}
+
+/** The answers that point at no expected instrument: something in the brief is wrong. */
+export function orphanInstrumentChecks(regionBrief: ResearchBrief, countryBrief: ResearchBrief | undefined): string[] {
+  const known = new Set((countryBrief?.expectedInstruments ?? []).map((instrument) => instrument.id));
+  return [...new Set((regionBrief.instrumentChecks ?? []).map((check) => check.expectedId))]
+    .filter((id) => !known.has(id))
+    .map((id) => `instrument check "${id}" matches no expectedInstruments id of the country brief`);
 }

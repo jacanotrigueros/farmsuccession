@@ -439,3 +439,9 @@ test("a page ticked as existing comes back when one of its records gains a figur
   assert.equal(judgeWeek(null, [unread], emptyState(), { today: "2026-12-22", ticked, existenceOnly: () => true }).handled.length, 1);
   assert.equal(judgeWeek(null, [unread], emptyState(), { today: "2026-12-22", ticked }).manual.length, 1);
 });
+
+test("a dead link stays failed whatever another copy of the text says", async () => {
+  const gone = evaluate(check, page(404, ""));
+  const second = await secondRoute(check, gone, noFetch, renders(`${FIRST_QUOTE} ${SECOND_QUOTE}`));
+  assert.equal(second.status, "FAIL");
+});

@@ -35,6 +35,7 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
@@ -50,6 +51,13 @@ jobs:
 
       - name: The repository gate
         run: npm run check
+
+      # Only into develop: a release carries weeks of files, and research still owed must not block it.
+      - name: The strict rules for the territories this pull request touches
+        if: github.event_name == 'pull_request' && github.base_ref == 'develop'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: npm run check:territories -- --offline --against "$BASE"
 
       - name: The site gate, which builds it
         run: npm run check --prefix frontend

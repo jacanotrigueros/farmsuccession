@@ -22,6 +22,12 @@ last eight days. To run it by hand: Run workflow, phase `territories`, and in `t
 names them. It reads public pages and writes nothing. The territories are split by country into up to
 eight jobs that run side by side; each job's summary names its own failures. Locally: `npm run check:territories -- changed`.
 
+An instrument that a region has not answered is listed as pending and does not fail this run. A pull
+request into `develop` is stricter: `check:territories -- --offline --against <base>` applies the whole
+gate, without the network, to every territory whose data file or brief it changes, and to the regions of
+a country whose expected instruments change. Pages nobody could read are listed with the way to read
+them, from `config/reading-routes.json`; that advice expires and never turns a page into a pass.
+
 ## The browser check
 
 With Tuesday's report, and with a `report` or `browsers` run by hand, a second job opens the published site in
