@@ -8,15 +8,17 @@ import { paginate } from "./watch.ts";
 const API = "https://www.infosubvenciones.es/bdnstrans/api/convocatorias/busqueda";
 export const callPage = (number: string): string => `https://www.infosubvenciones.es/bdnstrans/GE/es/convocatoria/${number}`;
 
-export type Candidate = { number: string; title: string; registered: string; body: string };
+/** `number` is the register's own number, or an identifier with its country in front where `url` is given. */
+export type Candidate = { number: string; title: string; registered: string; body: string; url?: string };
 /** `queries` are sent to the register, any word matching; a title has to match both patterns to be proposed. */
 export type Scope = { queries: readonly string[]; topic: RegExp; signal: RegExp };
 type Page = { content?: unknown; totalPages?: unknown };
 type Entry = Record<"numeroConvocatoria" | "descripcion" | "fechaRecepcion" | "nivel2", unknown>;
 
-const plain = (text: string): string => text.normalize("NFD").replaceAll(/\p{M}/gu, "").toLowerCase();
+export const plain = (text: string): string => text.normalize("NFD").replaceAll(/\p{M}/gu, "").toLowerCase();
 
-export const relevant = (title: string, scope: Scope): boolean => scope.topic.test(plain(title)) && scope.signal.test(plain(title));
+export const relevant = (title: string, scope: Pick<Scope, "topic" | "signal">): boolean =>
+  scope.topic.test(plain(title)) && scope.signal.test(plain(title));
 
 const spanishDay = (day: string): string => day.split("-").toReversed().join("/");
 
@@ -68,14 +70,14 @@ export async function newCalls(scope: Scope, since: string, known: ReadonlySet<s
   return [...byNumber.values()].toSorted((a, b) => b.registered.localeCompare(a.registered) || a.number.localeCompare(b.number));
 }
 
-export function radarComments(calls: readonly Candidate[], since: string): string[] {
+export function radarComments(calls: readonly Candidate[], since: string, register = "BDNS"): string[] {
   if (calls.length === 0) return [];
   return paginate([
-    `## New calls in BDNS since ${since} (${calls.length})`,
+    `## New in ${register} since ${since} (${calls.length})`,
     "Candidates only, matched by words in the title: nothing is verified or published. Tick what has been dealt with.",
     ...calls.map(
-      ({ number, title, registered, body }) =>
-        `- [ ] ${callPage(number)}\n  ${registered} · \`${`${body}: ${title}`.replaceAll("`", "'").replaceAll(/\s+/gu, " ")}\``,
+      ({ number, title, registered, body, url }) =>
+        `- [ ] ${url ?? callPage(number)}\n  ${registered} · \`${`${body}: ${title}`.replaceAll("`", "'").replaceAll(/\s+/gu, " ")}\``,
     ),
   ]);
 }

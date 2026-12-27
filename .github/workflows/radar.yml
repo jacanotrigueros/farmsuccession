@@ -1,11 +1,11 @@
-# Asks Spain's grants register once a week for new calls and comments the candidates on one issue
+# Asks the grants registers once a day for new calls and comments the candidates on one issue
 # (docs/review-month.md). It publishes nothing and changes no file in the repository.
 name: Call radar
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 6 * * 3"
+    - cron: "17 6 * * *"
 
 permissions: {}
 

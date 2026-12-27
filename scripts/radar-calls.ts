@@ -1,13 +1,15 @@
 /**
- * The weekly radar over Spain's grants register: comments the new calls on one issue. It imports nothing
+ * The daily radar over the grants registers a machine can read: comments the new calls on one issue. It imports nothing
  * that needs installing. Without a token it prints what it would post (`npm run radar:calls`).
  */
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
+import { errorMessage } from "../src/errors.ts";
 import { isEntryPoint, ROOT, runMain } from "../src/paths.ts";
-import { newCalls, radarComments } from "../src/sources/bdns.ts";
-import { SCOPE } from "../src/sources/radar-scope.ts";
+import { type Candidate, newCalls, radarComments } from "../src/sources/bdns.ts";
+import { type Found, germany, greece, netherlands } from "../src/sources/europe.ts";
+import { EUROPE, SCOPE } from "../src/sources/radar-scope.ts";
 import { type Api, githubApi, type Issue } from "../src/sources/watch-issue.ts";
 
 const LABEL = "call-radar";
@@ -18,12 +20,12 @@ const KEPT = 2000;
 export type Memory = { until: string; seen: string[] };
 
 export function memoryIn(body: string | null | undefined): Memory | null {
-  const match = /<!-- radar (\d{4}-\d{2}-\d{2}) ([0-9,]*) -->/u.exec(body ?? "");
+  const match = /<!-- radar (\d{4}-\d{2}-\d{2}) ([^ ]*) -->/u.exec(body ?? "");
   return match === null ? null : { until: match[1]!, seen: match[2]!.split(",").filter(Boolean) };
 }
 
 const bodyFor = ({ until, seen }: Memory): string =>
-  `Weekly radar of new calls in Spain's grants register. How it works: \`docs/review-month.md\`.\n\n<!-- radar ${until} ${seen.join(",")} -->`;
+  `Radar of new calls in the grants registers of Spain, the Netherlands, Germany and Greece. How it works: \`docs/review-month.md\`.\n\n<!-- radar ${until} ${seen.join(",")} -->`;
 
 const daysBefore = (day: string, days: number): string => new Date(Date.parse(day) - days * 86_400_000).toISOString().slice(0, 10);
 
@@ -32,20 +34,60 @@ export function citedCalls(texts: readonly string[]): Set<string> {
   return new Set(texts.flatMap((text) => [...text.matchAll(/infosubvenciones\.es\/[^"\s]*convocatorias?\/(\d+)/gu)].map((m) => m[1]!)));
 }
 
-export async function radar(api: Api | null, today: string, cited: ReadonlySet<string>, send: typeof fetch = fetch): Promise<string[]> {
+type Register = { name: string; find: (since: string, known: ReadonlySet<string>, send: typeof fetch) => Promise<Found> };
+
+export const REGISTERS: readonly Register[] = [
+  { name: "BDNS (Spain)", find: async (since, known, send) => ({ calls: await newCalls(SCOPE, since, known, send), warnings: [] }) },
+  { name: "RVO (Netherlands)", find: (since, known, send) => netherlands(EUROPE.netherlands, since, known, send) },
+  { name: "Förderdatenbank (Germany)", find: (since, known, send) => germany(EUROPE.germany, since, known, send) },
+  { name: "Diavgeia (Greece)", find: (since, known, send) => greece(EUROPE.greece, since, known, send) },
+];
+
+export async function radar(
+  api: Api | null,
+  today: string,
+  cited: ReadonlySet<string>,
+  send: typeof fetch = fetch,
+  registers: readonly Register[] = REGISTERS,
+): Promise<string[]> {
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the shape GitHub documents for this request
   const issues = api === null ? [] : ((await api("GET", `/issues?state=all&labels=${LABEL}&per_page=30`)) as Issue[]);
   const issue = issues.find((item) => item.user?.login === "github-actions[bot]") ?? null;
   const memory = memoryIn(issue?.body);
   const since = daysBefore(memory?.until ?? daysBefore(today, 23), OVERLAP_DAYS);
-  const calls = await newCalls(SCOPE, since, new Set([...cited, ...(memory?.seen ?? [])]), send);
-  const comments = radarComments(calls, since);
-  if (api === null) return comments;
-  const next: Memory = { until: today, seen: [...calls.map((call) => call.number), ...(memory?.seen ?? [])].slice(0, KEPT) };
-  if (issue === null && comments.length === 0) return comments;
+  const known = new Set([...cited, ...(memory?.seen ?? [])]);
+  const calls: Candidate[] = [];
+  const comments: string[] = [];
+  const failures: string[] = [];
+  for (const { name, find } of registers) {
+    try {
+      // oxlint-disable-next-line no-await-in-loop -- one register at a time
+      const found = await find(since, known, send);
+      calls.push(...found.calls);
+      comments.push(...radarComments(found.calls, since, name));
+      // A first run has nothing to have missed.
+      if (memory !== null) for (const warning of found.warnings) console.warn(warning);
+    } catch (error) {
+      failures.push(`${name}: ${errorMessage(error)}`);
+    }
+  }
+  // The other registers' candidates are still posted; the date stays put so the unread one is looked back over.
+  const failed = () => {
+    if (failures.length > 0) throw new Error(`not every register was read. ${failures.join("; ")}`);
+  };
+  if (api === null) {
+    failed();
+    return comments;
+  }
+  const until = failures.length === 0 ? today : (memory?.until ?? daysBefore(today, 23));
+  const next: Memory = { until, seen: [...calls.map((call) => call.number), ...(memory?.seen ?? [])].slice(0, KEPT) };
+  if (issue === null && comments.length === 0) {
+    failed();
+    return comments;
+  }
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the shape GitHub documents for this request
   const create = async (): Promise<Issue> => {
-    const created = await api("POST", "/issues", { title: "New call radar", body: bodyFor({ until: today, seen: [] }), labels: [LABEL] });
+    const created = await api("POST", "/issues", { title: "New call radar", body: bodyFor({ until, seen: [] }), labels: [LABEL] });
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the shape GitHub documents for this request
     return created as Issue;
   };
@@ -56,6 +98,7 @@ export async function radar(api: Api | null, today: string, cited: ReadonlySet<s
   }
   // The memory moves only after every candidate is posted: a run that dies half way proposes them again.
   await api("PATCH", `/issues/${target.number}`, { body: bodyFor(next), ...(comments.length > 0 ? { state: "open" } : {}) });
+  failed();
   return comments;
 }
 
@@ -67,7 +110,7 @@ if (isEntryPoint(import.meta.url)) {
     const { GITHUB_TOKEN: token, GITHUB_REPOSITORY: repository } = process.env;
     const api = token && repository ? githubApi(repository, token) : null;
     const comments = await radar(api, new Date().toISOString().slice(0, 10), cited);
-    console.log(comments.join("\n\n") || "no new call in the register");
+    console.log(comments.join("\n\n") || "no new call in the registers");
     return 0;
   });
 }
