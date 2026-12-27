@@ -8,7 +8,7 @@ import path from "node:path";
 import { errorMessage } from "../src/errors.ts";
 import { isEntryPoint, ROOT, runMain } from "../src/paths.ts";
 import { type Candidate, newCalls, radarComments } from "../src/sources/bdns.ts";
-import { type Found, germany, greece, netherlands } from "../src/sources/europe.ts";
+import { type Found, france, germany, greece, netherlands } from "../src/sources/europe.ts";
 import { EUROPE, SCOPE } from "../src/sources/radar-scope.ts";
 import { type Api, githubApi, type Issue } from "../src/sources/watch-issue.ts";
 
@@ -25,7 +25,7 @@ export function memoryIn(body: string | null | undefined): Memory | null {
 }
 
 const bodyFor = ({ until, seen }: Memory): string =>
-  `Radar of new calls in the grants registers of Spain, the Netherlands, Germany and Greece. How it works: \`docs/review-month.md\`.\n\n<!-- radar ${until} ${seen.join(",")} -->`;
+  `Radar of new calls in the grants registers of Spain, the Netherlands, Germany, Greece and, with its key, France. How it works: \`docs/review-month.md\`.\n\n<!-- radar ${until} ${seen.join(",")} -->`;
 
 const daysBefore = (day: string, days: number): string => new Date(Date.parse(day) - days * 86_400_000).toISOString().slice(0, 10);
 
@@ -42,6 +42,18 @@ export const REGISTERS: readonly Register[] = [
   { name: "Förderdatenbank (Germany)", find: (since, known, send) => germany(EUROPE.germany, since, known, send) },
   { name: "Diavgeia (Greece)", find: (since, known, send) => greece(EUROPE.greece, since, known, send) },
 ];
+
+/** France is read only where its key is configured; a run without one says so. */
+export function registersWith(key: string | undefined, log: (line: string) => void = console.warn): readonly Register[] {
+  if (!key) {
+    log("France was not read: AIDES_TERRITOIRES_KEY is not set (docs/review-month.md).");
+    return REGISTERS;
+  }
+  return [
+    ...REGISTERS,
+    { name: "Aides-Territoires (France)", find: (since, known, send) => france(EUROPE.france, since, known, key, send) },
+  ];
+}
 
 export async function radar(
   api: Api | null,
@@ -109,7 +121,8 @@ if (isEntryPoint(import.meta.url)) {
     const cited = citedCalls(files.map((name) => readFileSync(path.join(data, name), "utf8")));
     const { GITHUB_TOKEN: token, GITHUB_REPOSITORY: repository } = process.env;
     const api = token && repository ? githubApi(repository, token) : null;
-    const comments = await radar(api, new Date().toISOString().slice(0, 10), cited);
+    const registers = registersWith(process.env["AIDES_TERRITOIRES_KEY"]);
+    const comments = await radar(api, new Date().toISOString().slice(0, 10), cited, fetch, registers);
     console.log(comments.join("\n\n") || "no new call in the registers");
     return 0;
   });
