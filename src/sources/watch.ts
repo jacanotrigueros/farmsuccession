@@ -216,23 +216,6 @@ function recordLine(ref: string, facts: ReadonlyMap<string, RecordFacts>): strin
   return `${code(ref)} (${record.status}${periods.length > 0 ? `; calls: ${periods.join(", ")}` : ""})`;
 }
 
-/** A block to paste into an assistant, so that correcting the record starts from the evidence. */
-function request(reading: Reading, day: string): string {
-  const lines = [
-    `Review these records: ${reading.citedBy.join(", ")}`,
-    `Source: ${reading.url} (read on ${day})`,
-    ...(reading.pageFailure === undefined ? [] : [`Page failure: ${reading.note}`]),
-    ...reading.missing
-      .slice(0, 8)
-      .flatMap((quote) => [
-        `Quote no longer on the page: ${quote}`,
-        `Closest text now: ${reading.passages[quote] ?? "(no comparable passage)"}`,
-      ]),
-    "Open the source, check what changed and update only what the page says: quotes, status, periods, amounts and consultation date.",
-  ];
-  return ["```text", ...lines.map((line) => line.replaceAll("```", "'''").replaceAll(/\s+/gu, " ")), "```"].join("\n");
-}
-
 function changedItem(reading: Reading, context: ReportContext): string {
   return [
     `- [ ] ${reading.url}`,
@@ -244,12 +227,6 @@ function changedItem(reading: Reading, context: ReportContext): string {
       return [`  - Was: ${code(quote)}`, `    Now: ${now === undefined ? "no comparable passage" : code(now)}`];
     }),
     reading.missing.length === 0 ? `  Reason: ${code(reading.note)}` : "",
-    "",
-    "<details><summary>Copy to correct the record</summary>",
-    "",
-    request(reading, context.day),
-    "",
-    "</details>",
   ].join("\n");
 }
 
@@ -318,24 +295,41 @@ export function reportBlocks(week: Week, context: ReportContext): string[] {
   const section = (title: string, intro: string, items: readonly string[]): void => {
     if (items.length > 0) blocks.push(`### ${title} (${items.length})`, intro, ...items);
   };
+  const full = (reading: Reading): boolean => reading.citedBy.some((ref) => needsFullReading(context.facts.get(ref)));
+  // A gone page misleads whatever its record holds; a reworded one only where a call or a figure rests on it.
+  const urgent = (reading: Reading): boolean => reading.pageFailure !== undefined || full(reading);
+  const near = (reading: Reading): boolean => reading.citedBy.some((ref) => isPressing(context.facts.get(ref), context.day));
+  const changes = (title: string, readings: readonly Reading[]): void => {
+    section(
+      title,
+      "The same quote was missing or the same page failure was seen on two different days. To correct one, give an assistant the item and ask it to open the source and update only what the page says: quotes, status, periods, amounts and consultation date.",
+      ordered(readings, context).map((reading) => changedItem(reading, context)),
+    );
+  };
+  const leads = (title: string, readings: readonly Reading[]): void => {
+    section(
+      title,
+      "The quotes may still be there, but lines with dates, amounts or documents have appeared. Look for a new call, extension or fee. A lead, not a confirmed change.",
+      ordered(readings, context)
+        .slice(0, MAX_NEWS)
+        .map((reading) => newsItem(reading, context)),
+    );
+  };
+  changes("Act now: changed or gone", week.changed.filter(urgent));
   section(
-    "New changes: to correct",
-    "The same quote was missing or the same page failure was seen on two different days.",
-    ordered(week.changed, context).map((reading) => changedItem(reading, context)),
-  );
-  section(
-    "Periods past due, by the records' own dates",
+    "Act now: periods past due, by the records' own dates",
     "This needs no page to be read: look for an extension or a new call.",
     context.overdue.map((entry) => `- [ ] ${recordLine(entry.ref, context.facts)}: ${code(entry.name)} ${entry.says}.`),
   );
-  section(
-    "New content on cited pages",
-    "The quotes may still be there, but lines with dates, amounts or documents have appeared. Look for a new call, extension or fee. A lead, not a confirmed change.",
-    ordered(week.news, context)
-      .slice(0, MAX_NEWS)
-      .map((reading) => newsItem(reading, context)),
+  leads("Act now: new content near a period", week.news.filter(near));
+  changes(
+    "Can wait for the review month: reworded, no call or figure",
+    week.changed.filter((reading) => !urgent(reading)),
   );
-  const full = (reading: Reading): boolean => reading.citedBy.some((ref) => needsFullReading(context.facts.get(ref)));
+  leads(
+    "Can wait for the review month: new content",
+    week.news.filter((reading) => !near(reading)),
+  );
   const byHand = (title: string, intro: string, readings: readonly Reading[]): void => {
     section(
       title,

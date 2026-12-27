@@ -151,6 +151,13 @@ jobs:
           path: reports/watch/*.md
           if-no-files-found: ignore
 
+      # GitHub cannot warn about a schedule it has switched off; a monitor outside it notices the silence.
+      - name: Tell the outside monitor the watch ran
+        env:
+          HEARTBEAT_URL: ${{ secrets.HEARTBEAT_URL }}
+        run: |
+          if [ -n "$HEARTBEAT_URL" ]; then curl -fsS --max-time 30 "$HEARTBEAT_URL" > /dev/null; fi
+
   # The published site in the three browser engines. It runs with the week's report and by hand.
   browsers:
     if: (github.event_name == 'workflow_dispatch' && inputs.phase != 'first' && inputs.phase != 'territories') || github.event.schedule == '17 5 * * 2' && github.event.repository.visibility == 'public'
