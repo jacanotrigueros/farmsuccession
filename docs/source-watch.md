@@ -14,6 +14,13 @@ hand: Actions → Source watch → Run workflow. `report` writes a report now; w
 earlier day of the same UTC week nothing in it is confirmed. A saved reading is reused only while
 the URL and its set of quotes still match the current records.
 
+## The territory check
+
+With Monday's reading, `check:territory` runs over every territory whose data file was committed in the
+last eight days. To run it by hand: Run workflow, phase `territories`, and in `territories` write
+`changed`, `all` or names such as `es es/galicia`. The run fails if any territory fails, and its summary
+names them. It reads public pages and writes nothing. Locally: `npm run check:territories -- changed`.
+
 ## The browser check
 
 With Tuesday's report, and with a `report` or `browsers` run by hand, a second job opens the published site in
