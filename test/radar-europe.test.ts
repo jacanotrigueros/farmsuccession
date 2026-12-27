@@ -64,7 +64,7 @@ test("France asks for a token with the key and proposes what is new and in scope
       return Promise.resolve(Response.json({ token: "t" }));
     }
     assert.equal(new Headers(init?.headers).get("Authorization"), "Bearer t");
-    return Promise.resolve(Response.json({ "hydra:member": [aid("a", name), aid("b", "Rénover une mairie")], "hydra:totalItems": 2 }));
+    return Promise.resolve(Response.json({ results: [aid("a", name), aid("b", "Rénover une mairie")], count: 2 }));
   };
   const found = await france(EUROPE.france, "2026-11-01", none, "k", send);
   assert.deepEqual(keys(found), ["fr:a"]);

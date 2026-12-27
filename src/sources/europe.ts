@@ -153,9 +153,8 @@ export async function france(
       if (!response.ok) throw new Error(`Aides-Territoires answered ${response.status}`);
       // oxlint-disable-next-line no-await-in-loop, typescript/no-unsafe-type-assertion -- the shape is checked below
       const answer = (await response.json()) as Record<string, unknown>;
-      // API Platform writes these two with or without the "hydra:" prefix, depending on its version.
-      const members = answer["hydra:member"] ?? answer["member"];
-      const count = answer["hydra:totalItems"] ?? answer["totalItems"];
+      // The live API answers {count, previous, next, results}, not the Hydra shape its own documentation describes.
+      const { results: members, count } = answer;
       if (!Array.isArray(members) || typeof count !== "number" || (members.length === 0 && read < count)) {
         const got = Array.isArray(members) ? `${members.length} aids of ${String(count)}` : "no list of aids";
         throw new Error(`Aides-Territoires answered in an unexpected shape: ${got}, page ${page}, keys ${Object.keys(answer).join(", ")}`);
