@@ -5,6 +5,8 @@ import type { EuropeScope } from "./europe.ts";
 export const SCOPE: Scope = {
   queries: ["agricultores agricultoras agrario", "agraria agrícola ganaderos", "relevo agricultores"],
   topic: /agri|agrari|agricult|ganader|explotaci|tierras|labrad|nekazar/u,
+  // Social programmes for young offenders also speak of placing them in farm work.
+  exclude: /medidas judiciales/u,
   signal:
     /jove|joves|xove|mozos|mozas|gazte|relevo|relleu|remuda|primera instalacion|incorporacion|cese de actividad|banco de tierras|traspaso/u,
 };
