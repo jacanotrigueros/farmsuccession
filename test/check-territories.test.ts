@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { selectSpecs, specOf } from "../scripts/check-territories.ts";
+import { planShards, selectSpecs, specOf } from "../scripts/check-territories.ts";
 
 const FILES = ["eu.json", "countries/es.json", "regions/es/galicia.json"];
 
@@ -25,5 +25,18 @@ test("all takes every data file and named territories are taken as given", () =>
   assert.deepEqual(
     selectSpecs(["es", "es/galicia"], FILES, () => []),
     ["es", "es/galicia"],
+  );
+});
+
+test("shards keep a country whole and balance the weight", () => {
+  const weights: Record<string, number> = { es: 5, "es/galicia": 4, fr: 6, it: 2, eu: 1 };
+  const shards = planShards(Object.keys(weights), (spec) => weights[spec] ?? 0, 2);
+  assert.deepEqual(shards, [
+    { name: "es", territories: "es es/galicia" },
+    { name: "fr it eu", territories: "fr it eu" },
+  ]);
+  assert.deepEqual(
+    planShards([], () => 0),
+    [],
   );
 });
