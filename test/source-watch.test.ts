@@ -457,7 +457,7 @@ test("what cannot wait is set apart from what can wait for a review month", () =
 });
 
 test("a word broken at the end of a PDF line is found, and another word is not", () => {
-  const document = { title: null, text: "tous finan- cements confondus, dit- porteur", raw: "" };
+  const document = { title: null, text: "tous finan - cements confondus, dit- porteur", raw: "" };
   assert.equal(clearedIgnoringSpacing(failing("tous financements confondus"), document).status, "PASS");
   assert.equal(clearedIgnoringSpacing(failing("dit-porteur"), document).status, "PASS");
   assert.equal(clearedIgnoringSpacing(failing("tous engagements confondus"), document).status, "FAIL");

@@ -95,8 +95,8 @@ const squash = (text: string): string =>
     .replaceAll(/\s+/gu, "")
     .toLowerCase();
 
-/** A word a PDF breaks at the end of a line comes out as "finan- cements". */
-const rejoin = (text: string): string => text.replaceAll(/(?<=\p{L})-\s+(?=\p{Ll})/gu, "");
+/** A PDF breaks a word as "finan- cements", or "finan - cements" when it draws the hyphen on its own. */
+const unhyphenated = (text: string): string => squash(text).replaceAll(/(?<=\p{L})-(?=\p{L})/gu, "");
 
 /**
  * A quote that differs from the page only in its spaces, or in a hyphen that breaks a word across two lines,
@@ -104,8 +104,8 @@ const rejoin = (text: string): string => text.replaceAll(/(?<=\p{L})-\s+(?=\p{Ll
  */
 export function clearedIgnoringSpacing(report: CheckReport, document: NormalizedDocument): CheckReport {
   if (report.status === "PASS" || report.quotes.length === 0) return report;
-  const pages = [squash(document.text), squash(rejoin(document.text))];
-  const found = (quote: string): boolean => pages.some((page) => page.includes(squash(quote)));
+  const page = unhyphenated(document.text);
+  const found = (quote: string): boolean => page.includes(unhyphenated(quote));
   const quotes = report.quotes.map((match) =>
     match.foundIn === null && found(match.quote) ? { ...match, foundIn: "text" as const } : match,
   );
