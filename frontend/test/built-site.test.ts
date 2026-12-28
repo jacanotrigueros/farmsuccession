@@ -371,6 +371,15 @@ test("a record says when each source was verified, and never that it awaits revi
   assert.ok(page.html.includes(words("de").sourceCheckedOn), "the verification date is not labelled as a check");
 });
 
+test("the Spanish exit guide names where its succession examples apply", () => {
+  const page = pages.find(({ file }) => file === path.join("es", "jubilacion-agricultor", "index.html"));
+  assert.ok(page, "the exit guide was not built");
+  assert.match(page.html, /navarra-lurberri-intermediacion-relevo/u);
+  assert.match(page.html, /cataluna-taula-relleu-agrari-pirineu/u);
+  assert.match(page.html, /Navarra/u);
+  assert.match(page.html, /Alt Pirineu i Aran/u);
+});
+
 /** Listed by hand: a new page under a country is added here, on purpose. */
 const HANDOVER_SLUGS: Record<string, string[]> = {
   ES: [

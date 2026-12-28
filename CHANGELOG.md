@@ -15,6 +15,7 @@ after the version was closed and is not a part of it.
 - Show available practical needs before needs with no documented resources.
 
 - Find existing inheritance and farm-succession resources under familiar search terms.
+- Add territorially labelled succession-service examples to the Spanish exit guide.
 
 - Link complementary records where an existing practical guide groups them for the same purpose and territory.
 
