@@ -158,3 +158,10 @@ test("the Castilla-La Mancha training record links to the documented enrolment p
   assert.ok(html.includes("Consultar el trámite de inscripción a formación agraria"));
   assert.ok(html.includes('href="#source-1"'));
 });
+
+test("the Asturias land-bank record links to the documented incorporation procedure", () => {
+  const html = pageOf(path.join("es", "recursos", "asturias-banco-tierras-arrendalia"));
+  assert.ok(html.includes('href="https://miprincipado.asturias.es/-/dboid-6269000114074591507573"'));
+  assert.ok(html.includes("Consultar el trámite para incorporar una finca"));
+  assert.ok(html.includes('href="#source-2"'));
+});
