@@ -58,6 +58,13 @@ test("everyday inheritance and succession terms find relevant documented resourc
       query,
     );
   }
+  const exit = await engine.query("dejar el campo", {}, []);
+  const exitTop = await Promise.all(exit.results.slice(0, 3).map((hit: Hit) => hit.data()));
+  assert.ok(
+    exitTop.some(
+      (item: Fragment) => item.raw_url.endsWith("/es-baja-autonomo-agrario/") || item.raw_url.endsWith("/es-cese-actividad-agrario/"),
+    ),
+  );
   const unrelated = await engine.query("zz-no-such-instrument-72xq", {}, []);
   assert.equal(unrelated.results.length, 0);
 });
