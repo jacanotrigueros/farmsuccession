@@ -2,6 +2,7 @@
 export const SEARCH_ALIASES: Readonly<Record<string, readonly string[]>> = {
   "es-arrendamiento-rustico-fallecimiento": ["heredar explotación agrícola arrendamiento rústico"],
   "es-derechos-pac-herencia": ["heredar explotación agrícola derechos PAC"],
+  "cataluna-escola-pastors-guia-traspaso": ["dejar el campo preparar el traspaso de la explotación"],
   "nordrhein-westfalen-ausserfamiliaere-hofnachfolge": ["Hof ohne Nachfolger außerfamiliäre Hofnachfolge"],
   "de-hof-gesucht-gefunden": ["Hof ohne Nachfolger außerfamiliäre Hofnachfolge"],
 };

@@ -49,6 +49,7 @@ test("everyday inheritance and succession terms find relevant documented resourc
   for (const [query, expected] of [
     ["heredar explotación agrícola", ["es-arrendamiento-rustico-fallecimiento", "es-derechos-pac-herencia"]],
     ["Hof ohne Nachfolger", ["nordrhein-westfalen-ausserfamiliaere-hofnachfolge", "de-hof-gesucht-gefunden"]],
+    ["dejar el campo", ["cataluna-escola-pastors-guia-traspaso"]],
   ] as const) {
     const result = await engine.query(query, {}, []);
     const top = await Promise.all(result.results.slice(0, 3).map((hit: Hit) => hit.data()));
