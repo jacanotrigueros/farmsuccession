@@ -151,3 +151,10 @@ test("no code from the schema reaches a reader", () => {
     }
   }
 });
+
+test("the Castilla-La Mancha training record links to the documented enrolment procedure", () => {
+  const html = pageOf(path.join("es", "recursos", "clm-capacitacion-incorporacion-empresa-agraria"));
+  assert.ok(html.includes('href="https://www.jccm.es/tramites/1005060"'));
+  assert.ok(html.includes("Consultar el trámite de inscripción a formación agraria"));
+  assert.ok(html.includes('href="#source-1"'));
+});

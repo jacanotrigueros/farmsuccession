@@ -13,6 +13,7 @@ after the version was closed and is not a part of it.
 ## Unreleased
 
 - Show verified direct official actions alongside their cited source and reading date, with link-only permissions checked separately.
+- Link the Castilla-La Mancha training record to the official enrolment procedure.
 
 ## 2.27.0 — 2026-12-28
 
