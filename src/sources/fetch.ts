@@ -123,6 +123,16 @@ async function readDocument(response: Response, maxBytes: number): Promise<Norma
   return normalizeHtml(new TextDecoder(charsetOf(contentType, body)).decode(body));
 }
 
+/**
+ * The PDF a page shows instead of its text, when the whole body of a law sits in an embedded viewer
+ * (legislation.mt). Only a file on the same host counts: another host's document is not this source.
+ */
+export function embeddedPdfUrl(html: string, pageUrl: string): string | null {
+  const file = /<iframe[^>]+src=["'][^"']*\/viewer\.html\?file=(https:[^"'&#]+)/iu.exec(html)?.[1];
+  if (file === undefined || !URL.canParse(file)) return null;
+  return new URL(file).host === new URL(pageUrl).host ? file : null;
+}
+
 /** Fetches one page, following redirects, and reads HTML, plain text or a PDF into matchable text. */
 export async function fetchPage(url: string, options: FetchOptions = {}): Promise<FetchedPage> {
   const started = Date.now();
@@ -156,7 +166,13 @@ export async function fetchPage(url: string, options: FetchOptions = {}): Promis
     return { ...base, document: null, error: null, elapsedMs: Date.now() - started };
   }
   try {
-    return { ...base, document: await readDocument(response, options.maxBytes ?? MAX_BYTES), error: null, elapsedMs: Date.now() - started };
+    const document = await readDocument(response, options.maxBytes ?? MAX_BYTES);
+    const embedded = document === null ? null : embeddedPdfUrl(document.raw, response.url);
+    if (embedded === null) return { ...base, document, error: null, elapsedMs: Date.now() - started };
+    // The wrapper says nothing by itself: an unread file leaves the source unread, never failed.
+    const file = await fetchPage(embedded, options);
+    const error = file.document === null ? `embedded PDF could not be read: ${file.error ?? `HTTP ${file.httpStatus}`}` : null;
+    return { ...base, document: file.document, error, elapsedMs: Date.now() - started };
   } catch (error) {
     return { ...base, document: null, error: `body could not be read: ${describeError(error)}`, elapsedMs: Date.now() - started };
   }

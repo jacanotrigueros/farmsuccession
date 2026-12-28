@@ -56,7 +56,6 @@ export const frGuide = build("FR", "fr", [
           ["Nouvelle-Aquitaine", "nouvelle-aquitaine-dnja"],
           ["Occitanie", "occitanie-dja"],
           ["Pays de la Loire", "pays-de-la-loire-dotation-jeunes-agriculteurs"],
-          ["Provence-Alpes-Côte d’Azur", "provence-alpes-cote-d-azur-aide-installation"],
         ],
       },
     ],

@@ -95,16 +95,19 @@ const squash = (text: string): string =>
     .replaceAll(/\s+/gu, "")
     .toLowerCase();
 
+/** A PDF breaks a word as "finan- cements", or "finan - cements" when it draws the hyphen on its own. */
+const unhyphenated = (text: string): string => squash(text).replaceAll(/(?<=\p{L})-(?=\p{L})/gu, "");
+
 /**
- * A quote that differs from the page only in its spaces is still on the page: a PDF that splits "profit"
- * into "profi t" is a reading artefact, not an edit. Nothing but whitespace is ignored, so a changed
- * word, figure or date still counts as missing.
+ * A quote that differs from the page only in its spaces, or in a hyphen that breaks a word across two lines,
+ * is still on the page: a reading artefact, not an edit. A changed word, figure or date still counts as missing.
  */
 export function clearedIgnoringSpacing(report: CheckReport, document: NormalizedDocument): CheckReport {
   if (report.status === "PASS" || report.quotes.length === 0) return report;
-  const page = squash(document.text);
+  const page = unhyphenated(document.text);
+  const found = (quote: string): boolean => page.includes(unhyphenated(quote));
   const quotes = report.quotes.map((match) =>
-    match.foundIn === null && page.includes(squash(match.quote)) ? { ...match, foundIn: "text" as const } : match,
+    match.foundIn === null && found(match.quote) ? { ...match, foundIn: "text" as const } : match,
   );
   const missing = quotes.filter((match) => match.foundIn === null).length;
   if (missing === report.quotes.filter((match) => match.foundIn === null).length) return report;
@@ -112,8 +115,11 @@ export function clearedIgnoringSpacing(report: CheckReport, document: Normalized
   return missing === 0 ? { ...report, status: "PASS", quotes, notes: [note] } : { ...report, quotes, notes: [...report.notes, note] };
 }
 
-export async function secondRoute(check: PlannedCheck, report: CheckReport, fetcher: CopyFetcher, render: Renderer): Promise<CheckReport> {
-  if (report.status === "PASS") return report;
+/** The published address itself failed (404, 410, a not-found page): no other copy of the text makes the link work. */
+const deadLink = (report: CheckReport): boolean => report.status === "FAIL" && report.quotes.length === 0;
+
+export async function secondRoute(check: PlannedCheck, report: CheckReport, fetcher: CopyFetcher, render?: Renderer): Promise<CheckReport> {
+  if (report.status === "PASS" || deadLink(report)) return report;
   const copy = officialCopyOf(check.url);
   if (copy !== null) {
     const page = await fetcher(copy.url, copy.language);
@@ -121,7 +127,7 @@ export async function secondRoute(check: PlannedCheck, report: CheckReport, fetc
       ? clearedBy(check, report, page.document, "the Publications Office copy")
       : report;
   }
-  if (!mayRender(report)) return report;
+  if (render === undefined || !mayRender(report)) return report;
   const html = await render(check.url);
   if (html === null) return report;
   const document = normalizeHtml(html);

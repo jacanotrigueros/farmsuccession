@@ -439,3 +439,26 @@ test("a page ticked as existing comes back when one of its records gains a figur
   assert.equal(judgeWeek(null, [unread], emptyState(), { today: "2026-12-22", ticked, existenceOnly: () => true }).handled.length, 1);
   assert.equal(judgeWeek(null, [unread], emptyState(), { today: "2026-12-22", ticked }).manual.length, 1);
 });
+
+test("a dead link stays failed whatever another copy of the text says", async () => {
+  const gone = evaluate(check, page(404, ""));
+  const second = await secondRoute(check, gone, noFetch, renders(`${FIRST_QUOTE} ${SECOND_QUOTE}`));
+  assert.equal(second.status, "FAIL");
+});
+
+test("what cannot wait is set apart from what can wait for a review month", () => {
+  const changed = reading("FAIL");
+  const report = (facts: ReadonlyMap<string, RecordFacts>): string =>
+    reportBlocks(judgeWeek(monday("FAIL"), [changed], emptyState(), tuesday), { ...context, facts }).join("\n\n");
+  assert.match(report(context.facts), /### Act now: changed or gone \(1\)/u);
+  const existence = new Map([[record.ref, { ...record, periods: [], figures: false }]]);
+  assert.match(report(existence), /### Can wait for the review month: reworded, no call or figure \(1\)/u);
+  assert.doesNotMatch(report(existence), /Act now/u);
+});
+
+test("a word broken at the end of a PDF line is found, and another word is not", () => {
+  const document = { title: null, text: "tous finan - cements confondus, dit- porteur", raw: "" };
+  assert.equal(clearedIgnoringSpacing(failing("tous financements confondus"), document).status, "PASS");
+  assert.equal(clearedIgnoringSpacing(failing("dit-porteur"), document).status, "PASS");
+  assert.equal(clearedIgnoringSpacing(failing("tous engagements confondus"), document).status, "FAIL");
+});

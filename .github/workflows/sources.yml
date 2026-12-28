@@ -12,10 +12,14 @@ on:
   workflow_dispatch:
     inputs:
       phase:
-        description: "report: write the week's report now. first: only take a reading. browsers: only the browser check."
+        description: "report: write the week's report now. first: only take a reading. browsers: only the browser check. territories: only check:territory."
         type: choice
-        options: [report, first, browsers]
+        options: [report, first, browsers, territories]
         default: report
+      territories:
+        description: "For the territories phase: changed (last eight days), all, or names such as es es/galicia."
+        type: string
+        default: changed
   schedule:
     - cron: "17 5 * * 1"
     - cron: "17 5 * * 2"
@@ -34,7 +38,7 @@ jobs:
       evidence: ${{ steps.evidence.outputs.name }}
       phase: ${{ steps.evidence.outputs.phase }}
     runs-on: ubuntu-latest
-    if: (github.event_name == 'workflow_dispatch' && inputs.phase != 'browsers') || github.event.repository.visibility == 'public' && github.event_name == 'schedule'
+    if: (github.event_name == 'workflow_dispatch' && inputs.phase != 'browsers' && inputs.phase != 'territories') || github.event.repository.visibility == 'public' && github.event_name == 'schedule'
     timeout-minutes: 350
     env:
       PHASE: ${{ inputs.phase || (github.event.schedule == '17 5 * * 1' && 'first' || 'report') }}
@@ -147,9 +151,16 @@ jobs:
           path: reports/watch/*.md
           if-no-files-found: ignore
 
+      # GitHub cannot warn about a schedule it has switched off; a monitor outside it notices the silence.
+      - name: Tell the outside monitor the watch ran
+        env:
+          HEARTBEAT_URL: ${{ secrets.HEARTBEAT_URL }}
+        run: |
+          if [ -n "$HEARTBEAT_URL" ]; then curl -fsS --max-time 30 "$HEARTBEAT_URL" > /dev/null; fi
+
   # The published site in the three browser engines. It runs with the week's report and by hand.
   browsers:
-    if: (github.event_name == 'workflow_dispatch' && inputs.phase != 'first') || github.event.schedule == '17 5 * * 2' && github.event.repository.visibility == 'public'
+    if: (github.event_name == 'workflow_dispatch' && inputs.phase != 'first' && inputs.phase != 'territories') || github.event.schedule == '17 5 * * 2' && github.event.repository.visibility == 'public'
     permissions:
       contents: read
     runs-on: ubuntu-latest
@@ -178,6 +189,68 @@ jobs:
           name: browser-failures-${{ github.run_id }}
           path: reports/browsers/*.png
           if-no-files-found: ignore
+
+  # The strict gate, over the territories whose data changed. It runs with Monday's reading and by hand,
+  # after the watch so that a host is not read by both at once, in shards of whole countries.
+  territories-plan:
+    needs: watch
+    if: ${{ !cancelled() && ((github.event_name == 'workflow_dispatch' && inputs.phase == 'territories') || (github.event.schedule == '17 5 * * 1' && github.event.repository.visibility == 'public')) }}
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - run: npm ci
+
+      - name: Split the territories by country
+        id: plan
+        env:
+          TERRITORIES: ${{ inputs.territories || 'changed' }}
+        run: npm run check:territories -- --plan "$TERRITORIES"
+
+  territories:
+    name: territories (${{ matrix.shard.name }})
+    needs: territories-plan
+    if: ${{ !cancelled() && needs.territories-plan.result == 'success' && needs.territories-plan.outputs.shards != '[]' }}
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.territories-plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - run: npm ci
+
+      - name: Check the territories
+        env:
+          CHROME_PATH: google-chrome
+          TERRITORIES: ${{ matrix.shard.territories }}
+        run: npm run check:territories -- "$TERRITORIES"
 
   # A job of its own: one that timed out or was cancelled cannot report itself.
   unfinished:

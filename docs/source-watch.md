@@ -14,6 +14,20 @@ hand: Actions → Source watch → Run workflow. `report` writes a report now; w
 earlier day of the same UTC week nothing in it is confirmed. A saved reading is reused only while
 the URL and its set of quotes still match the current records.
 
+## The territory check
+
+With Monday's reading, `check:territory` runs over every territory whose data file was committed in the
+last eight days. To run it by hand: Run workflow, phase `territories`, and in `territories` write
+`changed`, `all` or names such as `es es/galicia`. The run fails if any territory fails, and its summary
+names them. It reads public pages and writes nothing. The territories are split by country into up to
+eight jobs that run side by side; each job's summary names its own failures. Locally: `npm run check:territories -- changed`.
+
+An instrument that a region has not answered is listed as pending and does not fail this run. A pull
+request into `develop` is stricter: `check:territories -- --offline --against <base>` applies the whole
+gate, without the network, to every territory whose data file or brief it changes, and to the regions of
+a country whose expected instruments change. Pages nobody could read are listed with the way to read
+them, from `config/reading-routes.json`; that advice expires and never turns a page into a pass.
+
 ## The browser check
 
 With Tuesday's report, and with a `report` or `browsers` run by hand, a second job opens the published site in
@@ -46,14 +60,18 @@ plain fetches, official copies, Chrome and issue publication.
 
 ## What the report holds, and what to do
 
-| Section           | Means                                                                           | Do                                        |
-| ----------------- | ------------------------------------------------------------------------------- | ----------------------------------------- |
-| New changes       | The same quote was missing or the same page failure recurred on two days        | Check the evidence and correct the record |
-| Periods past due  | A record still says open or upcoming after its date                             | Look for an extension or a new call       |
-| Something new     | Dated or priced lines, or documents, seen on both days and new to the reference | Look for a new call, deadline or rate     |
-| Read by hand      | No route could read it. **Not verified**                                        | Search the quotes; tick the box           |
-| Failed once       | One reading says nothing                                                        | Nothing                                   |
-| Already announced | Still not corrected                                                             | Correct the record                        |
+| Section                  | Means                                                                                  | Do                                        |
+| ------------------------ | -------------------------------------------------------------------------------------- | ----------------------------------------- |
+| Act now: changed or gone | Confirmed on two days: a page is gone, or a quote behind a call or figure is not there | Check the evidence and correct the record |
+| Act now: periods past    | A record still says open or upcoming after its date                                    | Look for an extension or a new call       |
+| Act now: new content     | New dated or priced lines on a page behind a near period                               | Look for a new call, deadline or rate     |
+| Can wait                 | The same, on records with no call, figure or near period                               | Leave it for the review month             |
+| Read by hand             | No route could read it. **Not verified**                                               | Search the quotes; tick the box           |
+| Failed once              | One reading says nothing                                                               | Nothing                                   |
+| Already announced        | Still not corrected                                                                    | Correct the record                        |
+
+A reworded quote can change who may apply without changing a figure, so "can wait" is an order of
+work, never a finding that the meaning held.
 
 Pages of records with a period close are listed first. A ticked page rests for four weeks from the
 date of the report containing the checkbox. A near period or a change to the quote list brings it

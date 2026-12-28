@@ -95,8 +95,9 @@ export function evaluate(check: PlannedCheck, page: FetchedPage): CheckReport {
 }
 
 /**
- * One retry, and only when there was no response at all: small portals time out now and then, and a
- * timeout is the one answer that says nothing. An HTTP status is an answer and is never retried.
+ * One retry, and only when there was no response at all or a gateway said it could not serve right now
+ * (502, 503, 504): small portals time out now and then, and neither answer says anything about the
+ * page. Any other HTTP status is an answer and is never retried.
  */
 export async function fetchWithRetry(
   url: string,
@@ -105,11 +106,13 @@ export async function fetchWithRetry(
   retryDelayMs = 10_000,
 ): Promise<FetchedPage> {
   const first = await fetcher(url);
-  if (first.httpStatus !== null) return first;
+  if (first.httpStatus !== null && ![502, 503, 504].includes(first.httpStatus)) return first;
   await sleep(retryDelayMs);
   const second = await fetcher(url);
   // Both attempts are reported, because two different failures are a different story from one repeated.
-  return second.httpStatus === null ? { ...second, error: `${second.error} (also on first attempt: ${first.error})` } : second;
+  return second.httpStatus === null
+    ? { ...second, error: `${second.error} (also on first attempt: ${first.error ?? `HTTP ${first.httpStatus}`})` }
+    : second;
 }
 
 export type RunOptions = {

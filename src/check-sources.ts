@@ -86,7 +86,7 @@ export async function checkSources(options: CheckOptions = {}): Promise<SourceCh
     const document = documents.get(first.url);
     let report = first;
     if (check !== undefined && document !== undefined) report = clearedIgnoringSpacing(report, document);
-    if (check !== undefined && options.render !== undefined && report.status !== "PASS") {
+    if (check !== undefined && report.status !== "PASS") {
       // oxlint-disable-next-line no-await-in-loop -- one page at a time, out of courtesy to the hosts
       report = await secondRoute(check, report, copyFetcher, options.render);
     }
