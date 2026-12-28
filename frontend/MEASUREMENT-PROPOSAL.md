@@ -1,0 +1,9 @@
+# Aggregate interaction measurement: proposal, not enabled
+
+The existing first-party GoatCounter client measures configured page views and documented filter selections. A page view of a practical guide can indicate that the page was loaded; it does not identify which entry led there. Existing filter counts are aggregate observations, not counts of distinct people. They do not measure an individual path.
+
+Clicks on a need entry, a complementary resource or an official action, and a search with no results, are not separately measured by the existing client. Do not infer them from page views. The present privacy notice does not promise collection of those interactions.
+
+If the owner decides to assess aggregate interaction counts, the proposal is a small allowlist of fixed event codes: `need-entry`, `guide-entry`, `official-action`, `complementary-link`, and `search-no-results`. Count a territorial filter using the existing filter measurement rather than introducing a second counter. Event codes would be fixed strings, never derived from user input. Do not send search terms, arbitrary URL parameters, form fields, full referrers, official destinations, identifiers or session data. Do not include an official URL or its parameters in an event. Do not combine counts to reconstruct individual journeys.
+
+Any future implementation must preserve the existing Do Not Track and Global Privacy Control handling, no cookies or browser storage, the no-session setting, the configured endpoint and CSP, and the published retention setting. It must remain off until the owner has reviewed the privacy notice and the processor and consent questions documented in `PRIVACY.md` and `ANALYTICS.md`, and decided whether to change the notice and configuration. This file does not authorise or activate collection. Tests should verify the fixed allowlist, refusal when DNT or GPC is active, and that no user text or external address enters a request.
