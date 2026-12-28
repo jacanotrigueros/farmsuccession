@@ -10,6 +10,19 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## Unreleased
+
+- Show available practical needs before needs with no documented resources.
+
+- Find existing inheritance and farm-succession resources under familiar search terms.
+
+- Link complementary records where an existing practical guide groups them for the same purpose and territory.
+
+- Show documented application periods and their reading dates on resource cards.
+- Put practical needs before territory selection and sector figures on country and region pages.
+
+- Show a documented opening date in static call summaries so a future call does not remain labelled upcoming after that date.
+
 ## 2.27.0 — 2026-12-28
 
 - Add the 2027 young farmer call in Galicia, a new aid record from Soria, and updates to the Austrian national pages and to sources whose pages changed.

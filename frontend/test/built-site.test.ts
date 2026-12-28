@@ -1164,6 +1164,24 @@ test("on-page navigation wraps onto more lines instead of scrolling sideways, an
 });
 
 // Reuse the same recognizable symbols as resource cards, rendered inline with no image fetch.
+test("available practical needs precede undocumented needs", () => {
+  let checked = 0;
+  for (const { file, html } of pages) {
+    const heading = html.indexOf('id="needs"');
+    if (heading < 0) continue;
+    const start = html.indexOf("<ul ", heading);
+    const end = html.indexOf("</ul>", start);
+    if (start < 0 || end < 0) continue;
+    const cards = [...html.slice(start, end).matchAll(/<li\b[^>]*class="([^"]*)"/gu)].map((match) =>
+      match[1]!.split(/\s+/u).includes("card-link"),
+    );
+    if (!cards.includes(true) || !cards.includes(false)) continue;
+    checked++;
+    assert.ok(cards.lastIndexOf(true) < cards.indexOf(false), `${file}: an empty need precedes an available one`);
+  }
+  assert.ok(checked > 0, "the check needs a page with available and undocumented needs");
+});
+
 test("practical needs retain descriptive icons from the shared resource vocabulary", () => {
   const home = pages.find(({ file }) => file === "index.html")?.html ?? "";
   assert.ok(home, "Europe home page was not built");

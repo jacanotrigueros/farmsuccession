@@ -172,11 +172,10 @@ test("a page gives one answer about a period: a state the dates already answer i
   assert.ok(checked > 0, "no open period with a closing date: this regression would prove nothing");
 });
 
-test("an operating record whose documented periods have all ended says so in its tag", () => {
-  const today = new Date().toISOString().slice(0, 10);
+test("an operating record whose documented periods had ended when read says so in its tag", () => {
   let checked = 0;
   for (const { resource, country, language } of records.filter(({ resource }) => resource.status === "ACTIVE" && resource.calls?.length)) {
-    const ended = resource.calls!.every((call) => ["closed", "deadlinePassed"].includes(applyKey(call, "ACTIVE", today) ?? ""));
+    const ended = resource.calls!.every((call) => ["closed", "deadlinePassed"].includes(applyKey(call, "ACTIVE", call.consultedOn) ?? ""));
     const tag = /<span class="tag tag-status[^>]*>([\s\S]*?)<\/span>/u
       .exec(htmlOf(resource, country))?.[1]
       ?.replaceAll(/<[^>]*>/gu, "")
@@ -203,4 +202,19 @@ test("the regional installation aids give their amounts and a period, not only w
   assert.ok(start > 0, "the guide no longer links the La Rioja aid");
   assert.match(card, /data-amounts/u, "the guide leaves the reader without the amount the record already holds");
   assert.match(card, /data-period/u, "the guide leaves the reader without the dates the record already holds");
+});
+
+test("a static resource card shows its named period, dates and reading", () => {
+  const sample = records.find(({ resource }) => resource.id === "es-programa-cultiva");
+  assert.ok(sample?.resource.calls?.length);
+  const call = sample.resource.calls[0]!;
+  const html = readFileSync(path.join(DIST, "es", "index.html"), "utf8");
+  const cards = [...html.matchAll(/<li\b[^>]*data-kind="[^"]+"[^>]*>([\s\S]*?)<\/li>/gu)];
+  const card = cards.find((match) => match[1]?.includes(`/es-programa-cultiva/`))?.[1];
+  assert.ok(card);
+  assert.ok(card.includes("data-card-periods"));
+  assert.ok(decodeHTML(card).includes(call.name));
+  if (call.opens) assert.ok(card.includes(`datetime="${call.opens}"`));
+  if (call.closes) assert.ok(card.includes(`datetime="${call.closes}"`));
+  assert.ok(decodeHTML(card).includes(dateIn(call.consultedOn, "es")));
 });

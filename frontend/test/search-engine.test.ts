@@ -45,6 +45,22 @@ test("the search index gives a result each period's dated source and the record'
   }
 });
 
+test("everyday inheritance and succession terms find relevant documented resources", async () => {
+  for (const [query, expected] of [
+    ["heredar explotación agrícola", ["es-arrendamiento-rustico-fallecimiento", "es-derechos-pac-herencia"]],
+    ["Hof ohne Nachfolger", ["nordrhein-westfalen-ausserfamiliaere-hofnachfolge", "de-hof-gesucht-gefunden"]],
+  ] as const) {
+    const result = await engine.query(query, {}, []);
+    const top = await Promise.all(result.results.slice(0, 3).map((hit: Hit) => hit.data()));
+    assert.ok(
+      top.some((item: Fragment) => expected.some((id) => item.raw_url.endsWith(`/${id}/`))),
+      query,
+    );
+  }
+  const unrelated = await engine.query("zz-no-such-instrument-72xq", {}, []);
+  assert.equal(unrelated.results.length, 0);
+});
+
 test("a no-text territory selection puts native and inherited scopes in order of proximity", async () => {
   const { results } = await engine.query("", { territory: ["ES/gran-canaria"] }, ["territory"]);
   const fragments = (await Promise.all(results.map((hit: Hit) => hit.data()))) as Fragment[];

@@ -1,0 +1,7 @@
+/** Everyday phrases for documented purposes, used only by the internal search index. */
+export const SEARCH_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  "es-arrendamiento-rustico-fallecimiento": ["heredar explotación agrícola arrendamiento rústico"],
+  "es-derechos-pac-herencia": ["heredar explotación agrícola derechos PAC"],
+  "nordrhein-westfalen-ausserfamiliaere-hofnachfolge": ["Hof ohne Nachfolger außerfamiliäre Hofnachfolge"],
+  "de-hof-gesucht-gefunden": ["Hof ohne Nachfolger außerfamiliäre Hofnachfolge"],
+};
