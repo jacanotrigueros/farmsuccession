@@ -586,6 +586,17 @@ const guides = guidesFor(resource.id);
             {isPdf(resource) && " (PDF)"}
             <span class="sr-only"> ({text.externalSite})</span>
           </a>
+          {(resource.officialActions ?? []).map((action) => (
+            <span class="inline-flex flex-wrap items-center gap-1">
+              <a href={action.url} rel="noopener" lang={language} class="btn btn-quiet">
+                {action.label}
+                {action.format === "PDF" && " (PDF)"}
+                <span class="sr-only"> ({text.externalSite})</span>
+              </a>
+              {sourceNumber.get(action.sourceUrl) && <SourceRef number={sourceNumber.get(action.sourceUrl)!} language={language} />}
+              <span class="meta">{text.checkedOn.replace("{date}", dateIn(action.verifiedOn, locale))}</span>
+            </span>
+          ))}
           <a href="#evidence" class="btn btn-quiet">
             <Icon name={ICON.evidence} aria-hidden="true" class="size-5 shrink-0" />
             {counted(resource.sources.length, text.source, locale)} · {counted(quotes, text.quote, locale)}
