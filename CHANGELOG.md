@@ -10,8 +10,11 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
-## Unreleased
+## 2.27.0 — 2026-12-28
 
+- Add the 2027 young farmer call in Galicia, a new aid record from Soria, and updates to the Austrian national pages and to sources whose pages changed.
+- Withdraw the Région Sud (Provence-Alpes-Côte d'Azur) young farmer aid record while permission to reuse its pages is pending.
+- Read the Dutch, German, Greek and French registers for new calls.
 - Read the PDF that a viewer page embeds, as legislation.mt does.
 - Run the territory check from the source watch, on changed territories each Monday and by hand, split by country into parallel jobs.
 - List unanswered instruments as pending in the weekly territory check, and require them in pull requests.
