@@ -10,7 +10,7 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
-## Unreleased
+## 2.27.0 — 2026-12-28
 
 - Read the PDF that a viewer page embeds, as legislation.mt does.
 - Run the territory check from the source watch, on changed territories each Monday and by hand, split by country into parallel jobs.
