@@ -1,6 +1,6 @@
 /** Inventory built pages locally; output is descriptive and never gates CI. */
-import { createHash } from "node:crypto";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { createHash, randomUUID } from "node:crypto";
+import { closeSync, constants, existsSync, openSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { decodeHTML } from "entities";
@@ -8,6 +8,27 @@ import { decodeHTML } from "entities";
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const DIST = path.join(ROOT, "frontend/dist");
 const SITE = "https://farmsuccession.eu";
+
+/** Resolve the ignored directory and reject a directory or input symlink that escapes it. */
+export function privateInput(root: string, file: string): { directory: string; input: string } {
+  const directory = path.join(realpathSync(root), "private");
+  if (realpathSync(directory) !== directory) throw new Error("The ignored private/ directory must not be a symlink");
+  const input = realpathSync(path.resolve(file));
+  if (!input.startsWith(directory + path.sep)) throw new Error("Keep the private GSC file under the ignored private/ directory");
+  return { directory, input };
+}
+
+/** Create a new private report without following a pre-existing output link or overwriting a report. */
+export function writePrivateReport(directory: string, report: object): string {
+  const file = path.join(directory, `index-audit-gsc-${randomUUID()}.json`);
+  const fd = openSync(file, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | constants.O_NOFOLLOW, 0o600);
+  try {
+    writeFileSync(fd, JSON.stringify(report, null, 2) + "\n", "utf8");
+  } finally {
+    closeSync(fd);
+  }
+  return file;
+}
 type Page = { url: string; title: string; description: string; canonical: string; noindex: boolean; links: string[]; main: string };
 const attr = (tag: string, name: string) => {
   const found = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, "iu").exec(tag);
@@ -222,14 +243,13 @@ async function main() {
   };
   const option = process.argv.indexOf("--gsc");
   let gsc: { matched: object[]; unmatched: number } | undefined;
+  let privateDirectory: string | undefined;
   if (option !== -1) {
     const file = process.argv[option + 1];
     if (!file) throw new Error("--gsc needs a CSV or TSV file");
-    const resolved = path.resolve(file);
-    const privateDir = path.join(ROOT, "private");
-    if (!resolved.startsWith(privateDir + path.sep))
-      throw new Error("Keep the private GSC file under the repository's ignored private/ directory");
-    const input = readFileSync(resolved, "utf8");
+    const resolved = privateInput(ROOT, file);
+    privateDirectory = resolved.directory;
+    const input = readFileSync(resolved.input, "utf8");
     const rows = csvRows(input, input.split(/\r?\n/u, 1)[0]?.includes("\t") ? "\t" : ",");
     const header = (rows.shift() ?? []).map((value) => value.trim().replace(/^\uFEFF/u, ""));
     const column = header.findIndex((value) => /^(top pages|page|pages|páginas principales|página|url)$/iu.test(value));
@@ -259,12 +279,10 @@ async function main() {
     }
     gsc = { matched, unmatched };
   }
+  const publicReport = { pages: pages.length, sitemap: listed.size, depths: Object.fromEntries(distance), technical, warnings };
+  const privateReport = gsc && privateDirectory ? writePrivateReport(privateDirectory, { ...publicReport, gsc }) : undefined;
   console.log(
-    JSON.stringify(
-      { pages: pages.length, sitemap: listed.size, depths: Object.fromEntries(distance), technical, warnings, ...(gsc ? { gsc } : {}) },
-      null,
-      2,
-    ),
+    JSON.stringify({ ...publicReport, ...(privateReport ? { privateReport: path.relative(ROOT, privateReport) } : {}) }, null, 2),
   );
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) await main();

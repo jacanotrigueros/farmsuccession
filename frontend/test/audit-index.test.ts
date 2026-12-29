@@ -1,6 +1,35 @@
 import assert from "node:assert/strict";
+import { mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { test } from "node:test";
-import { csvRows, depths, gscPath, nearDuplicates, readPage } from "../scripts/audit-index.ts";
+import { csvRows, depths, gscPath, nearDuplicates, privateInput, readPage, writePrivateReport } from "../scripts/audit-index.ts";
+
+test("private imports and derived reports stay in the real ignored directory", () => {
+  const root = mkdtempSync(path.join(tmpdir(), "private-audit-"));
+  try {
+    const directory = path.join(root, "private");
+    mkdirSync(directory);
+    const input = path.join(directory, "pages.csv");
+    const outside = path.join(root, "outside.csv");
+    writeFileSync(input, "Page,Clicks\n/example/,1\n");
+    writeFileSync(outside, "outside");
+    assert.equal(privateInput(root, input).input, realpathSync(input));
+    assert.throws(() => privateInput(root, outside));
+    const link = path.join(directory, "link.csv");
+    symlinkSync(outside, link);
+    assert.throws(() => privateInput(root, link));
+    const output = writePrivateReport(directory, { value: "private example" });
+    assert.equal(path.dirname(output), directory);
+    assert.equal(JSON.parse(readFileSync(output, "utf8")).value, "private example");
+    assert.notEqual(writePrivateReport(directory, { value: "second" }), output);
+    rmSync(directory, { recursive: true });
+    symlinkSync(root, directory);
+    assert.throws(() => privateInput(root, outside));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
 
 test("reads metadata and links without counting inert templates", () => {
   const page = readPage(
