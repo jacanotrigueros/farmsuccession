@@ -13,6 +13,8 @@ export const deGuide = build("DE", "de", [
         title: "Nachfolge oder Hof suchen",
         ask: [
           ["Wo finde ich eine Nachfolge außerhalb der Familie?", "de-hof-gesucht-gefunden"],
+          ["Wo kann ich einen Hof zum Verkauf oder zur Pacht anbieten?", "de-hof-gesucht-gefunden"],
+          ["Wo kann ich einen Hof zum Kauf oder zur Pacht suchen?", "de-hof-gesucht-gefunden"],
           ["Was kostet eine Anzeige für den Hof?", "de-hof-gesucht-gefunden", "notes"],
           ["Wer übernimmt Flächen und Betriebe für den Ökolandbau?", "de-bioboden"],
           ["Wo finde ich die Hofbörsen der Landgesellschaften?", "de-blg-hofstellenboersen"],
