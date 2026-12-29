@@ -7,3 +7,5 @@ For a local Search Console Pages CSV or TSV, use `npm run audit:index -- --gsc .
 # Search sample
 
 After a build, `npm run search:benchmark` searches all the language bundles used by the Europe-wide search. The 30 fixed examples name one or more pertinent records to look for within the top three; they do not claim those are the only relevant answers. The report also checks a nonsense query and explicit negative controls. A missed named record is a lead for human review, not a relevance score for every result. Compare outputs from two builds with the same sample. Use `-- --cases ../private/cases.json` to run a different set, including a larger set. Output stays local; do not commit search measurements.
+
+A case may explicitly allow an expected record that has since been withheld: the runner checks for a matching `NOT_PUBLISHABLE` research lead, reports the withheld ID and still counts the case as a miss. An unknown ID without that evidence remains an error.

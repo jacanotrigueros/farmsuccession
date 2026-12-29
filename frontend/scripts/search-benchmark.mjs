@@ -1,6 +1,6 @@
 /** Reproducible relevance sample against the built Pagefind bundles, not a CI quality gate. */
 import { readFile } from "node:fs/promises";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
 
@@ -17,11 +17,33 @@ const directories = new Set(
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name),
 );
+// A deliberately retained expectation may refer to a lead held back for permissions. Verify that
+// status in research; a typo or an unaccounted-for deletion must still fail the sample.
+const pending = new Set(
+  cases.flatMap((item) => (Array.isArray(item.allowWithheld) ? item.allowWithheld : [])).filter((id) => !directories.has(id)),
+);
+const withheld = new Set();
+if (pending.size) {
+  const research = path.resolve("../research");
+  for (const entry of readdirSync(research, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith(".json")) continue;
+    const brief = JSON.parse(readFileSync(path.join(entry.parentPath, entry.name), "utf8"));
+    for (const lead of brief.leads ?? []) {
+      if (lead.status === "NOT_PUBLISHABLE" && pending.has(lead.id)) withheld.add(lead.id);
+    }
+  }
+}
 for (const item of cases) {
   if (typeof item.query !== "string" || !item.query || (!item.expectNoResults && (!Array.isArray(item.expected) || !item.expected.length)))
     throw new Error("Each case needs a query and expected record IDs");
-  for (const id of [...(item.expected ?? []), ...(item.forbidden ?? [])])
-    if (!directories.has(id)) throw new Error(`Unknown record ID: ${id}`);
+  if (
+    item.allowWithheld !== undefined &&
+    (!Array.isArray(item.allowWithheld) || item.allowWithheld.some((id) => !item.expected?.includes(id)))
+  )
+    throw new Error("allowWithheld must name only expected records");
+  for (const id of item.expected ?? [])
+    if (!directories.has(id) && !(item.allowWithheld?.includes(id) && withheld.has(id))) throw new Error(`Unknown record ID: ${id}`);
+  for (const id of item.forbidden ?? []) if (!directories.has(id)) throw new Error(`Unknown record ID: ${id}`);
 }
 const dist = pathToFileURL(distPath + "/");
 const nativeFetch = globalThis.fetch;
@@ -52,6 +74,7 @@ for (const item of cases) {
       total: result.results.length,
       top: urls,
       expectedFound,
+      withheldExpected: (item.expected ?? []).filter((id) => !directories.has(id) && withheld.has(id)),
       forbidden,
     }),
   );
