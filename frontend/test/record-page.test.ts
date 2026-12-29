@@ -175,3 +175,12 @@ test("the CULTIVA record links to the dated catalogue without presenting it as a
   assert.ok(html.includes('href="#source-2"'));
   assert.ok(html.includes("20 de septiembre de 2026"));
 });
+
+test("the Hauts-de-France Safer record links its own calls and names the source of the departments", () => {
+  const html = pageOf(path.join("fr", "ressources", "hauts-de-france-safer-foncier"));
+  assert.ok(html.includes('href="https://www.saferhautsdefrance.fr/appels-a-candidatures/"'));
+  assert.ok(html.includes("Consulter les appels à candidatures de la Safer"));
+  assert.ok(html.includes('href="#source-3"'));
+  assert.ok(html.includes("www.insee.fr"));
+  assert.ok(html.includes("Somme"));
+});
