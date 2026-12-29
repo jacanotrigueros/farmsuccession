@@ -12,6 +12,8 @@ after the version was closed and is not a part of it.
 
 ## Unreleased
 
+- Avoid implying that the closed CULTIVA 2026 call remains in process.
+
 - Show verified direct official actions alongside their cited source and reading date, with link-only permissions checked separately.
 - Link the Castilla-La Mancha training record to the official enrolment procedure.
 - Link the Asturias land-bank record to the official procedure for adding a holding.
