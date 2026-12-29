@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { csvRows, depths, gscPath, nearDuplicates, privateInput, readPage, writePrivateReport } from "../scripts/audit-index.ts";
 
 test("private imports and derived reports stay in the real ignored directory", () => {
@@ -28,6 +30,28 @@ test("private imports and derived reports stay in the real ignored directory", (
     assert.throws(() => privateInput(root, outside));
   } finally {
     rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("the audit does not print private imported metrics", () => {
+  const root = path.resolve(import.meta.dirname, "../..");
+  const directory = path.join(root, "private");
+  mkdirSync(directory, { recursive: true });
+  const fixture = mkdtempSync(path.join(directory, "audit-test-"));
+  let report: string | undefined;
+  try {
+    const csv = path.join(fixture, "pages.csv");
+    writeFileSync(csv, "Page,Clicks\n/,private-test-value\n");
+    const script = fileURLToPath(new URL("../scripts/audit-index.ts", import.meta.url));
+    const stdout = execFileSync(process.execPath, [script, "--gsc", csv], { encoding: "utf8", maxBuffer: 10_000_000 });
+    assert.ok(!stdout.includes("private-test-value"));
+    const output = JSON.parse(stdout) as { privateReport: string };
+    report = path.resolve(root, output.privateReport);
+    assert.equal(path.dirname(report), directory);
+    assert.ok(readFileSync(report, "utf8").includes("private-test-value"));
+  } finally {
+    if (report) rmSync(report, { force: true });
+    rmSync(fixture, { recursive: true, force: true });
   }
 });
 
