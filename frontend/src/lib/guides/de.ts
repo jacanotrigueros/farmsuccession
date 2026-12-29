@@ -6,8 +6,7 @@ export const deGuide = build("DE", "de", [
     slug: "hof-uebergeben-nachfolge-finden",
     title: "Hof übergeben und Nachfolge finden",
     hint: "Hofbörsen und Seminare",
-    about:
-      "Wo Sie außerhalb der Familie eine Nachfolge oder einen Hof finden und welche Seminare die Betriebsübergabe begleiten.",
+    about: "Wo Sie außerhalb der Familie eine Nachfolge oder einen Hof finden und welche Seminare die Betriebsübergabe begleiten.",
     stretches: [
       {
         title: "Nachfolge oder Hof suchen",
