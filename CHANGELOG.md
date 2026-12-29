@@ -13,6 +13,7 @@ after the version was closed and is not a part of it.
 ## Unreleased
 
 - Remove the advertisement-price answer from that guide.
+- Find Swedish farm succession and land-transfer resources using everyday search terms.
 
 - Show available practical needs before needs with no documented resources.
 

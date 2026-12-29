@@ -69,6 +69,19 @@ test("everyday inheritance and succession terms find relevant documented resourc
   assert.equal(unrelated.results.length, 0);
 });
 
+test("Swedish succession and land searches find relevant resources", async () => {
+  const swedish = await createEngine({ bundles: new URL("pagefind/", dist).href, languages: ["sv"] });
+  const result = await swedish.query("jordbruksmark generationsskifte", {}, []);
+  const top = await Promise.all(result.results.slice(0, 3).map((hit: Hit) => hit.data()));
+  assert.ok(
+    top.some(
+      (item: Fragment) =>
+        item.raw_url.endsWith("/se-transfer-agricultural-support-commitments/") ||
+        item.raw_url.endsWith("/se-bondmatch-farm-succession-matching/"),
+    ),
+  );
+});
+
 test("a no-text territory selection puts native and inherited scopes in order of proximity", async () => {
   const { results } = await engine.query("", { territory: ["ES/gran-canaria"] }, ["territory"]);
   const fragments = (await Promise.all(results.map((hit: Hit) => hit.data()))) as Fragment[];

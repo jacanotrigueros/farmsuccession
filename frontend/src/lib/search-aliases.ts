@@ -7,4 +7,6 @@ export const SEARCH_ALIASES: Readonly<Record<string, readonly string[]>> = {
   "es-cese-actividad-agrario": ["dejar el campo cese de actividad agraria"],
   "nordrhein-westfalen-ausserfamiliaere-hofnachfolge": ["Hof ohne Nachfolger außerfamiliäre Hofnachfolge"],
   "de-hof-gesucht-gefunden": ["Hof ohne Nachfolger außerfamiliäre Hofnachfolge"],
+  "se-transfer-agricultural-support-commitments": ["generationsskifte överlåta jordbruksmark och åtaganden"],
+  "se-bondmatch-farm-succession-matching": ["generationsskifte hitta någon som tar över gård och jordbruksmark"],
 };
