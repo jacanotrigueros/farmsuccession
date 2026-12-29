@@ -165,3 +165,13 @@ test("the Asturias land-bank record links to the documented incorporation proced
   assert.ok(html.includes("Consultar el trámite para incorporar una finca"));
   assert.ok(html.includes('href="#source-2"'));
 });
+
+test("the CULTIVA record links to the dated catalogue without presenting it as an application", () => {
+  const html = pageOf(path.join("es", "recursos", "es-programa-cultiva"));
+  assert.ok(
+    html.includes('href="https://www.mapa.gob.es/es/desarrollo-rural/temas/relevo-generacional/visitas-formativas/buscador_cultiva"'),
+  );
+  assert.ok(html.includes("Consultar el catálogo de estancias de 2026"));
+  assert.ok(html.includes('href="#source-2"'));
+  assert.ok(html.includes("20 de septiembre de 2026"));
+});
