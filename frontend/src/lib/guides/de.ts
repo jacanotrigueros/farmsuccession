@@ -5,17 +5,15 @@ export const deGuide = build("DE", "de", [
   {
     slug: "hof-uebergeben-nachfolge-finden",
     title: "Hof übergeben und Nachfolge finden",
-    hint: "Hofbörsen, Kosten und Seminare",
+    hint: "Hofbörsen und Seminare",
     about:
-      "Wo Sie außerhalb der Familie eine Nachfolge finden, was eine Anzeige kostet und welche Seminare die Betriebsübergabe begleiten.",
+      "Wo Sie außerhalb der Familie eine Nachfolge oder einen Hof finden und welche Seminare die Betriebsübergabe begleiten.",
     stretches: [
       {
         title: "Nachfolge oder Hof suchen",
         ask: [
           ["Wo finde ich eine Nachfolge außerhalb der Familie?", "de-hof-gesucht-gefunden"],
-          ["Wo kann ich einen Hof zum Verkauf oder zur Pacht anbieten?", "de-hof-gesucht-gefunden"],
-          ["Wo kann ich einen Hof zum Kauf oder zur Pacht suchen?", "de-hof-gesucht-gefunden"],
-          ["Was kostet eine Anzeige für den Hof?", "de-hof-gesucht-gefunden", "notes"],
+          ["Wo kann ich einen Hof zum Kauf oder zur Pacht anbieten oder suchen?", "de-hof-gesucht-gefunden"],
           ["Wer übernimmt Flächen und Betriebe für den Ökolandbau?", "de-bioboden"],
           ["Wo finde ich die Hofbörsen der Landgesellschaften?", "de-blg-hofstellenboersen"],
         ],
