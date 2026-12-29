@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 
 const root = "http://127.0.0.1:4173";
 const sitemap = await readFile("frontend/dist/sitemap.xml", "utf8");
-const paths = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map((m) => new URL(m[1]).pathname);
+const paths = [...sitemap.matchAll(new RegExp("<loc>([^<]+)</loc>", "g"))].map((m) => new URL(m[1]).pathname);
 const regional = paths.find((p) => p.startsWith("/es/regiones/") && p !== "/es/regiones/");
 const record = paths.find((p) => p.startsWith("/es/recursos/") && p !== "/es/recursos/");
 assert.ok(regional && record, "the sample must contain a Spanish region and record");

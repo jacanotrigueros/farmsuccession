@@ -23,6 +23,9 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run build --prefix frontend
       - name: Check static and interactive navigation
+        env:
+          SEARCH_QUERY: "heredar explotación agrícola"
+          SEARCH_TARGET: "es-arrendamiento-rustico-fallecimiento"
         run: |
           python3 -m http.server 4173 --directory frontend/dist > /tmp/website.log 2>&1 &
           node .github/scripts/temporary-ux.mjs
