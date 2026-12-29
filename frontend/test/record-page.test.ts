@@ -183,4 +183,5 @@ test("the Hauts-de-France Safer record links its own calls and names the source 
   assert.ok(html.includes('href="#source-3"'));
   assert.ok(html.includes("www.insee.fr"));
   assert.ok(html.includes("Somme"));
+  assert.ok(html.includes("Picardie"));
 });

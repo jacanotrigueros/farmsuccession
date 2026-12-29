@@ -14,7 +14,7 @@ after the version was closed and is not a part of it.
 
 - Avoid implying that the closed CULTIVA 2026 call remains in process.
 - Link to its official 2026 training catalogue without implying an open call.
-- Link to Safer Hauts-de-France calls and identify the region's five departments.
+- Link to Safer Hauts-de-France calls and identify the region's five departments and Picardie.
 
 - Show verified direct official actions alongside their cited source and reading date, with link-only permissions checked separately.
 - Link the Castilla-La Mancha training record to the official enrolment procedure.
