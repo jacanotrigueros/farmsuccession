@@ -13,7 +13,7 @@ try {
         const link = page.locator("a").filter({ hasText: /.+/ }).locator("visible=true");
         const action = page.locator("a[href]").filter({ hasText: /.+/ });
         const target = action.filter({ has: page.locator(":scope") });
-        const direct = page.locator("a[href=" + JSON.stringify(destination) + "]");
+        const direct = page.locator("a.btn-quiet[href=" + JSON.stringify(destination) + "]");
         assert.ok(await direct.isVisible(), destination);
         const group = direct.locator("..");
         assert.ok(await group.locator('a[href^="#"]').count(), "source reference next to action");
