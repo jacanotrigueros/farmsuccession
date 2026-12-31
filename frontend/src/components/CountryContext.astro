@@ -78,7 +78,7 @@ const ticks = [0, SCALE / 2, SCALE].map((value) => tick.format(value));
                         {who}
                         {flag && <span class="text-muted"> · {flag}</span>}
                       </span>
-                      <strong class="tabular-nums">{percent.format(value)}</strong>
+                      <strong class="whitespace-nowrap tabular-nums">{percent.format(value)}</strong>
                     </span>
                     {/* An SVG sets its width as an attribute: the site's content policy allows no inline style. */}
                     <svg class="mt-1 block h-4 w-full" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true">

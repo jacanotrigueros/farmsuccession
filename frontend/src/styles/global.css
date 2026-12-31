@@ -136,7 +136,7 @@
     overflow-wrap: anywhere;
   }
   .btn {
-    @apply inline-flex min-h-(--spacing-target) items-center justify-center gap-2 rounded-lg px-5 font-bold no-underline transition-colors;
+    @apply inline-flex min-h-(--spacing-target) items-center justify-center gap-2 rounded-lg px-5 py-2 text-center font-bold no-underline transition-colors;
   }
   .btn-primary {
     @apply bg-brand text-on-brand hover:bg-brand-strong;
@@ -151,7 +151,7 @@
     @apply transition-colors hover:border-brand;
   }
   .tag {
-    @apply inline-flex min-h-8 items-center gap-1.5 rounded-md px-2.5 text-meta font-bold ring-1 ring-inset;
+    @apply inline-flex min-h-8 items-center gap-1.5 rounded-md px-2.5 py-1 text-meta font-bold ring-1 ring-inset;
   }
   .meta {
     @apply text-meta text-muted;
@@ -176,7 +176,12 @@
     @apply flex items-start gap-3 rounded-lg border border-accent-line bg-accent-tint p-4;
   }
   .page-title {
-    @apply font-serif font-normal tracking-tight;
+    @apply font-serif font-normal tracking-tight text-balance;
+    /* Only a compound too long for a phone breaks at a syllable; without the limit, every title would. */
+    @supports (hyphenate-limit-chars: 20 5 5) {
+      hyphens: auto;
+      hyphenate-limit-chars: 20 5 5;
+    }
   }
 }
 

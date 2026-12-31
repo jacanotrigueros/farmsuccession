@@ -81,7 +81,13 @@ test("a page ships JavaScript only for what it actually carries", () => {
     const allowed = new Set<string>();
     if (html.includes('class="territory-picker')) allowed.add("/territory-picker.js");
     if (html.includes("data-search")) allowed.add("/search.js");
-    if (html.includes('class="apply') || html.includes("data-call-line=") || html.includes("data-lead=")) allowed.add("/apply.js");
+    if (
+      html.includes('class="apply') ||
+      html.includes("data-call-line=") ||
+      html.includes("data-open-calls=") ||
+      html.includes("data-lead=")
+    )
+      allowed.add("/apply.js");
     if (html.includes("data-filter")) allowed.add("/filter.js");
     if (html.includes("data-report")) allowed.add("/report.js");
     if (html.includes("data-sortable")) allowed.add("/sort.js");
@@ -194,6 +200,48 @@ test("every link inside the site reaches a page the build produced", () => {
       const href = (link ?? "").split("?")[0] ?? "";
       assert.ok(built.has(href) || assets.has(href), `${file} links ${href}, which the build did not produce`);
     }
+  }
+});
+
+test("every link to a part of a page reaches a part that page has", () => {
+  const ids = new Map(
+    pages.map(({ file, html }) => [
+      `/${file
+        .split(path.sep)
+        .join("/")
+        .replace(/index\.html$/u, "")}`,
+      new Set([...html.matchAll(/\sid\s*=\s*["']([^"']+)["']/gu)].map(([, id]) => decodeHTML(id ?? ""))),
+    ]),
+  );
+  const broken = new Set<string>();
+  for (const [here] of ids) {
+    const html =
+      pages.find(
+        ({ file }) =>
+          `/${file
+            .split(path.sep)
+            .join("/")
+            .replace(/index\.html$/u, "")}` === here,
+      )?.html ?? "";
+    for (const [, link] of html.matchAll(/<a\b[^>]*\bhref\s*=\s*["']((?:\/[^"'#]*)?#[^"']+)["']/giu)) {
+      const [target = "", id = ""] = decodeHTML(link ?? "").split("#");
+      const page = target.split("?")[0] || here;
+      if (!ids.get(page)?.has(decodeURIComponent(id))) broken.add(`${here} links ${page}#${id}`);
+    }
+  }
+  assert.deepEqual([...broken], []);
+});
+
+test("a country's card counts the records its own search lists", () => {
+  const number = (text: string): string => /\d+/u.exec(text)?.[0] ?? "";
+  const overview = readFileSync(path.join(DIST, "eu", "index.html"), "utf8");
+  const [, list] = /<ul\b[^>]*data-country-cards[^>]*>([\s\S]*?)<\/ul>/u.exec(overview) ?? [];
+  assert.ok(list, "the European page lists the countries");
+  for (const country of publicCountryCodes) {
+    const [, card]: RegExpExecArray | [] = new RegExp(`<a href="/${country.toLowerCase()}/"[^>]*>([\\s\\S]*?)</a>`, "u").exec(list) ?? [];
+    const search = readFileSync(path.join(DIST, searchPath("/", country), "index.html"), "utf8");
+    const [, summary] = /data-default="([^"]*)"/u.exec(search) ?? [];
+    assert.equal(number((card ?? "").replace(/<[^>]+>/gu, " ")), number(summary ?? ""), country);
   }
 });
 

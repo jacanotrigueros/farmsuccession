@@ -232,13 +232,28 @@ function refreshLines() {
   }
 }
 
+// The link to open calls leads to the search filtered by the same rule, so it shows only when that has a result.
+function refreshOpenLinks() {
+  const today = localToday();
+  for (const link of document.querySelectorAll("[data-open-calls]")) {
+    if (!(link instanceof HTMLElement)) continue;
+    /** @type {{ state: string, opens?: string, closes?: string }[]} */
+    const calls = JSON.parse(link.dataset.openCalls ?? "[]");
+    link.hidden = !calls.some((call) => applyKey(call, "", today) === "openByDates");
+  }
+}
+
 function refresh() {
   refreshAnswers();
   refreshLeading();
   refreshLines();
+  refreshOpenLinks();
 }
 
-if (typeof document !== "undefined" && document.querySelector("section.apply[data-apply-answers], [data-lead], [data-call-line]")) {
+if (
+  typeof document !== "undefined" &&
+  document.querySelector("section.apply[data-apply-answers], [data-lead], [data-call-line], [data-open-calls]")
+) {
   refresh();
   onLocalDayChange(refresh);
 }

@@ -10,6 +10,17 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.29.1 — 2026-12-31
+
+- Keep country names and figures whole in the EU comparison table on phones, with the country column in view when it scrolls.
+- Break a page title only when a word is too long for a phone, at a syllable, keep percentages on one line, and give two-line labels and buttons room inside their border.
+- Link to open calls only on days when a documented one is open, so the link always leads to results.
+- Say that a call recorded without dates was open when its source was checked, and on which day, instead of only "Open".
+- Correct coverage notes that contradicted the records beside them, in Czechia, Hungary, Italy, Calabria, Liguria, Veneto, Corsica, Thuringia and the Balearic Islands.
+- Do not offer a list of regions in a country searched as one unit.
+- Name the Dutch young farmer grant without a year, and say which opening each of its conditions belongs to.
+- Check on every change that links to a part of a page reach it, that each country's card counts what its search lists, and that the link to open calls shows only on days when that search has results.
+
 ## 2.29.0 — 2026-12-31
 
 - Show open and upcoming calls, not only closed ones, beside each first-establishment grant on country pages, with a padlock or clock and its date.
