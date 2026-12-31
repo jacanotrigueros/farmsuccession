@@ -10,6 +10,11 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## [Unreleased]
+
+- Correct quotes that the live check could not find on Czech, French, German, Italian, Polish and Portuguese pages, with the Polish tender schedules and the Czech insurance support dates that changed.
+- Stop listing the Landservice e-mail address in North Rhine-Westphalia, which its page now hides from automated reading.
+
 ## 2.27.0 — 2026-12-28
 
 - Add the 2027 young farmer call in Galicia, a new aid record from Soria, and updates to the Austrian national pages and to sources whose pages changed.
