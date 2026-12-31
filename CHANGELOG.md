@@ -12,6 +12,9 @@ after the version was closed and is not a part of it.
 
 ## Unreleased
 
+- Report a quote missing from a scanned PDF that only carries its registry stamp as unread, not as lost.
+- Correct quotes that the live check could not find on Czech, French, German, Italian, Polish and Portuguese pages, with the Polish tender schedules and the Czech insurance support dates that changed.
+- Stop reproducing the Landservice e-mail address in North Rhine-Westphalia, because automated checks cannot reliably verify it. The address remains visible on the official page.
 - Withhold the Safer Bretagne record while permission to reuse its sources is unresolved; retain its research trail.
 - Show the source reading date beside each call in practical guides.
 - Remove the advertisement-price answer from that guide.

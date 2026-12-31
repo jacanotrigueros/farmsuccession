@@ -8,7 +8,7 @@
 import { extractText, getDocumentProxy } from "unpdf";
 
 import { describeError } from "../errors.ts";
-import { normalizeHtml, normalizePlainText, type NormalizedDocument } from "./document.ts";
+import { normalizeHtml, normalizePlainText, onlyRepeatsAStamp, type NormalizedDocument } from "./document.ts";
 
 /**
  * What one request came back with.
@@ -117,8 +117,8 @@ async function readDocument(response: Response, maxBytes: number): Promise<Norma
   if (isPdf) {
     // verbosity 0 keeps pdf.js font warnings out of the report; they say nothing about the evidence.
     const pdf = await getDocumentProxy(body, { verbosity: 0 });
-    const { text } = await extractText(pdf, { mergePages: true });
-    return normalizePlainText(text);
+    const { text: pages } = await extractText(pdf, { mergePages: false });
+    return { ...normalizePlainText(pages.join("\n")), stampOnly: onlyRepeatsAStamp(pages) };
   }
   return normalizeHtml(new TextDecoder(charsetOf(contentType, body)).decode(body));
 }

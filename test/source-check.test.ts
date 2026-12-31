@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import { evaluate, fetchWithRetry, type PlannedCheck, runChecks, summarize } from "../src/sources/check.ts";
 import { collectLinkChecks, collectSourceChecks } from "../src/sources/collect.ts";
-import { normalizeHtml } from "../src/sources/document.ts";
+import { normalizeHtml, normalizePlainText, onlyRepeatsAStamp } from "../src/sources/document.ts";
 import type { FetchedPage } from "../src/sources/fetch.ts";
 import { renderReport, renderTotals } from "../src/sources/report.ts";
 import {
@@ -234,4 +234,27 @@ test("an official action is watched as a link and does not invent a quotation at
   assert.ok(watched);
   assert.deepEqual(watched.quotes, []);
   assert.ok(collectLinkChecks(snapshots, fakeTerritories()).some(({ url }) => url === action.url));
+});
+
+test("a scanned PDF that only carries its stamp is unread, not a lost quote", () => {
+  const stamp =
+    "Accusé de réception en préfecture\n972-200055507-20250416-25-PCE-465-AI\nDate de télétransmission : 16/04/2025\nDate de réception préfecture : 16/04/2025";
+  const pages = [stamp, stamp, stamp];
+  assert.equal(onlyRepeatsAStamp(pages), true);
+  assert.equal(onlyRepeatsAStamp([stamp, "The grant is a flat sum."]), false);
+  assert.equal(onlyRepeatsAStamp([stamp]), false);
+  const document = { ...normalizePlainText(pages.join("\n")), stampOnly: true };
+  const report = evaluate(planned(["The grant is a flat sum", "972-200055507"]), answered({ document }));
+  assert.equal(report.status, "UNCHECKED");
+  assert.deepEqual(
+    report.quotes.map((quote) => quote.foundIn),
+    [null, "text"],
+  );
+});
+
+test("a page that says anything besides the stamp is not taken for one", () => {
+  const stamp = "Accusé de réception en préfecture 972-1 Date de télétransmission : 16/04/2025 Date de réception préfecture : 16/04/2025";
+  for (const page of [`${stamp} L'aide est supprimée.`, `L'aide est supprimée. ${stamp}`, "A short page with no stamp."]) {
+    assert.equal(onlyRepeatsAStamp([page, page]), false);
+  }
 });
