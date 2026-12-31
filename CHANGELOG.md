@@ -29,6 +29,13 @@ after the version was closed and is not a part of it.
 - Put practical needs before territory selection and sector figures on country and region pages.
 
 - Show a documented opening date in static call summaries so a future call does not remain labelled upcoming after that date.
+- Avoid implying that the closed CULTIVA 2026 call remains in process.
+- Link to its official 2026 training catalogue without implying an open call.
+- Link to Safer Hauts-de-France calls and identify the region's five departments and Picardie.
+
+- Show verified direct official actions alongside their cited source and reading date, with link-only permissions checked separately.
+- Link the Castilla-La Mancha training record to the official enrolment procedure.
+- Link the Asturias land-bank record to the official procedure for adding a holding.
 
 ## 2.27.0 — 2026-12-28
 

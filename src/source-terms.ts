@@ -49,7 +49,12 @@ export function loadSourceTerms(registerPath = SOURCE_TERMS_PATH): SourceTerms {
  */
 /** The shape this reads, named rather than asserted: every place an edition file puts an address. */
 type Addressed = {
-  resources?: readonly { accessUrl?: string; sources?: readonly { url?: string }[]; calls?: readonly { sourceUrl?: string }[] }[];
+  resources?: readonly {
+    accessUrl?: string;
+    sources?: readonly { url?: string }[];
+    calls?: readonly { sourceUrl?: string }[];
+    officialActions?: readonly { url?: string }[];
+  }[];
   news?: readonly { sources?: readonly { url?: string }[] }[];
 };
 
@@ -67,6 +72,21 @@ export function addressesIn(snapshot: Addressed): string[] {
     for (const source of item.sources ?? []) add(source.url);
   }
   return urls;
+}
+
+/** Action destinations are linked, not quoted: their evidence is a separate cited source. */
+export function actionAddressesIn(snapshot: Addressed): string[] {
+  return (snapshot.resources ?? []).flatMap((resource) =>
+    (resource.officialActions ?? []).flatMap((action) => (action.url ? [action.url] : [])),
+  );
+}
+
+/** A link-only destination still needs a reading and must not be reserved or refused. */
+export function refusesActionLink(register: SourceTerms, url: string): Reading | null {
+  const reading = readingFor(register, url);
+  if (reading === null) return null;
+  if (reading.ground === "UNRESERVED") return null;
+  return reading.uses.link === "PERMITTED" ? null : reading;
 }
 
 /** A host without its www, which is how a register entry is written and how an address is compared. */
@@ -87,18 +107,22 @@ export function hostOf(url: string): string | null {
  *
  * An entry with a `path` answers for that one page only and wins over its host's entry.
  */
-export function refuses(register: SourceTerms, url: string): Reading | null {
+/** The most specific host and optional exact-path reading governs each address. */
+export function readingFor(register: SourceTerms, url: string): Reading | null {
   const host = hostOf(url);
   if (host === null) return null;
-  // The most specific reading wins. A subdomain somebody read for itself is not governed by what the
-  // parent published, because the parent's notice was not written about it; with nothing read for the
-  // subdomain, the parent's reading is the only one there is.
   const { pathname } = new URL(url);
-  const reading = register.sources
-    .filter((entry) => host === entry.host || host.endsWith(`.${entry.host}`))
-    .filter((entry) => entry.path === undefined || entry.path === pathname)
-    .toSorted((a, b) => b.host.length - a.host.length || Number(b.path !== undefined) - Number(a.path !== undefined))[0];
-  if (reading === undefined) return null;
+  return (
+    register.sources
+      .filter((entry) => host === entry.host || host.endsWith(`.${entry.host}`))
+      .filter((entry) => entry.path === undefined || entry.path === pathname)
+      .toSorted((a, b) => b.host.length - a.host.length || Number(b.path !== undefined) - Number(a.path !== undefined))[0] ?? null
+  );
+}
+
+export function refuses(register: SourceTerms, url: string): Reading | null {
+  const reading = readingFor(register, url);
+  if (reading === null) return null;
   // A notice that reserves nothing lets a record quote briefly and link (decision 052); the shape keeps
   // both uses UNKNOWN there, so nothing below has to be read for it.
   if (reading.ground === "UNRESERVED") return null;
