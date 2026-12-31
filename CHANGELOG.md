@@ -10,6 +10,10 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.29.3 — 2026-12-31
+
+- Point the Premios Agrojoven record at its new official page, the old one being gone, and cite the 2026 rules for its prizes and age limit.
+
 ## 2.29.2 — 2026-12-31
 
 - Give the 2027 dates of the La Rioja young farmer aid, now that its page no longer carries the 2026 ones.
