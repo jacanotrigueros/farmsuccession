@@ -78,6 +78,17 @@ export const regionTerritories = (): Territory[] => atLevel("REGION");
 export const regionsOf = (iso: string): Territory[] =>
   regionTerritories().filter(({ layer }) => layer.level === "REGION" && layer.country === iso);
 
+/**
+ * The regions a country's page offers. A country searched as one unit lists itself as its only region:
+ * that is no area to offer, so neither the page nor a link to its list may show one.
+ */
+export const offeredRegions = (country: Territory): Territory[] =>
+  country.layer.level === "COUNTRY"
+    ? regionsOf(country.layer.country).filter(
+        (region, _, all) => all.length > 1 || region.data.resources.length > 0 || region.data.officialName !== country.data.officialName,
+      )
+    : [];
+
 const publicCountries = new Set(countryTerritories().flatMap(({ layer }) => (layer.level === "COUNTRY" ? [layer.country] : [])));
 
 export { excludedFrom };

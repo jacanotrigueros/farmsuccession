@@ -38,6 +38,7 @@ import {
   hubTerritories,
   languageOf,
   localeOf,
+  offeredRegions,
   pageOf,
   regionsOf,
   territories,
@@ -99,7 +100,7 @@ const isCountry = territory.layer.level === "COUNTRY";
 const hubSlug = territory.layer.level === "HUB" ? territory.layer.hub : undefined;
 const children =
   territory.layer.level === "COUNTRY"
-    ? regionsOf(country)
+    ? offeredRegions(territory)
     : hubSlug === undefined
       ? []
       : regionsOf(country).filter((region) => view(region).layers.some(({ layer }) => layer.level === "HUB" && layer.hub === hubSlug));
@@ -358,7 +359,14 @@ const indexed = territory.layer.level !== "REGION" || own.length > 0;
 /** The search answers this for the reader's own day; the link is offered only where a dated call could still qualify. */
 const isDatedAid = (resource: (typeof underneath)[number]) =>
   isFirstEstablishmentAid(resource) && (resource.calls ?? []).some(({ state }) => state === "OPEN" || state === "UPCOMING");
-const mayHaveOpenCalls = everythingHere.some(({ calls }) => calls?.some(({ state, closes }) => state !== "CLOSED" && closes));
+/** The dated periods behind the link to open calls: `/apply.js` shows it on the days one of them is open, as the search does. */
+const datedCalls = [
+  ...new Set(
+    everythingHere.flatMap(({ calls = [] }) =>
+      calls.flatMap(({ state, opens, closes }) => (state !== "CLOSED" && closes ? [JSON.stringify({ state, opens, closes })] : [])),
+    ),
+  ),
+];
 const openCallsHref = searchUrl("/", { country: country || null, language, selected: { ...selected, openCalls: ["OPEN"] } });
 
 /** A local reader can point out what this territory-specific research missed without needing GitHub. */
@@ -429,8 +437,13 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
           >
             {text.browseAll.replace("{where}", name)}
           </a>
-          {mayHaveOpenCalls && (
-            <a href={openCallsHref} class="inline-flex min-h-(--spacing-target) items-center gap-2 font-bold underline">
+          {datedCalls.length > 0 && (
+            <a
+              href={openCallsHref}
+              data-open-calls={`[${datedCalls.join(",")}]`}
+              hidden
+              class="inline-flex min-h-(--spacing-target) items-center gap-2 font-bold underline"
+            >
               <Icon name="lucide:lock-open" aria-hidden="true" class="size-4 shrink-0" />
               {text.openCallsFacet}
             </a>
@@ -760,7 +773,7 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
   </section>
   {narrows && <script is:inline type="module" src="/filter.js" defer />}
   <script is:inline type="module" src="/fold.js" defer></script>
-  {isCountry && underneath.some(isDatedAid) && <script is:inline type="module" src="/apply.js" defer></script>}
+  {(datedCalls.length > 0 || (isCountry && underneath.some(isDatedAid))) && <script is:inline type="module" src="/apply.js" defer></script>}
 </SiteLayout>
 
 <style>
