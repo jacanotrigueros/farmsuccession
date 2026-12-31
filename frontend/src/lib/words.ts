@@ -117,7 +117,8 @@ const EN = {
   euAppliesIn: ["{count} from the European Union that applies in {where}", "{count} from the European Union that apply in {where}"],
   euAppliesLead: "European Union instruments that also cover this country. Each is documented once, on the European page.",
   euCountriesTitle: "Find what applies in your country",
-  euCountriesLead: "Choose a country to see the resources documented for it.",
+  euCountriesLead:
+    "Choose a country to see the resources documented for it. Each count includes the EU-wide resources, so together they exceed the total.",
   euFrameworkTitle: "Understand the EU framework",
   allCountries: "All countries",
   whereToLook: "Where to look",

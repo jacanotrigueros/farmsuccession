@@ -1,7 +1,7 @@
 ---
 import type { Layer } from "../lib/corpus.ts";
 /**
- * Territorial records in equal-height cards, with two columns when there is room and one otherwise.
+ * Territorial records in cards as tall as their own row needs, with two columns when there is room and one otherwise.
  * Each card shows a short preview and links to the full record.
  */
 import ResourceCard from "./ResourceCard.astro";
@@ -14,11 +14,12 @@ type Props = {
   /** The country of the page, so a European card can lead to what that country made of it. */
   country?: string;
   at?: Layer;
+  placeKnown?: boolean;
 };
-const { items, language, level = "h3", country, at } = Astro.props;
+const { items, language, level = "h3", country, at, placeKnown = false } = Astro.props;
 ---
 
-<ul data-records class="territory-records grid auto-rows-fr grid-cols-1 gap-3 lg:grid-cols-2">
+<ul data-records class="territory-records grid grid-cols-1 gap-3 lg:grid-cols-2">
   {items.map(({ resource, recordedIn }) => (
     <ResourceCard
       resource={resource}
@@ -27,6 +28,7 @@ const { items, language, level = "h3", country, at } = Astro.props;
       level={level}
       country={country}
       at={at}
+      placeKnown={placeKnown}
       compact
       territoryPreview
     />

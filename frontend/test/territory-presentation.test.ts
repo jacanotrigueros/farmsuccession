@@ -235,7 +235,12 @@ test("Spain points to its documented grants, puts loans inside the disclosure, a
   assert.match(aragon.slice(disclosure), /Préstamos garantizados IFGC para jóvenes agricultores/u);
   assert.match(html, /href="\/es\/regiones\/el-hierro\/"[^>]*>[\s\S]*?Recursos de Canarias y de otros ámbitos<\/span>\s*<\/a>/u);
   assert.match(html, /href="\/es\/regiones\/formentera\/"[^>]*>[\s\S]*?Recursos de Illes Balears y de otros ámbitos<\/span>\s*<\/a>/u);
-  assert.match(html, /Convocatoria 2024<\/span> · Cerrada · [^<]*<time datetime="2026-12-22"/u);
+  // A closed call says so in a word; an open one gives its dates, which the browser turns into the reader's answer.
+  const andalucia = html.slice(html.indexOf('href="/es/regiones/andalucia/"'), html.indexOf('href="/es/regiones/aragon/"'));
+  assert.match(andalucia, /<span data-when="closed"[^>]*>[\s\S]*?Cerrada/u);
+  const rioja = html.slice(html.indexOf('href="/es/regiones/la-rioja/"'), html.indexOf('href="/es/regiones/asturias/"'));
+  assert.match(rioja, /data-call-line=[\s\S]*?<time datetime="2027-02-26"/u);
+  assert.match(rioja, /<span data-when="open" hidden/u, "the static page never asserts that a call is open");
 });
 
 test("country search metadata uses the optional title and description from data", () => {
