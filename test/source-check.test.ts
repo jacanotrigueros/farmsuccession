@@ -222,12 +222,22 @@ test("the page watched for the next call is visited and vouches for nothing", ()
 });
 
 test("a scanned PDF that only carries its stamp is unread, not a lost quote", () => {
-  const stamp = "Received at the prefecture, reference 972-200055507, transmitted on 16/04/2025. ".repeat(2);
+  const stamp = "Accusé de réception en préfecture 972-200055507, transmis le 16/04/2025.";
   const pages = [stamp, stamp, stamp];
   assert.equal(onlyRepeatsAStamp(pages), true);
   assert.equal(onlyRepeatsAStamp([stamp, "The grant is a flat sum."]), false);
   assert.equal(onlyRepeatsAStamp([stamp]), false);
   const document = { ...normalizePlainText(pages.join("\n")), stampOnly: true };
-  assert.equal(evaluate(planned(["The grant is a flat sum"]), answered({ document })).status, "UNCHECKED");
-  assert.equal(evaluate(planned(["reference 972-200055507"]), answered({ document })).status, "PASS");
+  const report = evaluate(planned(["The grant is a flat sum", "972-200055507"]), answered({ document }));
+  assert.equal(report.status, "UNCHECKED");
+  assert.deepEqual(
+    report.quotes.map((quote) => quote.foundIn),
+    [null, "text"],
+  );
+});
+
+test("identical readable pages are not taken for a stamp", () => {
+  const long = `Accusé de réception en préfecture. ${"The office publishes the plots awarded each quarter. ".repeat(10)}`;
+  assert.equal(onlyRepeatsAStamp([long, long]), false);
+  assert.equal(onlyRepeatsAStamp(["A short page with no stamp.", "A short page with no stamp."]), false);
 });

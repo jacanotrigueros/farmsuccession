@@ -85,7 +85,8 @@ export function evaluate(check: PlannedCheck, page: FetchedPage): CheckReport {
   const quotes = check.quotes.map((quote) => matchQuote(document, quote));
   const missing = quotes.filter((quote) => quote.foundIn === null).length;
   if (missing && document.stampOnly === true) {
-    return result("UNCHECKED", "every page of this PDF carries the same text, so its body is an image that cannot be read");
+    const note = "every page of this PDF carries only its registry stamp, so its body is an image that cannot be read";
+    return { ...base, status: "UNCHECKED", notes: [...notes, note], quotes };
   }
   if (missing && document.text.length < SCRIPT_SHELL_CHARS) {
     return result(

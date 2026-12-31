@@ -14,7 +14,7 @@ after the version was closed and is not a part of it.
 
 - Report a quote missing from a scanned PDF that only carries its registry stamp as unread, not as lost.
 - Correct quotes that the live check could not find on Czech, French, German, Italian, Polish and Portuguese pages, with the Polish tender schedules and the Czech insurance support dates that changed.
-- Stop listing the Landservice e-mail address in North Rhine-Westphalia, which its page now hides from automated reading.
+- Stop reproducing the Landservice e-mail address in North Rhine-Westphalia, because automated checks cannot reliably verify it. The address remains visible on the official page.
 
 ## 2.27.0 — 2026-12-28
 

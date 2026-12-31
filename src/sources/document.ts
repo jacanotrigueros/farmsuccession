@@ -48,11 +48,21 @@ export function normalizePlainText(text: string): NormalizedDocument {
   return { title: null, text: collapsed, raw: collapsed };
 }
 
+/** What a French prefecture prints on each page it registers; add another only once a scan shows it. */
+const REGISTRY_STAMP = /accusé de réception en préfecture/iu;
+/** A stamp is a few lines. A page with more than this has text of its own. */
+const STAMP_CHARS = 400;
+
 /**
  * A scanned PDF with a registry stamp on each page has a text layer, and it is the same few lines
- * on every one: the body is a picture that this checker cannot read.
+ * on every one: the body is a picture that this checker cannot read. Identical pages alone are not
+ * enough, and neither is a short page: all three signs are asked for.
  */
-export const onlyRepeatsAStamp = (pages: readonly string[]): boolean => pages.length > 1 && new Set(pages.map(collapse)).size === 1;
+export const onlyRepeatsAStamp = (pages: readonly string[]): boolean => {
+  const texts = new Set(pages.map(collapse));
+  const [text = ""] = texts;
+  return pages.length > 1 && texts.size === 1 && text.length <= STAMP_CHARS && REGISTRY_STAMP.test(text);
+};
 
 export type QuoteMatch = { quote: string; foundIn: "text" | "raw" | null };
 
