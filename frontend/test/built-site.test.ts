@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 
@@ -1252,8 +1252,12 @@ test("a French record and region page show the département numbers readers type
   const page = (route: string): string => readFileSync(path.join(DIST, route, "index.html"), "utf8");
   const region = page(path.join("fr", "regions", "bretagne"));
   assert.match(region, /<title>[^<]*\(22, 29, 35, 56\)/u, "the Bretagne page does not carry its département numbers in its title");
-  const regional = decodeHTML(page(path.join("fr", "ressources", "bretagne-safer-bretagne")));
-  assert.ok(regional.includes("(22, 29, 35, 56)"), "the Safer Bretagne record does not show the numbers of the départements it covers");
+  const regional = decodeHTML(page(path.join("fr", "ressources", "bretagne-agri-install")));
+  assert.ok(regional.includes("(22, 29, 35, 56)"), "the Bretagne record does not show the numbers of the départements it covers");
+  assert.ok(
+    !existsSync(path.join(DIST, "fr", "ressources", "bretagne-safer-bretagne", "index.html")),
+    "the uncleared record must stay out",
+  );
 });
 test("a territory list sizes each row to its own cards", () => {
   // In a territory list one card may hold an aid preview and a disclosure while its neighbours hold only a

@@ -65,10 +65,10 @@ test("an unknown word with matches only on untyped initials has no results or fa
     { results: [], counts: {} },
     "an initial that the reader did not type must not create results or invite filtering",
   );
-  const valid = await engine.query("safer bretagne", {}, []);
+  const valid = await engine.query("AGRI Install Bretagne", {}, []);
   assert.match(
     (await valid.results[0].data()).raw_url,
-    /\/bretagne-safer-bretagne\/$/u,
+    /\/bretagne-agri-install\/$/u,
     "valid queries must keep Pagefind's matching and ranking",
   );
 });
