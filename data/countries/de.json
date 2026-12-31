@@ -4,7 +4,7 @@
   "country": "DE",
   "metaDescription": "Finden Sie nach Bundesland Beratung für die Hofnachfolge, Hofbörsen für die Hofsuche und Niederlassungsbeihilfen für junge Landwirtinnen und Landwirte.",
   "officialName": "Deutschland",
-  "published": "2026-11-26",
+  "published": "2026-12-31",
   "summary": "Finden Sie Beratung zur Hofübergabe, Hofbörsen und Angebote für den Einstieg in die Landwirtschaft. Die Übersicht nach Bundesland zeigt, wo Niederlassungsbeihilfen für Junglandwirtinnen und Junglandwirte dokumentiert sind.",
   "countryContext": {
     "consultedOn": "2026-11-19",
@@ -97,6 +97,13 @@
         "model": "claude-opus-5-5",
         "promptVersion": "1.14.0",
         "processedAt": "2026-11-26"
+      },
+      {
+        "id": "claude-3",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-31"
       }
     ]
   },
@@ -746,6 +753,111 @@
       ],
       "notes": "Hofangebote und Hofgesuche sind frei einsehbar. Ein eigenes Inserat kostet 97 €, ein Chiffre-Inserat 15 € mehr. Die Laufzeit beträgt bis zu drei Jahre. Nachträgliche Textänderungen kosten extra. FarmSuccession veröffentlicht selbst keine Inserate und vermittelt keine Höfe.",
       "generatorId": "claude-2"
+    },
+    {
+      "id": "de-hofsuchtbauer",
+      "name": "Hof sucht Bauer: Hofbörse für die außerfamiliäre Hofnachfolge",
+      "metaTitle": "Hof sucht Bauer: Hofbörse für die Hofnachfolge",
+      "metaDescription": "Hofangebote und Hofgesuche ohne Anmeldung durchsuchen. Ein eigenes Inserat ist kostenpflichtig und richtet sich an Unternehmer im Sinne des § 14 BGB.",
+      "kind": "SUCCESSION_SERVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Stiftung Agrarkultur leben gGmbH",
+      "operatorType": "NONPROFIT",
+      "whatItOffers": "Eine Hofbörse, in der Abgebende ihre Höfe vorstellen und Suchende ihre Pläne. Nach eigenen Angaben steht dahinter kein Maklerbüro, sondern ein Sozialunternehmen.",
+      "whoCanUseIt": "Die Inserate sind ohne Anmeldung einsehbar. Die kostenpflichtigen Leistungen, darunter die Inserate, richten sich ausschließlich an Unternehmer im Sinne des § 14 BGB.",
+      "howToAccess": "Hofangebote und Hofgesuche können Sie ohne Anmeldung durchsuchen. Für Nachrichten und Motivationsschreiben brauchen Sie ein kostenloses Benutzerkonto. Für ein eigenes Inserat legen Sie ein Konto mit vollständiger Anschrift an; ein Ausweis ist dafür nicht nötig. Jedes Inserat wird vor der Freischaltung geprüft.",
+      "accessUrl": "https://www.hofsuchtbauer.de/hofboerse/",
+      "languages": ["de"],
+      "assetTypes": ["WHOLE_HOLDINGS"],
+      "targetProfiles": ["TRANSFEROR", "SUCCESSOR", "NEW_ENTRANT"],
+      "contactPoints": [
+        {
+          "channel": "EMAIL",
+          "label": "Hof sucht Bauer",
+          "value": "info@hofsuchtbauer.de",
+          "sourceUrl": "https://www.hofsuchtbauer.de/footer/impressum/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.hofsuchtbauer.de/hofboerse/",
+          "title": "Hofbörse — Hof sucht Bauer",
+          "consultedOn": "2026-12-31",
+          "quotes": ["Hier stellen Abgebende ihre Höfe vor und Suchende ihre Pläne."],
+          "verification": {
+            "checkedOn": "2026-12-31",
+            "method": "BROWSER"
+          }
+        },
+        {
+          "url": "https://www.hofsuchtbauer.de/hofboerse/faq-haeufige-fragen/",
+          "title": "FAQ / Häufige Fragen — Hof sucht Bauer",
+          "consultedOn": "2026-12-31",
+          "quotes": [
+            "Nein. Hofangebote und Hofgesuche können Sie ohne Anmeldung durchsuchen.",
+            "Ein kostenloses Benutzerkonto brauchen Sie erst, wenn Sie über die Hofbörse eine Nachricht oder ein Motivationsschreiben senden möchten.",
+            "Ansehen, registrieren und Kontakt aufnehmen ist kostenlos; Hofangebote und Hofgesuche sind kostenpflichtig"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-31",
+            "method": "BROWSER"
+          }
+        },
+        {
+          "url": "https://www.hofsuchtbauer.de/hofboerse/so-funktioniert-die-hofboerse/",
+          "title": "So funktioniert die Hofbörse — Hof sucht Bauer",
+          "consultedOn": "2026-12-31",
+          "quotes": [
+            "Sie legen ein Benutzerkonto mit vollständiger Anschrift an.",
+            "Ein Ausweis oder Legitimationsdokument ist nicht nötig.",
+            "Unsere kostenpflichtigen Leistungen richten sich ausschließlich an Unternehmer im Sinne des § 14 BGB",
+            "Wir prüfen jedes Inserat auf Vollständigkeit, Plausibilität und darauf, ob es zur Hofbörse passt."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-31",
+            "method": "BROWSER"
+          }
+        },
+        {
+          "url": "https://www.hofsuchtbauer.de/hofboerse/preisliste/",
+          "title": "Preisliste — Hof sucht Bauer",
+          "consultedOn": "2026-12-31",
+          "quotes": [
+            "Standard 49,50 € statt 99 €, Chiffre 74,50 € statt 149 €, Hofgesuch 34,50 € statt 69 €.",
+            "Für Inseratspakete, die bis 31.12.2026 bei uns gebucht werden, berechnen wir den halben Preis",
+            "Alle Preise sind Nettopreise und verstehen sich zuzüglich der jeweils geltenden gesetzlichen Umsatzsteuer."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-31",
+            "method": "BROWSER"
+          }
+        },
+        {
+          "url": "https://www.hofsuchtbauer.de/%C3%BCber-uns/",
+          "title": "Über uns — Hof sucht Bauer",
+          "consultedOn": "2026-12-31",
+          "quotes": ["Hinter hofsuchtbauer.de steht kein Maklerbüro, sondern ein Sozialunternehmen: die Stiftung Agrarkultur leben gGmbH."],
+          "verification": {
+            "checkedOn": "2026-12-31",
+            "method": "BROWSER"
+          }
+        },
+        {
+          "url": "https://www.hofsuchtbauer.de/footer/impressum/",
+          "title": "Impressum — Hof sucht Bauer",
+          "consultedOn": "2026-12-31",
+          "quotes": ["E-Mail: info@hofsuchtbauer.de"],
+          "verification": {
+            "checkedOn": "2026-12-31",
+            "method": "BROWSER"
+          }
+        }
+      ],
+      "notes": "Regulär kostet ein Inserat 99 € (Standard), 149 € (Chiffre) oder 69 € (Hofgesuch), jeweils zuzüglich Umsatzsteuer; für Buchungen bis 31. Dezember 2026 galt der halbe Preis. Die Zitate von hofsuchtbauer.de sind fremde Inhalte und fallen nicht unter die Creative-Commons-Lizenz dieses Verzeichnisses. FarmSuccession veröffentlicht selbst keine Inserate und vermittelt keine Höfe.",
+      "generatorId": "claude-3"
     }
   ],
   "news": [],
