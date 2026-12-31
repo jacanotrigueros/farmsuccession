@@ -4,12 +4,11 @@
  * kind's icon, so a reader scanning a list of names can tell a land bank from a course before reading it.
  */
 import { Icon } from "astro-icon/components";
+import CallLine from "./CallLine.astro";
+import { leadingCalls, localToday } from "../../public/apply.js";
 import { languageOf, localeOf, recordHref, type Resource, type Territory } from "../lib/corpus.ts";
 import { isFirstEstablishmentAid } from "../lib/goals.ts";
 import { kindIcon } from "../lib/icons.ts";
-import { dateIn } from "../lib/language.ts";
-import { callStateLabel } from "../lib/vocabulary.ts";
-import { words } from "../lib/words.ts";
 
 type Props = {
   place: Territory;
@@ -18,7 +17,7 @@ type Props = {
   featured?: boolean;
 };
 const { place, language, resources, featured = false } = Astro.props;
-const text = words(language);
+const today = localToday();
 const recordLanguage = languageOf(place);
 ---
 
@@ -26,9 +25,9 @@ const recordLanguage = languageOf(place);
   {resources
     .toSorted((a, b) => a.name.localeCompare(b.name, language))
     .map((resource) => {
-      // Show a dated closure when the record documents a single call. Several calls need the full context of the record page.
-      const call = isFirstEstablishmentAid(resource) && resource.calls?.length === 1 ? resource.calls[0] : undefined;
-      const closedOn = call?.state === "CLOSED" ? call.consultedOn : undefined;
+      // A call whose period nobody published says nothing a reader of a list can use.
+      const calls = isFirstEstablishmentAid(resource) ? (resource.calls ?? []).filter(({ state }) => state !== "NOT_PUBLISHED") : [];
+      const leading = leadingCalls(calls, today);
       return (
         <li>
           <a
@@ -40,11 +39,22 @@ const recordLanguage = languageOf(place);
               {resource.name}
             </span>
           </a>
-          {call && closedOn && (
-            <p class="meta px-4 pb-2">
-              <span lang={recordLanguage}>{call.name}</span> · {callStateLabel(call.state, language)} · {text.recordedOn}{" "}
-              <time datetime={closedOn}>{dateIn(closedOn, localeOf(place))}</time>
-            </p>
+          {calls.length > 0 && (
+            <ul
+              data-lead={
+                calls.length > 1 ? JSON.stringify(calls.map(({ id, state, opens, closes }) => ({ id, state, opens, closes }))) : undefined
+              }
+            >
+              {calls.map((call) => (
+                <CallLine
+                  call={call}
+                  language={language}
+                  locale={localeOf(place)}
+                  named={calls.length > 1}
+                  shown={leading.includes(call)}
+                />
+              ))}
+            </ul>
           )}
         </li>
       );

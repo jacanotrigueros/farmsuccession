@@ -355,6 +355,12 @@ const searchHere = (kinds: readonly string[]) =>
  */
 const indexed = territory.layer.level !== "REGION" || own.length > 0;
 
+/** The search answers this for the reader's own day; the link is offered only where a dated call could still qualify. */
+const isDatedAid = (resource: (typeof underneath)[number]) =>
+  isFirstEstablishmentAid(resource) && (resource.calls ?? []).some(({ state }) => state === "OPEN" || state === "UPCOMING");
+const mayHaveOpenCalls = everythingHere.some(({ calls }) => calls?.some(({ state, closes }) => state !== "CLOSED" && closes));
+const openCallsHref = searchUrl("/", { country: country || null, language, selected: { ...selected, openCalls: ["OPEN"] } });
+
 /** A local reader can point out what this territory-specific research missed without needing GitHub. */
 const reportPath = territory.layer.level === "EU" ? `/${text.reportSlug}/` : `/${country.toLowerCase()}/${text.reportSlug}/`;
 const reportQuery = new URLSearchParams({ type: "missing", territory: name, from: href(territory.layer) }).toString();
@@ -423,6 +429,12 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
           >
             {text.browseAll.replace("{where}", name)}
           </a>
+          {mayHaveOpenCalls && (
+            <a href={openCallsHref} class="inline-flex min-h-(--spacing-target) items-center gap-2 font-bold underline">
+              <Icon name="lucide:lock-open" aria-hidden="true" class="size-4 shrink-0" />
+              {text.openCallsFacet}
+            </a>
+          )}
           {!isCountry && (
             <a href="#needs" class="inline-flex min-h-(--spacing-target) items-center font-bold underline">
               {text.navNeeds}
@@ -622,7 +634,7 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
         )}
         {own.length > 0 ? (
           <div class="mt-6">
-            <ResourceList items={own} language={language} />
+            <ResourceList items={own} language={language} placeKnown />
           </div>
         ) : (
           <p class="mt-3">{text.noneOwn.replace("{where}", name)}</p>
@@ -748,6 +760,7 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
   </section>
   {narrows && <script is:inline type="module" src="/filter.js" defer />}
   <script is:inline type="module" src="/fold.js" defer></script>
+  {isCountry && underneath.some(isDatedAid) && <script is:inline type="module" src="/apply.js" defer></script>}
 </SiteLayout>
 
 <style>
