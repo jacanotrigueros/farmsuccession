@@ -10,7 +10,7 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
-## Unreleased
+## 2.29.1 — 2026-12-31
 
 - Keep country names and figures whole in the EU comparison table on phones, with the country column in view when it scrolls.
 - Break a page title only when a word is too long for a phone, at a syllable, keep percentages on one line, and give two-line labels and buttons room inside their border.
