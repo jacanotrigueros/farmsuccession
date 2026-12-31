@@ -3,14 +3,14 @@
   "schemaId": "country-snapshot",
   "country": "SK",
   "officialName": "Slovenská republika",
-  "published": "2026-12-26",
+  "published": "2026-12-31",
   "metaTitle": "Slovenská republika: nástupníctvo a začínajúci farmári",
   "metaDescription": "Oficiálne zdroje o prevzatí farmy, prístupe k poľnohospodárskej pôde, podporách, vzdelávaní a poradenstve na Slovensku.",
   "summary": "Prehľad dokumentovaných zdrojov pre začínajúcich poľnohospodárov a osoby, ktoré chcú prevziať alebo odovzdať poľnohospodársky podnik na Slovensku. Zdroje Európskej únie sú uvedené samostatne.",
   "news": [],
   "limitations": [
     "Výška podpôr, podmienky a termíny sa môžu meniť; aktuálne informácie si overte na oficiálnych stránkach.",
-    "Zatiaľ nie sú podrobne zdokumentované všetky regionálne služby, jednotlivé výzvy pre mladých poľnohospodárov ani služby určené výlučne na generačnú výmenu."
+    "Zatiaľ nie sú podrobne zdokumentované všetky regionálne služby, staršie a budúce výzvy pre mladých poľnohospodárov ani služby určené výlučne na generačnú výmenu."
   ],
   "countryContext": {
     "consultedOn": "2026-12-22",
@@ -82,6 +82,13 @@
         "model": "claude-sonnet-5-6",
         "promptVersion": "1.14.0",
         "processedAt": "2026-12-22"
+      },
+      {
+        "id": "claude-sk-2026-12-31",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "promptVersion": "2.1.0",
+        "processedAt": "2026-12-31"
       }
     ]
   },
@@ -126,6 +133,138 @@
           "resourceId": "eu-cap-young-farmers",
           "named": "Komplementárna podpora príjmu pre mladých poľnohospodárov",
           "sourceUrl": "https://www.apa.sk/priame-podpory"
+        }
+      ]
+    },
+    {
+      "id": "sk-young-farmer-establishment-75-1",
+      "generatorId": "claude-sk-2026-12-31",
+      "name": "Získavanie a udržanie mladých poľnohospodárov (intervencia 75.1)",
+      "metaTitle": "Mladý poľnohospodár: príspevok do 100 000 €",
+      "metaDescription": "Výzva PPA 5/SP/2026-75.1 pre mladých poľnohospodárov vrátane prevzatia podniku: podmienky, suma a termín. Výzva sa uzavrela 12. 6. 2026.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Pôdohospodárska platobná agentúra",
+      "operatorType": "PUBLIC",
+      "whatItOffers": "Príspevok zo Strategického plánu SPP 2023 – 2027 na začatie činnosti mladého poľnohospodára, najviac 100 000 € na jeden poľnohospodársky podnik: 75 000 € po účinnosti zmluvy a schválení prvej žiadosti o platbu a 25 000 € po schválení záverečnej. Za prvé založenie podniku sa považuje aj prvé prevzatie kontroly nad existujúcim podnikom.",
+      "whoCanUseIt": "Fyzická alebo právnická osoba podnikajúca v poľnohospodárskej prvovýrobe. Mladý poľnohospodár nemá v roku podania žiadosti viac ako 40 rokov; v právnickej osobe nad ňou musí mať účinnú a dlhodobú kontrolu. Potrebuje poľnohospodárske alebo príbuzné stredoškolské či vysokoškolské vzdelanie, alebo aspoň 18 mesiacov praxe v poľnohospodárskej prvovýrobe a vzdelávací program podľa výzvy; podmienku možno splniť aj do zrealizovania podnikateľského plánu, ak je v ňom zahrnutá. Prvé založenie alebo prvé prevzatie kontroly musí byť z roku 2021 alebo neskôr, prevzatý podnik môže byť aj starší; neplatí to po skoršom založení alebo prevzatí iného podniku. Nárok nemá podnik, ktorý získal podporu z podopatrenia 6.1 PRV SR 2014 – 2022, ani po zmene vlastníka alebo právnej formy. Platia aj ďalšie podmienky, napríklad ekonomická veľkosť: pri prevzatí podniku z roku 2024 alebo staršieho sú jednou z možností tržby z predaja produktov vlastnej poľnohospodárskej prvovýroby spolu aspoň 20 000 € bez DPH za roky 2024 a 2025, pričom v každom roku musia byť kladné.",
+      "howToAccess": "Výzva 2026 je uzavretá. Žiadosti s kvalifikovaným elektronickým podpisom sa podávali výlučne elektronicky v systéme IMS (ispp.apa.sk) po registrácii. Podnikateľský plán musel byť zameraný na špeciálnu rastlinnú výrobu, podporovanú živočíšnu výrobu alebo spracovanie vlastnej produkcie z nich, a jeho realizácia sa musí ukončiť najneskôr 31. mája 2029; investície v hodnote aspoň 75 000 € treba využívať najmenej 36 mesiacov od dátumu odpočtu podnikateľského plánu. Projekt musel získať aspoň 51 bodov; prevzatie podniku od poľnohospodára vo veku aspoň 64 rokov má 10 bodov, začatie od nuly 12 a ostatné prípady 8. Miestom realizácie je celé územie Slovenska.",
+      "accessUrl": "https://www.apa.sk/vyzvy/vyzva-vyzva-5sp2026-751-mladi-polnohospodari",
+      "languages": ["sk"],
+      "accessCostType": "UNKNOWN",
+      "targetProfiles": ["YOUNG_FARMER", "NEW_ENTRANT"],
+      "contactPoints": [
+        {
+          "channel": "EMAIL",
+          "label": "Pôdohospodárska platobná agentúra – projektové podpory",
+          "value": "projektovepodpory@apa.sk",
+          "sourceUrl": "https://www.apa.sk/api/files?url=http%3A%2F%2Ffiles%3A8081%2Ffiles%2Fpublic%2F2026-12%2FVYZVA-75-1-aktualizacia-2.pdf"
+        }
+      ],
+      "interventionCodes": [
+        {
+          "code": "75.1",
+          "sourceUrl": "https://www.apa.sk/vyzvy/vyzva-vyzva-5sp2026-751-mladi-polnohospodari"
+        }
+      ],
+      "implements": [
+        {
+          "resourceId": "eu-cap-young-farmers",
+          "named": "Strategického plánu Spoločnej poľnohospodárskej politiky 2023 – 2027",
+          "sourceUrl": "https://www.apa.sk/vyzvy/vyzva-vyzva-5sp2026-751-mladi-polnohospodari"
+        }
+      ],
+      "calls": [
+        {
+          "id": "2026",
+          "name": "Výzva 5/SP/2026-75.1",
+          "state": "CLOSED",
+          "opens": "2026-05-08",
+          "closes": "2026-06-12",
+          "sourceUrl": "https://www.apa.sk/vyzvy/vyzva-vyzva-5sp2026-751-mladi-polnohospodari",
+          "amounts": [
+            {
+              "measure": "BUDGET_TOTAL",
+              "label": "Verejné zdroje vyčlenené na výzvu po aktualizácii č. 2",
+              "value": 67000000,
+              "unit": "EUR",
+              "asOf": "2026-12-10",
+              "sourceUrl": "https://www.apa.sk/api/files?url=http%3A%2F%2Ffiles%3A8081%2Ffiles%2Fpublic%2F2026-12%2FVYZVA-75-1-aktualizacia-2.pdf"
+            }
+          ],
+          "consultedOn": "2026-12-31"
+        }
+      ],
+      "metrics": [
+        {
+          "measure": "AID_PER_BENEFICIARY_MAX",
+          "label": "Najvyšší príspevok na jeden poľnohospodársky podnik",
+          "value": 100000,
+          "unit": "EUR",
+          "asOf": "2026-12-10",
+          "sourceUrl": "https://www.apa.sk/api/files?url=http%3A%2F%2Ffiles%3A8081%2Ffiles%2Fpublic%2F2026-12%2FVYZVA-75-1-aktualizacia-2.pdf"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.apa.sk/vyzvy/vyzva-vyzva-5sp2026-751-mladi-polnohospodari",
+          "title": "Výzva 5/SP/2026 - 75.1 - mladí poľnohospodári",
+          "consultedOn": "2026-12-31",
+          "quotes": [
+            "zo Strategického plánu Spoločnej poľnohospodárskej politiky 2023 – 2027",
+            "75.1 „Získavanie a udržanie mladých poľnohospodárov“",
+            "Predĺžil sa termín uzatvorenia výzvy na 12.06.2026 (vrátane)",
+            "Zmena termínu na podávanie ŽoPP od 08.05.2026 do 12.06.2026",
+            "navýšením sumy verejných zdrojov"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-31",
+            "method": "BROWSER"
+          }
+        },
+        {
+          "url": "https://www.apa.sk/api/files?url=http%3A%2F%2Ffiles%3A8081%2Ffiles%2Fpublic%2F2026-12%2FVYZVA-75-1-aktualizacia-2.pdf",
+          "title": "Výzva 5/SP/2026-75.1 – úplné znenie, aktualizácia č. 2",
+          "consultedOn": "2026-12-31",
+          "quotes": [
+            "Oprávneným žiadateľom je fyzická alebo právnická osoba, ktorá podniká v poľnohospodárskej prvovýrobe",
+            "nemá v roku, v ktorom predloží ŽoPP, viac ako 40 rokov",
+            "ukončené stredoškolské alebo vysokoškolské vzdelanie v SR alebo obdobné vzdelanie",
+            "najmenej 18 mesiacov praxe v poľnohospodárskej prvovýrobe a absolvovaný akreditovaný vzdelávací program",
+            "v roku 2021 alebo neskôr",
+            "prvým založením poľnohospodárskeho podniku sa rozumie aj prvé prevzatie kontroly nad poľnohospodárskym podnikom",
+            "ak mladý poľnohospodár pred prvým prevzatím založil iný poľnohospodársky podnik",
+            "za roky 2024 a 2025 spolu musia dosiahnuť min. 20 000 € bez DPH",
+            "Výška príspevku: max. 100 000 € na 1 poľnohospodársky podnik.",
+            "I. splátka: 75 000 € po nadobudnutí účinnosti zmluvy o príspevku",
+            "II. splátka: 25 000 € po schválení druhej (záverečnej) žiadosti o platbu",
+            "57 000 000,- EUR 67 000 000,- EUR",
+            "ŽoPP sa podáva výlučne elektronicky.",
+            "Žiadateľ musí byť zaregistrovaný v IMS.",
+            "do maximálne 31. mája 2029",
+            "minimálne 75 000 € do používania",
+            "Oprávneným miestom realizácie Projektu je celé územie Slovenska",
+            "info@apa.sk, projektovepodpory@apa.sk",
+            "podnik, ktorý získal podporu z podopatrenia 6.1 Programu rozvoja vidieka SR 2014 - 2022 bez ohľadu na zmenu vlastníka alebo právnej formy daného podniku",
+            "účinnú a dlhodobú kontrolu z hľadiska rozhodnutí týkajúcich sa riadenia, zisku a finančných rizík",
+            "splnenie tejto podmienky zahrnie do svojho podnikateľského plánu",
+            "prevzatia poľnohospodárskeho podniku, ktorý vznikol v r. 2024 alebo skôr. V danom prípade sa uplatňuje bod A.",
+            "alebo na spracovanie vlastnej",
+            "povinnosť ich využívania minimálne 36 mesiacov od dátumu odpočtu podnikateľského plánu",
+            "aby sa mohol uchádzať o príspevok, je 51.",
+            "vek poľnohospodára, od ktorého žiadateľ prevzal poľnohospodársky podnik, min. 64 rokov",
+            "kvalifikovaným elektronickým podpisom",
+            "c) Ostatní, t. j. tí, ktorí nespĺňajú podmienky uvedené v bode a) alebo b). 12 10 8",
+            "ročné tržby z predaja produktov vlastnej poľnohospodárskej prvovýroby",
+            "v každom z týchto rokov musia byť vykázané kladné tržby"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-31",
+            "method": "BROWSER"
+          }
         }
       ]
     },
