@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 
@@ -217,4 +217,17 @@ test("a static resource card shows its named period, dates and reading", () => {
   if (call.opens) assert.ok(card.includes(`datetime="${call.opens}"`));
   if (call.closes) assert.ok(card.includes(`datetime="${call.closes}"`));
   assert.ok(decodeHTML(card).includes(dateIn(call.consultedOn, "es")));
+});
+
+test("guide periods show the reading date of each documented call", () => {
+  let count = 0;
+  for (const relative of readdirSync(DIST, { recursive: true })) {
+    if (typeof relative !== "string" || !relative.endsWith("index.html")) continue;
+    const html = readFileSync(path.join(DIST, relative), "utf8");
+    for (const match of html.matchAll(/<p\b[^>]*\bdata-period(?:\s|[=>])[^>]*>[\s\S]*?<\/p>/gu)) {
+      assert.match(match[0], /<time\b[^>]*\bdata-call-checked\b[^>]*\bdatetime="\d{4}-\d{2}-\d{2}"/u, relative);
+      count++;
+    }
+  }
+  assert.ok(count > 0, "no guide period was checked");
 });
