@@ -38,7 +38,11 @@ for (const country of ["EU", ...publicCountryCodes]) {
     assert.doesNotMatch(fallback[1]!, /\shidden(?:\s|$)/u, `${route}: the unrun-query warning must be visible before JavaScript works`);
     const body = decodeHTML(fallback[2]!);
     assert.ok(body.includes(text.searchNotRun), `${route}: use this page language's complete unrun-query explanation`);
-    const browse = scope ? `/${scope.toLowerCase()}/#territories` : "/#countries";
+    // A country searched as one unit has no list of areas, so its fallback leads to the other countries only.
+    const home = scope && readFileSync(path.join(DIST, scope.toLowerCase(), "index.html"), "utf8");
+    const listsAreas = home?.includes('id="territories"') ?? false;
+    assert.equal(body.includes("/#territories"), listsAreas, `${route}: a link to the areas needs a list of areas`);
+    const browse = scope && listsAreas ? `/${scope.toLowerCase()}/#territories` : "/#countries";
     assert.ok(body.includes(`href="${browse}"`), `${route}: the fallback must lead to real territorial browsing, not another inert query`);
     assert.ok(
       body.includes(text.searchNeedsScript),

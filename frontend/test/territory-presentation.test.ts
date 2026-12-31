@@ -204,6 +204,13 @@ test("territory names lead to the territory and only separate disclosures open m
     const country = htmlAt(layer.country.toLowerCase());
     const route = `/${layer.country.toLowerCase()}/${regionSlug(layer.country)}/${layer.region}/`;
     const start = country.indexOf(`href="${route}"`);
+    // A country searched as one unit is its own only region, and offers no list of areas.
+    const siblings = snapshots.filter((other) => other.layer.level === "REGION" && other.layer.country === layer.country);
+    const whole = snapshots.find((other) => other.layer.level === "COUNTRY" && other.layer.country === layer.country);
+    if (siblings.length === 1 && data.resources.length === 0 && data.officialName === whole?.data.officialName) {
+      assert.equal(start, -1, `${route}: a country must not list itself as an area`);
+      continue;
+    }
     assert.ok(start >= 0, `${route}: every card needs the same primary destination`);
     const anchor = country.slice(start, country.indexOf("</a>", start));
     assert.match(anchor, /class="territory-link(?: grow)?"/u, `${route}: the link must use the shared full-width territory target`);

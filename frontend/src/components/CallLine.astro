@@ -14,18 +14,25 @@ import { words } from "../lib/words.ts";
 type Props = { call: NonNullable<Resource["calls"]>[number]; language: string; locale: string; named: boolean; shown: boolean };
 const { call, language, locale, named, shown } = Astro.props;
 const text = words(language);
-const { id, name, state, opens, closes } = call;
+const { id, name, state, opens, closes, consultedOn } = call;
 
 const window = [
   { label: text.opensLabel, date: opens },
   { label: text.closesLabel, date: closes },
 ].flatMap(({ label, date }) => (date ? [{ label, date }] : []));
+/** Without a date to show, the state is only what the source said on the day it was read. */
+const checked = dateIn(consultedOn, locale, "short");
+const undated = window.length
+  ? undefined
+  : state === "OPEN"
+    ? `${text.applyOpen} · ${checked}`
+    : `${callStateLabel(state, language)} · ${text.checkedOn.replace("{date}", checked)}`;
 const closed = { when: "closed", icon: "lucide:lock", word: callStateLabel("CLOSED", language), dates: [] };
 const lines =
   state === "CLOSED"
     ? [closed]
     : [
-        { when: "dates", icon: "lucide:calendar", word: window.length ? undefined : callStateLabel(state, language), dates: window },
+        { when: "dates", icon: "lucide:calendar", word: undated, dates: window },
         { when: "open", icon: "lucide:lock-open", word: undefined, dates: window.slice(-1) },
         { when: "upcoming", icon: "lucide:clock-3", word: undefined, dates: window.slice(0, 1) },
         closed,
