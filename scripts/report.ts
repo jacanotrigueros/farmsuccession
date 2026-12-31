@@ -114,7 +114,9 @@ function overview(territories: readonly Territory[], expected: Map<string, strin
     const found = answers.filter((check) => check.status === "FOUND").length;
     const missing = answers.filter((check) => check.status === "NOT_FOUND").length;
     const notApplicable = answers.filter((check) => check.status === "NOT_APPLICABLE").length;
+    const withheld = answers.filter((check) => check.status === "NOT_PUBLISHABLE").length;
     const parts = [`${found} found`];
+    if (withheld > 0) parts.push(`${withheld} found but not publishable`);
     if (missing > 0) parts.push(`${missing} looked for and not found`);
     if (notApplicable > 0) parts.push(`${notApplicable} not applicable`);
     lines.push(`- **${name}** — ${parts.join(", ")}, of ${plural(answers.length, "territory", "territories")} that answered.`);
@@ -147,8 +149,12 @@ function territorySection(territory: Territory, expected: Map<string, string>): 
     lines.push("Against the checklist:", "");
     for (const check of checks) {
       const name = expected.get(check.expectedId) ?? check.expectedId;
-      const answer =
-        check.status === "FOUND" ? "**found**" : check.status === "NOT_FOUND" ? "**looked for, not found**" : "**not applicable**";
+      const answer = {
+        FOUND: "**found**",
+        NOT_PUBLISHABLE: "**found, not publishable**",
+        NOT_FOUND: "**looked for, not found**",
+        NOT_APPLICABLE: "**not applicable**",
+      }[check.status];
       lines.push(`- ${name} — ${answer}${check.reason ? `: ${sentence(check.reason)}` : "."}`);
     }
     lines.push("");

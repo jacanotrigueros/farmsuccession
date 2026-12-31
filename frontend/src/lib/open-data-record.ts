@@ -49,6 +49,7 @@ export type ExportedField = (typeof EXPORTED_FIELDS)[number];
 
 /** Fields that are not exported, and why, so that leaving one out is a decision somebody can read. */
 export const WITHHELD_FIELDS = {
+  officialActions: "includes source quotations, which the open-data export deliberately excludes",
   generatorId: "points into the file's metadata (who drafted the record), which no page shows and the export does not carry",
   metaTitle: "wording for a search result, not a statement about the resource",
   metaDescription: "wording for a search result, not a statement about the resource",

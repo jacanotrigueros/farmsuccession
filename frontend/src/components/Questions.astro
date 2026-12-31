@@ -76,9 +76,13 @@ const short = (title: string) => title.split(/[,:]/u)[0];
               <span class="font-bold">{found.call.name}</span>
               {found.call.opens && ` · ${text.opensLabel}${text.labelSeparator}${dateIn(found.call.opens, localeOf(recordedIn))}`}
               {found.call.closes && ` · ${text.closesLabel}${text.labelSeparator}${dateIn(found.call.closes, localeOf(recordedIn))}`}
-              {!found.call.opens &&
-                !found.call.closes &&
-                ` · ${callStateLabel(found.call.state as Call["state"], language)} · ${text.checkedOn.replace("{date}", dateIn(found.checked, localeOf(recordedIn)))}`}
+              {!found.call.opens && !found.call.closes && ` · ${callStateLabel(found.call.state as Call["state"], language)}`}
+              {" · "}
+              {text.checkedOn.split("{date}")[0]}
+              <time data-call-checked datetime={found.checked}>
+                {dateIn(found.checked, localeOf(recordedIn))}
+              </time>
+              {text.checkedOn.split("{date}")[1]}
             </p>
           ),
       )}

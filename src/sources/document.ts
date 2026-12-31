@@ -13,7 +13,7 @@ import { decodeHTML } from "entities";
  * whitespace collapsed. `raw` keeps the markup, decoded and collapsed, because some evidence lives
  * only in an attribute — the date inside the href of a regulation PDF, a figure in an alt text.
  */
-export type NormalizedDocument = { title: string | null; text: string; raw: string };
+export type NormalizedDocument = { title: string | null; text: string; raw: string; stampOnly?: boolean };
 
 /**
  * Soft hyphens and zero-width characters only tell a browser where it may break a line or join
@@ -47,6 +47,23 @@ export function normalizePlainText(text: string): NormalizedDocument {
   const collapsed = collapse(text);
   return { title: null, text: collapsed, raw: collapsed };
 }
+
+/**
+ * The whole of what a French prefecture prints on each page it registers, and nothing around it:
+ * one more sentence on the page is text of its own. Add another stamp only once a scan shows it.
+ */
+const REGISTRY_STAMP =
+  /^accusé de réception en préfecture \S+ date de télétransmission : \d{2}\/\d{2}\/\d{4} date de réception préfecture : \d{2}\/\d{2}\/\d{4}$/iu;
+
+/**
+ * A scanned PDF with a registry stamp on each page has a text layer, and it is that stamp on every
+ * one: the body is a picture that this checker cannot read.
+ */
+export const onlyRepeatsAStamp = (pages: readonly string[]): boolean => {
+  const texts = new Set(pages.map(collapse));
+  const [text = ""] = texts;
+  return pages.length > 1 && texts.size === 1 && REGISTRY_STAMP.test(text);
+};
 
 export type QuoteMatch = { quote: string; foundIn: "text" | "raw" | null };
 

@@ -458,8 +458,8 @@
           "$ref": "#/$defs/slug"
         },
         "status": {
-          "description": "FOUND: an admitted lead of this brief represents it, named in leadId. NOT_FOUND: searched and not found, with what was searched in reason. NOT_APPLICABLE: it cannot apply here, with why.",
-          "enum": ["FOUND", "NOT_FOUND", "NOT_APPLICABLE"]
+          "description": "FOUND: an admitted lead of this brief represents it, named in leadId. NOT_PUBLISHABLE: it exists, but its source's terms do not permit publishing it; leadId names that lead and reason says why. NOT_FOUND: searched and not found, with what was searched in reason. NOT_APPLICABLE: it cannot apply here, with why.",
+          "enum": ["FOUND", "NOT_PUBLISHABLE", "NOT_FOUND", "NOT_APPLICABLE"]
         },
         "leadId": {
           "description": "The admitted lead of this brief that represents it.",
@@ -483,12 +483,12 @@
             "required": ["status"],
             "properties": {
               "status": {
-                "const": "FOUND"
+                "enum": ["FOUND", "NOT_PUBLISHABLE"]
               }
             }
           },
           "then": {
-            "description": "A found instrument names the lead that represents it, or the claim cannot be checked.",
+            "description": "An instrument that exists names the lead that represents it, or the claim cannot be checked.",
             "type": "object",
             "required": ["leadId"],
             "properties": {
@@ -496,11 +496,28 @@
             }
           },
           "else": {
-            "description": "Nothing was found, so there is no lead to point at, and the reason has to say what was searched.",
+            "description": "Nothing was found, so there is no lead to point at.",
+            "type": "object",
+            "properties": {
+              "leadId": false
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": ["status"],
+            "properties": {
+              "status": {
+                "const": "FOUND"
+              }
+            }
+          },
+          "else": {
+            "description": "Anything but a published instrument has to say why.",
             "type": "object",
             "required": ["reason"],
             "properties": {
-              "leadId": false,
               "reason": true
             }
           }

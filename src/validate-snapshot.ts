@@ -255,6 +255,21 @@ function checkResource(data: Snapshot, resource: Resource, territories: Territor
     found.error(`${at}: accessUrl must be one of its sources, so its quotes verify the link readers follow`);
   }
 
+  if ((resource.officialActions?.length ?? 0) > 5) found.error(`${at}: no more than five official actions are allowed`);
+  const actionUrls = new Set<string>();
+  for (const action of resource.officialActions ?? []) {
+    const source = resource.sources.find((item) => item.url === action.sourceUrl);
+    if (!source) found.error(`${at}: action sourceUrl must be one of its sources`);
+    else if (!source.quotes.includes(action.sourceQuote)) found.error(`${at}: action sourceQuote must be an exact quote of its source`);
+    if (actionUrls.has(action.url)) found.error(`${at}: action destination is listed twice`);
+    actionUrls.add(action.url);
+    if (action.verifiedOn > data.published || action.verifiedOn > today)
+      found.error(`${at}: action verification date is after publication or today`);
+    if (source && action.verifiedOn < source.consultedOn) found.error(`${at}: action verification predates its source reading`);
+    if (resource.status === "HISTORICAL" || resource.status === "DISCONTINUED")
+      found.error(`${at}: historical or discontinued resources cannot advertise actions`);
+  }
+
   for (const contact of resource.contactPoints ?? []) {
     const label = `${at}: ${contact.channel} contact "${contact.label}"`;
     const source = resource.sources.find((candidate) => candidate.url === contact.sourceUrl);

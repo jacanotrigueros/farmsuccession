@@ -395,3 +395,40 @@ test("a call keeps its own id, reading date and figures", () => {
   assert.match(withNotice(undefined), /call "Call 2025" terms.*27000000/u);
   assert.doesNotMatch(withNotice([notice.url]), /27000000/u);
 });
+
+test("official actions require the record's exact source quote and a valid verification date", () => {
+  const action = {
+    label: "Open the form",
+    url: "https://forms.example.test/application",
+    sourceUrl: "https://example.test/land-bank",
+    sourceQuote: "The land bank lists plots offered for rent.",
+    verifiedOn: "2026-09-25",
+  };
+  assert.equal(errorsOf(withResource({ officialActions: [action] })), "");
+  assert.match(
+    errorsOf(withResource({ officialActions: [{ ...action, sourceUrl: "https://elsewhere.test/" }] })),
+    /action sourceUrl must be one of its sources/u,
+  );
+  assert.match(
+    errorsOf(withResource({ officialActions: [{ ...action, sourceQuote: "Not in the cited source" }] })),
+    /action sourceQuote must be an exact quote/u,
+  );
+  assert.match(errorsOf(withResource({ officialActions: [{ ...action, verifiedOn: "2026-09-19" }] })), /verification predates/u);
+  assert.match(
+    errorsOf(withResource({ officialActions: [{ ...action, verifiedOn: "2026-09-28" }] })),
+    /verification date is after publication/u,
+  );
+  assert.match(
+    errorsOf(withResource({ officialActions: [action, { ...action, label: "Another label" }] })),
+    /destination is listed twice/u,
+  );
+  assert.match(
+    errorsOf(
+      withResource({
+        officialActions: [action, ...Array.from({ length: 5 }, (_, index) => ({ ...action, url: `https://forms.example.test/${index}` }))],
+      }),
+    ),
+    /no more than five/u,
+  );
+  assert.match(errorsOf(withResource({ status: "HISTORICAL", officialActions: [action] })), /historical or discontinued/u);
+});

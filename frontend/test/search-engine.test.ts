@@ -45,6 +45,43 @@ test("the search index gives a result each period's dated source and the record'
   }
 });
 
+test("everyday inheritance and succession terms find relevant documented resources", async () => {
+  for (const [query, expected] of [
+    ["heredar explotación agrícola", ["es-arrendamiento-rustico-fallecimiento", "es-derechos-pac-herencia"]],
+    ["Hof ohne Nachfolger", ["nordrhein-westfalen-ausserfamiliaere-hofnachfolge", "de-hof-gesucht-gefunden"]],
+    ["dejar el campo", ["cataluna-escola-pastors-guia-traspaso"]],
+  ] as const) {
+    const result = await engine.query(query, {}, []);
+    const top = await Promise.all(result.results.slice(0, 3).map((hit: Hit) => hit.data()));
+    assert.ok(
+      top.some((item: Fragment) => expected.some((id) => item.raw_url.endsWith(`/${id}/`))),
+      query,
+    );
+  }
+  const exit = await engine.query("dejar el campo", {}, []);
+  const exitTop = await Promise.all(exit.results.slice(0, 3).map((hit: Hit) => hit.data()));
+  assert.ok(
+    exitTop.some(
+      (item: Fragment) => item.raw_url.endsWith("/es-baja-autonomo-agrario/") || item.raw_url.endsWith("/es-cese-actividad-agrario/"),
+    ),
+  );
+  const unrelated = await engine.query("zz-no-such-instrument-72xq", {}, []);
+  assert.equal(unrelated.results.length, 0);
+});
+
+test("Swedish succession and land searches find relevant resources", async () => {
+  const swedish = await createEngine({ bundles: new URL("pagefind/", dist).href, languages: ["sv"] });
+  const result = await swedish.query("jordbruksmark generationsskifte", {}, []);
+  const top = await Promise.all(result.results.slice(0, 3).map((hit: Hit) => hit.data()));
+  assert.ok(
+    top.some(
+      (item: Fragment) =>
+        item.raw_url.endsWith("/se-transfer-agricultural-support-commitments/") ||
+        item.raw_url.endsWith("/se-bondmatch-farm-succession-matching/"),
+    ),
+  );
+});
+
 test("a no-text territory selection puts native and inherited scopes in order of proximity", async () => {
   const { results } = await engine.query("", { territory: ["ES/gran-canaria"] }, ["territory"]);
   const fragments = (await Promise.all(results.map((hit: Hit) => hit.data()))) as Fragment[];
@@ -65,10 +102,10 @@ test("an unknown word with matches only on untyped initials has no results or fa
     { results: [], counts: {} },
     "an initial that the reader did not type must not create results or invite filtering",
   );
-  const valid = await engine.query("safer bretagne", {}, []);
+  const valid = await engine.query("AGRI Install Bretagne", {}, []);
   assert.match(
     (await valid.results[0].data()).raw_url,
-    /\/bretagne-safer-bretagne\/$/u,
+    /\/bretagne-agri-install\/$/u,
     "valid queries must keep Pagefind's matching and ranking",
   );
 });

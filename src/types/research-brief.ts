@@ -215,9 +215,9 @@ export interface InstrumentCheck {
    */
   expectedId: string;
   /**
-   * FOUND: an admitted lead of this brief represents it, named in leadId. NOT_FOUND: searched and not found, with what was searched in reason. NOT_APPLICABLE: it cannot apply here, with why.
+   * FOUND: an admitted lead of this brief represents it, named in leadId. NOT_PUBLISHABLE: it exists, but its source's terms do not permit publishing it; leadId names that lead and reason says why. NOT_FOUND: searched and not found, with what was searched in reason. NOT_APPLICABLE: it cannot apply here, with why.
    */
-  status: "FOUND" | "NOT_FOUND" | "NOT_APPLICABLE";
+  status: "FOUND" | "NOT_PUBLISHABLE" | "NOT_FOUND" | "NOT_APPLICABLE";
   /**
    * The admitted lead of this brief that represents it.
    */

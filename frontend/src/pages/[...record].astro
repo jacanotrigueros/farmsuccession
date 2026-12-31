@@ -61,13 +61,14 @@ import {
 } from "../lib/corpus.ts";
 import { figuresOf, leadChoice } from "../lib/leading.ts";
 import { goalOf, isAppliedFor, isPdf } from "../lib/goals.ts";
-import { guidesFor } from "../lib/guides/index.ts";
+import { complementaryFor, guidesFor } from "../lib/guides/index.ts";
 import { namesPlace, shortTitleTail } from "../lib/place-name.ts";
 import { snippet } from "../lib/snippet.ts";
 import { codesInBrackets, recordSubdivisions, titleWithCodes } from "../lib/subdivision.ts";
 import { flagOf, ICON, PRACTICAL_ICON } from "../lib/icons.ts";
 import { euCardIn } from "../lib/eu-presentation.ts";
 import { countryNameIn, dateIn } from "../lib/language.ts";
+import { SEARCH_ALIASES } from "../lib/search-aliases.ts";
 import {
   assetLabel,
   channelLabel,
@@ -436,6 +437,7 @@ const searchTerms = isEuropean
       ...new Set([
         ...searchLanguages.map((other) => countryNameIn("country" in territory.layer ? territory.layer.country : "", other)),
         ...territorySearchNames(territory.layer, territories),
+        ...(SEARCH_ALIASES[resource.id] ?? []),
       ]),
     ].join(TERM_SEPARATOR);
 const trail = [
@@ -467,6 +469,7 @@ const browseHere = searchUrl("/", {
 });
 /** The pages that put this record as the answer to a question. */
 const guides = guidesFor(resource.id);
+const complementary = complementaryFor(resource.id);
 ---
 
 <SiteLayout title={pageTitle} description={pageDescription} language={language} current={pageOf(territory.layer)} citation={citation}>
@@ -586,6 +589,17 @@ const guides = guidesFor(resource.id);
             {isPdf(resource) && " (PDF)"}
             <span class="sr-only"> ({text.externalSite})</span>
           </a>
+          {(resource.officialActions ?? []).map((action) => (
+            <span class="inline-flex flex-wrap items-center gap-1">
+              <a href={action.url} rel="noopener" lang={language} class="btn btn-quiet">
+                {action.label}
+                {action.format === "PDF" && " (PDF)"}
+                <span class="sr-only"> ({text.externalSite})</span>
+              </a>
+              {sourceNumber.get(action.sourceUrl) && <SourceRef number={sourceNumber.get(action.sourceUrl)!} language={language} />}
+              <span class="meta">{text.checkedOn.replace("{date}", dateIn(action.verifiedOn, locale))}</span>
+            </span>
+          ))}
           <a href="#evidence" class="btn btn-quiet">
             <Icon name={ICON.evidence} aria-hidden="true" class="size-5 shrink-0" />
             {counted(resource.sources.length, text.source, locale)} · {counted(quotes, text.quote, locale)}
@@ -870,6 +884,27 @@ const guides = guidesFor(resource.id);
         </Fold>
       </div>
     </section>
+
+    {complementary && (
+      <nav class="wrap pt-8" aria-labelledby="complementary" data-pagefind-ignore>
+        <h2 id="complementary" class="text-xl font-bold">
+          {complementary.title}
+        </h2>
+        <ul class="mt-2">
+          {complementary.items.map(({ resource: item, recordedIn }) => (
+            <li>
+              <a
+                href={recordHref(item.id, recordedIn)}
+                lang={languageOf(recordedIn)}
+                class="inline-flex min-h-(--spacing-target) items-center underline"
+              >
+                {item.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
 
     {guides && (
       <nav class="wrap pt-8" aria-labelledby="guides" data-pagefind-ignore>

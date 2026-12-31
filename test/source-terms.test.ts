@@ -5,7 +5,7 @@ import path from "node:path";
 import { test } from "node:test";
 
 import { loadSnapshots } from "../src/snapshots.ts";
-import { addressesIn, hostOf, loadSourceTerms, refuses } from "../src/source-terms.ts";
+import { actionAddressesIn, addressesIn, hostOf, loadSourceTerms, readingFor, refuses, refusesActionLink } from "../src/source-terms.ts";
 import type { SourceTerms } from "../src/types/source-terms.ts";
 
 /**
@@ -237,4 +237,33 @@ test("a permission for one page opens that page and nothing else on its host", (
   ]) {
     assert.equal(refuses(pretend, url)?.ground, "NO_PERMISSION", url);
   }
+});
+
+test("link-only action targets require a terms reading but do not claim permission to quote them", () => {
+  const reading = {
+    host: "forms.example.test",
+    ground: "TERMS" as const,
+    termsUrl: "https://forms.example.test/terms",
+    quote: "Links to the forms are permitted",
+    finding: "This notice permits links, but does not state a quotation permission.",
+    readOn: "2026-09-20",
+    uses: { link: "PERMITTED" as const, quote: "UNKNOWN" as const, extract: "UNKNOWN" as const },
+  };
+  const terms: SourceTerms = { purpose: register.purpose, sources: [reading] };
+  const url = "https://forms.example.test/form";
+  assert.equal(refusesActionLink(terms, url), null);
+  assert.ok(refuses(terms, url), "the same host must remain refused as a quoted source");
+  assert.deepEqual(actionAddressesIn({ resources: [{ officialActions: [{ url }] }] }), [url]);
+  const denied: SourceTerms = { ...terms, sources: [{ ...reading, uses: { ...reading.uses, link: "NOT_PERMITTED" } }] };
+  assert.ok(refusesActionLink(denied, url));
+});
+
+test("every linked action destination has an allowed or unreserved terms reading", () => {
+  const { snapshots, problems } = loadSnapshots();
+  assert.deepEqual(problems, []);
+  const targets = snapshots.flatMap(({ file, data }) => actionAddressesIn(data).map((url) => ({ file, url })));
+  const unread = targets.filter(({ url }) => readingFor(register, url) === null);
+  const refused = targets.filter(({ url }) => refusesActionLink(register, url) !== null);
+  assert.deepEqual(unread, [], "read the destination's linking terms before adding an action");
+  assert.deepEqual(refused, [], "do not link a destination that reserves or refuses linking");
 });
