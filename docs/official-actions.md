@@ -1,0 +1,5 @@
+# Official action links
+
+A resource may name a small set of direct actions. Each action carries a descriptive label, a verified destination, its verification day and a source URL plus an exact quote from that source. The editor must follow the actual link and verify the destination before recording it; matching the quoted anchor alone does not prove its `href` remains unchanged. Do not describe a call as open without separate dated evidence.
+
+The gate requires the source and exact quote to belong to the record, checks dates and duplicate destinations, and rejects actions on historical or discontinued resources. It separately checks permission to link to the destination: a link does not assert permission to quote that target. The original source still needs permission both to quote and to link. Every action target is included in the weekly source watch without quotes and in the link check, so a failed target stays a link finding rather than being reported as a missing quotation. A change to an anchor which still has the same words needs manual review.

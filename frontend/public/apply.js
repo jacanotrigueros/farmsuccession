@@ -75,6 +75,19 @@ export function applyKey(call, status, today) {
   return undefined;
 }
 
+/**
+ * A calendar-relative answer can become stale in static HTML. Print its documented date instead;
+ * the browser replaces it with the shared day-specific answer when JavaScript runs.
+ * @param {{ opens?: string, closes?: string } | undefined} call
+ * @param {ApplyKey | undefined} key
+ * @returns {{ label: "opens" | "closes", date: string } | undefined}
+ */
+export function staticAnswerDate(call, key) {
+  if (key === "upcoming" && call?.opens) return { label: "opens", date: call.opens };
+  if (key === "openByDates" && call?.closes) return { label: "closes", date: call.closes };
+  return undefined;
+}
+
 /** The same evidence accompanies a documented period on its record and in search results.
  * @param {import("../../src/types/snapshot.ts").Resource} resource
  */

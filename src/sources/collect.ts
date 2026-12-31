@@ -39,6 +39,8 @@ export function collectSourceChecks(snapshots: readonly LoadedSnapshot[]): Plann
   for (const { file, data } of snapshots) {
     for (const resource of data.resources) {
       for (const source of resource.sources) checks.add(source.url, `${file}#${resource.id}`, source.quotes);
+      // A linked action is monitored for reachability, without pretending its target is quoted.
+      for (const action of resource.officialActions ?? []) checks.add(action.url, `${file}#${resource.id}`);
       // No quotes: the page is watched for the next call and is evidence of nothing.
       if (resource.nextCallAt) checks.add(resource.nextCallAt, `${file}#${resource.id}`, []);
     }
@@ -64,6 +66,7 @@ export function collectLinkChecks(snapshots: readonly LoadedSnapshot[], territor
     const at = `data/${file}`;
     for (const resource of data.resources) {
       checks.add(resource.accessUrl, `${at}#${resource.id}`);
+      for (const action of resource.officialActions ?? []) checks.add(action.url, `${at}#${resource.id}`);
       if (resource.nextCallAt) checks.add(resource.nextCallAt, `${at}#${resource.id}`);
       for (const source of resource.sources) checks.add(source.url, `${at}#${resource.id}`);
     }

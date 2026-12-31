@@ -221,6 +221,21 @@ test("the page watched for the next call is visited and vouches for nothing", ()
   assert.ok(collectLinkChecks(snapshots, fakeTerritories()).some(({ url }) => url === nextCallAt));
 });
 
+test("an official action is watched as a link and does not invent a quotation at the destination", () => {
+  const action = {
+    label: "Open the form",
+    url: "https://forms.example.test/application",
+    sourceUrl: URL_UNDER_CHECK,
+    sourceQuote: "The land bank lists plots offered for rent.",
+    verifiedOn: "2026-09-25",
+  };
+  const snapshots = [{ file: FAKE_EDITION_FILE, data: fakeEdition({ resources: [fakeResource({ officialActions: [action] })] }) }];
+  const watched = collectSourceChecks(snapshots).find(({ url }) => url === action.url);
+  assert.ok(watched);
+  assert.deepEqual(watched.quotes, []);
+  assert.ok(collectLinkChecks(snapshots, fakeTerritories()).some(({ url }) => url === action.url));
+});
+
 test("a scanned PDF that only carries its stamp is unread, not a lost quote", () => {
   const stamp = "Accusé de réception en préfecture 972-200055507, transmis le 16/04/2025.";
   const pages = [stamp, stamp, stamp];

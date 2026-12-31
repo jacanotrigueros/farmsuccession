@@ -151,3 +151,37 @@ test("no code from the schema reaches a reader", () => {
     }
   }
 });
+
+test("the Castilla-La Mancha training record links to the documented enrolment procedure", () => {
+  const html = pageOf(path.join("es", "recursos", "clm-capacitacion-incorporacion-empresa-agraria"));
+  assert.ok(html.includes('href="https://www.jccm.es/tramites/1005060"'));
+  assert.ok(html.includes("Consultar el trámite de inscripción a formación agraria"));
+  assert.ok(html.includes('href="#source-1"'));
+});
+
+test("the Asturias land-bank record links to the documented incorporation procedure", () => {
+  const html = pageOf(path.join("es", "recursos", "asturias-banco-tierras-arrendalia"));
+  assert.ok(html.includes('href="https://miprincipado.asturias.es/-/dboid-6269000114074591507573"'));
+  assert.ok(html.includes("Consultar el trámite para incorporar una finca"));
+  assert.ok(html.includes('href="#source-2"'));
+});
+
+test("the CULTIVA record links to the dated catalogue without presenting it as an application", () => {
+  const html = pageOf(path.join("es", "recursos", "es-programa-cultiva"));
+  assert.ok(
+    html.includes('href="https://www.mapa.gob.es/es/desarrollo-rural/temas/relevo-generacional/visitas-formativas/buscador_cultiva"'),
+  );
+  assert.ok(html.includes("Consultar el catálogo de estancias de 2026"));
+  assert.ok(html.includes('href="#source-2"'));
+  assert.ok(html.includes("20 de septiembre de 2026"));
+});
+
+test("the Hauts-de-France Safer record links its own calls and names the source of the departments", () => {
+  const html = pageOf(path.join("fr", "ressources", "hauts-de-france-safer-foncier"));
+  assert.ok(html.includes('href="https://www.saferhautsdefrance.fr/appels-a-candidatures/"'));
+  assert.ok(html.includes("Consulter les appels à candidatures de la Safer"));
+  assert.ok(html.includes('href="#source-3"'));
+  assert.ok(html.includes("www.insee.fr"));
+  assert.ok(html.includes("Somme"));
+  assert.ok(html.includes("Picardie"));
+});

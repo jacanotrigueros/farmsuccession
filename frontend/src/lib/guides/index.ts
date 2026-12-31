@@ -1,5 +1,7 @@
 /** The countries that have pages on handing over, and the ways into them. */
-import { itemsOf, type Guide, type Page } from "../handover.ts";
+import { itemsOf, type Guide, type Item, type Page } from "../handover.ts";
+import { excludedFrom, languageOf } from "../corpus.ts";
+import { layerKey } from "../../../../src/layers.ts";
 import { atGuide } from "./at.ts";
 import { beGuide } from "./be.ts";
 import { bgGuide } from "./bg.ts";
@@ -69,6 +71,35 @@ export function guidesFor(id: string): { title: string; links: { href: string; l
       .filter(({ groups }) => itemsOf(groups).some(({ resource }) => resource.id === id))
       .map((page) => ({ href: pageHref(guide, page), linkText: page.linkText }));
     if (links.length > 0) return { title: guide.words.recordQuestions, links };
+  }
+  return undefined;
+}
+
+/**
+ * A guide groups questions by an editor-selected practical purpose. Within one such group, national
+ * records may accompany each other; a regional record may also lead to national records or records in
+ * that same region. Groups comparing regions are excluded. This does not create an administrative relation.
+ */
+export function complementaryFor(id: string): { title: string; items: Item[] } | undefined {
+  for (const guide of GUIDES) {
+    for (const page of guide.pages) {
+      for (const group of page.groups) {
+        if (group.byRegion) continue;
+        const origin = group.items.find((item) => item.resource.id === id);
+        if (!origin || languageOf(origin.recordedIn) !== guide.language) continue;
+        const ownLayer = origin.recordedIn.layer;
+        if (ownLayer.level === "EU") continue;
+        const selected = new Map<string, Item>();
+        for (const item of group.items) {
+          const candidateLayer = item.recordedIn.layer;
+          if (item.resource.id === id || item.resource.status !== "ACTIVE" || candidateLayer.level === "EU") continue;
+          if (candidateLayer.country !== ownLayer.country || excludedFrom(item.resource.scope.except, ownLayer)) continue;
+          if (candidateLayer.level !== "COUNTRY" && layerKey(candidateLayer) !== layerKey(ownLayer)) continue;
+          selected.set(item.resource.id, item);
+        }
+        if (selected.size >= 2) return { title: guide.words.related, items: [...selected.values()].slice(0, 4) };
+      }
+    }
   }
   return undefined;
 }

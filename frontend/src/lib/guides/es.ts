@@ -82,6 +82,12 @@ const regionalAid = (
   ] as const
 ).map(([where, id]): Item => ask(`¿Quién puede pedir la ayuda de instalación en ${where}?`, id, undefined, "whoCanUseIt"));
 
+/** Territorial examples: each question names the area where the recorded service applies. */
+const findingSuccessor = [
+  ask("¿Quién acompaña la búsqueda de relevo en Navarra?", "navarra-lurberri-intermediacion-relevo"),
+  ask("¿Qué red acompaña la transmisión en el Alt Pirineu i Aran?", "cataluna-taula-relleu-agrari-pirineu"),
+];
+
 const retirement = [
   ask("¿Puedo jubilarme y seguir trabajando en la explotación?", "es-jubilacion-ingresos-por-cuenta-propia", ["notes", "Es una regla"]),
   ask("¿Qué es la jubilación activa?", "es-jubilacion-activa", ["notes", "No cuentan"]),
@@ -200,6 +206,7 @@ const pages: Page[] = [
       "Cobrar la pensión y seguir trabajando, jubilación activa, baja en la Seguridad Social y cese de actividad del autónomo agrario.",
     lead: "Jubilarse, darse de baja y traspasar la explotación son cosas distintas y tienen plazos propios.",
     groups: [
+      { id: "continuidad", title: "Ejemplos territoriales de apoyo al relevo", items: findingSuccessor, byRegion: true },
       { id: "jubilacion", title: "Jubilación", items: retirement },
       { id: "cese", title: "Dejar la actividad", items: leaving },
     ],
