@@ -30,7 +30,7 @@ A country brief lists the instruments a region of that country usually has, and 
 - **Banco o bolsa de tierras autonómico, comarcal o municipal** — 21 found, 7 looked for and not found, of 28 territories that answered.
 - **Curso de incorporación a la empresa agraria** — 21 found, 7 looked for and not found, of 28 territories that answered.
 - **Asesoramiento de organizaciones agrarias y cooperativas para la incorporación o el relevo** — 13 found, 15 looked for and not found, of 28 territories that answered.
-- **Aide régionale à l'installation** — 8 found, 10 looked for and not found, of 18 territories that answered.
+- **Aide régionale à l'installation** — 8 found, 1 found but not publishable, 9 looked for and not found, of 18 territories that answered.
 - **Aides et accompagnement régionaux à la transmission et au test d'activité** — 12 found, 6 looked for and not found, of 18 territories that answered.
 - **Safer et dispositifs fonciers régionaux ou départementaux** — 15 found, 3 looked for and not found, of 18 territories that answered.
 - **Associations d'accès à la terre et d'accompagnement à l'installation** — 3 found, 15 looked for and not found, of 18 territories that answered.
@@ -4378,7 +4378,7 @@ Publishes 15 records:
 
 Against the checklist:
 
-- Aide régionale à l'installation — **looked for, not found**: La piste paca-aide-installation représentait cet instrument, mais elle est NOT_PUBLISHABLE depuis le 28 décembre 2026 : les mentions légales de la Région interdisent la reproduction électronique sans autorisation expresse, et aucune n'est enregistrée (config/source-terms.json).
+- Aide régionale à l'installation — **found, not publishable**: La Région exige une autorisation expresse pour la reproduction électronique. Aucune autorisation n’est enregistrée.
 - Aides et accompagnement régionaux à la transmission et au test d'activité — **found**.
 - Safer et dispositifs fonciers régionaux ou départementaux — **found**.
 - Associations d'accès à la terre et d'accompagnement à l'installation — **looked for, not found**: La piste paca-terre-de-liens représentait cet instrument, mais elle est NOT_PUBLISHABLE depuis le 26 novembre 2026 : aucune autorisation de réutilisation n’est enregistrée pour sa source (config/source-terms.json). Aucune autre ressource publiable ne le représente dans cette passe.
