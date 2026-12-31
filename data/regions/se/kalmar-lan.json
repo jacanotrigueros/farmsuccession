@@ -4,14 +4,19 @@
   "country": "SE",
   "region": "kalmar-lan",
   "officialName": "Kalmar län",
-  "published": "2026-12-22",
-  "metaTitle": "Kalmar län: Sverige",
-  "metaDescription": "Information om startstöd, jordbruksarrenden, ägarskiften och myndighetsärenden för dig som vill starta, ta över eller överlåta ett lantbruk i Sverige.",
-  "summary": "Här finns dokumenterade resurser för dig som vill etablera dig inom lantbruket, ta över en gård eller överlåta din verksamhet i Sverige. Källor på EU-nivå presenteras separat.",
+  "published": "2026-12-31",
+  "metaTitle": "Kalmar län: mark, bete och rådgivning",
+  "metaDescription": "Länsstyrelsens mark- och djurmatchning samt kurser och rådgivning för lantbrukare i Kalmar län.",
+  "summary": "Här finns Länsstyrelsens mark- och djurmatchning samt kurser och rådgivning för lantbrukare i Kalmar län.",
   "coverage": {
-    "status": "NOT_STARTED",
-    "note": "Länsindelningen är fastställd, men någon systematisk kartläggning av resurserna i detta län har ännu inte genomförts.",
-    "methods": []
+    "status": "PARTIAL",
+    "note": "Endast länsstyrelsens sidor om matchning och rådgivning har tagits med; länets övriga resurser har inte kartlagts.",
+    "methods": [
+      {
+        "method": "KNOWN_SOURCE",
+        "detail": "Länsstyrelsen Kalmar läns två sidor har lästs."
+      }
+    ]
   },
   "metadata": {
     "language": "sv",
@@ -22,10 +27,90 @@
         "tool": "OTHER",
         "promptVersion": "1.14.0",
         "processedAt": "2026-12-22"
+      },
+      {
+        "id": "claude-se-2026-12-31",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-31"
       }
     ]
   },
-  "resources": [],
+  "resources": [
+    {
+      "id": "se-kalmar-land-and-animal-matching",
+      "generatorId": "claude-se-2026-12-31",
+      "name": "Mark- och djurmatchning i Kalmar län",
+      "metaTitle": "Mark- och djurmatchning i Kalmar län",
+      "metaDescription": "Länsstyrelsen förmedlar kontakt mellan djurägare och markägare om bete, vall och slåtter.",
+      "kind": "LAND_BANK",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Länsstyrelsen Kalmar län",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.lansstyrelsen.se/kalmar/natur-och-landsbygd/mark-och-odling/mark--och-djurmatchning.html",
+      "languages": ["sv"],
+      "accessCostType": "FREE",
+      "targetProfiles": ["LAND_SEEKER", "LANDOWNER"],
+      "whatItOffers": "Gratis betes-, vall- samt ängs- och slåtterförmedling under perioden vår till höst. Länsstyrelsen förmedlar kontakten och parterna kommer själva överens om villkoren.",
+      "howToAccess": "Välj en av förmedlingssidorna och anmäl ditt behov.",
+      "sources": [
+        {
+          "url": "https://www.lansstyrelsen.se/kalmar/natur-och-landsbygd/mark-och-odling/mark--och-djurmatchning.html",
+          "title": "Mark- och djurmatchning",
+          "consultedOn": "2026-12-31",
+          "quotes": [
+            "Under perioden vår till höst erbjuder Länsstyrelsen gratis betesförmedling, vallförmedling och ängs- och slåtterförmedling.",
+            "På förmedlingssidorna kan du anmäla om du behöver mer jordbruksmark eller behöver finna någon som kan ta hand om dina marker.",
+            "Länsstyrelsen förmedlar enbart kontakt mellan intresserade djur- och markägare."
+          ],
+          "verification": {
+            "checkedOn": "2026-12-31",
+            "method": "BROWSER"
+          }
+        }
+      ]
+    },
+    {
+      "id": "se-kalmar-farm-advice-and-courses",
+      "generatorId": "claude-se-2026-12-31",
+      "name": "Kurser och rådgivning för lantbrukare i Kalmar län",
+      "metaTitle": "Kalmar län: kurser och rådgivning för lantbrukare",
+      "metaDescription": "Länsstyrelsens kurser och rådgivning för lantbrukare och landsbygdsföretagare, även om generationsskiften.",
+      "kind": "ADVICE",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "REGIONAL"
+      },
+      "operator": "Länsstyrelsen Kalmar län",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.lansstyrelsen.se/kalmar/natur-och-landsbygd/radgivning-och-utveckling-for-lantbruket/kompetensutveckling-och-radgivning.html",
+      "languages": ["sv"],
+      "targetProfiles": ["GENERAL"],
+      "whatItOffers": "Kurser, enskild rådgivning, fältvandringar, nyhetsbrev, studiecirklar och studieresor. Kurserna om stärkt konkurrenskraft tar bland annat upp generationsskiften.",
+      "whoCanUseIt": "Lantbrukare och andra som driver landsbygdsföretag.",
+      "howToAccess": "Se kommande händelser och kalendern på Länsstyrelsens sida.",
+      "sources": [
+        {
+          "url": "https://www.lansstyrelsen.se/kalmar/natur-och-landsbygd/radgivning-och-utveckling-for-lantbruket/kompetensutveckling-och-radgivning.html",
+          "title": "Kompetensutveckling och rådgivning",
+          "consultedOn": "2026-12-31",
+          "quotes": [
+            "Är du lantbrukare eller driver du ett annat landsbygdsföretag?",
+            "Kompetensutvecklingen består av kurser, enskild rådgivning, fältvandringar, nyhetsbrev, studiecirklar och studieresor med olika teman med mera.",
+            "Vi lyfter frågor om generationsskiften och robusthet"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-31",
+            "method": "BROWSER"
+          }
+        }
+      ]
+    }
+  ],
   "news": [],
   "limitations": []
 }
