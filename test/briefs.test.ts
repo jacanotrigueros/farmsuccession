@@ -165,3 +165,8 @@ test("closing a region's pass requires an answer for every instrument its countr
     /instrument check "regional-dragon-register" matches no expectedInstruments id of the country brief/u,
   );
 });
+
+test("an instrument its source's terms keep out is answered as NOT_PUBLISHABLE, on a lead with that status", () => {
+  const withheld = checked({ status: "NOT_PUBLISHABLE", leadId: "island-land-bank", reason: "Its terms forbid reproduction." });
+  assert.match(problems(withheld), /which is not a NOT_PUBLISHABLE lead of this brief/u);
+});
