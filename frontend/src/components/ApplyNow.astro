@@ -20,7 +20,7 @@ import type { Resource } from "../lib/corpus.ts";
 import { stateLabel } from "../lib/vocabulary.ts";
 import { dateIn } from "../lib/language.ts";
 import { words } from "../lib/words.ts";
-import { APPLY_TONE, applyKey, documentedPeriods, rankedPeriods } from "../../public/apply.js";
+import { APPLY_TONE, applyKey, documentedPeriods, rankedPeriods, staticAnswerDate } from "../../public/apply.js";
 
 type Props = { resource: Resource; language: string; locale?: string };
 const { resource, language, locale = language } = Astro.props;
@@ -66,11 +66,15 @@ const entries = (
         : { text: stateLabel(resource.status, language) },
     };
 
-    // An affirmative window calculated during the build would age in static HTML.
-    // The dates and the reading remain available before the browser answers for its day.
-    const datedOpening = key === "openByDates";
-    const answer = datedOpening ? { text: `${text.closesLabel} · ${on(call?.closes)}` } : key ? answers[key] : undefined;
-    return { call, key, answer, answers, checked, tone: datedOpening ? "unsure" : key && APPLY_TONE[key] };
+    // A future opening and an open window both age in static HTML. Show their documented date
+    // until the browser answers for the reader's day; the source reading date stays beside it.
+    const dated = staticAnswerDate(call, key);
+    const answer = dated
+      ? { text: `${dated.label === "opens" ? text.opensLabel : text.closesLabel} · ${on(dated.date)}` }
+      : key
+        ? answers[key]
+        : undefined;
+    return { call, key, answer, answers, checked, tone: dated ? "unsure" : key && APPLY_TONE[key] };
   })
   .map((entry, index) => ({
     ...entry,

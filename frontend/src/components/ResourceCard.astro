@@ -29,6 +29,8 @@ import {
   type Territory,
 } from "../lib/corpus.ts";
 import { ICON } from "../lib/icons.ts";
+import { dateIn } from "../lib/language.ts";
+import { callStateLabel } from "../lib/vocabulary.ts";
 import { euCardIn } from "../lib/eu-presentation.ts";
 import { words } from "../lib/words.ts";
 
@@ -86,7 +88,9 @@ const place = resourcePlaceParts(placeOf(recordedIn, text.euName, language), res
   <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
     <KindTag kind={resource.kind} language={language} />
     {/* "Active" on a policy framework reads as something to apply for; its other statuses still show. */}
-    {!(resource.kind === "POLICY" && resource.status === "ACTIVE") && <StatusTag resource={resource} language={language} />}
+    {!(resource.kind === "POLICY" && resource.status === "ACTIVE") && (
+      <StatusTag resource={resource} language={language} quiet={(resource.calls?.length ?? 0) > 0} />
+    )}
   </div>
   <Heading data-record class="mt-3 text-lg leading-snug font-bold">
     <a
@@ -107,6 +111,37 @@ const place = resourcePlaceParts(placeOf(recordedIn, text.euName, language), res
   <p lang={cardLanguage} class:list={["mt-3", compact && !territoryPreview ? "line-clamp-2" : "line-clamp-3"]}>
     {translated?.offers ?? resource.whatItOffers}
   </p>
+  {(resource.calls?.length ?? 0) > 0 && (
+    <div class="mt-3 space-y-2" data-card-periods>
+      {resource.calls?.map((call) => (
+        <p>
+          <strong lang={recordLanguage}>{call.name}</strong>
+          {call.state === "CLOSED" || (!call.opens && !call.closes) ? (
+            <>
+              {" "}
+              · {text.asConsulted}
+              {text.labelSeparator} {callStateLabel(call.state, language)}
+            </>
+          ) : null}
+          {call.opens && (
+            <>
+              {" "}
+              · {text.opensLabel}
+              {text.labelSeparator} <time datetime={call.opens}>{dateIn(call.opens, language)}</time>
+            </>
+          )}
+          {call.closes && (
+            <>
+              {" "}
+              · {text.closesLabel}
+              {text.labelSeparator} <time datetime={call.closes}>{dateIn(call.closes, language)}</time>
+            </>
+          )}
+          <span class="meta block">{text.checkedOn.replace("{date}", dateIn(call.consultedOn, language))}</span>
+        </p>
+      ))}
+    </div>
+  )}
   {home &&
     counterparts.map((national) => (
       <p class="relative z-10 mt-3" data-counterpart>

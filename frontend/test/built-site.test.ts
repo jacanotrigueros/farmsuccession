@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 
@@ -369,6 +369,15 @@ test("a record says when each source was verified, and never that it awaits revi
     "a verified source does not show the day its quotes were found again",
   );
   assert.ok(page.html.includes(words("de").sourceCheckedOn), "the verification date is not labelled as a check");
+});
+
+test("the Spanish exit guide names where its succession examples apply", () => {
+  const page = pages.find(({ file }) => file === path.join("es", "jubilacion-agricultor", "index.html"));
+  assert.ok(page, "the exit guide was not built");
+  assert.match(page.html, /navarra-lurberri-intermediacion-relevo/u);
+  assert.match(page.html, /cataluna-taula-relleu-agrari-pirineu/u);
+  assert.match(page.html, /Navarra/u);
+  assert.match(page.html, /Alt Pirineu i Aran/u);
 });
 
 /** Listed by hand: a new page under a country is added here, on purpose. */
@@ -1164,6 +1173,24 @@ test("on-page navigation wraps onto more lines instead of scrolling sideways, an
 });
 
 // Reuse the same recognizable symbols as resource cards, rendered inline with no image fetch.
+test("available practical needs precede undocumented needs", () => {
+  let checked = 0;
+  for (const { file, html } of pages) {
+    const heading = html.indexOf('id="needs"');
+    if (heading < 0) continue;
+    const start = html.indexOf("<ul ", heading);
+    const end = html.indexOf("</ul>", start);
+    if (start < 0 || end < 0) continue;
+    const cards = [...html.slice(start, end).matchAll(/<li\b[^>]*class="([^"]*)"/gu)].map((match) =>
+      match[1]!.split(/\s+/u).includes("card-link"),
+    );
+    if (!cards.includes(true) || !cards.includes(false)) continue;
+    checked++;
+    assert.ok(cards.lastIndexOf(true) < cards.indexOf(false), `${file}: an empty need precedes an available one`);
+  }
+  assert.ok(checked > 0, "the check needs a page with available and undocumented needs");
+});
+
 test("practical needs retain descriptive icons from the shared resource vocabulary", () => {
   const home = pages.find(({ file }) => file === "index.html")?.html ?? "";
   assert.ok(home, "Europe home page was not built");
@@ -1252,8 +1279,12 @@ test("a French record and region page show the département numbers readers type
   const page = (route: string): string => readFileSync(path.join(DIST, route, "index.html"), "utf8");
   const region = page(path.join("fr", "regions", "bretagne"));
   assert.match(region, /<title>[^<]*\(22, 29, 35, 56\)/u, "the Bretagne page does not carry its département numbers in its title");
-  const regional = decodeHTML(page(path.join("fr", "ressources", "bretagne-safer-bretagne")));
-  assert.ok(regional.includes("(22, 29, 35, 56)"), "the Safer Bretagne record does not show the numbers of the départements it covers");
+  const regional = decodeHTML(page(path.join("fr", "ressources", "bretagne-agri-install")));
+  assert.ok(regional.includes("(22, 29, 35, 56)"), "the Bretagne record does not show the numbers of the départements it covers");
+  assert.ok(
+    !existsSync(path.join(DIST, "fr", "ressources", "bretagne-safer-bretagne", "index.html")),
+    "the uncleared record must stay out",
+  );
 });
 test("a territory list sizes each row to its own cards", () => {
   // In a territory list one card may hold an aid preview and a disclosure while its neighbours hold only a

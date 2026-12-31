@@ -28,6 +28,7 @@ const CODES = [
   "whoCanUseIt",
   "howToAccess",
   "contactPoints",
+  "officialActions",
   "targetProfiles",
 ];
 const CODE = new RegExp(`(?<![\\p{L}\\d_])(?:${CODES.join("|")})(?![\\p{L}\\d_])`, "gu");
@@ -44,6 +45,7 @@ export function readerTexts(data: Snapshot): Array<[label: string, text: string]
   const texts: Array<[string, string | undefined]> = [];
   for (const resource of data.resources) {
     for (const field of RESOURCE_TEXT_FIELDS) texts.push([`resource "${resource.id}": ${field}`, resource[field]]);
+    for (const action of resource.officialActions ?? []) texts.push([`resource "${resource.id}": action label`, action.label]);
   }
   for (const item of data.news) {
     texts.push([`news "${item.id}": headline`, item.headline]);

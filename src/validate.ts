@@ -17,7 +17,7 @@ import { DATA_DIR, listSnapshotFiles, loadSnapshots } from "./snapshots.ts";
 import { damageInFile, damageInTree, type JsonDamage } from "./json-damage.ts";
 import { isEntryPoint, runMain } from "./paths.ts";
 import { checkPromptVersion, knownPromptVersions } from "./prompt-version.ts";
-import { addressesIn, loadSourceTerms, refuses } from "./source-terms.ts";
+import { actionAddressesIn, addressesIn, loadSourceTerms, readingFor, refuses, refusesActionLink } from "./source-terms.ts";
 import { loadTerritories, TERRITORIES_PATH } from "./territories.ts";
 import { checkAcrossFiles, checkSemantics, type Finding } from "./validate-snapshot.ts";
 
@@ -76,6 +76,17 @@ export function validateData(
           `(quote ${reading.uses.quote}, link ${reading.uses.link}, read ${reading.readOn}). ` +
           "Withdraw the record and leave its lead in the brief as NOT_PUBLISHABLE, so the next pass does not find it again.",
       });
+    }
+  }
+
+  // Action targets are linked but not quoted. They still require a terms reading and a permitted
+  // link (or a genuinely unreserved notice); the evidence source remains subject to both uses above.
+  for (const snapshot of snapshots) {
+    for (const url of actionAddressesIn(snapshot.data)) {
+      const reading = readingFor(terms, url);
+      if (reading === null) errors.push({ file: snapshot.file, message: `action ${url}: no source-terms reading for the destination` });
+      else if (refusesActionLink(terms, url))
+        errors.push({ file: snapshot.file, message: `action ${url}: the destination does not permit linking` });
     }
   }
 

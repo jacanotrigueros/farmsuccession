@@ -10,6 +10,30 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## Unreleased
+
+- Withhold the Safer Bretagne record while permission to reuse its sources is unresolved; retain its research trail.
+- Show the source reading date beside each call in practical guides.
+- Remove the advertisement-price answer from that guide.
+- Find Swedish farm succession and land-transfer resources using everyday search terms.
+- Show available practical needs before needs with no documented resources.
+- Find existing inheritance and farm-succession resources under familiar search terms.
+- Add territorially labelled succession-service examples to the Spanish exit guide.
+- Link complementary records where an existing practical guide groups them for the same purpose and territory.
+- Show documented application periods and their reading dates on resource cards.
+- Put practical needs before territory selection and sector figures on country and region pages.
+- Show a documented opening date in static call summaries so a future call does not remain labelled upcoming after that date.
+- Avoid implying that the closed CULTIVA 2026 call remains in process.
+- Link to its official 2026 training catalogue without implying an open call.
+- Link to Safer Hauts-de-France calls and identify the region's five departments and Picardie.
+- Show verified direct official actions alongside their cited source and reading date, with link-only permissions checked separately.
+- Link the Castilla-La Mancha training record to the official enrolment procedure.
+- Link the Asturias land-bank record to the official procedure for adding a holding.
+- Make the Castilla-La Mancha young-farmer record easier to find by the name of its documented application.
+- Keep withheld search expectations visible as misses, backed by the research trail.
+- Keep joined Search Console reports in the ignored private directory instead of printing private rows.
+- Add an offline report of built-page links, metadata, sitemap coverage and territorial records, and a repeatable multilingual search sample.
+
 ## 2.27.0 — 2026-12-28
 
 - Add the 2027 young farmer call in Galicia, a new aid record from Soria, and updates to the Austrian national pages and to sources whose pages changed.

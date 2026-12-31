@@ -330,6 +330,12 @@ export interface Resource {
    * The public page where the next call or an amendment is announced. Watched; it is not evidence of any statement.
    */
   nextCallAt?: string;
+  /**
+   * Verified direct official actions linked from the record sources. Omit if the destination cannot be checked.
+   *
+   * @minItems 1
+   */
+  officialActions?: [OfficialAction, ...OfficialAction[]];
 }
 /**
  * How far the resource reaches. EU, NATIONAL and REGIONAL match the level of the file itself, REGIONAL covering both a hub and a region file.
@@ -606,6 +612,35 @@ export interface Verification {
    * How the page was read: FETCH by the repository's source check, BROWSER in a real browser for a page a script cannot read.
    */
   method: "FETCH" | "BROWSER";
+}
+/**
+ * A directly verified official action linked from a cited source. The target is checked for reachability; the source quote is checked as evidence.
+ */
+export interface OfficialAction {
+  /**
+   * A descriptive action in the record language; do not claim a call is open.
+   */
+  label: string;
+  /**
+   * The verified destination of the action.
+   */
+  url: string;
+  /**
+   * A source of this record which links to the action.
+   */
+  sourceUrl: string;
+  /**
+   * The exact quote already recorded on that source which identifies the action.
+   */
+  sourceQuote: string;
+  /**
+   * The day the destination was verified.
+   */
+  verifiedOn: string;
+  /**
+   * Set when the destination is a PDF whose address does not end in .pdf.
+   */
+  format?: "PDF";
 }
 /**
  * A dated event, for example a government announcing a state land bank or a call closing earlier than published.

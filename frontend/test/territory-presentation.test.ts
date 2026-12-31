@@ -492,9 +492,9 @@ const sectionOrder = (html: string): string[] =>
 
 test("every kind of page shows its sections in one order, the same in every country", () => {
   const expected: Record<string, string[]> = {
-    COUNTRY: ["territories", "needs", "own", "inherited"],
-    REGION: ["territories", "own", "inherited", "needs"],
-    HUB: ["territories", "own", "inherited", "needs"],
+    COUNTRY: ["needs", "territories", "own", "inherited"],
+    REGION: ["needs", "territories", "own", "inherited"],
+    HUB: ["needs", "territories", "own", "inherited"],
     EU: ["own", "countries"],
   };
   let checked = 0;
@@ -507,7 +507,11 @@ test("every kind of page shows its sections in one order, the same in every coun
           : `/${layer.country.toLowerCase()}/${regionSlug(layer.country)}/${layer.level === "REGION" ? layer.region : layer.hub}/`;
     const seen = sectionOrder(htmlAt(route));
     // Where a country has pages on handing over, what somebody taking over came for is not put under its regions.
-    const levelOrder = seen.includes("handover") ? ["needs", "handover", "territories", "own", "inherited"] : expected[layer.level]!;
+    const levelOrder = seen.includes("handover")
+      ? ["needs", "territories", "handover", "own", "inherited"]
+      : (layer.level === "REGION" || layer.level === "HUB") && !seen.includes("own")
+        ? ["territories", "inherited", "needs"]
+        : expected[layer.level]!;
     const order = levelOrder.filter((id) => seen.includes(id));
     assert.deepEqual(seen, order, `${route}: sections out of the shared order (the order is the key)`);
     checked++;
