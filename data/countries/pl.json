@@ -3,7 +3,7 @@
   "schemaId": "country-snapshot",
   "country": "PL",
   "officialName": "Polska",
-  "published": "2026-11-27",
+  "published": "2026-12-28",
   "summary": "Sprawdź zasady przyznawania premii dla młodych rolników i wsparcia dla małych gospodarstw oraz informacje KOWR o przetargach na ziemię rolną. Znajdziesz tu także procedurę ARiMR przy przekazaniu gospodarstwa, warunki zwolnienia podatkowego przy nabyciu gruntów oraz informacje o doradztwie i kursie rolniczym.",
   "coverage": {
     "status": "PARTIAL",
@@ -73,6 +73,13 @@
         "model": "gpt-6.2-sol",
         "promptVersion": "1.14.0",
         "processedAt": "2026-11-27"
+      },
+      {
+        "id": "claude-pl-1",
+        "tool": "CLAUDE",
+        "model": "claude-sonnet-5-6",
+        "promptVersion": "1.14.0",
+        "processedAt": "2026-12-28"
       }
     ]
   },
@@ -573,6 +580,82 @@
         }
       ],
       "generatorId": "chatgpt-pl-1"
+    },
+    {
+      "id": "pl-arimr-kredyt-mrcsk-zakup-ziemi",
+      "name": "Kredyt z częściową spłatą kapitału na zakup ziemi przez młodych rolników (linia MRcsk)",
+      "metaTitle": "Kredyt na ziemię dla młodych rolników | ARiMR MRcsk",
+      "metaDescription": "Linia MRcsk: ARiMR spłaca za rolnika część kapitału kredytu na zakup użytków rolnych przez młodych rolników. O kredycie decyduje bank.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Agencja Restrukturyzacji i Modernizacji Rolnictwa",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.gov.pl/web/arimr/kredyty-preferencyjne-z-doplatami-z-arimr",
+      "languages": ["pl"],
+      "generatorId": "claude-pl-1",
+      "whatItOffers": "Kredyt bankowy na zakup użytków rolnych, w którym Agencja spłaca za rolnika część kapitału.",
+      "whoCanUseIt": "Linia jest przeznaczona dla młodych rolników. Szczegółowe warunki określają zasady linii, a o przyznaniu kredytu decyduje bank po analizie dokumentów.",
+      "howToAccess": "Wniosek o kredyt składa się w jednym z banków współpracujących z ARiMR.",
+      "instrumentType": "OTHER",
+      "purposes": ["LAND_ACQUISITION"],
+      "targetProfiles": ["YOUNG_FARMER"],
+      "sources": [
+        {
+          "url": "https://www.gov.pl/web/arimr/kredyty-preferencyjne-z-doplatami-z-arimr",
+          "title": "Kredyty preferencyjne z dopłatami z ARiMR",
+          "consultedOn": "2026-12-28",
+          "quotes": [
+            "Natomiast w przypadku linii MRcsk Agencja spłaca za rolnika część kapitału kredytu.",
+            "Kredyty z częściową spłatą kapitału na zakup użytków rolnych przez młodych rolników",
+            "to bank po analizie dokumentów złożonych przez rolnika, podejmuje decyzję o przyznaniu preferencyjnego kredytu",
+            "O kredyty można się ubiegać w:"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-28",
+            "method": "BROWSER"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pl-arimr-kredyt-z-zakup-ziemi",
+      "name": "Kredyt preferencyjny na zakup użytków rolnych (linia Z)",
+      "metaTitle": "Kredyt na zakup ziemi z dopłatą | ARiMR linia Z",
+      "metaDescription": "Linia Z: kredyt bankowy na zakup użytków rolnych, przy którym ARiMR płaci za rolnika część odsetek. O przyznaniu kredytu decyduje bank.",
+      "kind": "FINANCIAL_SUPPORT",
+      "status": "ACTIVE",
+      "scope": {
+        "level": "NATIONAL"
+      },
+      "operator": "Agencja Restrukturyzacji i Modernizacji Rolnictwa",
+      "operatorType": "PUBLIC",
+      "accessUrl": "https://www.gov.pl/web/arimr/kredyty-preferencyjne-z-doplatami-z-arimr",
+      "languages": ["pl"],
+      "generatorId": "claude-pl-1",
+      "whatItOffers": "Kredyt bankowy na zakup użytków rolnych, przy którym Agencja płaci za rolnika część odsetek należnych bankowi.",
+      "howToAccess": "Wniosek o kredyt składa się w jednym z banków współpracujących z ARiMR; bank decyduje po analizie dokumentów.",
+      "instrumentType": "INTEREST_SUBSIDY",
+      "purposes": ["LAND_ACQUISITION"],
+      "sources": [
+        {
+          "url": "https://www.gov.pl/web/arimr/kredyty-preferencyjne-z-doplatami-z-arimr",
+          "title": "Kredyty preferencyjne z dopłatami z ARiMR",
+          "consultedOn": "2026-12-28",
+          "quotes": [
+            "linia Z – zakup użytków rolnych",
+            "Polega to na uiszczaniu za rolników części należnych bankom odsetek",
+            "to bank po analizie dokumentów złożonych przez rolnika, podejmuje decyzję o przyznaniu preferencyjnego kredytu",
+            "O kredyty można się ubiegać w:"
+          ],
+          "verification": {
+            "checkedOn": "2026-12-28",
+            "method": "BROWSER"
+          }
+        }
+      ]
     }
   ],
   "news": [],
