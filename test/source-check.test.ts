@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import { evaluate, fetchWithRetry, type PlannedCheck, runChecks, summarize } from "../src/sources/check.ts";
 import { collectLinkChecks, collectSourceChecks } from "../src/sources/collect.ts";
-import { normalizeHtml } from "../src/sources/document.ts";
+import { normalizeHtml, normalizePlainText, onlyRepeatsAStamp } from "../src/sources/document.ts";
 import type { FetchedPage } from "../src/sources/fetch.ts";
 import { renderReport, renderTotals } from "../src/sources/report.ts";
 import {
@@ -219,4 +219,15 @@ test("the page watched for the next call is visited and vouches for nothing", ()
   const watched = collectSourceChecks(snapshots).find(({ url }) => url === nextCallAt);
   assert.deepEqual(watched?.quotes, []);
   assert.ok(collectLinkChecks(snapshots, fakeTerritories()).some(({ url }) => url === nextCallAt));
+});
+
+test("a scanned PDF that only carries its stamp is unread, not a lost quote", () => {
+  const stamp = "Received at the prefecture, reference 972-200055507, transmitted on 16/04/2025. ".repeat(2);
+  const pages = [stamp, stamp, stamp];
+  assert.equal(onlyRepeatsAStamp(pages), true);
+  assert.equal(onlyRepeatsAStamp([stamp, "The grant is a flat sum."]), false);
+  assert.equal(onlyRepeatsAStamp([stamp]), false);
+  const document = { ...normalizePlainText(pages.join("\n")), stampOnly: true };
+  assert.equal(evaluate(planned(["The grant is a flat sum"]), answered({ document })).status, "UNCHECKED");
+  assert.equal(evaluate(planned(["reference 972-200055507"]), answered({ document })).status, "PASS");
 });
