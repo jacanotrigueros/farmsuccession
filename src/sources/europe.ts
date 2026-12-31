@@ -10,6 +10,7 @@ export type EuropeScope = {
   germany: Match;
   greece: Match & { subjects: readonly string[] };
   france: Match & { keywords: readonly string[] };
+  slovakia: Match;
 };
 export type Found = { calls: Candidate[]; warnings: string[] };
 
@@ -175,4 +176,30 @@ export async function france(
     }
   }
   return { calls: [...calls.values()], warnings: [] };
+}
+
+const ITMS = "https://api.itms21.sk/public/v1";
+
+/** ITMS21+ (Slovakia) answers every call of the EU funds it manages in one page. */
+export async function slovakia(scope: Match, since: string, known: ReadonlySet<string>, send: typeof fetch = fetch): Promise<Found> {
+  const response = await get("ITMS21+", `${ITMS}/vyzva?limit=1000`, send);
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the shape is checked below
+  const { results, size } = (await response.json()) as { results?: unknown; size?: unknown };
+  if (!Array.isArray(results) || results.length === 0 || typeof size !== "number") {
+    throw new Error("ITMS21+ answered in an unexpected shape");
+  }
+  if (size > results.length) throw new Error(`ITMS21+: ${size} calls and ${results.length} read; page the query`);
+  const calls: Candidate[] = [];
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- each field is checked below
+  for (const { id, nazovSk: title, createdAt, zrusena } of results as Record<string, unknown>[]) {
+    if (typeof id !== "number" || typeof title !== "string" || typeof createdAt !== "number") {
+      throw new Error("ITMS21+ answered a call without its number, name or date");
+    }
+    const number = `sk:${id}`;
+    const registered = new Date(createdAt).toISOString().slice(0, 10);
+    if (zrusena !== true && registered >= since && !known.has(number) && relevant(plain(title), scope)) {
+      calls.push({ number, title, registered, body: "ITMS21+", url: `${ITMS}/vyzva/id/${id}` });
+    }
+  }
+  return { calls, warnings: [] };
 }

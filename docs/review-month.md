@@ -10,7 +10,8 @@ for. Start a session with this page and the latest comments, not with the whole 
   a key: Spain (BDNS), the Netherlands (RVO), Germany (Förderdatenbank, ten latest only) and Greece (Diavgeia,
   acts headed as a call). No other country is watched by the radar: there a new call is found in the review month.
   Not added: Italy (incentivi.gov.it had an invalid certificate on
-  2026-12-27), Slovakia (ITMS21+ was offline that day; try again), Finland (no working request found).
+  2026-12-27), Finland (no working request found).
+  Slovakia (ITMS21+, EU funds managed there; rural development calls are not in it) is read too.
   A register that cannot be read fails the run.
 - **France** (Aides-Territoires, Licence Ouverte 2.0) is read once the repository has the secret
   `AIDES_TERRITOIRES_KEY`; until then each run says France was not read. Create an account at

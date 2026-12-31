@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { france, germany, greece, netherlands } from "../src/sources/europe.ts";
+import { france, germany, greece, netherlands, slovakia } from "../src/sources/europe.ts";
 import { EUROPE } from "../src/sources/radar-scope.ts";
 
 const answering =
@@ -71,4 +71,14 @@ test("France asks for a token with the key and proposes what is new and in scope
   assert.equal(found.calls[0]?.url, "https://aides-territoires.beta.gouv.fr/aides/a/");
   assert.deepEqual(keys(await france(EUROPE.france, "2026-11-01", new Set(["fr:a"]), "k", send)), []);
   await assert.rejects(france(EUROPE.france, "2026-11-01", none, "k", answering("{}")), /no token/u);
+});
+
+const vyzva = (id: number, nazovSk: string) => ({ id, nazovSk, createdAt: Date.parse("2026-12-01"), zrusena: false });
+
+test("a new Slovak call in scope is proposed, and a partial answer stops the run", async () => {
+  const results = [vyzva(1, "Podpora mladých poľnohospodárov"), vyzva(2, "Miestne podporné služby")];
+  const send = answering(JSON.stringify({ results, size: 2 }));
+  assert.deepEqual(keys(await slovakia(EUROPE.slovakia, "2026-11-01", none, send)), ["sk:1"]);
+  await assert.rejects(slovakia(EUROPE.slovakia, "2026-11-01", none, answering(JSON.stringify({ results, size: 3 }))), /page the query/u);
+  await assert.rejects(slovakia(EUROPE.slovakia, "2026-11-01", none, answering("{}")), /unexpected shape/u);
 });
