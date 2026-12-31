@@ -10,6 +10,11 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.29.2 — 2026-12-31
+
+- Give the 2027 dates of the La Rioja young farmer aid, now that its page no longer carries the 2026 ones.
+- Read the Irish succession advice grant again after its page was rewritten at the close of tranche 4.
+
 ## 2.29.1 — 2026-12-31
 
 - Keep country names and figures whole in the EU comparison table on phones, with the country column in view when it scrolls.
