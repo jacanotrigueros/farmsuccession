@@ -371,6 +371,15 @@ test("a record says when each source was verified, and never that it awaits revi
   assert.ok(page.html.includes(words("de").sourceCheckedOn), "the verification date is not labelled as a check");
 });
 
+test("the Spanish exit guide names where its succession examples apply", () => {
+  const page = pages.find(({ file }) => file === path.join("es", "jubilacion-agricultor", "index.html"));
+  assert.ok(page, "the exit guide was not built");
+  assert.match(page.html, /navarra-lurberri-intermediacion-relevo/u);
+  assert.match(page.html, /cataluna-taula-relleu-agrari-pirineu/u);
+  assert.match(page.html, /Navarra/u);
+  assert.match(page.html, /Alt Pirineu i Aran/u);
+});
+
 /** Listed by hand: a new page under a country is added here, on purpose. */
 const HANDOVER_SLUGS: Record<string, string[]> = {
   ES: [
@@ -1164,6 +1173,24 @@ test("on-page navigation wraps onto more lines instead of scrolling sideways, an
 });
 
 // Reuse the same recognizable symbols as resource cards, rendered inline with no image fetch.
+test("available practical needs precede undocumented needs", () => {
+  let checked = 0;
+  for (const { file, html } of pages) {
+    const heading = html.indexOf('id="needs"');
+    if (heading < 0) continue;
+    const start = html.indexOf("<ul ", heading);
+    const end = html.indexOf("</ul>", start);
+    if (start < 0 || end < 0) continue;
+    const cards = [...html.slice(start, end).matchAll(/<li\b[^>]*class="([^"]*)"/gu)].map((match) =>
+      match[1]!.split(/\s+/u).includes("card-link"),
+    );
+    if (!cards.includes(true) || !cards.includes(false)) continue;
+    checked++;
+    assert.ok(cards.lastIndexOf(true) < cards.indexOf(false), `${file}: an empty need precedes an available one`);
+  }
+  assert.ok(checked > 0, "the check needs a page with available and undocumented needs");
+});
+
 test("practical needs retain descriptive icons from the shared resource vocabulary", () => {
   const home = pages.find(({ file }) => file === "index.html")?.html ?? "";
   assert.ok(home, "Europe home page was not built");

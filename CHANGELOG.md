@@ -13,6 +13,22 @@ after the version was closed and is not a part of it.
 ## Unreleased
 
 - Withhold the Safer Bretagne record while permission to reuse its sources is unresolved; retain its research trail.
+- Show the source reading date beside each call in practical guides.
+
+- Remove the advertisement-price answer from that guide.
+- Find Swedish farm succession and land-transfer resources using everyday search terms.
+
+- Show available practical needs before needs with no documented resources.
+
+- Find existing inheritance and farm-succession resources under familiar search terms.
+- Add territorially labelled succession-service examples to the Spanish exit guide.
+
+- Link complementary records where an existing practical guide groups them for the same purpose and territory.
+
+- Show documented application periods and their reading dates on resource cards.
+- Put practical needs before territory selection and sector figures on country and region pages.
+
+- Show a documented opening date in static call summaries so a future call does not remain labelled upcoming after that date.
 
 ## 2.27.0 — 2026-12-28
 

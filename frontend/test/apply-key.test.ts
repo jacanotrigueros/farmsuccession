@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { applyKey } from "../public/apply.js";
+import { applyKey, staticAnswerDate } from "../public/apply.js";
 
 type Period = { name: string; state: string; opens?: string; closes?: string };
 
@@ -90,4 +90,18 @@ test("an open procedure and an upcoming window answer independently", () => {
   ] as const) {
     assert.deepEqual(answers(calls, day), expected, `${day}: the year-round procedure and the competitive window are different calls`);
   }
+});
+
+test("static answers show dates that remain true when the visitor's day changes", () => {
+  const call = { state: "UPCOMING", opens: "2027-01-01", closes: "2027-01-31" };
+  const before = applyKey(call, "ACTIVE", "2026-12-31");
+  const open = applyKey(call, "ACTIVE", "2027-01-01");
+  const last = applyKey(call, "ACTIVE", "2027-01-31");
+  const after = applyKey(call, "ACTIVE", "2027-02-01");
+  assert.deepEqual(staticAnswerDate(call, before), { label: "opens", date: "2027-01-01" });
+  assert.deepEqual(staticAnswerDate(call, open), { label: "closes", date: "2027-01-31" });
+  assert.deepEqual(staticAnswerDate(call, last), { label: "closes", date: "2027-01-31" });
+  assert.equal(staticAnswerDate(call, after), undefined);
+  assert.equal(staticAnswerDate({}, "upcoming"), undefined);
+  assert.equal(staticAnswerDate(call, "closed"), undefined);
 });
