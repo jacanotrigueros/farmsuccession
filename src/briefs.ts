@@ -215,7 +215,11 @@ function instrumentProblems(brief: ResearchBrief, today: string): string[] {
     if (check.checkedOn > today) problems.push(`${at}: checkedOn ${check.checkedOn} is in the future`);
     if (check.leadId === undefined) continue;
     const lead = brief.leads.find((candidate) => candidate.id === check.leadId);
-    if (lead?.status !== "ADMITTED") problems.push(`${at} is FOUND as lead "${check.leadId}", which is not an ADMITTED lead of this brief`);
+    const needed = check.status === "NOT_PUBLISHABLE" ? "NOT_PUBLISHABLE" : "ADMITTED";
+    if (lead?.status !== needed)
+      problems.push(
+        `${at} is ${check.status} as lead "${check.leadId}", which is not ${needed === "ADMITTED" ? "an ADMITTED" : "a NOT_PUBLISHABLE"} lead of this brief`,
+      );
   }
   return problems;
 }
