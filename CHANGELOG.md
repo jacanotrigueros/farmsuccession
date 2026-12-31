@@ -10,6 +10,10 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## Unreleased
+
+- Azores: the land purchase incentive (RICTA) now takes who can apply from the regional decree in Diário da República, and stops citing the young farmers' portal, whose reuse notice could not be read. The young farmer premium loses the e-mail address read there.
+
 ## 2.28.0 — 2026-12-31
 
 - Add the Slovak establishment aid for young farmers (intervention 75.1), with its closed 2026 call, and link it to the European measure.
