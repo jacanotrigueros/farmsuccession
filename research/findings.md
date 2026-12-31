@@ -106,7 +106,7 @@ Considered and left out — 1 lead:
 What this file does not cover:
 
 - Výše podpor, podmínky a termíny podávání žádostí se mohou měnit; aktuální informace ověřte na oficiálních stránkách.
-- Dosud nejsou podrobně zdokumentovány právní a daňové postupy při předávání zemědělských podniků, pronájem státní půdy ani služby zprostředkovávající předání farem.
+- Dosud nejsou podrobně zdokumentovány právní a daňové postupy při předávání zemědělských podniků ani služby zprostředkovávající předání farem.
 - Úplná shoda navrženého územního členění s aktuální působností krajských pozemkových úřadů nebyla potvrzena.
 
 ### Danmark — country
@@ -362,7 +362,7 @@ Publishes 8 records:
 
 What this file does not cover:
 
-- I premi di primo insediamento sono attuati territorialmente e saranno descritti nei file regionali.
+- I premi di primo insediamento sono attuati a livello territoriale e sono descritti nelle pagine regionali.
 
 ### Latvija — country
 
@@ -462,7 +462,7 @@ Publishes 18 records:
 
 What this file does not cover:
 
-- A pályázati státusz és a benyújtási szakasz külön adat. A 2026. november 27-én aktívként jelölt két felhívás következő beadási szakasza decemberben kezdődik.
+- A pályázati státusz és a benyújtási szakasz külön adat: egy aktívként jelölt felhívás benyújtási szakasza már lezárulhatott, vagy még nem kezdődött el.
 
 ### Malta — country
 
@@ -502,7 +502,7 @@ Publishes 20 records:
 - Nationale Grondbank — land bank
 - Openstellingskalender GLB — official portal
 - Samenwerken aan innovatie (EIP) generatievernieuwing — financial support
-- Subsidie voor de vestiging van jonge landbouwers 2024 — financial support
+- Subsidie voor de vestiging van jonge landbouwers — financial support
 - Toegang tot grond — advice
 - Zorgboer vraag en aanbod — succession service _(unknown)_
 
@@ -810,7 +810,7 @@ Publishes 3 records:
 
 What this file does not cover:
 
-- La ficha específica de 2026 muestra la convocatoria abierta y ofrece acceso telemático; la ficha de 2025 permanece como un procedimiento separado y cerrado.
+- La ficha específica de 2026 ofrece acceso telemático, pero su plazo terminó el 30 de noviembre de 2026; la ficha de 2025 permanece como un procedimiento separado y cerrado.
 - El Banc de Terres de sòl ramader se publica como «Anunciado, todavía no operativo» porque la fuente oficial describe todavía la creación e implantación de la plataforma y no ofrece una vía operativa de alta o búsqueda de tierras.
 - Este fichero solo recoge instrumentos comunes a todas las islas; los servicios insulares permanecen en sus ficheros regionales.
 
@@ -1606,7 +1606,7 @@ What this file does not cover:
 - Non è stata verificata una banca della terra regionale con inventario e procedura di accesso attuali. La comunicazione ARSAC individuata riguarda la banca nazionale ISMEA e non costituisce una risorsa regionale.
 - La pagina ARSAC sulla gestione del patrimonio menziona assegnazioni puntuali nel 2026, ma non si è aperta alla consultazione e non dimostra un servizio pubblico di intermediazione fondiaria.
 - Non è stato confermato dall'autorità SRE01 che l'attestato dello specifico corso IAP pubblicato da CSU Academy valga per il bando.
-- La pagina dell'avviso sul portale calabriapsr.it ha negato l'accesso; non è stato verificato un nuovo bando SRE01 aperto dopo quello del 2025.
+- La pagina dell'avviso sul portale calabriapsr.it ha negato l'accesso.
 - Non è stato verificato un servizio locale specifico per la cessione o mediazione di aziende agricole a titolari prossimi al ritiro.
 
 ### Călărași — region
@@ -2144,7 +2144,7 @@ What this file does not cover:
 
 - Le fonctionnement actuel de la Cellule JA n'est pas confirmé par une mise à jour 2026.
 - L'appel communal de Serra di Fium'Orbu a expiré et n'est pas présenté comme une offre disponible.
-- Les dispositifs d'aide et les éventuelles offres foncières locales de 2026 ne sont pas encore couverts.
+- Les dispositifs d'aide autres que la Dotation Jeune Agriculteur et les éventuelles offres foncières locales de 2026 ne sont pas encore couverts.
 
 ### Covasna — region
 
@@ -3361,7 +3361,6 @@ Still open:
 
 What this file does not cover:
 
-- La finestra di presentazione delle domande del bando non è stata citata da fonte regionale diretta.
 - Le modalità operative per inserire o richiedere terreni nella banca regionale della terra non sono state verificate.
 - Non sono stati verificati percorsi formativi regionali collegati all’insediamento né servizi delle organizzazioni agricole.
 
@@ -5025,7 +5024,7 @@ Against the checklist:
 
 What this file does not cover:
 
-- Für 2026 können keine neuen Anträge mehr gestellt werden; ein späteres Antragsfenster ist nicht veröffentlicht.
+- Für das Antragsjahr 2026 können keine neuen Anträge mehr gestellt werden.
 - Hofbörsen, außerfamiliäre Vermittlung und Beratungsstellen auf Kreis- oder Landesebene sind noch nicht vollständig erfasst.
 
 ### Timiș — region
@@ -5304,7 +5303,6 @@ Dated events:
 What this file does not cover:
 
 - AVEPA non ha risposto durante questa passata: non sono stati verificati lotti candidabili né bandi aperti della Banca della terra veneta.
-- Il nuovo bando SRE01 è annunciato, ma la pubblicazione nel BUR, l'apertura effettiva e il termine definitivo delle domande richiedono una nuova verifica.
 - Per il corso Irecoop non sono stati verificati i posti disponibili né il riconoscimento automatico ai fini della singola domanda SRE01.
 - Per il CAA delle Venezie non sono stati verificati costi, condizioni associative o un servizio specifico di mediazione del subentro.
 
