@@ -36,6 +36,7 @@ after the version was closed and is not a part of it.
 - Show verified direct official actions alongside their cited source and reading date, with link-only permissions checked separately.
 - Link the Castilla-La Mancha training record to the official enrolment procedure.
 - Link the Asturias land-bank record to the official procedure for adding a holding.
+- Make the Castilla-La Mancha young-farmer record easier to find by the name of its documented application.
 
 ## 2.27.0 — 2026-12-28
 
