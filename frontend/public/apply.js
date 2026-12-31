@@ -133,6 +133,20 @@ export function leadingCalls(calls, today) {
   return rank === APPLY_RANK.closed ? best.filter((call) => call.closes === best[0]?.closes) : best;
 }
 
+/**
+ * Which line of a list says where a call stands. An open call without a closing date, and the closing day itself,
+ * whose hour the page does not know, keep the documented dates without an open padlock.
+ * @param {{ state: string, opens?: string, closes?: string }} call
+ * @param {string} today
+ * @returns {"open" | "upcoming" | "closed" | "dates"}
+ */
+export function lineFor(call, today) {
+  const key = applyKey(call, "", today);
+  if (key === "closed" || key === "deadlinePassed") return "closed";
+  if (key === "openByDates" && call.closes !== today) return "open";
+  return key === "upcoming" && call.opens ? "upcoming" : "dates";
+}
+
 /** The reader's own calendar day, which is what the documented dates are compared against. */
 export function localToday(now = new Date()) {
   /** @param {number} number */
@@ -207,12 +221,24 @@ function refreshLeading() {
   }
 }
 
+function refreshLines() {
+  const today = localToday();
+  for (const line of document.querySelectorAll("[data-call-line]")) {
+    if (!(line instanceof HTMLElement)) continue;
+    const shown = lineFor(JSON.parse(line.dataset.callLine ?? "{}"), today);
+    for (const option of line.querySelectorAll("[data-when]")) {
+      if (option instanceof HTMLElement) option.hidden = option.dataset.when !== shown;
+    }
+  }
+}
+
 function refresh() {
   refreshAnswers();
   refreshLeading();
+  refreshLines();
 }
 
-if (typeof document !== "undefined" && document.querySelector("section.apply[data-apply-answers], [data-lead]")) {
+if (typeof document !== "undefined" && document.querySelector("section.apply[data-apply-answers], [data-lead], [data-call-line]")) {
   refresh();
   onLocalDayChange(refresh);
 }

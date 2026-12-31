@@ -10,6 +10,15 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.29.0 — 2026-12-31
+
+- Show open and upcoming calls, not only closed ones, beside each first-establishment grant on country pages, with a padlock or clock and its date.
+- Link country and region pages to their open calls when a dated one is documented.
+- Shorten country pages: a card is as tall as its own content instead of the tallest card in the list, and on small screens its preview takes two lines. The whole text stays in the page.
+- Say on the home page that each country's count includes the EU-wide resources.
+- State calls in territory summaries as dated windows, and correct those that still described a finished period as open.
+- Azores: the land purchase incentive (RICTA) now takes who can apply from the regional decree in Diário da República, and stops citing the young farmers' portal, whose reuse notice could not be read. The young farmer premium loses the e-mail address read there.
+
 ## 2.28.0 — 2026-12-31
 
 - Add the Slovak establishment aid for young farmers (intervention 75.1), with its closed 2026 call, and link it to the European measure.

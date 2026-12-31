@@ -1,0 +1,62 @@
+---
+/**
+ * Where one documented call stands, in an icon and the fewest words: a closing date, an opening date, or closed.
+ *
+ * The HTML states only documented dates, because a page may be read weeks after its build. `/apply.js` then shows
+ * the line that holds on the reader's own day (decisions/049). The icon never carries the meaning alone.
+ */
+import { Icon } from "astro-icon/components";
+import type { Resource } from "../lib/corpus.ts";
+import { dateIn } from "../lib/language.ts";
+import { callStateLabel } from "../lib/vocabulary.ts";
+import { words } from "../lib/words.ts";
+
+type Props = { call: NonNullable<Resource["calls"]>[number]; language: string; locale: string; named: boolean; shown: boolean };
+const { call, language, locale, named, shown } = Astro.props;
+const text = words(language);
+const { id, name, state, opens, closes } = call;
+
+const window = [
+  { label: text.opensLabel, date: opens },
+  { label: text.closesLabel, date: closes },
+].flatMap(({ label, date }) => (date ? [{ label, date }] : []));
+const closed = { when: "closed", icon: "lucide:lock", word: callStateLabel("CLOSED", language), dates: [] };
+const lines =
+  state === "CLOSED"
+    ? [closed]
+    : [
+        { when: "dates", icon: "lucide:calendar", word: window.length ? undefined : callStateLabel(state, language), dates: window },
+        { when: "open", icon: "lucide:lock-open", word: undefined, dates: window.slice(-1) },
+        { when: "upcoming", icon: "lucide:clock-3", word: undefined, dates: window.slice(0, 1) },
+        closed,
+      ];
+/** What the page can say without knowing the reader's day. */
+const still = state === "CLOSED" ? "closed" : "dates";
+---
+
+<li
+  data-lead-call={id}
+  data-call-line={state === "CLOSED" ? undefined : JSON.stringify({ state, opens, closes })}
+  hidden={!shown}
+  class="meta px-4 pb-2"
+>
+  {lines.map((line) => (
+    <span
+      data-when={line.when}
+      hidden={line.when !== still}
+      class:list={["flex items-center gap-1.5", line.when === "open" && "font-bold text-brand-strong"]}
+    >
+      <Icon name={line.icon} aria-hidden="true" class="size-4 shrink-0" />
+      <span>
+        {named && line.when !== "closed" && `${name} · `}
+        {line.word}
+        {line.dates.map(({ label, date }, index) => (
+          <>
+            {index > 0 && " · "}
+            {label} <time datetime={date}>{dateIn(date, locale, "short")}</time>
+          </>
+        ))}
+      </span>
+    </span>
+  ))}
+</li>
