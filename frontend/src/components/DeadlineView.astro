@@ -1,0 +1,78 @@
+---
+/**
+ * The deadlines the sources of one country published, each with the day its page was read. Nothing here says a call
+ * is open today (decisions/019): the groups are named for what was seen, and `/apply.js` only removes a closing date
+ * that has passed on the reader's own day. Names are not links: a country page links each record once, in its index.
+ */
+import { Icon } from "astro-icon/components";
+import Fold from "./Fold.astro";
+import { languageOf, nameOn, recordById, type Resource, type Territory } from "../lib/corpus.ts";
+import { deadlinesOf } from "../lib/deadlines.ts";
+import { DEADLINE_WORDS } from "../lib/deadline-words.ts";
+import { ICON } from "../lib/icons.ts";
+import { asLanguage, dateIn, moneyIn } from "../lib/language.ts";
+import { instrumentLabel } from "../lib/vocabulary.ts";
+
+type Props = { resources: readonly Resource[]; country: Territory; language: string; locale: string };
+const { resources, country, language, locale } = Astro.props;
+const text = DEADLINE_WORDS[asLanguage(language)];
+const deadlines = deadlinesOf(resources, new Date().toISOString().slice(0, 10));
+const groups = (["open", "upcoming"] as const)
+  .map((group) => ({ group, title: text[group], rows: deadlines.filter((deadline) => deadline.group === group) }))
+  .filter(({ rows }) => rows.length > 0);
+const on = (iso: string) => dateIn(iso, locale);
+const recordLanguage = languageOf(country);
+---
+
+<section class="band wrap border-t border-line py-12" aria-labelledby="deadlines">
+  <Fold>
+    <h2 slot="heading" id="deadlines" class="flex scroll-mt-6 items-center gap-3 text-2xl font-bold">
+      <Icon name="lucide:calendar" aria-hidden="true" class="size-6 shrink-0 text-brand" />
+      {text.title}
+    </h2>
+    <div data-deadlines data-pagefind-ignore>
+      {groups.map(({ group, title, rows }) => (
+        <div data-deadline-group>
+          <h3 class="mt-6 text-xl font-bold">{title}</h3>
+          <ul class="mt-2 divide-y divide-line border-y border-line">
+            {rows.map(({ resource, call, closes, amounts }) => {
+              const recorded = recordById(resource.id)?.territory ?? country;
+              const facts = [
+                recorded === country ? undefined : nameOn(recorded, language),
+                resource.instrumentType && instrumentLabel(resource.instrumentType, language),
+              ].filter(Boolean);
+              return (
+                <li class="py-3" data-deadline={closes}>
+                  <p lang={recordLanguage} class="font-bold [overflow-wrap:anywhere]">
+                    {resource.name}
+                  </p>
+                  {facts.length > 0 && <p class="meta">{facts.join(" · ")}</p>}
+                  {amounts.map(({ label, value }) => (
+                    <p class="meta">
+                      <span lang={recordLanguage}>{label}</span>: {moneyIn(value, locale)}
+                    </p>
+                  ))}
+                  <p class="mt-1 font-bold">
+                    {group === "upcoming" && call.opens
+                      ? text.between.replace("{from}", on(call.opens)).replace("{to}", on(closes))
+                      : text.lastDay.replace("{date}", on(closes))}
+                  </p>
+                  <p class="meta">{text.checked.replace("{date}", on(call.consultedOn))}</p>
+                  <a href={call.sourceUrl} rel="noopener" class="inline-flex min-h-(--spacing-target) items-center underline">
+                    {text.official}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+      <p data-deadlines-notice hidden={groups.length === 0} class="mt-4 max-w-5xl">
+        {text.notice}
+      </p>
+      <p data-deadlines-empty hidden={groups.length > 0} class="mt-4 max-w-5xl">
+        {text.empty}
+      </p>
+    </div>
+  </Fold>
+</section>

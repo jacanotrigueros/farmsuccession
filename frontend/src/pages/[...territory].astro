@@ -22,6 +22,8 @@ import Needs from "../components/Needs.astro";
 import PageHeader from "../components/PageHeader.astro";
 import PageIndex from "../components/PageIndex.astro";
 import CountryCards from "../components/CountryCards.astro";
+import DeadlineView from "../components/DeadlineView.astro";
+import { DEADLINE_WORDS } from "../lib/deadline-words.ts";
 import RecordLinks from "../components/RecordLinks.astro";
 import TerritoryCard from "../components/TerritoryCard.astro";
 import TerritoryDisclosure from "../components/TerritoryDisclosure.astro";
@@ -49,7 +51,7 @@ import {
 import { GOALS, isFirstEstablishmentAid } from "../lib/goals.ts";
 import { guideFor, pageHref } from "../lib/guides/index.ts";
 import { flagOf, ICON } from "../lib/icons.ts";
-import { dateIn } from "../lib/language.ts";
+import { asLanguage, dateIn } from "../lib/language.ts";
 import { kindLabel } from "../lib/vocabulary.ts";
 import { counted, formIndex, type Forms, words } from "../lib/words.ts";
 import { queryFromState, searchPath, searchUrl } from "../../public/search-scope.js";
@@ -232,6 +234,7 @@ const sections = [
   ...needsEntry,
   ...territoriesEntry,
   ...(guide ? [{ id: "handover", label: guide.words.navLabel }] : []),
+  ...(isCountry ? [{ id: "deadlines", label: DEADLINE_WORDS[asLanguage(language)].title }] : []),
   ...(showOwn
     ? [
         {
@@ -605,6 +608,8 @@ const reportQuery = new URLSearchParams({ type: "missing", territory: name, from
             </section>
           ),
   )}
+
+  {isCountry && <DeadlineView resources={everythingHere} country={territory} language={language} locale={locale} />}
 
   {showOwn && (
     <section class="band wrap border-t border-line py-12" aria-labelledby="own">
