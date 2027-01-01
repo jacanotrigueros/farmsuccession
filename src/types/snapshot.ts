@@ -473,6 +473,10 @@ export interface Call {
    */
   consultedOn: string;
   /**
+   * What the sources add to the closing date that a list of deadlines must not drop: the hour on the last day, or that the call can close earlier, such as when its funds run out. In the territory's language, saying only what the record's sources say.
+   */
+  closingNote?: string;
+  /**
    * Other sources of the resource that state this call's terms, such as its notice. The terms are checked against the call's own sourceUrl, the sources of its amounts and these, and against no other page.
    *
    * @minItems 1

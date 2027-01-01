@@ -871,6 +871,12 @@
           "description": "The day this call was last read on its source. The state is judged against it, and it moves only when this call itself is read again, not when the same address is read for a newer one.",
           "$ref": "#/$defs/isoDate"
         },
+        "closingNote": {
+          "description": "What the sources add to the closing date that a list of deadlines must not drop: the hour on the last day, or that the call can close earlier, such as when its funds run out. In the territory's language, saying only what the record's sources say.",
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 200
+        },
         "termsSources": {
           "description": "Other sources of the resource that state this call's terms, such as its notice. The terms are checked against the call's own sourceUrl, the sources of its amounts and these, and against no other page.",
           "type": "array",
