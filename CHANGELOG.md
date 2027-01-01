@@ -10,7 +10,7 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
-## Unreleased
+## 2.30.0 — 2027-01-01
 
 - Add the amounts, rates and conditions that official pages publish to aid records in Austria, Belgium, Croatia, Czechia, Estonia, Finland, France, Germany, Hungary, Latvia, Luxembourg, the Netherlands, Romania, Slovenia and Spain.
 - Complete young farmer aid summaries in Spain, France, Germany, Italy and Portugal against their sources.
