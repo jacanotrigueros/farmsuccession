@@ -34,3 +34,12 @@ test("shows a figure only where a document ties it to the call", () => {
   } as unknown as Resource;
   assert.equal(deadlinesOf([resource], "2027-01-01")[0]?.amounts.length, 1);
 });
+
+test("lists once a call recorded for several territories", () => {
+  const twin = { ...record([call("OPEN", "2027-03-01")]), id: "y" } as Resource;
+  const listed = deadlinesOf([record([call("OPEN", "2027-03-01")]), twin], "2027-01-01");
+  assert.deepEqual(
+    listed.map(({ resources }) => resources.map(({ id }) => id)),
+    [["x", "y"]],
+  );
+});

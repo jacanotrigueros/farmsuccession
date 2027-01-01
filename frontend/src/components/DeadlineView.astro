@@ -10,7 +10,7 @@ import { languageOf, nameOn, recordById, type Resource, type Territory } from ".
 import { deadlinesOf } from "../lib/deadlines.ts";
 import { DEADLINE_WORDS } from "../lib/deadline-words.ts";
 import { ICON } from "../lib/icons.ts";
-import { asLanguage, dateIn, moneyIn } from "../lib/language.ts";
+import { asLanguage, dateIn, listIn, moneyIn } from "../lib/language.ts";
 import { instrumentLabel } from "../lib/vocabulary.ts";
 
 type Props = { resources: readonly Resource[]; country: Territory; language: string; locale: string };
@@ -35,10 +35,13 @@ const recordLanguage = languageOf(country);
         <div data-deadline-group>
           <h3 class="mt-6 text-xl font-bold">{title}</h3>
           <ul class="mt-2 divide-y divide-line border-y border-line">
-            {rows.map(({ resource, call, closes, amounts }) => {
-              const recorded = recordById(resource.id)?.territory ?? country;
+            {rows.map(({ resource, resources: recordedAs, call, closes, amounts }) => {
+              const places = recordedAs.flatMap(({ id }) => {
+                const recorded = recordById(id)?.territory ?? country;
+                return recorded === country ? [] : [nameOn(recorded, language)];
+              });
               const facts = [
-                recorded === country ? undefined : nameOn(recorded, language),
+                places.length > 0 ? listIn(places, language) : undefined,
                 resource.instrumentType && instrumentLabel(resource.instrumentType, language),
               ].filter(Boolean);
               return (
@@ -58,6 +61,7 @@ const recordLanguage = languageOf(country);
                       ? text.between.replace("{from}", on(call.opens)).replace("{to}", on(closes))
                       : text.lastDay.replace("{date}", on(closes))}
                   </p>
+                  {call.closingNote && <p lang={recordLanguage}>{call.closingNote}</p>}
                   <p class="meta">{text.checked.replace("{date}", on(call.consultedOn))}</p>
                   <a href={call.sourceUrl} rel="noopener" class="inline-flex min-h-(--spacing-target) items-center underline">
                     {text.official}

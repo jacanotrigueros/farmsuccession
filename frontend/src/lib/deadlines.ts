@@ -8,7 +8,14 @@ type Call = NonNullable<Resource["calls"]>[number];
 type Amount = NonNullable<Resource["metrics"]>[number];
 /** `readOn` is set where the figure's page was read on another day than the call's. */
 export type Figure = { label: string; value: number; readOn: string | undefined };
-export type Deadline = { resource: Resource; call: Call; closes: string; amounts: Figure[]; group: "open" | "upcoming" };
+export type Deadline = {
+  resource: Resource;
+  resources: Resource[];
+  call: Call;
+  closes: string;
+  amounts: Figure[];
+  group: "open" | "upcoming";
+};
 
 /**
  * What one beneficiary can get, only where a document ties the figure to the call: the call's own figures, or a figure
@@ -25,14 +32,29 @@ const amountsOf = (resource: Resource, call: Call): Figure[] => {
   });
 };
 
+/** One call recorded for several territories is one row: same name, document, dates and figures. */
+const merged = (deadlines: readonly Deadline[]): Deadline[] => {
+  const rows = new Map<string, Deadline>();
+  for (const deadline of deadlines) {
+    const { resource, call, amounts, group } = deadline;
+    const key = JSON.stringify([resource.name, call.sourceUrl, call.opens, call.closes, call.closingNote, group, amounts]);
+    const row = rows.get(key);
+    if (row) row.resources.push(resource);
+    else rows.set(key, deadline);
+  }
+  return [...rows.values()];
+};
+
 export const deadlinesOf = (resources: readonly Resource[], today: string): Deadline[] =>
-  resources
-    .flatMap((resource) =>
-      ((resource.calls ?? []) as Call[]).flatMap((call) => {
-        const { state, closes } = call;
-        if ((state !== "OPEN" && state !== "UPCOMING") || !closes || closes < today) return [];
-        const group = state === "OPEN" ? ("open" as const) : ("upcoming" as const);
-        return [{ resource, call, closes, group, amounts: amountsOf(resource, call) }];
-      }),
-    )
-    .toSorted((a, b) => a.closes.localeCompare(b.closes) || a.resource.name.localeCompare(b.resource.name));
+  merged(
+    resources
+      .flatMap((resource) =>
+        ((resource.calls ?? []) as Call[]).flatMap((call) => {
+          const { state, closes } = call;
+          if ((state !== "OPEN" && state !== "UPCOMING") || !closes || closes < today) return [];
+          const group = state === "OPEN" ? ("open" as const) : ("upcoming" as const);
+          return [{ resource, resources: [resource], call, closes, group, amounts: amountsOf(resource, call) }];
+        }),
+      )
+      .toSorted((a, b) => a.closes.localeCompare(b.closes) || a.resource.name.localeCompare(b.resource.name)),
+  );
