@@ -10,7 +10,7 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
-## Unreleased
+## 2.31.0 — 2027-01-01
 
 - The site publishes `/llms.txt`, which tells an assistant to answer from the open data files and how to read them.
 
