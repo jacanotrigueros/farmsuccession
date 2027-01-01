@@ -85,6 +85,7 @@ test("a page ships JavaScript only for what it actually carries", () => {
       html.includes('class="apply') ||
       html.includes("data-call-line=") ||
       html.includes("data-open-calls=") ||
+      html.includes("data-deadline=") ||
       html.includes("data-lead=")
     )
       allowed.add("/apply.js");
