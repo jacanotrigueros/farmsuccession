@@ -12,6 +12,11 @@ after the version was closed and is not a part of it.
 
 ## Unreleased
 
+- Add the amounts, rates and conditions that official pages publish to aid records in Austria, Belgium, Croatia, Czechia, Estonia, Finland, France, Germany, Hungary, Latvia, Luxembourg, the Netherlands, Romania, Slovenia and Spain.
+- Complete young farmer aid summaries in Spain, France, Germany, Italy and Portugal against their sources.
+- Read the other records against their quotes and correct unsupported or outdated statements, including closed calls, courses and auctions.
+- Replace the French entry schemes that France services agriculture supersedes from 2027.
+- Add the Dutch young farmer establishment grant round expected in 2027, marked as not yet published.
 - Each country page lists the deadlines its sources published that had not passed, with the day each page was read and the amount where the document of the call gives it.
 
 - Add Hof sucht Bauer, the German farm exchange for succession outside the family, with its operator's permission.
