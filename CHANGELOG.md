@@ -10,7 +10,7 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
-## Unreleased
+## 2.30.1 — 2027-01-01
 
 - Give the 2027 prices of Hof sucht Bauer, what Chiffre means and who can book a paid listing.
 
