@@ -25,3 +25,12 @@ test("leaves out closed, unpublished, undated and passed calls", () => {
   const calls = [call("CLOSED", "2027-03-01"), call("NOT_PUBLISHED"), call("OPEN"), call("OPEN", "2026-12-31")];
   assert.deepEqual(deadlinesOf([record(calls)], "2027-01-01"), []);
 });
+
+test("shows a figure only where a document ties it to the call", () => {
+  const figure = (sourceUrl: string) => ({ measure: "AID_PER_BENEFICIARY_MAX", label: "Max", value: 1, unit: "EUR", sourceUrl });
+  const resource = {
+    ...record([call("OPEN", "2027-03-01")]),
+    metrics: [figure("https://example.org"), figure("https://example.org/older")],
+  } as unknown as Resource;
+  assert.equal(deadlinesOf([resource], "2027-01-01")[0]?.amounts.length, 1);
+});

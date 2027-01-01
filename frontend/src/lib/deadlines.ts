@@ -6,14 +6,23 @@ import type { Resource } from "../../../src/types/snapshot.ts";
 
 type Call = NonNullable<Resource["calls"]>[number];
 type Amount = NonNullable<Resource["metrics"]>[number];
-export type Deadline = { resource: Resource; call: Call; closes: string; amounts: Amount[]; group: "open" | "upcoming" };
+/** `readOn` is set where the figure's page was read on another day than the call's. */
+export type Figure = { label: string; value: number; readOn: string | undefined };
+export type Deadline = { resource: Resource; call: Call; closes: string; amounts: Figure[]; group: "open" | "upcoming" };
 
-/** What one beneficiary can get: the call's own figures, else the record's. Only money, never a rate. */
-const amountsOf = (resource: Resource, call: Call): Amount[] => {
+/**
+ * What one beneficiary can get, only where a document ties the figure to the call: the call's own figures, or a figure
+ * of the record taken from the very document of the call. A figure from elsewhere could be another edition's.
+ */
+const amountsOf = (resource: Resource, call: Call): Figure[] => {
   const ofOne = (figures: readonly Amount[]) =>
     figures.filter(({ measure, unit }) => measure.startsWith("AID_PER_BENEFICIARY_") && unit === "EUR");
   const own = ofOne((call.amounts ?? []) as Amount[]);
-  return own.length > 0 ? own : ofOne(resource.metrics ?? []);
+  const tied = own.length > 0 ? own : ofOne(resource.metrics ?? []).filter(({ sourceUrl }) => sourceUrl === call.sourceUrl);
+  return tied.map((amount) => {
+    const read = resource.sources?.find(({ url }) => url === amount.sourceUrl)?.consultedOn;
+    return { label: amount.label, value: amount.value, readOn: read === call.consultedOn ? undefined : read };
+  });
 };
 
 export const deadlinesOf = (resources: readonly Resource[], today: string): Deadline[] =>

@@ -47,9 +47,10 @@ const recordLanguage = languageOf(country);
                     {resource.name}
                   </p>
                   {facts.length > 0 && <p class="meta">{facts.join(" · ")}</p>}
-                  {amounts.map(({ label, value }) => (
+                  {amounts.map(({ label, value, readOn }) => (
                     <p class="meta">
                       <span lang={recordLanguage}>{label}</span>: {moneyIn(value, locale)}
+                      {readOn && <span class="block">{text.checked.replace("{date}", on(readOn))}</span>}
                     </p>
                   ))}
                   <p class="mt-1 font-bold">
