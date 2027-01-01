@@ -243,7 +243,26 @@ function refreshOpenLinks() {
   }
 }
 
+// A listed deadline that has passed on the reader's day leaves the list, and an emptied list says so.
+function refreshDeadlines() {
+  const today = localToday();
+  for (const view of document.querySelectorAll("[data-deadlines]")) {
+    for (const row of view.querySelectorAll("[data-deadline]")) {
+      if (row instanceof HTMLElement) row.hidden = (row.dataset.deadline ?? "") < today;
+    }
+    for (const group of view.querySelectorAll("[data-deadline-group]")) {
+      if (group instanceof HTMLElement) group.hidden = !group.querySelector("[data-deadline]:not([hidden])");
+    }
+    const left = view.querySelector("[data-deadline]:not([hidden])") !== null;
+    const notice = view.querySelector("[data-deadlines-notice]");
+    const empty = view.querySelector("[data-deadlines-empty]");
+    if (notice instanceof HTMLElement) notice.hidden = !left;
+    if (empty instanceof HTMLElement) empty.hidden = left;
+  }
+}
+
 function refresh() {
+  refreshDeadlines();
   refreshAnswers();
   refreshLeading();
   refreshLines();
@@ -252,7 +271,7 @@ function refresh() {
 
 if (
   typeof document !== "undefined" &&
-  document.querySelector("section.apply[data-apply-answers], [data-lead], [data-call-line], [data-open-calls]")
+  document.querySelector("section.apply[data-apply-answers], [data-lead], [data-call-line], [data-open-calls], [data-deadline]")
 ) {
   refresh();
   onLocalDayChange(refresh);
