@@ -33,7 +33,8 @@ them, from `config/reading-routes.json`; that advice expires and never turns a p
 With Tuesday's report, and with a `report` or `browsers` run by hand, a second job opens the published site in
 Chromium, Firefox and WebKit (Safari's engine), at phone and desktop width: the home, the search,
 every country page and one record of each. It fails on a page that does not answer, has no heading,
-is wider than the screen, has a broken image or a script error, and keeps a picture of it. Locally:
+is wider than the screen, has a broken image or a script error, and keeps a picture of it. In Chromium it
+also runs axe's WCAG 2.2 A and AA rules and fails on any violation; that does not replace a person's review. Locally:
 `npx playwright install` once, then `npm run check:browsers`.
 
 ## Two depths of reading
