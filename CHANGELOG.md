@@ -19,7 +19,7 @@ after the version was closed and is not a part of it.
 - Add the Dutch young farmer establishment grant round expected in 2027, marked as not yet published.
 - Each country page lists the deadlines its sources published that had not passed, with the day each page was read and the amount where the document of the call gives it.
 
-- Add Hof sucht Bauer, the German farm exchange for succession outside the family, with its operator's permission.
+- Add Hof sucht Bauer, the German farm exchange for succession outside the family, with its operator's permission. Its 2027 prices are the ones read on 1 January 2027.
 
 ## 2.29.4 — 2026-12-31
 
