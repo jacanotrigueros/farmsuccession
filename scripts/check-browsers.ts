@@ -1,6 +1,7 @@
 /**
  * Opens a sample of the published site in the three browser engines, on a phone and on a desktop, and fails
- * when a page does not render: `node scripts/check-browsers.ts [siteUrl]`.
+ * when a page does not render or, in Chromium, breaks a WCAG rule that axe can decide:
+ * `node scripts/check-browsers.ts [siteUrl]`.
  *
  * Chromium stands for Chrome and Edge, WebKit for Safari, Firefox for itself. It reads the live site, so it
  * says what a reader gets, and it changes nothing.
@@ -8,6 +9,7 @@
 import { appendFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 
+import { AxeBuilder } from "@axe-core/playwright";
 import { chromium, firefox, webkit, type Page } from "playwright";
 
 // The site's own route words. A plain script the browser also loads, so it carries no type declarations.
@@ -39,7 +41,13 @@ async function sample(): Promise<string[]> {
   return ["/", "/search/", ...countries, ...records];
 }
 
-async function problemsOf(page: Page, address: string): Promise<string[]> {
+/** The accessibility rules of WCAG 2.2 A and AA that axe can decide without a person, as failures. */
+async function accessibilityProblems(page: Page): Promise<string[]> {
+  const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+  return violations.map((violation) => `${violation.id} on ${violation.nodes.length} element(s): ${violation.help}`);
+}
+
+async function problemsOf(page: Page, address: string, accessibility: boolean): Promise<string[]> {
   const problems: string[] = [];
   const errors: string[] = [];
   const listen = (error: Error): void => {
@@ -60,6 +68,7 @@ async function problemsOf(page: Page, address: string): Promise<string[]> {
     if (found.heading === "") problems.push("no heading");
     if (found.overflow > 1) problems.push(`${found.overflow} px wider than the screen`);
     if (found.broken > 0) problems.push(`${found.broken} broken image(s)`);
+    if (accessibility) problems.push(...(await accessibilityProblems(page)));
     problems.push(...errors.map((message) => `script error: ${message}`));
   } catch (error) {
     problems.push(error instanceof Error ? (error.message.split("\n")[0] ?? "failed") : "failed");
@@ -77,10 +86,14 @@ for (const engine of [chromium, firefox, webkit]) {
   const browser = await engine.launch();
   for (const [device, viewport] of Object.entries(VIEWPORTS)) {
     // oxlint-disable-next-line no-await-in-loop -- one page at a time, so a failure names its page and the site is not hammered
-    const page = await browser.newPage({ viewport });
+    const context = await browser.newContext({ viewport });
+    // oxlint-disable-next-line no-await-in-loop -- one page at a time, so a failure names its page and the site is not hammered
+    const page = await context.newPage();
     for (const address of addresses) {
       // oxlint-disable-next-line no-await-in-loop -- one page at a time, so a failure names its page and the site is not hammered
-      const problems = await problemsOf(page, address);
+      // The markup is the same in the three engines, so axe runs in one.
+      // oxlint-disable-next-line no-await-in-loop -- one page at a time, so a failure names its page and the site is not hammered
+      const problems = await problemsOf(page, address, engine === chromium);
       if (problems.length === 0) continue;
       const where = `${engine.name()} ${device} ${address}`;
       failures.push(`- ${where}: ${problems.join("; ")}`);
@@ -90,7 +103,7 @@ for (const engine of [chromium, firefox, webkit]) {
       });
     }
     // oxlint-disable-next-line no-await-in-loop -- one page at a time, so a failure names its page and the site is not hammered
-    await page.close();
+    await context.close();
   }
   // oxlint-disable-next-line no-await-in-loop -- one page at a time, so a failure names its page and the site is not hammered
   await browser.close();
