@@ -20,7 +20,7 @@ import { resultDescription, setResultLanguage } from "/result-description.js";
 import { resourcePlace } from "/resource-place.js";
 import { createEngine } from "/search-engine.js";
 import { effectiveFilters, europeanSearch, facetsOf, queryFromState, scopeFromPath, scopeName, stateFromQuery } from "/search-scope.js";
-import { localToday, onLocalDayChange, rankedPeriods } from "/apply.js";
+import { localToday, noKnownCall, onLocalDayChange, rankedPeriods } from "/apply.js";
 import { counted as countIn, dateIn, numberIn } from "/locale.js";
 
 /** One page of results. Twenty is what a reader can read to the end before deciding to look further. */
@@ -97,10 +97,10 @@ if (form && state && resultsList && everything && template && askBlock && filter
     status.dataset.status = result.meta.status;
     const statusIcon = document.querySelector(`template[data-status-icon-for="${result.meta.status}"]`);
     if (statusIcon) status.append(statusIcon.content.cloneNode(true));
-    status.append(labelOf("status", result.meta.status));
+    const periods = JSON.parse(result.meta.periods ?? "[]");
+    status.append(noKnownCall(result.meta.status, periods) ? words.noKnownCall : labelOf("status", result.meta.status));
 
     // The index carries the call and its own source date. The shared rule answers for the reader's day.
-    const periods = JSON.parse(result.meta.periods ?? "[]");
     const callList = row.querySelector("[data-result-periods]");
     for (const { call, checked, key } of rankedPeriods(periods, today)) {
       const item = document.createElement("li");
