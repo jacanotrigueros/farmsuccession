@@ -16,19 +16,16 @@ import { Icon } from "astro-icon/components";
 import { statusIcon } from "../lib/icons.ts";
 import type { Resource } from "../lib/corpus.ts";
 import { noKnownCallLabel, stateLabel } from "../lib/vocabulary.ts";
-import { applyKey, APPLY_TONE } from "../../public/apply.js";
+import { noKnownCall } from "../../public/apply.js";
 
 /** Quiet when the record's own calls answer "can I apply?" beside it, so the green does not read as a yes. */
 type Props = { resource: Resource; language: string; quiet?: boolean };
 const { resource, language, quiet = false } = Astro.props;
 const { status, calls = [] } = resource;
-const ended =
-  status === "ACTIVE" &&
-  calls.length > 0 &&
-  calls.every((call) => {
-    const key = applyKey(call, status, call.consultedOn);
-    return key !== undefined && APPLY_TONE[key] === "no";
-  });
+const ended = noKnownCall(
+  status,
+  calls.map((call) => ({ call, checked: call.consultedOn })),
+);
 ---
 
 <span class:list={["tag tag-status", (quiet || ended) && "tag-quiet"]} data-status={status}>
