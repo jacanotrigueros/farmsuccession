@@ -6,7 +6,7 @@
   "metaTitle": "Accesso alla terra nel Lazio: Banca della Terra",
   "metaDescription": "Per chi cerca terreni agricoli nel Lazio, la Banca della Terra regionale elenca i beni destinati a future procedure di vendita.",
   "officialName": "Lazio",
-  "published": "2026-11-25",
+  "published": "2027-01-01",
   "summary": "La Banca della Terra regionale comprende terreni agricoli destinati a future procedure di vendita, ma non è stata verificata un'asta attualmente accessibile. Roma Capitale assegna terreni agricoli comunali con bandi distinti; l'ultimo bando verificato è chiuso. Nel Lazio sono stati inoltre attivati corsi di 150 ore per giovani imprenditori agricoli, con iscrizioni già chiuse nelle edizioni esaminate. Non è stato verificato un bando regionale SRE01.",
   "coverage": {
     "status": "PARTIAL",
@@ -485,7 +485,7 @@
       },
       "operator": "Regione Lazio",
       "operatorType": "PUBLIC",
-      "whatItOffers": "Il CSR del Lazio di luglio 2023 prevede un premio per il primo insediamento in agricoltura.",
+      "whatItOffers": "Premio per il primo insediamento, in due rate (70% in acconto e 30% a saldo). La scheda SRE01 dell’emendamento 5 al Piano strategico della PAC (versione inviata, 15/05/2025) indica 50.000 euro per gli insediamenti in zona ordinaria e 70.000 nelle zone svantaggiate montane, con vincoli naturali significativi o soggette a vincoli specifici. La tabella del CSR del Lazio di luglio 2023 riporta i due importi invertiti: fanno fede le cifre del bando.",
       "accessUrl": "https://regione.lazio.it/sites/default/files/documentazione/Allegato-2-CSR-10-07-23.pdf",
       "implements": [
         {
@@ -504,7 +504,7 @@
         {
           "url": "https://regione.lazio.it/sites/default/files/documentazione/Allegato-2-CSR-10-07-23.pdf",
           "title": "Complemento per lo sviluppo rurale (CSR) della regione Lazio — luglio 2023",
-          "consultedOn": "2026-11-24",
+          "consultedOn": "2027-01-01",
           "quotes": [
             "SRE01 - insediamento giovani agricoltori",
             "di età fino a quarantuno anni non compiuti",
@@ -512,15 +512,37 @@
             "Complemento per lo sviluppo rurale (CSR) della regione Lazio per il periodo 2023-2027",
             "hanno un’età maggiore ai 18 anni e inferiore a 41 anni non compiuti",
             "Per insediamenti in zone svantaggiate montane, zone svantaggiate con vincoli naturali significative diverse dalle zone montane e zone soggette a vincoli specifici. 50.000",
-            "Per insediamento in altre zone 70.000"
+            "Per insediamento in altre zone 70.000",
+            "possiedono un'adeguata formazione o competenza professionale",
+            "non superiore a 36 mesi dalla data di concessione o non superiore alla durata del piano aziendale",
+            "Apertura della partita IVA con codice di attività agricola.",
+            "Iscrizione alla CCIAA con codice Ateco 01",
+            "Richiesta di iscrizione all’INPS",
+            "15.000 euro Limite minimo in zona montana",
+            "20.000 euro Limite minimo nelle zone non montane",
+            "500.000 euro Limite massimo"
           ],
           "verification": {
-            "checkedOn": "2026-11-24",
-            "method": "FETCH"
+            "checkedOn": "2027-01-01",
+            "method": "BROWSER"
+          }
+        },
+        {
+          "url": "https://www.regione.lazio.it/sites/default/files/documentazione/2025/SRE01-scheda-emendamento-5.pdf",
+          "title": "Piano strategico della PAC, scheda SRE01 Lazio, emendamento 5 (versione inviata, 15/05/2025)",
+          "consultedOn": "2027-01-01",
+          "quotes": [
+            "Per insediamenti in zona ordinaria",
+            "zone svantaggiate montane, zone svantaggiate con vincoli naturali significative diverse dalle zone montane e zone soggette a vincoli specifici",
+            "2 rate (70% in acconto + 30% a saldo)"
+          ],
+          "verification": {
+            "checkedOn": "2027-01-01",
+            "method": "BROWSER"
           }
         }
       ],
-      "whoCanUseIt": "Nella scheda del 2023, giovani sotto i 41 anni che si insediano per la prima volta come capo di un’azienda agricola.",
+      "whoCanUseIt": "Secondo la scheda del CSR di luglio 2023: giovani di età maggiore di 18 anni e inferiore a 41 anni non compiuti che si insediano per la prima volta come capo azienda, con un’adeguata formazione o competenza professionale (se manca alla domanda, il bando fissa il termine, comunque non superiore a 36 mesi dalla concessione né alla durata del piano aziendale). Alla domanda servono partita IVA agricola, iscrizione alla CCIAA con codice Ateco 01 e richiesta di iscrizione all’INPS come imprenditore agricolo professionale o coltivatore diretto. La produzione standard dell’azienda deve essere almeno di 15.000 euro in zona montana o 20.000 euro nelle altre, e non oltre 500.000 euro. La scheda prevede anche altre esclusioni.",
       "howToAccess": "La scheda richiede la presentazione di un piano aziendale per lo sviluppo dell’attività agricola.",
       "generatorId": "chatgpt-4",
       "interventionCodes": [
@@ -532,19 +554,19 @@
       "metrics": [
         {
           "measure": "AID_PER_BENEFICIARY_MIN",
-          "label": "Premio per insediamenti in zone svantaggiate o soggette a vincoli – scheda 2023",
+          "label": "Premio per insediamenti in zona ordinaria – emendamento 5",
           "value": 50000,
           "unit": "EUR",
-          "asOf": "2023-01-01",
-          "sourceUrl": "https://regione.lazio.it/sites/default/files/documentazione/Allegato-2-CSR-10-07-23.pdf"
+          "asOf": "2025-05-15",
+          "sourceUrl": "https://www.regione.lazio.it/sites/default/files/documentazione/2025/SRE01-scheda-emendamento-5.pdf"
         },
         {
           "measure": "AID_PER_BENEFICIARY_MAX",
-          "label": "Premio per insediamento in altre zone – scheda 2023",
+          "label": "Premio in zone svantaggiate o soggette a vincoli – emendamento 5",
           "value": 70000,
           "unit": "EUR",
-          "asOf": "2023-01-01",
-          "sourceUrl": "https://regione.lazio.it/sites/default/files/documentazione/Allegato-2-CSR-10-07-23.pdf"
+          "asOf": "2025-05-15",
+          "sourceUrl": "https://www.regione.lazio.it/sites/default/files/documentazione/2025/SRE01-scheda-emendamento-5.pdf"
         }
       ],
       "calls": [
@@ -553,7 +575,7 @@
           "name": "Bando",
           "state": "NOT_PUBLISHED",
           "sourceUrl": "https://regione.lazio.it/sites/default/files/documentazione/Allegato-2-CSR-10-07-23.pdf",
-          "consultedOn": "2026-11-24"
+          "consultedOn": "2027-01-01"
         }
       ]
     }
