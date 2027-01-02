@@ -10,6 +10,12 @@ built from this data reached readers at farmsuccession.eu on 14 October 2026,
 and what it serves is this edition; the workflow that publishes it was written
 after the version was closed and is not a part of it.
 
+## 2.32.0 — 2027-01-02
+
+- Say in search results when no open call is known.
+- Date the 2027 navarra call wording and drop the year from the part-time title.
+- Record the 2027 young farmer calls registered in navarra.
+
 ## 2.31.1 — 2027-01-01
 
 - Date the pages whose words changed.
