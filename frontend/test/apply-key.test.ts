@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { applyKey, staticAnswerDate } from "../public/apply.js";
+import { applyKey, noKnownCall, staticAnswerDate } from "../public/apply.js";
 
 type Period = { name: string; state: string; opens?: string; closes?: string };
 
@@ -104,4 +104,14 @@ test("static answers show dates that remain true when the visitor's day changes"
   assert.equal(staticAnswerDate(call, after), undefined);
   assert.equal(staticAnswerDate({}, "upcoming"), undefined);
   assert.equal(staticAnswerDate(call, "closed"), undefined);
+});
+
+test("an operating record says no call is known open only when every documented period had ended when read", () => {
+  const closed = { call: { state: "CLOSED" }, checked: "2026-12-01" };
+  const past = { call: { state: "OPEN", closes: "2026-11-30" }, checked: "2026-12-01" };
+  const unpublished = { call: { state: "NOT_PUBLISHED" }, checked: "2026-12-01" };
+  assert.equal(noKnownCall("ACTIVE", [closed, past]), true);
+  assert.equal(noKnownCall("ACTIVE", [closed, unpublished]), false);
+  assert.equal(noKnownCall("ACTIVE", []), false);
+  assert.equal(noKnownCall("HISTORICAL", [closed]), false);
 });

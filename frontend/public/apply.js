@@ -111,6 +111,24 @@ export function rankedPeriods(periods, today) {
 }
 
 /**
+ * Whether every period an operating record documented had already ended when its source was read, so that
+ * "Active resource" alone would read as a yes. Judged on the reading date, never on the reader's day.
+ * @param {string} status
+ * @param {{ call: { state: string, opens?: string, closes?: string }, checked: string }[]} periods
+ * @returns {boolean}
+ */
+export function noKnownCall(status, periods) {
+  return (
+    status === "ACTIVE" &&
+    periods.length > 0 &&
+    periods.every(({ call, checked }) => {
+      const key = applyKey(call, status, checked);
+      return key !== undefined && APPLY_TONE[key] === "no";
+    })
+  );
+}
+
+/**
  * The calls a record leads with on a day: those open, else those about to open, else the last to close.
  * One whose period nobody published never leads. Parallel calls all stay.
  * @template {{ state: string, opens?: string, closes?: string }} Call
